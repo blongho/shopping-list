@@ -1,0 +1,151 @@
+package com.blongho.householdexpenses.model;
+
+import static java.lang.annotation.RetentionPolicy.SOURCE;
+
+import androidx.annotation.StringDef;
+import java.lang.annotation.Retention;
+
+public class Item {
+
+  private int id;
+  private String name;
+  @ItemCategory
+  private String category;
+  private boolean isBought;
+  private double cost;
+
+
+  public Item(final String name, @ItemCategory final String category, final double cost) {
+    this.name = name;
+    this.category = category;
+    this.cost = cost;
+    this.isBought = false;
+    this.id = -1;
+  }
+
+  public Item(final int id, final String name, @ItemCategory final String category,
+      final boolean isBought,
+      final double cost) {
+    this(name, category, cost);
+    this.id = id;
+    this.isBought = false;
+  }
+
+  public Item() {
+  }
+
+  public int getId() {
+    return id;
+  }
+
+  public void setId(final int id) {
+    this.id = id;
+  }
+
+  public String getName() {
+    return name;
+  }
+
+  public void setName(final String name) {
+    this.name = name;
+  }
+
+  @ItemCategory
+  public String getCategory() {
+    return category;
+  }
+
+  public void setCategory(@ItemCategory final String category) {
+    this.category = category;
+  }
+
+  public boolean isBought() {
+    return isBought;
+  }
+
+  public void setBought(final boolean bought) {
+    isBought = bought;
+  }
+
+  public double getCost() {
+    return cost;
+  }
+
+  public void setCost(final double cost) {
+    this.cost = cost;
+  }
+
+  /**
+   * An item is same if the name, and category are the same
+   *
+   * @param o an Object to compare
+   * @return true if both name and category are the same
+   */
+  @Override
+  public boolean equals(final Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+
+    final Item item = (Item) o;
+
+    if (!name.equals(item.name)) {
+      return false;
+    }
+    return category.equals(item.category);
+  }
+
+  @Override
+  public int hashCode() {
+    int result = name.hashCode();
+    result = 31 * result + category.hashCode();
+    return result;
+  }
+
+
+  @Override
+  public String toString() {
+    final StringBuffer sb = new StringBuffer("Item{");
+    sb.append("name='").append(name).append('\'');
+    sb.append(", category='").append(category).append('\'');
+    sb.append(", isBought=").append(isBought);
+    sb.append(", cost=").append(cost);
+    sb.append('}');
+    return sb.toString();
+  }
+
+  /**
+   * Declare the different "known" categories of items
+   */
+  @Retention(SOURCE)
+  @StringDef({
+      ItemCategory.EDUCATION,
+      ItemCategory.ENTERTAINMENT,
+      ItemCategory.FOOD,
+      ItemCategory.GIFT,
+      ItemCategory.HOUSING,
+      ItemCategory.INSURANCE,
+      ItemCategory.LOAN,
+      ItemCategory.PERSONAL_CARE,
+      ItemCategory.PETS,
+      ItemCategory.TRANSPORTATION,
+      ItemCategory.UNDEFINED
+
+  })
+  public @interface ItemCategory {
+    String EDUCATION = "education";
+    String ENTERTAINMENT = "entertainment";
+    String FOOD = "food";
+    String GIFT = "gifts";
+    String HOUSING = "housing";
+    String INSURANCE = "insurances";
+    String LOAN = "loans";
+    String PERSONAL_CARE = "personal care";
+    String PETS = "pets";
+    String TRANSPORTATION = "transportation";
+    String UNDEFINED = "undefined";
+  }
+}
