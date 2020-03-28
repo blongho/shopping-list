@@ -13,6 +13,7 @@ public class Item {
   private String category;
   private boolean isBought;
   private double cost;
+  private String description;
 
 
   public Item(final String name, @ItemCategory final String category, final double cost) {
@@ -115,6 +116,14 @@ public class Item {
     sb.append(", cost=").append(cost);
     sb.append('}');
     return sb.toString();
+  }
+
+  public String getDescription() {
+    return description;
+  }
+
+  public void setDescription(final String description) {
+    this.description = description;
   }
 
   /**
