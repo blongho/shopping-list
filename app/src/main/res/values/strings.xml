@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <resources>
   <string name="app_name">House Hold Expenses</string>
   <string name="navigation_drawer_open">Open navigation drawer</string>
@@ -19,4 +20,13 @@
   <string name="item_deleted">Item deleted</string>
   <string name="item_add_to_shopping_list">Add to shopping list</string>
   <string name="item_edit">Update item</string>
+  <string name="item_edit_cost_default">0.0</string>
+  <string name="item_edit_cost_text">Enter Cost</string>
+  <string name="item_edit_name_hint">Enter name</string>
+  <string name="item_edit_category_text">Category</string>
+  <string name="item_edit_description">Item Description</string>
+  <string name="item_edit_add_text">Add to current list</string>
+  <string name="item_edit_submit_button">Add</string>
+  <string name="item_edit_clear_button">Clear</string>
+  <string name="item_edit_exit_button">Exit</string>
 </resources>
