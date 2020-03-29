@@ -2,13 +2,17 @@ package com.blongho.householdexpenses.model;
 
 import static java.lang.annotation.RetentionPolicy.SOURCE;
 
-import android.media.browse.MediaBrowser.ItemCallback;
 import androidx.annotation.StringDef;
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
 import java.lang.annotation.Retention;
-import java.util.Random;
+import java.util.Date;
 
+@Entity(tableName = "items")
 public class Item {
 
+  @PrimaryKey(autoGenerate = true)
   private int id;
   private String name;
   @ItemCategory
@@ -16,16 +20,20 @@ public class Item {
   private boolean isBought;
   private double cost;
   private String description;
+  private Date created;
+  private Date updated;
 
-
+  @Ignore
   public Item(final String name, @ItemCategory final String category, final double cost) {
     this.name = name;
     this.category = category;
     this.cost = cost;
     this.isBought = false;
     this.id = -1;
+    created = updated = new Date();
   }
 
+  @Ignore
   public Item(final int id, final String name, @ItemCategory final String category,
       final boolean isBought,
       final double cost) {
@@ -128,6 +136,22 @@ public class Item {
     this.description = description;
   }
 
+  public Date getCreated() {
+    return created;
+  }
+
+  public void setCreated(final Date created) {
+    this.created = created;
+  }
+
+  public Date getUpdated() {
+    return updated;
+  }
+
+  public void setUpdated(final Date updated) {
+    this.updated = updated;
+  }
+
   /**
    * Declare the different "known" categories of items
    */
@@ -147,6 +171,7 @@ public class Item {
 
   })
   public @interface ItemCategory {
+
     String EDUCATION = "education";
     String ENTERTAINMENT = "entertainment";
     String FOOD = "food";

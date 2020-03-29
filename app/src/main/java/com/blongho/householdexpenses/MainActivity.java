@@ -46,10 +46,6 @@ public class MainActivity extends AppCompatActivity {
     NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
     NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
     NavigationUI.setupWithNavController(navigationView, navController);
-    Field [] fields = ItemCategory.class.getFields();
-    for (final Field field : fields) {
-      Log.i("BCL", "onCreate: " + field.getName());
-    }
   }
 
   @Override

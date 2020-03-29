@@ -1,33 +1,44 @@
 package com.blongho.householdexpenses.ui.home;
 
-import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
-import com.blongho.householdexpenses.database.ItemDatabase;
+import android.app.Application;
+import androidx.lifecycle.AndroidViewModel;
+import androidx.lifecycle.LiveData;
+import com.blongho.householdexpenses.database.ItemRepository;
 import com.blongho.householdexpenses.model.Item;
-import java.util.ArrayList;
 import java.util.List;
 
-public class HomeViewModel extends ViewModel {
+public class HomeViewModel extends AndroidViewModel {
 
-  private MutableLiveData<List<Item>> liveData;
+  private ItemRepository repository;
+  private LiveData<List<Item>> liveData;
 
-  public HomeViewModel() {
-    liveData = new MutableLiveData<>();
-    createItems(30);
+  public HomeViewModel(Application application) {
+    super(application);
+    repository = new ItemRepository(application);
+    liveData = getAll();
   }
 
-  private void createItems(final int number) {
-    List<Item> items = new ArrayList<>();
-    for (int i = 0; i < number; i++) {
-      items.add(ItemDatabase.Factory.create());
-    }
-    liveData.setValue(items);
-  }
-
-  public MutableLiveData<List<Item>> getLiveData() {
+  public LiveData<List<Item>> getLiveData() {
     return liveData;
   }
-  void delete(final Item item){
-    liveData.getValue().remove(item);
+
+  public void delete(final Item item) {
+    repository.delete(item);
+  }
+
+  public void update(final Item item) {
+    repository.update(item);
+  }
+
+  public void deleteAll() {
+    repository.deleteAllNotes();
+  }
+
+  public void insert(final Item item) {
+    repository.insert(item);
+  }
+
+  public LiveData<List<Item>> getAll() {
+    return repository.getAll();
   }
 }

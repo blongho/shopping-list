@@ -10,7 +10,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
-import androidx.lifecycle.ViewModelProviders;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.ItemTouchHelper.SimpleCallback;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -37,7 +37,7 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
     final ItemAdapter adapter = new ItemAdapter();
     adapter.setListener(this);
     recyclerView.setAdapter(adapter);
-    homeViewModel = ViewModelProviders.of(this).get(HomeViewModel.class);
+    homeViewModel = new ViewModelProvider(requireActivity()).get(HomeViewModel.class);
     homeViewModel.getLiveData().observe(getViewLifecycleOwner(), new Observer<List<Item>>() {
       @Override
       public void onChanged(final List<Item> items) {
@@ -60,10 +60,7 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
         final Item item = adapter.getItemAt(viewHolder.getAdapterPosition());
         homeViewModel.delete(item);
         Snackbar.make(getView(), item.getName() + " Deleted!", Snackbar.LENGTH_SHORT).show();
-        adapter.notifyDataSetChanged();
-        if (itemDelete.getVisibility() == View.VISIBLE) {
-          itemDelete.setVisibility(View.INVISIBLE);
-        }
+        //adapter.notifyDataSetChanged();
       }
     }).attachToRecyclerView(recyclerView);
 
@@ -82,7 +79,7 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
         item.setBought(true);
         homeViewModel.delete(item);
         Snackbar.make(getView(), item.getName() + " bought!", Snackbar.LENGTH_SHORT).show();
-        adapter.notifyDataSetChanged();
+        //adapter.notifyDataSetChanged();
       }
     }).attachToRecyclerView(recyclerView);
     return root;

@@ -1,18 +1,91 @@
 package com.blongho.householdexpenses.database;
 
+import android.content.Context;
+import android.os.AsyncTask;
+import androidx.annotation.NonNull;
+import androidx.room.Database;
+import androidx.room.Room;
+import androidx.room.RoomDatabase;
+import androidx.room.TypeConverters;
+import androidx.sqlite.db.SupportSQLiteDatabase;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.Item.ItemCategory;
+import com.github.javafaker.Faker;
+import java.util.Locale;
 
-public class ItemDatabase {
+@Database(entities = {Item.class}, version = 1)
+@TypeConverters({Converters.class})
+public abstract class ItemDatabase extends RoomDatabase {
 
-  public static class Factory {
+  private static ItemDatabase instance;
 
+  abstract ItemDao itemDao();
+
+  public static ItemDatabase getInstance(Context context) {
+    if (instance == null) {
+      instance = Room
+          .databaseBuilder(context.getApplicationContext(), ItemDatabase.class, "item_db")
+          .fallbackToDestructiveMigration()
+          .addCallback(ROOM_CALLBACK)
+          .build();
+    }
+    return instance;
+  }
+
+  private static RoomDatabase.Callback ROOM_CALLBACK = new RoomDatabase.Callback() {
+    @Override
+    public void onCreate(@NonNull SupportSQLiteDatabase db) {
+      super.onCreate(db);
+      new PopulateDbAsyncTask(instance).execute();
+    }
+
+    /**
+     * Called after the database was destructively migrated
+     *
+     * @param db The database.
+     */
+    @Override
+    public void onDestructiveMigration(@NonNull final SupportSQLiteDatabase db) {
+      super.onDestructiveMigration(db);
+      db.execSQL("DROP TABLE IF EXISTS items");
+    }
+  };
+
+
+  private static class PopulateDbAsyncTask extends AsyncTask<Void, Void, Void> {
+
+    private ItemDao itemDao;
+
+    private PopulateDbAsyncTask(ItemDatabase db) {
+      this.itemDao = db.itemDao();
+    }
+
+    private static Faker faker = Faker.instance(new Locale(Locale.getDefault().getLanguage()));
     private static int anInt = 0;
+
+    @Override
+    protected Void doInBackground(Void... voids) {
+      for (int i = 0; i < 10; i++) {
+        itemDao.insert(create());
+      }
+      return null;
+    }
 
     public static Item create() {
       final int id = (++anInt);
-      Item item = new Item(id, "Item " + id, ItemCategory.UNDEFINED, false, (id * 2.5));
-      item.setDescription("A descriptive text");
+      Item item = new Item();
+      if (id % 2 == 0) {
+        item.setName(faker.food().fruit());
+        item.setCategory(ItemCategory.FOOD);
+      } else if (id % 3 == 0) {
+        item.setName(faker.book().title());
+        item.setCategory(ItemCategory.EDUCATION);
+      } else {
+        item.setName(faker.dog().name());
+        item.setCategory(ItemCategory.PETS);
+      }
+      item.setCost(faker.number().randomDouble(2, 10, 1000));
+      item.setDescription(faker.lorem().sentence(5));
       return item;
     }
   }
