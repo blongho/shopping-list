@@ -13,7 +13,7 @@ public class HomeViewModel extends ViewModel {
 
   public HomeViewModel() {
     liveData = new MutableLiveData<>();
-    createItems(10);
+    createItems(30);
   }
 
   private void createItems(final int number) {

@@ -4,16 +4,22 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.DiffUtil.ItemCallback;
+import androidx.recyclerview.widget.ItemTouchHelper;
+import androidx.recyclerview.widget.ItemTouchHelper.SimpleCallback;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerView.Adapter;
+import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ItemAdapter.ItemHolder;
 import com.blongho.householdexpenses.model.Item;
+import com.google.android.material.snackbar.Snackbar;
+import java.util.List;
 
 public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
 
@@ -106,11 +112,14 @@ public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
     return getItem(position);
   }
 
+
+
   /**
    * Item view holder
    */
   class ItemHolder extends RecyclerView.ViewHolder {
 
+    private ImageView itemDelete, itemBought;
     private TextView itemName;
     private TextView itemDescription;
     private TextView itemCost;
@@ -120,6 +129,11 @@ public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
       itemName = itemView.findViewById(R.id.item_name);
       itemDescription = itemView.findViewById(R.id.item_description);
       itemCost = itemView.findViewById(R.id.item_cost);
+      itemDelete = itemView.findViewById(R.id.item_delete);
+      toggleDelete();
+      itemBought = itemView.findViewById(R.id.item_bought);
+      toggleBought();
+
       itemView.setOnClickListener(new OnClickListener() {
         @Override
         public void onClick(final View v) {
@@ -134,6 +148,20 @@ public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
         }
       });
     }
+
+    public void toggleDelete() {
+      if (itemDelete.getVisibility() == View.VISIBLE) {
+        itemDelete.setVisibility(View.INVISIBLE);
+      }
+    }
+
+    public void toggleBought() {
+      if (itemBought.getVisibility() == View.VISIBLE) {
+        itemBought.setVisibility(View.INVISIBLE);
+      }
+    }
+
+
   }
 
   public interface OnItemClickListener {

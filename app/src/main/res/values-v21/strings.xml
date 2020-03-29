@@ -2,4 +2,5 @@
 <resources>
   <string name="item_name">Item name</string>
   <string name="item_note">Item note</string>
+  <string name="item_deleted">Item deleted</string>
 </resources>

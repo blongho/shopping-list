@@ -15,4 +15,6 @@
   <string name="item_name">Item name</string>
   <string name="item_cost">100</string>
   <string name="item_note">Item note</string>
+  <string name="item_purchased">Purchased</string>
+  <string name="item_deleted">Item deleted</string>
 </resources>

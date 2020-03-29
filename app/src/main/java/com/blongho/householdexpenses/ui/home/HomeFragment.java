@@ -5,36 +5,33 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
+import android.widget.ImageView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
-import androidx.lifecycle.ViewModel;
-import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelProviders;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.ItemTouchHelper.SimpleCallback;
-import androidx.recyclerview.widget.ItemTouchUIUtil;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ItemAdapter;
 import com.blongho.householdexpenses.model.Item;
+import com.google.android.material.snackbar.Snackbar;
 import java.util.List;
 
 public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickListener {
 
   private HomeViewModel homeViewModel;
-
+  private ImageView itemDelete, itemPurchased;
 
   public View onCreateView(@NonNull LayoutInflater inflater,
       ViewGroup container, Bundle savedInstanceState) {
     View root = inflater.inflate(R.layout.fragment_home, container, false);
 
-    final RecyclerView recyclerView = (RecyclerView)root.findViewById(R.id.recycler_view);
+    final RecyclerView recyclerView = (RecyclerView) root.findViewById(R.id.recycler_view);
     recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
     recyclerView.setHasFixedSize(true);
     final ItemAdapter adapter = new ItemAdapter();
@@ -57,8 +54,16 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
 
       @Override
       public void onSwiped(@NonNull final ViewHolder viewHolder, final int direction) {
-        Toast.makeText(getActivity(), "Deleting item", Toast.LENGTH_SHORT).show();
+        itemDelete = viewHolder.itemView.findViewById(R.id.item_delete);
+        itemDelete.setVisibility(View.VISIBLE);
+
+        final Item item = adapter.getItemAt(viewHolder.getAdapterPosition());
+        homeViewModel.delete(item);
+        Snackbar.make(getView(), item.getName() + " Deleted!", Snackbar.LENGTH_SHORT).show();
         adapter.notifyDataSetChanged();
+        if (itemDelete.getVisibility() == View.VISIBLE) {
+          itemDelete.setVisibility(View.INVISIBLE);
+        }
       }
     }).attachToRecyclerView(recyclerView);
 
@@ -72,13 +77,12 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
 
       @Override
       public void onSwiped(@NonNull final ViewHolder viewHolder, final int direction) {
-        Toast.makeText(getActivity(), "Setting item to done", Toast.LENGTH_SHORT).show();
         Item item = adapter.getItemAt(viewHolder.getAdapterPosition());
         Log.i("BCL", "onSwiped: " + item.toString());
         item.setBought(true);
         homeViewModel.delete(item);
+        Snackbar.make(getView(), item.getName() + " bought!", Snackbar.LENGTH_SHORT).show();
         adapter.notifyDataSetChanged();
-        Log.i("BCL", "onSwiped: " + item.toString());
       }
     }).attachToRecyclerView(recyclerView);
     return root;
