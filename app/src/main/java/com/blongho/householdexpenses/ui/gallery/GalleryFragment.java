@@ -14,6 +14,9 @@ import com.blongho.householdexpenses.R;
 
 public class GalleryFragment extends Fragment {
 
+  public GalleryFragment() {
+  }
+
   private GalleryViewModel galleryViewModel;
 
   public View onCreateView(@NonNull LayoutInflater inflater,

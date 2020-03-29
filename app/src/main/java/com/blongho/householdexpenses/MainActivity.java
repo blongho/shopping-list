@@ -1,24 +1,29 @@
 package com.blongho.householdexpenses;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
-import androidx.navigation.NavController;
-import androidx.navigation.Navigation;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 import androidx.navigation.ui.AppBarConfiguration;
-import androidx.navigation.ui.NavigationUI;
-import com.blongho.householdexpenses.model.Item.ItemCategory;
+import com.blongho.householdexpenses.ui.EditItemFragment;
+import com.blongho.householdexpenses.ui.gallery.GalleryFragment;
+import com.blongho.householdexpenses.ui.home.HomeFragment;
+import com.blongho.householdexpenses.ui.slideshow.SlideshowFragment;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
-import com.google.android.material.snackbar.Snackbar;
-import java.lang.reflect.Field;
+import com.google.android.material.navigation.NavigationView.OnNavigationItemSelectedListener;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements OnNavigationItemSelectedListener {
 
+  FragmentManager fragmentManager;
   private AppBarConfiguration mAppBarConfiguration;
 
   @Override
@@ -31,21 +36,17 @@ public class MainActivity extends AppCompatActivity {
     fab.setOnClickListener(new View.OnClickListener() {
       @Override
       public void onClick(View view) {
-        Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-            .setAction("Action", null).show();
+        new EditItemFragment();
       }
     });
     DrawerLayout drawer = findViewById(R.id.drawer_layout);
     NavigationView navigationView = findViewById(R.id.nav_view);
-    // Passing each menu ID as a set of Ids because each
-    // menu should be considered as top level destinations.
-    mAppBarConfiguration = new AppBarConfiguration.Builder(
-        R.id.nav_home, R.id.nav_gallery, R.id.nav_slideshow)
-        .setDrawerLayout(drawer)
-        .build();
-    NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
-    NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
-    NavigationUI.setupWithNavController(navigationView, navController);
+    ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(this, drawer, toolbar,
+        R.string.navigation_drawer_open,
+        R.string.navigation_drawer_close);
+    drawer.addDrawerListener(toggle);
+    toggle.syncState();
+    navigationView.setNavigationItemSelectedListener(this);
   }
 
   @Override
@@ -56,9 +57,36 @@ public class MainActivity extends AppCompatActivity {
   }
 
   @Override
-  public boolean onSupportNavigateUp() {
-    NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
-    return NavigationUI.navigateUp(navController, mAppBarConfiguration)
-        || super.onSupportNavigateUp();
+  public boolean onNavigationItemSelected(@NonNull final MenuItem item) {
+    Fragment fragment = null;
+    FragmentManager fragmentManager = getSupportFragmentManager(); // For AppCompat use getSupportFragmentManager
+
+    switch (item.getItemId()) {
+      case R.id.nav_home:
+        fragment = new HomeFragment();
+        break;
+      case R.id.nav_gallery:
+        fragment = new GalleryFragment();
+        break;
+      case R.id.nav_slideshow:
+        fragment = new SlideshowFragment();
+        break;
+    }
+    if (fragment != null) {
+      fragmentManager.beginTransaction().replace(R.id.nav_host_fragment, fragment).commit();
+      DrawerLayout drawer = findViewById(R.id.drawer_layout);
+      drawer.closeDrawer(GravityCompat.START);
+    }
+    return true;
+  }
+
+  @Override
+  public void onBackPressed() {
+    DrawerLayout drawer = findViewById(R.id.drawer_layout);
+    if (drawer.isDrawerOpen(GravityCompat.START)) {
+      drawer.closeDrawer(GravityCompat.START);
+    } else {
+      super.onBackPressed();
+    }
   }
 }

@@ -5,7 +5,6 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
@@ -24,8 +23,7 @@ import java.util.List;
 
 public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickListener {
 
-  private HomeViewModel homeViewModel;
-  private ImageView itemDelete, itemPurchased;
+  private ItemViewModel itemViewModel;
 
   public View onCreateView(@NonNull LayoutInflater inflater,
       ViewGroup container, Bundle savedInstanceState) {
@@ -37,8 +35,8 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
     final ItemAdapter adapter = new ItemAdapter();
     adapter.setListener(this);
     recyclerView.setAdapter(adapter);
-    homeViewModel = new ViewModelProvider(requireActivity()).get(HomeViewModel.class);
-    homeViewModel.getLiveData().observe(getViewLifecycleOwner(), new Observer<List<Item>>() {
+    itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
+    itemViewModel.getLiveData().observe(getViewLifecycleOwner(), new Observer<List<Item>>() {
       @Override
       public void onChanged(final List<Item> items) {
         adapter.submitList(items);
@@ -54,11 +52,8 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
 
       @Override
       public void onSwiped(@NonNull final ViewHolder viewHolder, final int direction) {
-        itemDelete = viewHolder.itemView.findViewById(R.id.item_delete);
-        itemDelete.setVisibility(View.VISIBLE);
-
         final Item item = adapter.getItemAt(viewHolder.getAdapterPosition());
-        homeViewModel.delete(item);
+        itemViewModel.delete(item);
         Snackbar.make(getView(), item.getName() + " Deleted!", Snackbar.LENGTH_SHORT).show();
         //adapter.notifyDataSetChanged();
       }
@@ -77,7 +72,7 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
         Item item = adapter.getItemAt(viewHolder.getAdapterPosition());
         Log.i("BCL", "onSwiped: " + item.toString());
         item.setBought(true);
-        homeViewModel.delete(item);
+        itemViewModel.delete(item);
         Snackbar.make(getView(), item.getName() + " bought!", Snackbar.LENGTH_SHORT).show();
         //adapter.notifyDataSetChanged();
       }

@@ -14,7 +14,7 @@ import com.github.javafaker.Faker;
 import java.util.Date;
 import java.util.Locale;
 
-@Database(entities = {Item.class}, version = 1)
+@Database(entities = {Item.class}, version = 1, exportSchema = false)
 @TypeConverters({Converters.class})
 abstract class ItemDatabase extends RoomDatabase {
 
