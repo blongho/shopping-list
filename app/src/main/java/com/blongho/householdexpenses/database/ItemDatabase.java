@@ -11,17 +11,18 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.Item.ItemCategory;
 import com.github.javafaker.Faker;
+import java.util.Date;
 import java.util.Locale;
 
 @Database(entities = {Item.class}, version = 1)
 @TypeConverters({Converters.class})
-public abstract class ItemDatabase extends RoomDatabase {
+abstract class ItemDatabase extends RoomDatabase {
 
   private static ItemDatabase instance;
 
   abstract ItemDao itemDao();
 
-  public static ItemDatabase getInstance(Context context) {
+  static ItemDatabase getInstance(Context context) {
     if (instance == null) {
       instance = Room
           .databaseBuilder(context.getApplicationContext(), ItemDatabase.class, "item_db")
@@ -71,7 +72,7 @@ public abstract class ItemDatabase extends RoomDatabase {
       return null;
     }
 
-    public static Item create() {
+    static Item create() {
       final int id = (++anInt);
       Item item = new Item();
       if (id % 2 == 0) {
@@ -86,6 +87,8 @@ public abstract class ItemDatabase extends RoomDatabase {
       }
       item.setCost(faker.number().randomDouble(2, 10, 1000));
       item.setDescription(faker.lorem().sentence(5));
+      item.setCreated(new Date());
+      item.setUpdated(new Date());
       return item;
     }
   }

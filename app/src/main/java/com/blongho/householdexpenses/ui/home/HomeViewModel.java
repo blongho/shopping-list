@@ -41,4 +41,12 @@ public class HomeViewModel extends AndroidViewModel {
   public LiveData<List<Item>> getAll() {
     return repository.getAll();
   }
+
+  public Item getItemById(final int itemId) {
+    return repository.selectById(itemId);
+  }
+
+  public Item getItemByName(final String name) {
+    return repository.selectByName(name);
+  }
 }

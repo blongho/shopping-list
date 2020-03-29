@@ -4,10 +4,13 @@ import android.app.Application;
 import android.os.AsyncTask;
 import androidx.lifecycle.LiveData;
 import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.util.AppUtils;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 
 public class ItemRepository {
 
+  private static final String TAG = "ItemRepository";
   private ItemDao itemDao;
   private LiveData<List<Item>> allNotes;
 
@@ -27,6 +30,32 @@ public class ItemRepository {
 
   public void delete(final Item... items) {
     new DeleteNoteAsyncTask(itemDao).execute(items);
+  }
+
+  public Item selectById(final int itemId) {
+    try {
+      return new SelectAsyncById(itemDao).execute(itemId).get();
+    } catch (ExecutionException e) {
+      e.printStackTrace();
+      AppUtils.error(TAG, getClass().getName() + " " + e.getMessage());
+    } catch (InterruptedException e) {
+      e.printStackTrace();
+      AppUtils.error(TAG, getClass().getName() + " " + e.getMessage());
+    }
+    return new Item();
+  }
+
+  public Item selectByName(final String itemName) {
+    try {
+      return new SelectAsyncByName(itemDao).execute(itemName).get();
+    } catch (ExecutionException e) {
+      e.printStackTrace();
+      AppUtils.error(TAG, getClass().getName() + " " + e.getMessage());
+    } catch (InterruptedException e) {
+      e.printStackTrace();
+      AppUtils.error(TAG, getClass().getName() + " " + e.getMessage());
+    }
+    return new Item();
   }
 
   public void deleteAllNotes() {
@@ -97,4 +126,31 @@ public class ItemRepository {
     }
   }
 
+  private static class SelectAsyncById extends AsyncTask<Integer, Void, Item> {
+
+    private ItemDao itemDao;
+
+    private SelectAsyncById(final ItemDao itemDao) {
+      this.itemDao = itemDao;
+    }
+
+    @Override
+    protected Item doInBackground(final Integer... integers) {
+      return itemDao.selectById(integers[0]);
+    }
+  }
+
+  private static class SelectAsyncByName extends AsyncTask<String, Void, Item> {
+
+    private ItemDao itemDao;
+
+    private SelectAsyncByName(final ItemDao itemDao) {
+      this.itemDao = itemDao;
+    }
+
+    @Override
+    protected Item doInBackground(final String... strings) {
+      return itemDao.selectByName(strings[0]);
+    }
+  }
 }

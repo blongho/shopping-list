@@ -1,10 +1,10 @@
 package com.blongho.householdexpenses.database;
 
-import android.provider.ContactsContract.CommonDataKinds.Note;
 import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 import com.blongho.householdexpenses.model.Item;
@@ -13,7 +13,7 @@ import java.util.List;
 @Dao
 public interface ItemDao {
 
-  @Insert
+  @Insert(onConflict = OnConflictStrategy.REPLACE)
   void insert(final Item... items);
 
   @Update
@@ -25,6 +25,12 @@ public interface ItemDao {
   @Query("DELETE FROM items")
   void deleteAll();
 
-  @Query("SELECT * FROM items ORDER BY id DESC, updated DESC, cost DESC")
+  @Query("SELECT * FROM items WHERE id=:itemId")
+  Item selectById(final int itemId);
+
+  @Query("SELECT * FROM items WHERE name=:itemName")
+  Item selectByName(final String itemName);
+
+  @Query("SELECT * FROM items ORDER BY id ASC, updated ASC, cost ASC")
   LiveData<List<Item>> getAll();
 }

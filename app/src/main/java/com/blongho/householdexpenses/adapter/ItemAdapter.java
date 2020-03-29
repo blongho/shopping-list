@@ -9,22 +9,16 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.DiffUtil.ItemCallback;
-import androidx.recyclerview.widget.ItemTouchHelper;
-import androidx.recyclerview.widget.ItemTouchHelper.SimpleCallback;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.recyclerview.widget.RecyclerView.Adapter;
-import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ItemAdapter.ItemHolder;
 import com.blongho.householdexpenses.model.Item;
-import com.google.android.material.snackbar.Snackbar;
-import java.util.List;
 
 public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
 
   private static final DiffUtil.ItemCallback<Item> DIFF_CALLBACK = new ItemCallback<Item>() {
-    /**
+    /*
      * Called to check whether two objects represent the same item.
      * <p>
      * For example, if your items have unique ids, this method should check their id equality.
@@ -43,7 +37,7 @@ public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
       return oldItem.getId() == newItem.getId();
     }
 
-    /**
+    /*
      * Called to check whether two items have the same data.
      * <p>
      * This information is used to detect if the contents of an item have changed.
@@ -111,7 +105,6 @@ public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
   public Item getItemAt(final int position) {
     return getItem(position);
   }
-
 
 
   /**

@@ -2,6 +2,7 @@ package com.blongho.householdexpenses.model;
 
 import static java.lang.annotation.RetentionPolicy.SOURCE;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.StringDef;
 import androidx.room.Entity;
 import androidx.room.Ignore;
@@ -30,7 +31,8 @@ public class Item {
     this.cost = cost;
     this.isBought = false;
     this.id = -1;
-    created = updated = new Date();
+    created = new Date();
+    updated = new Date();
   }
 
   @Ignore
@@ -117,16 +119,6 @@ public class Item {
   }
 
 
-  @Override
-  public String toString() {
-    final StringBuffer sb = new StringBuffer("Item{");
-    sb.append("name='").append(name).append('\'');
-    sb.append(", category='").append(category).append('\'');
-    sb.append(", isBought=").append(isBought);
-    sb.append(", cost=").append(cost);
-    sb.append('}');
-    return sb.toString();
-  }
 
   public String getDescription() {
     return description;
@@ -150,6 +142,21 @@ public class Item {
 
   public void setUpdated(final Date updated) {
     this.updated = updated;
+  }
+
+  @Override
+  public String toString() {
+    final StringBuffer sb = new StringBuffer("Item{");
+    sb.append("id=").append(id);
+    sb.append(", name='").append(name).append('\'');
+    sb.append(", category='").append(category).append('\'');
+    sb.append(", isBought=").append(isBought);
+    sb.append(", cost=").append(cost);
+    sb.append(", description='").append(description).append('\'');
+    sb.append(", created=").append(created);
+    sb.append(", updated=").append(updated);
+    sb.append('}');
+    return sb.toString();
   }
 
   /**

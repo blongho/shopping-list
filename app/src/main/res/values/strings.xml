@@ -17,4 +17,6 @@
   <string name="item_note">Item note</string>
   <string name="item_purchased">Purchased</string>
   <string name="item_deleted">Item deleted</string>
+  <string name="item_add_to_shopping_list">Add to shopping list</string>
+  <string name="item_edit">Update item</string>
 </resources>
