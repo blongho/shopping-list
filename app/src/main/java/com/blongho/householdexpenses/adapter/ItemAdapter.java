@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.DiffUtil.ItemCallback;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.RecyclerView.Adapter;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ItemAdapter.ItemHolder;
 import com.blongho.householdexpenses.model.Item;
@@ -17,7 +18,7 @@ import com.blongho.householdexpenses.model.Item;
 public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
 
   private static final DiffUtil.ItemCallback<Item> DIFF_CALLBACK = new ItemCallback<Item>() {
-    /*
+    /**
      * Called to check whether two objects represent the same item.
      * <p>
      * For example, if your items have unique ids, this method should check their id equality.
@@ -36,7 +37,7 @@ public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
       return oldItem.getId() == newItem.getId();
     }
 
-    /*
+    /**
      * Called to check whether two items have the same data.
      * <p>
      * This information is used to detect if the contents of an item have changed.
