@@ -1,4 +1,4 @@
-package com.blongho.householdexpenses.ui.slideshow;
+package com.blongho.householdexpenses.viewmodel;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;

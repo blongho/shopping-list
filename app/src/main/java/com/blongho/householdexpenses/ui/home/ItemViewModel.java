@@ -1,4 +1,4 @@
-package com.blongho.householdexpenses.ui.home;
+package com.blongho.householdexpenses.viewmodel;
 
 import android.app.Application;
 import androidx.lifecycle.AndroidViewModel;

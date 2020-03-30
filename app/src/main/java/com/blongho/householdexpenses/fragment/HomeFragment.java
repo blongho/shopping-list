@@ -1,4 +1,4 @@
-package com.blongho.householdexpenses.ui.home;
+package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
 import android.util.Log;
@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ItemAdapter;
 import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.google.android.material.snackbar.Snackbar;
 import java.util.List;
 
