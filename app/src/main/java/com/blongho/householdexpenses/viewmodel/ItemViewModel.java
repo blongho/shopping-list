@@ -1,4 +1,4 @@
-package com.blongho.householdexpenses.ui.home;
+package com.blongho.householdexpenses.viewmodel;
 
 import android.app.Application;
 import androidx.lifecycle.AndroidViewModel;
@@ -7,12 +7,12 @@ import com.blongho.householdexpenses.database.ItemRepository;
 import com.blongho.householdexpenses.model.Item;
 import java.util.List;
 
-public class HomeViewModel extends AndroidViewModel {
+public class ItemViewModel extends AndroidViewModel {
 
   private ItemRepository repository;
   private LiveData<List<Item>> liveData;
 
-  public HomeViewModel(Application application) {
+  public ItemViewModel(Application application) {
     super(application);
     repository = new ItemRepository(application);
     liveData = getAll();
