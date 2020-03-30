@@ -66,7 +66,7 @@ abstract class ItemDatabase extends RoomDatabase {
 
     @Override
     protected Void doInBackground(Void... voids) {
-      for (int i = 0; i < 10; i++) {
+      for (int i = 0; i < 3; i++) {
         itemDao.insert(create());
       }
       return null;

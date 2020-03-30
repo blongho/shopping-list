@@ -31,6 +31,6 @@ public interface ItemDao {
   @Query("SELECT * FROM items WHERE name=:itemName")
   Item selectByName(final String itemName);
 
-  @Query("SELECT * FROM items ORDER BY id DESC, updated DESC, cost ASC")
+  @Query("SELECT * FROM items ORDER BY id DESC, updated_at DESC, cost ASC")
   LiveData<List<Item>> getAll();
 }

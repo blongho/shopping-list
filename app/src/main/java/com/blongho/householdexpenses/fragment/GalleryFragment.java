@@ -23,12 +23,8 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GalleryFragment extends Fragment implements View.OnClickListener {
+public class GalleryFragment extends Fragment {
 
-  private Spinner spinner;
-  private Button submit, exit;
-  private TextView cost;
-  private TextInputEditText name, description;
 
   public GalleryFragment() {
   }
@@ -40,14 +36,7 @@ public class GalleryFragment extends Fragment implements View.OnClickListener {
     galleryViewModel =
         ViewModelProviders.of(this).get(GalleryViewModel.class);
     View root = inflater.inflate(R.layout.fragment_gallery, container, false);
-    spinner = (Spinner) root.findViewById(R.id.item_edit_select_options);
-    submit = (Button) root.findViewById(R.id.item_edit_add_button);
-    exit = (Button) root.findViewById(R.id.item_edit_exit_button);
-    name = (TextInputEditText) root.findViewById(R.id.item_edit_name);
-    description = (TextInputEditText) root.findViewById(R.id.item_edit_description);
-    exit.setOnClickListener(this);
-    submit.setOnClickListener(this);
-    populateChoices();
+
     final TextView textView = root.findViewById(R.id.text_gallery);
     galleryViewModel.getText().observe(getViewLifecycleOwner(), new Observer<String>() {
       @Override
@@ -58,41 +47,7 @@ public class GalleryFragment extends Fragment implements View.OnClickListener {
     return root;
   }
 
-  private void populateChoices() {
-    final Field[] categories = ItemCategory.class.getDeclaredFields();
-    final List<String> choices = new ArrayList<String>();
-    for (final Field category : categories) {
-      choices.add(AppUtils.toSentenceCase(category.getName()));
-    }
-    choices.add("");
-    ArrayAdapter<String> adapter = new ArrayAdapter<String>(
-        requireActivity().getApplicationContext(),
-        android.R.layout.simple_spinner_dropdown_item, choices);
-    spinner.setAdapter(adapter);
-    spinner.setSelection(choices.size() - 1);
-  }
 
-  @Override
-  public void onClick(final View v) {
-    final int id = v.getId();
-    switch (id) {
-      case R.id.item_edit_add_button:
-        performSaveItem();
-        break;
-      case R.id.item_edit_exit_button:
-        performExitFragment();
-        break;
-    }
-  }
-
-  private void performExitFragment() {
-  }
-
-  private void performSaveItem() {
-    if (TextUtils.isEmpty(name.getText().toString())) {
-      name.setError("Name cannot be empty");
-    }
-  }
 
 
 }

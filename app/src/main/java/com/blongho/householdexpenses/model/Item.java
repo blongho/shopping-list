@@ -2,8 +2,8 @@ package com.blongho.householdexpenses.model;
 
 import static java.lang.annotation.RetentionPolicy.SOURCE;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.StringDef;
+import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
@@ -21,7 +21,9 @@ public class Item {
   private boolean isBought;
   private double cost;
   private String description;
+  @ColumnInfo(name = "created_at", defaultValue = "CURRENT_TIMESTAMP")
   private Date created;
+  @ColumnInfo(name = "updated_at", defaultValue = "CURRENT_TIMESTAMP")
   private Date updated;
 
   @Ignore
@@ -30,7 +32,6 @@ public class Item {
     this.category = category;
     this.cost = cost;
     this.isBought = false;
-    this.id = -1;
     created = new Date();
     updated = new Date();
   }
@@ -117,7 +118,6 @@ public class Item {
     result = 31 * result + category.hashCode();
     return result;
   }
-
 
 
   public String getDescription() {

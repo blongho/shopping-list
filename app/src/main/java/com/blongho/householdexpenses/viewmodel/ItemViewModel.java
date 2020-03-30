@@ -10,16 +10,14 @@ import java.util.List;
 public class ItemViewModel extends AndroidViewModel {
 
   private ItemRepository repository;
-  private LiveData<List<Item>> liveData;
 
   public ItemViewModel(Application application) {
     super(application);
     repository = new ItemRepository(application);
-    liveData = getAll();
   }
 
   public LiveData<List<Item>> getLiveData() {
-    return liveData;
+    return repository.getAll();
   }
 
   public void delete(final Item item) {
