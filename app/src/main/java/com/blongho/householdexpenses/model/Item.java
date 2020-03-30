@@ -172,9 +172,9 @@ public class Item {
       ItemCategory.INSURANCE,
       ItemCategory.LOAN,
       ItemCategory.PERSONAL_CARE,
-      ItemCategory.PETS,
+      ItemCategory.PET,
       ItemCategory.TRANSPORTATION,
-      ItemCategory.UNDEFINED
+      ItemCategory.UNKNOWN
 
   })
   public @interface ItemCategory {
@@ -182,13 +182,13 @@ public class Item {
     String EDUCATION = "education";
     String ENTERTAINMENT = "entertainment";
     String FOOD = "food";
-    String GIFT = "gifts";
+    String GIFT = "gift";
     String HOUSING = "housing";
-    String INSURANCE = "insurances";
+    String INSURANCE = "insurance";
     String LOAN = "loans";
     String PERSONAL_CARE = "personal care";
-    String PETS = "pets";
+    String PET = "pets";
     String TRANSPORTATION = "transportation";
-    String UNDEFINED = "undefined";
+    String UNKNOWN = "unknown";
   }
 }

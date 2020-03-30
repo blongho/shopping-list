@@ -1,4 +1,4 @@
-package com.blongho.householdexpenses.ui;
+package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;

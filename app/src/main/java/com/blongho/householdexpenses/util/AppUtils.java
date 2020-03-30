@@ -128,4 +128,15 @@ public class AppUtils {
   public static String currentYear() {
     return Calendar.getInstance().get(Calendar.YEAR) + "";
   }
+
+  public static String toSentenceCase(final String input) {
+    StringBuffer stringBuffer = new StringBuffer(input.replace("_", " "));
+    Pattern pattern = Pattern.compile("(^|\\.)\\s*(\\w)");
+    Matcher matcher = pattern.matcher(stringBuffer);
+    while (matcher.find()) {
+      stringBuffer.replace(matcher.end() - 1, matcher.end(), matcher.group(2).toUpperCase());
+    }
+
+    return stringBuffer.toString();
+  }
 }

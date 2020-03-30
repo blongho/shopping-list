@@ -29,7 +29,7 @@ public class ItemFactoryGenerator {
         item.setCategory(ItemCategory.EDUCATION);
       }else{
         item.setName(faker.dog().name());
-        item.setCategory(ItemCategory.PETS);
+        item.setCategory(ItemCategory.PET);
       }
       item.setCost(faker.number().randomDouble(2, 10, 1000));
       item.setDescription(faker.lorem().sentence(5));
