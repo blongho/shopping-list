@@ -1,83 +1,59 @@
 package com.blongho.householdexpenses.fragment;
 
+import android.graphics.Color;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.ItemTouchHelper;
-import androidx.recyclerview.widget.ItemTouchHelper.SimpleCallback;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ItemAdapter;
 import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.util.SwipeItemHelper;
+import com.blongho.householdexpenses.util.SwipeItemHelper.Direction;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.google.android.material.snackbar.Snackbar;
-import java.util.List;
 
 public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickListener {
 
   private ItemViewModel itemViewModel;
+  private RecyclerView recyclerView;
+  private ItemAdapter itemAdapter;
+
+  /**
+   * Report that this fragment would like to participate in populating the options menu by receiving
+   * a call to {@link #onCreateOptionsMenu} and related methods.
+   *
+   * @param hasMenu If true, the fragment has menu items to contribute.
+   */
+  @Override
+  public void setHasOptionsMenu(final boolean hasMenu) {
+    super.setHasOptionsMenu(hasMenu);
+  }
 
   public View onCreateView(@NonNull LayoutInflater inflater,
       ViewGroup container, Bundle savedInstanceState) {
     View root = inflater.inflate(R.layout.fragment_home, container, false);
 
-    final RecyclerView recyclerView = (RecyclerView) root.findViewById(R.id.recycler_view);
+    recyclerView = (RecyclerView) root.findViewById(R.id.recycler_view);
     recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
     recyclerView.setHasFixedSize(true);
-    final ItemAdapter adapter = new ItemAdapter();
-    adapter.setListener(this);
-    recyclerView.setAdapter(adapter);
+    itemAdapter = new ItemAdapter();
+    itemAdapter.setListener(this);
+    recyclerView.setAdapter(itemAdapter);
     itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
-    itemViewModel.getLiveData().observe(getViewLifecycleOwner(), new Observer<List<Item>>() {
-      @Override
-      public void onChanged(final List<Item> items) {
-        adapter.submitList(items);
-      }
-    });
-    new ItemTouchHelper(new SimpleCallback(0, ItemTouchHelper.LEFT) {
-      @Override
-      public boolean onMove(@NonNull final RecyclerView recyclerView,
-          @NonNull final ViewHolder viewHolder,
-          @NonNull final ViewHolder target) {
-        return false;
-      }
+    itemViewModel.getLiveData().observe(getViewLifecycleOwner(),
+        items -> itemAdapter.submitList(items));
 
-      @Override
-      public void onSwiped(@NonNull final ViewHolder viewHolder, final int direction) {
-        final Item item = adapter.getItemAt(viewHolder.getAdapterPosition());
-        itemViewModel.delete(item);
-        Snackbar.make(getView(), item.getName() + " Deleted!", Snackbar.LENGTH_SHORT).show();
-        //adapter.notifyDataSetChanged();
-      }
-    }).attachToRecyclerView(recyclerView);
-
-    new ItemTouchHelper(new SimpleCallback(0, ItemTouchHelper.RIGHT) {
-      @Override
-      public boolean onMove(@NonNull final RecyclerView recyclerView,
-          @NonNull final ViewHolder viewHolder,
-          @NonNull final ViewHolder target) {
-        return false;
-      }
-
-      @Override
-      public void onSwiped(@NonNull final ViewHolder viewHolder, final int direction) {
-        Item item = adapter.getItemAt(viewHolder.getAdapterPosition());
-        Log.i("BCL", "onSwiped: " + item.toString());
-        item.setBought(true);
-        itemViewModel.delete(item);
-        Snackbar.make(getView(), item.getName() + " bought!", Snackbar.LENGTH_SHORT).show();
-        //adapter.notifyDataSetChanged();
-      }
-    }).attachToRecyclerView(recyclerView);
+    enableLeftSwap();
+    enableSwipeRight();
     return root;
   }
 
@@ -85,5 +61,48 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
   public void onItemClick(final Item item) {
     // FIXME: 3/29/2020  Perform logic here when item is clicked
     Toast.makeText(getActivity(), item.toString(), Toast.LENGTH_SHORT).show();
+  }
+
+  private void enableLeftSwap() {
+    final SwipeItemHelper swipeItemHelper = new SwipeItemHelper(
+        requireActivity().getApplicationContext(), Direction.LEFT) {
+      @Override
+      public void onSwiped(@NonNull final ViewHolder viewHolder, final int direction) {
+        final int position = viewHolder.getAdapterPosition();
+        final Item item = itemAdapter.getItemAt(position);
+        itemViewModel.delete(item);
+
+        Snackbar snackbar = Snackbar
+            .make(requireView(), item.getName() + " deleted", Snackbar.LENGTH_LONG);
+        snackbar.setAction("UNDO", v -> itemViewModel.insert(item));
+        snackbar.setActionTextColor(Color.YELLOW);
+        snackbar.setBackgroundTint(getResources().getColor(R.color.colorError));
+        snackbar.show();
+      }
+    };
+    ItemTouchHelper touchHelper = new ItemTouchHelper(swipeItemHelper);
+    touchHelper.attachToRecyclerView(recyclerView);
+  }
+
+  private void enableSwipeRight() {
+    final SwipeItemHelper swipeItemHelper = new SwipeItemHelper(
+        requireActivity().getApplicationContext(), Direction.RIGHT) {
+      @Override
+      public void onSwiped(@NonNull final ViewHolder viewHolder, final int direction) {
+        final int position = viewHolder.getAdapterPosition();
+        final Item item = itemAdapter.getItemAt(position);
+        itemViewModel.delete(item);
+
+        Snackbar snackbar = Snackbar
+            .make(requireView(), item.getName() + " added to shopping list", Snackbar.LENGTH_LONG);
+        snackbar.setAction("UNDO", v -> itemViewModel.insert(item));
+        snackbar.setActionTextColor(Color.WHITE);
+        snackbar.setBackgroundTint(getResources().getColor(R.color.colorGood));
+        snackbar.show();
+      }
+    };
+
+    ItemTouchHelper touchHelper = new ItemTouchHelper(swipeItemHelper);
+    touchHelper.attachToRecyclerView(recyclerView);
   }
 }

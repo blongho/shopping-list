@@ -77,7 +77,7 @@
     app:exitAnim="@android:anim/fade_out" />
   <fragment
     android:id="@+id/addItemFragment"
-    android:name="com.blongho.householdexpenses.AddItemFragment"
+    android:name="com.blongho.householdexpenses.fragment.AddItemFragment"
     android:label="fragment_add_item"
     tools:layout="@layout/fragment_add_item" >
     <action

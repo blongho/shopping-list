@@ -47,4 +47,8 @@ public class ItemViewModel extends AndroidViewModel {
   public Item getItemByName(final String name) {
     return repository.selectByName(name);
   }
+
+  public int count(){
+    return repository.count();
+  }
 }

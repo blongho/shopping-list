@@ -16,7 +16,7 @@ public interface ItemDao {
   @Insert(onConflict = OnConflictStrategy.REPLACE)
   void insert(final Item... items);
 
-  @Update
+  @Update(onConflict = OnConflictStrategy.REPLACE)
   void update(final Item... items);
 
   @Delete
@@ -33,4 +33,7 @@ public interface ItemDao {
 
   @Query("SELECT * FROM items ORDER BY id DESC, updated_at DESC, cost ASC")
   LiveData<List<Item>> getAll();
+
+  @Query("SELECT COUNT(*) FROM items")
+  Integer count();
 }

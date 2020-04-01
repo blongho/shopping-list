@@ -4,7 +4,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil;
@@ -106,27 +105,20 @@ public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
     return getItem(position);
   }
 
-
   /**
    * Item view holder
    */
   class ItemHolder extends RecyclerView.ViewHolder {
 
-    private ImageView itemDelete, itemBought;
     private TextView itemName;
     private TextView itemDescription;
     private TextView itemCost;
 
-    public ItemHolder(@NonNull final View itemView) {
+    ItemHolder(@NonNull final View itemView) {
       super(itemView);
       itemName = itemView.findViewById(R.id.item_name);
       itemDescription = itemView.findViewById(R.id.item_description);
       itemCost = itemView.findViewById(R.id.item_cost);
-      itemDelete = itemView.findViewById(R.id.item_delete);
-      toggleDelete();
-      itemBought = itemView.findViewById(R.id.item_bought);
-      toggleBought();
-
       itemView.setOnClickListener(new OnClickListener() {
         @Override
         public void onClick(final View v) {
@@ -140,18 +132,6 @@ public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
           }
         }
       });
-    }
-
-    public void toggleDelete() {
-      if (itemDelete.getVisibility() == View.VISIBLE) {
-        itemDelete.setVisibility(View.INVISIBLE);
-      }
-    }
-
-    public void toggleBought() {
-      if (itemBought.getVisibility() == View.VISIBLE) {
-        itemBought.setVisibility(View.INVISIBLE);
-      }
     }
 
 

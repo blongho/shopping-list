@@ -2,6 +2,7 @@ package com.blongho.householdexpenses.database;
 
 import android.app.Application;
 import android.os.AsyncTask;
+import android.util.Log;
 import androidx.lifecycle.LiveData;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.util.AppUtils;
@@ -64,6 +65,17 @@ public class ItemRepository {
 
   public LiveData<List<Item>> getAll() {
     return allNotes;
+  }
+
+  public int count() {
+    try {
+      return new CountItemsAsync(itemDao).execute().get();
+    } catch (ExecutionException e) {
+      AppUtils.error(TAG, getClass().getName() + " " + e.getMessage());
+    } catch (InterruptedException e) {
+      AppUtils.error(TAG, getClass().getName() + " " + e.getMessage());
+    }
+    return -1;
   }
 
   private static class InsertNoteAsyncTask extends AsyncTask<Item, Void, Void> {
@@ -151,6 +163,20 @@ public class ItemRepository {
     @Override
     protected Item doInBackground(final String... strings) {
       return itemDao.selectByName(strings[0]);
+    }
+  }
+
+  private static class CountItemsAsync extends AsyncTask<Void, Void, Integer> {
+
+    private ItemDao itemDao;
+
+    private CountItemsAsync(final ItemDao dao) {
+      this.itemDao = dao;
+    }
+
+    @Override
+    protected Integer doInBackground(final Void... voids) {
+      return itemDao.count();
     }
   }
 }
