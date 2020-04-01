@@ -1,5 +1,6 @@
 package com.blongho.householdexpenses.fragment;
 
+import android.app.Activity;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -7,6 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.ItemTouchHelper;
@@ -26,6 +28,12 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
   private ItemViewModel itemViewModel;
   private RecyclerView recyclerView;
   private ItemAdapter itemAdapter;
+
+  @Override
+  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
+    super.onActivityCreated(savedInstanceState);
+    Activity activity = getActivity();
+  }
 
   /**
    * Report that this fragment would like to participate in populating the options menu by receiving
