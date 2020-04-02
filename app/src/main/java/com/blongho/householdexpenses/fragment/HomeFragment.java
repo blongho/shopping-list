@@ -3,6 +3,7 @@ package com.blongho.householdexpenses.fragment;
 import android.app.Activity;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -18,6 +19,7 @@ import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ItemAdapter;
 import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.util.AppUtils;
 import com.blongho.householdexpenses.util.SwipeItemHelper;
 import com.blongho.householdexpenses.util.SwipeItemHelper.Direction;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
@@ -29,21 +31,19 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
   private RecyclerView recyclerView;
   private ItemAdapter itemAdapter;
 
+  private static final String TAG = "HomeFragment";
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
     super.onActivityCreated(savedInstanceState);
     Activity activity = getActivity();
+    AppUtils.info(TAG, (String) activity.getTitle());
   }
 
-  /**
-   * Report that this fragment would like to participate in populating the options menu by receiving
-   * a call to {@link #onCreateOptionsMenu} and related methods.
-   *
-   * @param hasMenu If true, the fragment has menu items to contribute.
-   */
   @Override
-  public void setHasOptionsMenu(final boolean hasMenu) {
-    super.setHasOptionsMenu(hasMenu);
+  public void onCreate(@Nullable final Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
+    AppUtils.info(TAG, "Item count is = " + itemViewModel.count());
   }
 
   public View onCreateView(@NonNull LayoutInflater inflater,
@@ -56,12 +56,11 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
     itemAdapter = new ItemAdapter();
     itemAdapter.setListener(this);
     recyclerView.setAdapter(itemAdapter);
-    itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
     itemViewModel.getLiveData().observe(getViewLifecycleOwner(),
         items -> itemAdapter.submitList(items));
 
     enableLeftSwap();
-    enableSwipeRight();
+    //enableSwipeRight();
     return root;
   }
 

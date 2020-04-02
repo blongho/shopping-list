@@ -2,7 +2,6 @@ package com.blongho.householdexpenses.database;
 
 import android.app.Application;
 import android.os.AsyncTask;
-import android.util.Log;
 import androidx.lifecycle.LiveData;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.util.AppUtils;
