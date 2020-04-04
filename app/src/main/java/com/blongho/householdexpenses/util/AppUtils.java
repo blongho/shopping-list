@@ -72,6 +72,12 @@ public class AppUtils {
     return Patterns.EMAIL_ADDRESS.matcher(email).matches();
   }
 
+  public static void info(final String message) {
+    if (debugging) {
+      Log.i("BCL", message);
+    }
+  }
+
   /**
    * Validate a password. Conditions for valid password <br>
    * <ul>

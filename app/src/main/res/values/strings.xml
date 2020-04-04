@@ -26,7 +26,7 @@
   <string name="item_edit_category_text">Category</string>
   <string name="item_edit_description">Item Description</string>
   <string name="item_edit_add_text">Add to current list</string>
-  <string name="item_edit_submit_button">Add</string>
+  <string name="item_edit_submit_button">Update</string>
   <string name="item_edit_clear_button">Clear</string>
   <string name="item_edit_exit_button">Exit</string>
 
@@ -41,4 +41,5 @@
   <string name="title_add_item">Add Item</string>
   <string name="title_edit_item">Edit Item</string>
   <string name="title_item_list">Item List</string>
+  <string name="item_edit_cost_hint">Estimated cost</string>
 </resources>

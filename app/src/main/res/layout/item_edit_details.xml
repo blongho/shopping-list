@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <data>
+    <variable
+      name="item"
+      type="com.blongho.householdexpenses.model.Item" />
+    <variable
+      name="editFragment"
+      type="com.blongho.householdexpenses.fragment.EditItemFragment" />
+  </data>
+  <androidx.core.widget.NestedScrollView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <RelativeLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_margin="@dimen/default_padding">
+
+      <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/item_edit_name_field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/default_padding"
+        android:layout_marginBottom="@dimen/default_padding"
+        android:hint="@string/item_edit_name_hint">
+
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/item_edit_name"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="@={item.name}" />
+      </com.google.android.material.textfield.TextInputLayout>
+      <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/item_edit_description_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/item_edit_name_field"
+        android:layout_marginTop="@dimen/default_padding"
+        android:layout_marginBottom="@dimen/default_padding"
+        android:hint="@string/item_edit_description">
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/item_edit_description"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="@={item.description}" />
+      </com.google.android.material.textfield.TextInputLayout>
+      <LinearLayout
+        android:id="@+id/linearLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/item_edit_description_text"
+        android:layout_marginTop="@dimen/default_padding"
+        android:layout_marginBottom="@dimen/default_padding"
+        android:orientation="horizontal">
+        <TextView
+          android:id="@+id/item_edit_select_text"
+          style="?android:attr/textAppearanceMedium"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:text="@string/item_edit_category_text" />
+        <AutoCompleteTextView
+          android:id="@+id/item_edit_category"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:completionThreshold="1"
+          android:hint="@string/item_edit_category_text"
+          android:text="@={item.category}" />
+
+      </LinearLayout>
+      <LinearLayout
+        android:id="@+id/linearLayoutCost"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/linearLayout"
+        android:layout_marginTop="@dimen/default_padding"
+        android:layout_marginBottom="@dimen/default_padding"
+        android:orientation="horizontal">
+        <TextView
+          android:id="@+id/item_edit_cost_text"
+          style="?android:attr/textAppearanceMedium"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:text="@string/item_edit_cost_text" />
+        <EditText
+          android:hint="@string/item_edit_cost_hint"
+          android:id="@+id/item_edit_cost"
+          style="?android:attr/editTextStyle"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:autofillHints="Enter cost if known"
+          android:ems="10"
+          android:inputType="numberDecimal"
+          android:text="@={`` + item.cost}" />
+      </LinearLayout>
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/linearLayoutCost"
+        android:layout_marginTop="@dimen/default_padding"
+        android:layout_marginBottom="@dimen/default_padding"
+        android:orientation="horizontal">
+        <Button
+          android:id="@+id/item_edit_add_button"
+          style="?android:attr/borderlessButtonStyle"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_margin="@dimen/default_padding"
+          android:layout_weight="1"
+          android:onClick="@{()->editFragment.update()}"
+          android:text="@string/item_edit_submit_button" />
+      </LinearLayout>
+    </RelativeLayout>
+  </androidx.core.widget.NestedScrollView>
+</layout>
