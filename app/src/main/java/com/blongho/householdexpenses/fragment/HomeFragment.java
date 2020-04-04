@@ -12,6 +12,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavDirections;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -67,7 +69,9 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
   @Override
   public void onItemClick(final Item item) {
     // FIXME: 3/29/2020  Perform logic here when item is clicked
-    Toast.makeText(getActivity(), item.toString(), Toast.LENGTH_SHORT).show();
+    itemViewModel.select(item);
+    Navigation.findNavController(requireView()).navigate(R.id.navigation_edit_item);
+    //Toast.makeText(getActivity(), item.toString(), Toast.LENGTH_SHORT).show();
   }
 
   private void enableLeftSwap() {

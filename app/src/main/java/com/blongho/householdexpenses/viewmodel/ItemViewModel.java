@@ -3,6 +3,7 @@ package com.blongho.householdexpenses.viewmodel;
 import android.app.Application;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
 import com.blongho.householdexpenses.database.ItemRepository;
 import com.blongho.householdexpenses.model.Item;
 import java.util.List;
@@ -10,6 +11,7 @@ import java.util.List;
 public class ItemViewModel extends AndroidViewModel {
 
   private ItemRepository repository;
+  private final MutableLiveData<Item> selectedItem = new MutableLiveData<>();
 
   public ItemViewModel(Application application) {
     super(application);
@@ -50,5 +52,12 @@ public class ItemViewModel extends AndroidViewModel {
 
   public int count(){
     return repository.count();
+  }
+
+  public LiveData<Item> getSelectedItem() {
+    return selectedItem;
+  }
+  public void select(final Item item){
+    selectedItem.setValue(item);
   }
 }

@@ -2,16 +2,18 @@ package com.blongho.householdexpenses.model;
 
 import static java.lang.annotation.RetentionPolicy.SOURCE;
 
+import android.os.Parcelable;
 import androidx.annotation.StringDef;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
+import java.io.Serializable;
 import java.lang.annotation.Retention;
 import java.util.Date;
 
 @Entity(tableName = "items")
-public class Item {
+public class Item implements Serializable {
 
   @PrimaryKey(autoGenerate = true)
   private int id;

@@ -5,6 +5,8 @@
   android:layout_height="match_parent"
   tools:context=".fragment.EditItemFragment">
 
-  <include layout="@layout/item_details" />
+  <include
+    android:id="@+id/navigation_edit_item"
+    layout="@layout/item_details" />
 
 </FrameLayout>
