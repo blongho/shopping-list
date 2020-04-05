@@ -5,9 +5,11 @@
     <variable
       name="item"
       type="com.blongho.householdexpenses.model.Item" />
+    <variable
+      name="editFragment"
+      type="com.blongho.householdexpenses.fragment.EditItemFragment" />
   </data>
-  <FrameLayout
-    xmlns:tools="http://schemas.android.com/tools"
+  <FrameLayout xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".fragment.EditItemFragment">
@@ -15,6 +17,7 @@
     <include
       android:id="@+id/navigation_edit_item"
       layout="@layout/item_edit_details"
+      bind:editFragment="@{editFragment}"
       bind:item="@{item}" />
 
   </FrameLayout>

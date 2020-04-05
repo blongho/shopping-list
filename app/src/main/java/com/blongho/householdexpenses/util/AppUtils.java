@@ -21,9 +21,7 @@ public class AppUtils {
    * @param message the message to log
    */
   public static void info(final String TAG, final String message) {
-    if (debugging) {
       Log.i(tag, TAG + ":" + message);
-    }
   }
 
   /**
@@ -33,9 +31,7 @@ public class AppUtils {
    * @param message The message to log
    */
   public static void debug(final String TAG, final String message) {
-    if (debugging) {
       Log.d(tag, TAG + ":" + message);
-    }
   }
 
   /**
@@ -45,9 +41,7 @@ public class AppUtils {
    * @param message The error message
    */
   public static void error(final String TAG, final String message) {
-    if (debugging) {
       Log.e(tag, TAG + ":" + message);
-    }
   }
 
   /**
@@ -57,9 +51,7 @@ public class AppUtils {
    * @param message the warning message
    */
   public static void warn(final String TAG, final String message) {
-    if (debugging) {
       Log.w(tag, TAG + ":" + message);
-    }
   }
 
   /**

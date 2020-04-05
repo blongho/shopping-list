@@ -3,19 +3,16 @@ package com.blongho.householdexpenses.model;
 import static java.lang.annotation.RetentionPolicy.SOURCE;
 
 import androidx.annotation.StringDef;
-import androidx.databinding.BaseObservable;
-import androidx.databinding.Bindable;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
-import com.blongho.householdexpenses.BR;
 import java.io.Serializable;
 import java.lang.annotation.Retention;
 import java.util.Date;
 
 @Entity(tableName = "items")
-public class Item extends BaseObservable implements Serializable {
+public class Item implements Serializable {
 
   @PrimaryKey(autoGenerate = true)
   private int id;
@@ -52,55 +49,45 @@ public class Item extends BaseObservable implements Serializable {
   public Item() {
   }
 
-  @Bindable
   public int getId() {
     return id;
   }
 
   public void setId(final int id) {
     this.id = id;
-    notifyPropertyChanged(BR.id);
   }
 
-  @Bindable
   public String getName() {
     return name;
   }
 
   public void setName(final String name) {
     this.name = name;
-    notifyPropertyChanged(BR.name);
   }
 
   @ItemCategory
-  @Bindable
   public String getCategory() {
     return category;
   }
 
   public void setCategory(@ItemCategory final String category) {
     this.category = category;
-    notifyPropertyChanged(BR.category);
   }
 
-  @Bindable
   public boolean isBought() {
     return isBought;
   }
 
   public void setBought(final boolean bought) {
     isBought = bought;
-    notifyPropertyChanged(BR.bought);
   }
 
-  @Bindable
   public double getCost() {
     return cost;
   }
 
   public void setCost(final double cost) {
     this.cost = cost;
-    notifyPropertyChanged(BR.cost);
   }
 
   /**
@@ -133,37 +120,31 @@ public class Item extends BaseObservable implements Serializable {
     return result;
   }
 
-  @Bindable
   public String getDescription() {
     return description;
   }
 
   public void setDescription(final String description) {
     this.description = description;
-    notifyPropertyChanged(BR.description);
   }
 
-  @Bindable
   public Date getCreated() {
     return created;
   }
 
   public void setCreated(final Date created) {
     this.created = created;
-    notifyPropertyChanged(BR.created);
   }
 
-  @Bindable
   public Date getUpdated() {
     return updated;
   }
 
   public void setUpdated(final Date updated) {
     this.updated = updated;
-    notifyPropertyChanged(BR.updated);
   }
 
-  public String costToString(){
+  public String costToString() {
     return getCost() + " ";
   }
 
