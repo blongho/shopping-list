@@ -1,12 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-  xmlns:tools="http://schemas.android.com/tools"
-  android:layout_width="match_parent"
-  android:layout_height="match_parent"
-  tools:context=".fragment.AddItemFragment">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
-  <include
-    android:id="@+id/navigation_add_item"
-    layout="@layout/item_details" />
+    <data>
 
-</FrameLayout>
+        <variable
+            name="item"
+            type="com.blongho.householdexpenses.model.Item" />
+    </data>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".fragment.AddItemFragment">
+
+        <include
+            android:id="@+id/navigation_add_item"
+            layout="@layout/item_edit_details"
+            bind:item="@{item}" />
+
+    </FrameLayout>
+</layout>

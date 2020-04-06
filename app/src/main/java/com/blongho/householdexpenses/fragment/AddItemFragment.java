@@ -1,63 +1,77 @@
 package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
+import android.widget.Button;
+
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
+
 import com.blongho.householdexpenses.R;
+import com.blongho.householdexpenses.databinding.FragmentAddItemBinding;
+import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.viewmodel.ItemViewModel;
+
+import es.dmoral.toasty.Toasty;
 
 
-/**
- * A simple {@link Fragment} subclass. Use the {@link AddItemFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
 public class AddItemFragment extends Fragment {
+    private static final String TAG = "AddItemFragment";
 
-  // TODO: Rename parameter arguments, choose names that match
-  // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-  private static final String ARG_PARAM1 = "param1";
-  private static final String ARG_PARAM2 = "param2";
-
-  // TODO: Rename and change types of parameters
-  private String mParam1;
-  private String mParam2;
-
-  public AddItemFragment() {
-    // Required empty public constructor
-  }
-
-  /**
-   * Use this factory method to create a new instance of this fragment using the provided
-   * parameters.
-   *
-   * @param param1 Parameter 1.
-   * @param param2 Parameter 2.
-   * @return A new instance of fragment AddItemFragment.
-   */
-  // TODO: Rename and change types and number of parameters
-  public static AddItemFragment newInstance(String param1, String param2) {
-    AddItemFragment fragment = new AddItemFragment();
-    Bundle args = new Bundle();
-    args.putString(ARG_PARAM1, param1);
-    args.putString(ARG_PARAM2, param2);
-    fragment.setArguments(args);
-    return fragment;
-  }
-
-  @Override
-  public void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
-    if (getArguments() != null) {
-      mParam1 = getArguments().getString(ARG_PARAM1);
-      mParam2 = getArguments().getString(ARG_PARAM2);
+    public AddItemFragment() {
+        // Required empty public constructor
     }
-  }
 
-  @Override
-  public View onCreateView(LayoutInflater inflater, ViewGroup container,
-      Bundle savedInstanceState) {
-    // Inflate the layout for this fragment
-    return inflater.inflate(R.layout.fragment_add_item, container, false);
-  }
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        // Inflate the layout for this fragment
+        FragmentAddItemBinding binding = FragmentAddItemBinding.inflate(inflater, container, false);
+        final ItemViewModel itemViewModel =
+                new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
+        final String[] choices = getResources().getStringArray(R.array.categories);
+        final ArrayAdapter<String> adapter = new ArrayAdapter<String>(
+                requireActivity().getApplicationContext(),
+                android.R.layout.simple_list_item_1, choices);
+        final AutoCompleteTextView textView = binding.navigationAddItem.itemEditCategory;
+        textView.setAdapter(adapter);
+        textView.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                textView.showDropDown();
+                return false;
+            }
+        });
+        binding.setItem(new Item());
+        Log.i(TAG, "onCreateView: item id= " + binding.getItem().getId());
+        itemViewModel.getEditableItem().observe(getViewLifecycleOwner(), new Observer<Item>() {
+            @Override
+            public void onChanged(Item item) {
+                binding.setItem(item);
+            }
+        });
+
+        ((Button) binding.navigationAddItem.itemEditAddButton).setText(R.string.add);
+        ((Button) binding.navigationAddItem.itemEditAddButton).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Item it = binding.getItem();
+                itemViewModel.insert(it);
+                Navigation.findNavController(v).navigateUp();
+                Toasty.success(requireContext(),
+                        "Item #" + itemViewModel.getItemByName(it.getName()).getId() + " [" + it.getName() + "] " +
+                                "inserted").show();
+            }
+        });
+        binding.setLifecycleOwner(getActivity());
+        return binding.getRoot();
+    }
 }

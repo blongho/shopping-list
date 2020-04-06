@@ -15,6 +15,7 @@ public class ItemViewModel extends AndroidViewModel {
 
     private ItemRepository repository;
     private final MutableLiveData<Item> selectedItem = new MutableLiveData<>();
+    private final MutableLiveData<Item> editableItem = new MutableLiveData<>();
 
     public ItemViewModel(Application application) {
         super(application);
@@ -64,5 +65,9 @@ public class ItemViewModel extends AndroidViewModel {
 
     public void select(final Item item) {
         selectedItem.setValue(item);
+    }
+
+    public MutableLiveData<Item> getEditableItem() {
+        return editableItem;
     }
 }

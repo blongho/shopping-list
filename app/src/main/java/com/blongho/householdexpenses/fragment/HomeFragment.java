@@ -75,7 +75,7 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
     public void onItemClick(final Item item) {
         // FIXME: 3/29/2020  Perform logic here when item is clicked
         itemViewModel.select(item);
-        Navigation.findNavController(requireView()).navigate(R.id.navigation_edit_item);
+        Navigation.findNavController(requireView()).navigate(HomeFragmentDirections.actionNavigationHomeToNavigationEditItem());
     }
 
     private void enableLeftSwap() {
