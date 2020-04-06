@@ -70,4 +70,8 @@ public class ItemViewModel extends AndroidViewModel {
     public MutableLiveData<Item> getEditableItem() {
         return editableItem;
     }
+
+   public  LiveData<List<Item>> getItemsFromCategory(final String category){
+        return repository.selectByCategory(category);
+    }
 }

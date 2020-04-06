@@ -77,6 +77,10 @@ public class ItemRepository {
     return -1;
   }
 
+  public LiveData<List<Item>> selectByCategory(final String category) {
+    return itemDao.getItemsFromCategory(category);
+  }
+
   private static class InsertNoteAsyncTask extends AsyncTask<Item, Void, Void> {
 
     private ItemDao dao;

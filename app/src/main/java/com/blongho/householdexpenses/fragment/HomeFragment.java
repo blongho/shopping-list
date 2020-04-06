@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 
+import com.annimon.stream.Stream;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ItemAdapter;
 import com.blongho.householdexpenses.model.Item;
@@ -43,14 +44,12 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
     public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
         Activity activity = getActivity();
-        AppUtils.info(TAG, (String) activity.getTitle());
     }
 
     @Override
     public void onCreate(@Nullable final Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
-        AppUtils.info(TAG, "Item count is = " + itemViewModel.count());
     }
 
     public View onCreateView(@NonNull LayoutInflater inflater,
@@ -67,6 +66,14 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
                 items -> itemAdapter.submitList(items));
 
         enableLeftSwap();
+
+        itemViewModel.getItemsFromCategory("food").observe(getViewLifecycleOwner(),
+            new Observer<List<Item>>() {
+                @Override
+                public void onChanged(final List<Item> items) {
+                    Stream.of(items).forEach(item -> Log.i(TAG, "BCLfood: " + item.getName()));
+                }
+            });
 
       return root;
     }
