@@ -18,6 +18,7 @@ public class ItemViewModel extends AndroidViewModel {
     repository = new ItemRepository(application);
   }
 
+
   public LiveData<List<Item>> getLiveData() {
     return repository.getAll();
   }

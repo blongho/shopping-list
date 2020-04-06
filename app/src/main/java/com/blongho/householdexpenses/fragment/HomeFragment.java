@@ -62,7 +62,6 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
         items -> itemAdapter.submitList(items));
 
     enableLeftSwap();
-    //enableSwipeRight();
     return root;
   }
 
@@ -71,7 +70,6 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
     // FIXME: 3/29/2020  Perform logic here when item is clicked
     itemViewModel.select(item);
     Navigation.findNavController(requireView()).navigate(R.id.navigation_edit_item);
-    //Toast.makeText(getActivity(), item.toString(), Toast.LENGTH_SHORT).show();
   }
 
   private void enableLeftSwap() {

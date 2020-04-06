@@ -50,7 +50,7 @@
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
           android:completionThreshold="1"
-          android:text="@{item.category}" />
+          android:text="@{item != null? item.category :  `unknown`}" />
       </com.google.android.material.textfield.TextInputLayout>
     </LinearLayout>
 

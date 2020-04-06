@@ -54,7 +54,7 @@ public class SwipeItemHelper extends ItemTouchHelper.SimpleCallback {
       @NonNull final ViewHolder viewHolder) {
     switch (direction) {
       case LEFT:
-        return makeMovementFlags(0, ItemTouchHelper.LEFT|ItemTouchHelper.RIGHT);
+        return makeMovementFlags(0, ItemTouchHelper.LEFT);
       case RIGHT:
         return makeMovementFlags(0, ItemTouchHelper.RIGHT);
     }
