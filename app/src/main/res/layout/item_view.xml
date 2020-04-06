@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+  <data>
+    <variable
+      name="item"
+      type="com.blongho.householdexpenses.model.Item" />
+  </data>
+  <androidx.cardview.widget.CardView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/default_padding"
+    android:layout_marginTop="@dimen/default_padding"
+    android:layout_marginEnd="@dimen/default_padding">
+    <RelativeLayout
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:padding="@dimen/default_padding">
+      <TextView
+        android:id="@+id/item_cost"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentRight="true"
+        android:text="@{`` + item.cost}"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+      <TextView
+        android:id="@+id/item_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentLeft="true"
+        android:layout_toStartOf="@id/item_cost"
+        android:layout_toLeftOf="@id/item_cost"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="@{item.name}"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+      <TextView
+        android:id="@+id/item_description"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/item_name"
+        android:text="@{item.description}"
+        android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+
+    </RelativeLayout>
+
+  </androidx.cardview.widget.CardView>
+</layout>

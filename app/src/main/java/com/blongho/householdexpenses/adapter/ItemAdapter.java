@@ -1,17 +1,17 @@
 package com.blongho.householdexpenses.adapter;
 
 import android.view.LayoutInflater;
-import android.view.View;
-import android.view.View.OnClickListener;
 import android.view.ViewGroup;
-import android.widget.TextView;
 import androidx.annotation.NonNull;
+import androidx.databinding.DataBindingUtil;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.DiffUtil.ItemCallback;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
+import com.blongho.householdexpenses.BR;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ItemAdapter.ItemHolder;
+import com.blongho.householdexpenses.databinding.ItemViewBinding;
 import com.blongho.householdexpenses.model.Item;
 
 public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
@@ -73,17 +73,17 @@ public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
   @NonNull
   @Override
   public ItemHolder onCreateViewHolder(@NonNull final ViewGroup parent, final int viewType) {
-    View itemView = LayoutInflater.from(parent.getContext())
-        .inflate(R.layout.shopping_item, parent, false);
-    return new ItemHolder(itemView);
+    ItemViewBinding binding = DataBindingUtil
+        .inflate(LayoutInflater.from(parent.getContext()), R.layout.item_view, parent, false);
+    return new ItemHolder(binding);
   }
+
 
   @Override
   public void onBindViewHolder(@NonNull final ItemHolder holder, final int position) {
-    Item item = getItem(position);
-    holder.itemName.setText(item.getName());
-    holder.itemDescription.setText(item.getDescription());
-    holder.itemCost.setText(String.valueOf(item.getCost()));
+    final Item item = getItem(position);
+    holder.bind(item);
+    holder.itemView.setOnClickListener(v -> listener.onItemClick(item));
   }
 
   /**
@@ -105,36 +105,28 @@ public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
     return getItem(position);
   }
 
+  @Override
+  public int getItemCount() {
+    return super.getItemCount();
+  }
+
+
   /**
    * Item view holder
    */
-  class ItemHolder extends RecyclerView.ViewHolder {
+  static class ItemHolder extends RecyclerView.ViewHolder {
 
-    private TextView itemName;
-    private TextView itemDescription;
-    private TextView itemCost;
+    private final ItemViewBinding itemViewBinding;
 
-    ItemHolder(@NonNull final View itemView) {
-      super(itemView);
-      itemName = itemView.findViewById(R.id.item_name);
-      itemDescription = itemView.findViewById(R.id.item_description);
-      itemCost = itemView.findViewById(R.id.item_cost);
-      itemView.setOnClickListener(new OnClickListener() {
-        @Override
-        public void onClick(final View v) {
-          if (listener == null) {
-            throw new IllegalStateException(
-                this.getClass().getName() + " Item click listener must be set!");
-          }
-          final int position = getAdapterPosition();
-          if (position != RecyclerView.NO_POSITION) {
-            listener.onItemClick(getItem(position));
-          }
-        }
-      });
+    ItemHolder(ItemViewBinding binding) {
+      super(binding.getRoot());
+      this.itemViewBinding = binding;
     }
 
-
+    void bind(Object obj) {
+      itemViewBinding.setVariable(BR.item, obj);
+      itemViewBinding.executePendingBindings();
+    }
   }
 
   public interface OnItemClickListener {
