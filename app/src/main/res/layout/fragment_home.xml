@@ -32,6 +32,7 @@
         android:layout_marginRight="@dimen/activity_vertical_margin"
         android:src="@drawable/ic_add_to_list"
         android:elevation="@dimen/margin_horizontal_view"
+        app:backgroundTint="@color/colorAccent"
         android:layout_height="wrap_content"
         android:layout_marginEnd="@dimen/activity_vertical_margin" />
 </androidx.constraintlayout.widget.ConstraintLayout>

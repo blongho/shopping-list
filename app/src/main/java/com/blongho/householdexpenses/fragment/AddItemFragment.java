@@ -10,6 +10,7 @@ import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
@@ -32,7 +33,7 @@ public class AddItemFragment extends Fragment {
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         FragmentAddItemBinding binding = FragmentAddItemBinding.inflate(inflater, container, false);
@@ -46,28 +47,17 @@ public class AddItemFragment extends Fragment {
         textView.setAdapter(adapter);
         textView.setOnClickListener(v-> textView.showDropDown());
         binding.setItem(new Item());
-        Log.i(TAG, "onCreateView: item id= " + binding.getItem().getId());
-        itemViewModel.getEditableItem().observe(getViewLifecycleOwner(), new Observer<Item>() {
-            @Override
-            public void onChanged(Item item) {
-                binding.setItem(item);
-            }
-        });
+        itemViewModel.getEditableItem().observe(getViewLifecycleOwner(), binding::setItem);
 
         ItemController controller = new ItemController(binding.navigationAddItem);
 
         ((Button) binding.navigationAddItem.itemEditAddButton).setText(R.string.add);
-        ((Button) binding.navigationAddItem.itemEditAddButton).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (controller.isValid()) {
-                    Item it = binding.getItem();
-                    itemViewModel.insert(it);
-                    Navigation.findNavController(v).navigateUp();
-                    Toasty.success(requireContext(),
-                            "Item #" + itemViewModel.getItemByName(it.getName()).getId() + " [" + it.getName() + "] " +
-                                    "inserted").show();
-                }
+        ((Button) binding.navigationAddItem.itemEditAddButton).setOnClickListener(v -> {
+            if (controller.isValid()) {
+                Item it = binding.getItem();
+                itemViewModel.insert(it);
+                Navigation.findNavController(v).navigateUp();
+                Toasty.success(requireContext(), "Item [" + it.getName() + "] inserted").show();
             }
         });
         binding.setLifecycleOwner(getActivity());

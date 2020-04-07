@@ -12,9 +12,9 @@
     android:layout_marginTop="@dimen/default_padding"
     android:layout_marginEnd="@dimen/default_padding">
     <RelativeLayout
-      android:layout_width="wrap_content"
+      android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:padding="@dimen/default_padding">
+        android:padding="@dimen/default_padding">
       <TextView
         android:id="@+id/item_cost"
         android:layout_width="wrap_content"
