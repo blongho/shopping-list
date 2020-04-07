@@ -15,11 +15,12 @@ public class ItemViewModel extends AndroidViewModel {
 
     private ItemRepository repository;
     private final MutableLiveData<Item> selectedItem = new MutableLiveData<>();
-    private final MutableLiveData<Item> editableItem = new MutableLiveData<>();
+    private MutableLiveData<Item> editableItem = new MutableLiveData<>();
 
     public ItemViewModel(Application application) {
         super(application);
         repository = new ItemRepository(application);
+        getAll();
     }
 
 
@@ -71,7 +72,7 @@ public class ItemViewModel extends AndroidViewModel {
         return editableItem;
     }
 
-   public  LiveData<List<Item>> getItemsFromCategory(final String category){
+    public LiveData<List<Item>> getItemsFromCategory(final String category) {
         return repository.selectByCategory(category);
     }
 }

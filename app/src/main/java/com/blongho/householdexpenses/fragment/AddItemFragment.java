@@ -16,6 +16,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
 import com.blongho.householdexpenses.R;
+import com.blongho.householdexpenses.controller.ItemController;
 import com.blongho.householdexpenses.databinding.FragmentAddItemBinding;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
@@ -43,13 +44,7 @@ public class AddItemFragment extends Fragment {
                 android.R.layout.simple_list_item_1, choices);
         final AutoCompleteTextView textView = binding.navigationAddItem.itemEditCategory;
         textView.setAdapter(adapter);
-        textView.setOnTouchListener(new View.OnTouchListener() {
-            @Override
-            public boolean onTouch(View v, MotionEvent event) {
-                textView.showDropDown();
-                return false;
-            }
-        });
+        textView.setOnClickListener(v-> textView.showDropDown());
         binding.setItem(new Item());
         Log.i(TAG, "onCreateView: item id= " + binding.getItem().getId());
         itemViewModel.getEditableItem().observe(getViewLifecycleOwner(), new Observer<Item>() {
@@ -59,16 +54,20 @@ public class AddItemFragment extends Fragment {
             }
         });
 
+        ItemController controller = new ItemController(binding.navigationAddItem);
+
         ((Button) binding.navigationAddItem.itemEditAddButton).setText(R.string.add);
         ((Button) binding.navigationAddItem.itemEditAddButton).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Item it = binding.getItem();
-                itemViewModel.insert(it);
-                Navigation.findNavController(v).navigateUp();
-                Toasty.success(requireContext(),
-                        "Item #" + itemViewModel.getItemByName(it.getName()).getId() + " [" + it.getName() + "] " +
-                                "inserted").show();
+                if (controller.isValid()) {
+                    Item it = binding.getItem();
+                    itemViewModel.insert(it);
+                    Navigation.findNavController(v).navigateUp();
+                    Toasty.success(requireContext(),
+                            "Item #" + itemViewModel.getItemByName(it.getName()).getId() + " [" + it.getName() + "] " +
+                                    "inserted").show();
+                }
             }
         });
         binding.setLifecycleOwner(getActivity());
