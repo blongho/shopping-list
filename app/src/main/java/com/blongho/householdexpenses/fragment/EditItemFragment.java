@@ -2,6 +2,9 @@ package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
@@ -25,6 +28,7 @@ public class EditItemFragment extends Fragment {
     private FragmentEditItemBinding binding;
     private AutoCompleteTextView autoCompleteTextView;
     private ItemViewModel itemViewModel;
+    private ItemController itemController;
 
     public EditItemFragment() {
         // Required empty public constructor
@@ -36,15 +40,17 @@ public class EditItemFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         binding = FragmentEditItemBinding.inflate(inflater, container, false);
+        setHasOptionsMenu(true);
         autoCompleteTextView = (AutoCompleteTextView) binding.navigationEditItem.itemEditCategory;
-        final ItemController itemController = new ItemController(binding.navigationEditItem);
+        itemController = new ItemController(binding.navigationEditItem);
+       /* binding.navigationEditItem.itemEditAddButton.setVisibility(View.GONE);
         binding.navigationEditItem.itemEditAddButton.setOnClickListener(v -> {
             if (itemController.isValid()) {
                 final Item currentItem = binding.getItem();
                 itemViewModel.update(currentItem);
                 Navigation.findNavController(v).navigateUp();
             }
-        });
+        });*/
 
 
         itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
@@ -65,5 +71,29 @@ public class EditItemFragment extends Fragment {
         return binding.getRoot();
     }
 
+    @Override
+    public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
+        inflater.inflate(R.menu.menu_edit_item, menu);
+        super.onCreateOptionsMenu(menu, inflater);
+    }
 
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        switch (item.getItemId()) {
+            case R.id.menu_save_item:
+                if (itemController.isValid()) {
+                    final Item currentItem = binding.getItem();
+                    itemViewModel.update(currentItem);
+                    Navigation.findNavController(requireView()).navigateUp();
+                }
+                break;
+            case R.id.menu_clear_item:
+                itemController.clearFields();
+                break;
+            default:
+                return super.onOptionsItemSelected(item);
+
+        }
+        return super.onOptionsItemSelected(item);
+    }
 }

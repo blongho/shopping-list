@@ -23,4 +23,10 @@ public class ItemController {
         return isValid;
     }
 
+    public void clearFields(){
+        binding.itemEditCategory.setText("");
+        binding.itemEditName.setText("");
+        binding.itemEditCost.setText("0");
+        binding.itemEditDescription.setText("");
+    }
 }

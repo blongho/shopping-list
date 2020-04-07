@@ -95,13 +95,14 @@
         android:inputType="numberDecimal"
         android:text="@={`` + item.cost}" />
     </LinearLayout>
-    <LinearLayout
+    <!-- <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:layout_below="@id/linearLayoutCost"
       android:layout_marginTop="@dimen/default_padding"
       android:layout_marginBottom="@dimen/default_padding"
       android:orientation="horizontal">
+
       <Button
         android:id="@+id/item_edit_add_button"
         style="?android:attr/borderlessButtonStyle"
@@ -110,6 +111,6 @@
         android:layout_margin="@dimen/default_padding"
         android:layout_weight="1"
         android:text="@string/item_edit_submit_button" />
-    </LinearLayout>
+    </LinearLayout>-->
   </RelativeLayout>
 </layout>
