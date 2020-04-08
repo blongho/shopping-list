@@ -16,7 +16,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 import com.blongho.householdexpenses.R;
-import com.blongho.householdexpenses.adapter.ItemAdapter;
+import com.blongho.householdexpenses.adapter.AdapterItem;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.util.SwipeItemHelper;
 import com.blongho.householdexpenses.util.SwipeItemHelper.Direction;
@@ -24,12 +24,12 @@ import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 
-public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickListener {
+public class FragmentHome extends Fragment implements AdapterItem.OnItemClickListener {
 
   private static final String TAG = "HomeFragment";
   private ItemViewModel itemViewModel;
   private RecyclerView recyclerView;
-  private ItemAdapter itemAdapter;
+  private AdapterItem adapterItem;
 
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
@@ -50,16 +50,16 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
     recyclerView = (RecyclerView) root.findViewById(R.id.recycler_view);
     recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
     recyclerView.setHasFixedSize(true);
-    itemAdapter = new ItemAdapter();
-    itemAdapter.setListener(this);
-    recyclerView.setAdapter(itemAdapter);
+    adapterItem = new AdapterItem();
+    adapterItem.setListener(this);
+    recyclerView.setAdapter(adapterItem);
     itemViewModel.getLiveData().observe(getViewLifecycleOwner(),
-        items -> itemAdapter.submitList(items));
+        items -> adapterItem.submitList(items));
 
     enableLeftSwap();
     ((FloatingActionButton) root.findViewById(R.id.fab_home)).setOnClickListener((View v) -> {
       Navigation.findNavController(v)
-          .navigate(HomeFragmentDirections.actionNavigationHomeToNavigationAddItem());
+          .navigate(FragmentHomeDirections.actionNavigationHomeToNavigationAddItem());
     });
     return root;
   }
@@ -68,7 +68,7 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
   public void onItemClick(final Item item) {
     itemViewModel.select(item);
     Navigation.findNavController(requireView())
-        .navigate(HomeFragmentDirections.actionNavigationHomeToNavigationEditItem());
+        .navigate(FragmentHomeDirections.actionNavigationHomeToNavigationEditItem());
   }
 
   private void enableLeftSwap() {
@@ -77,7 +77,7 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
       @Override
       public void onSwiped(@NonNull final ViewHolder viewHolder, final int direction) {
         final int position = viewHolder.getAdapterPosition();
-        final Item item = itemAdapter.getItemAt(position);
+        final Item item = adapterItem.getItemAt(position);
         itemViewModel.delete(item);
 
         Snackbar snackbar = Snackbar
@@ -98,7 +98,7 @@ public class HomeFragment extends Fragment implements ItemAdapter.OnItemClickLis
       @Override
       public void onSwiped(@NonNull final ViewHolder viewHolder, final int direction) {
         final int position = viewHolder.getAdapterPosition();
-        final Item item = itemAdapter.getItemAt(position);
+        final Item item = adapterItem.getItemAt(position);
         itemViewModel.delete(item);
 
         Snackbar snackbar = Snackbar

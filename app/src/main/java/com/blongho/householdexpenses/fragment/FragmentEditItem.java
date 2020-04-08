@@ -20,7 +20,7 @@ import com.blongho.householdexpenses.databinding.FragmentEditItemBinding;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 
-public class EditItemFragment extends Fragment {
+public class FragmentEditItem extends Fragment {
 
   private static final String TAG = "EditItemFragment";
   private FragmentEditItemBinding binding;
@@ -28,7 +28,7 @@ public class EditItemFragment extends Fragment {
   private ItemViewModel itemViewModel;
   private ItemController itemController;
 
-  public EditItemFragment() {
+  public FragmentEditItem() {
     // Required empty public constructor
   }
 

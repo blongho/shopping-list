@@ -7,7 +7,7 @@
 
   <fragment
     android:id="@+id/navigation_home"
-    android:name="com.blongho.householdexpenses.fragment.HomeFragment"
+    android:name="com.blongho.householdexpenses.fragment.FragmentHome"
     android:label="@string/title_item_list"
     tools:layout="@layout/fragment_home">
     <action
@@ -23,7 +23,7 @@
 
   <fragment
     android:id="@+id/navigation_shopping_list"
-    android:name="com.blongho.householdexpenses.fragment.ShoppingListFragment"
+    android:name="com.blongho.householdexpenses.fragment.FragmentShoppingList"
     android:label="@string/title_shopping_list"
     tools:layout="@layout/fragment_shopping_list">
     <action
@@ -33,7 +33,7 @@
 
   <fragment
     android:id="@+id/navigation_add_item"
-    android:name="com.blongho.householdexpenses.fragment.AddItemFragment"
+    android:name="com.blongho.householdexpenses.fragment.FragmentAddItem"
     android:label="@string/title_add_item"
     tools:layout="@layout/fragment_add_item">
 
@@ -46,7 +46,7 @@
   </fragment>
   <fragment
     android:id="@+id/navigation_edit_item"
-    android:name="com.blongho.householdexpenses.fragment.EditItemFragment"
+    android:name="com.blongho.householdexpenses.fragment.FragmentEditItem"
     android:label="@string/title_edit_item"
     tools:layout="@layout/fragment_edit_item">
     <action

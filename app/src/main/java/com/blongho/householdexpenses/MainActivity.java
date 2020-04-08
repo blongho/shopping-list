@@ -2,18 +2,11 @@ package com.blongho.householdexpenses;
 
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.lifecycle.Observer;
-import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
-import androidx.navigation.NavDirections;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
-import com.blongho.householdexpenses.fragment.HomeFragmentDirections;
-import com.blongho.householdexpenses.model.Item;
-import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 

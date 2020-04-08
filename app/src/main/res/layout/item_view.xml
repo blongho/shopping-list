@@ -12,6 +12,7 @@
     android:layout_marginTop="@dimen/default_padding"
     android:layout_marginEnd="@dimen/default_padding">
     <RelativeLayout
+      android:paddingLeft="?android:attr/expandableListPreferredChildPaddingLeft"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:padding="@dimen/default_padding">

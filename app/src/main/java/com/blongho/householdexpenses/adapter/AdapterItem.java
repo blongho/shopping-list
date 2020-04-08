@@ -8,11 +8,11 @@ import androidx.recyclerview.widget.DiffUtil.ItemCallback;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 import com.blongho.householdexpenses.BR;
-import com.blongho.householdexpenses.adapter.ItemAdapter.ItemHolder;
+import com.blongho.householdexpenses.adapter.AdapterItem.ItemHolder;
 import com.blongho.householdexpenses.databinding.ItemViewBinding;
 import com.blongho.householdexpenses.model.Item;
 
-public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
+public class AdapterItem extends ListAdapter<Item, ItemHolder> {
 
   private static final DiffUtil.ItemCallback<Item> DIFF_CALLBACK = new ItemCallback<Item>() {
     /*
@@ -64,7 +64,7 @@ public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
 
   private OnItemClickListener listener;
 
-  public ItemAdapter() {
+  public AdapterItem() {
     super(DIFF_CALLBACK);
   }
 

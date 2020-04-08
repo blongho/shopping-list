@@ -9,4 +9,5 @@
   <dimen name="margin_horizontal_view">32dp</dimen>
   <dimen name="default_padding">8dp</dimen>
   <dimen name="margin_horizontal">64dp</dimen>
+  <dimen name="activity_horizontal_margin">8dp</dimen>
 </resources>

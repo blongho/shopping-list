@@ -46,4 +46,6 @@
   <string name="Update">Update</string>
   <string name="empty"> </string>
   <string name="error_item_name_duplicate">An Item with that name is already in the list</string>
+  <string name="shopping_list_name">My Shopping List</string>
+  <string name="shopping_list_cost">Total Cost</string>
 </resources>

@@ -21,14 +21,14 @@ import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import es.dmoral.toasty.Toasty;
 
 
-public class AddItemFragment extends Fragment {
+public class FragmentAddItem extends Fragment {
 
   private static final String TAG = "AddItemFragment";
   private ItemController itemController;
   private ItemViewModel itemViewModel;
   private FragmentAddItemBinding binding;
 
-  public AddItemFragment() {
+  public FragmentAddItem() {
     // Required empty public constructor
   }
 
