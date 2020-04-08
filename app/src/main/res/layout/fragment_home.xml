@@ -6,22 +6,9 @@
   android:layout_height="match_parent"
   tools:context=".fragment.FragmentHome">
 
-  <androidx.core.widget.NestedScrollView
-    android:id="@+id/recycler_scroll"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <androidx.recyclerview.widget.RecyclerView
-      android:id="@+id/recycler_view"
-      android:layout_width="match_parent"
-      android:layout_height="match_parent"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      tools:listitem="@layout/item_view" />
-  </androidx.core.widget.NestedScrollView>
-
+  <include
+    android:id="@+id/item_recycler"
+    layout="@layout/item_recycler" />
   <com.google.android.material.floatingactionbutton.FloatingActionButton
     android:id="@+id/fab_home"
     android:layout_width="wrap_content"
@@ -34,5 +21,6 @@
     android:src="@drawable/ic_add_to_list"
     app:backgroundTint="@color/colorAccent"
     app:layout_constraintBottom_toBottomOf="parent"
-    app:layout_constraintEnd_toEndOf="parent" />
+    app:layout_constraintEnd_toEndOf="parent"
+    tools:targetApi="lollipop" />
 </androidx.constraintlayout.widget.ConstraintLayout>
