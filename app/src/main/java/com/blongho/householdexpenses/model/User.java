@@ -1,7 +1,20 @@
 package com.blongho.householdexpenses.model;
 
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
+
+/*
+ * A user creates a Shopping List.
+ * The following are unique for each user
+ * - username
+ * - email
+ * - phone number
+ */
+@Entity(tableName = "users")
 public class User {
 
+  @PrimaryKey(autoGenerate = true)
   private int id;
   private String username;
   private String email;
@@ -10,6 +23,7 @@ public class User {
   private String password;
   private String imageUrl;
 
+  @Ignore
   public User(final String username, final String email, final String name,
       final String phoneNumber,
       final String password, final String imageUrl) {
@@ -21,15 +35,18 @@ public class User {
     this.imageUrl = imageUrl;
   }
 
+  @Ignore
   public User(final String username, final String email, final String password) {
-    this(username, email, "anonymous", "+123456789",password, "");
+    this(username, email, "anonymous", "+123456789", password, "");
   }
 
+  @Ignore
   public User(final String username, final String email) {
-    this(username, "email@example.com","password", email, "+123456789", "");
+    this(username, "email@example.com", "password", email, "+123456789", "");
   }
-  public User(){
-    this("user","email@example.com", "anonymous", "+123456789", "password", "");
+
+  public User() {
+    this("user", "email@example.com", "anonymous", "+123456789", "password", "");
   }
 
   public int getId() {

@@ -9,8 +9,8 @@ import java.util.List;
  */
 public class ShoppingList {
 
-  private int id;
   private final String name;
+  private int id;
   private String owner; // A username
   private List<Item> items;
 

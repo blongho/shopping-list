@@ -17,13 +17,13 @@ import com.blongho.householdexpenses.R;
 
 public class SwipeItemHelper extends ItemTouchHelper.SimpleCallback {
 
+  private final Direction direction;
   private Paint paint;
   private ColorDrawable background;
   private int backgroundColor;
   private Drawable icon;
   private int intrinsicWidth;
   private int intrinsicHeight;
-  private final Direction direction;
 
   protected SwipeItemHelper(final Context context, final Direction direction) {
     super(ItemTouchHelper.LEFT, ItemTouchHelper.RIGHT);

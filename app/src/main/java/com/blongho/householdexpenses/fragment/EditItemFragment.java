@@ -9,13 +9,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
-
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
-
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.controller.ItemController;
 import com.blongho.householdexpenses.databinding.FragmentEditItemBinding;
@@ -37,12 +35,12 @@ public class EditItemFragment extends Fragment {
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+        Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         binding = FragmentEditItemBinding.inflate(inflater, container, false);
         setHasOptionsMenu(true);
         autoCompleteTextView = (AutoCompleteTextView) binding.navigationEditItem.itemEditCategory;
-        itemController = new ItemController(binding.navigationEditItem);
+        itemController = new ItemController(binding.navigationEditItem, itemViewModel);
        /* binding.navigationEditItem.itemEditAddButton.setVisibility(View.GONE);
         binding.navigationEditItem.itemEditAddButton.setOnClickListener(v -> {
             if (itemController.isValid()) {
@@ -52,7 +50,6 @@ public class EditItemFragment extends Fragment {
             }
         });*/
 
-
         itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
         itemViewModel.getSelectedItem().observe(getViewLifecycleOwner(), new Observer<Item>() {
             @Override
@@ -60,8 +57,8 @@ public class EditItemFragment extends Fragment {
                 binding.setItem(item);
                 final String[] choices = getResources().getStringArray(R.array.categories);
                 final ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                        requireActivity().getApplicationContext(),
-                        android.R.layout.simple_list_item_1, choices);
+                    requireActivity().getApplicationContext(),
+                    android.R.layout.simple_list_item_1, choices);
                 autoCompleteTextView.setAdapter(adapter);
                 autoCompleteTextView.setOnClickListener(v -> autoCompleteTextView.showDropDown());
             }

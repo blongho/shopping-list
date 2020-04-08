@@ -1,5 +1,6 @@
 package com.blongho.householdexpenses.model;
 
+import androidx.annotation.NonNull;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.Ignore;
@@ -7,6 +8,10 @@ import androidx.room.PrimaryKey;
 import java.io.Serializable;
 import java.util.Date;
 
+/*
+ * An Item can be in one or more Shopping List
+ * An Item has a unique name
+ */
 @Entity(tableName = "items")
 public class Item implements Serializable {
 
@@ -14,6 +19,7 @@ public class Item implements Serializable {
   private int id;
   private String name;
   private String category;
+  @ColumnInfo(name = "bought")
   private boolean isBought;
   private double cost;
   private String description;
@@ -39,6 +45,11 @@ public class Item implements Serializable {
     this(name, category, cost);
     this.id = id;
     this.isBought = isBought;
+  }
+
+  @Ignore
+  public Item(final String name) {
+    this(name, "undefined", 0);
   }
 
   public Item() {
@@ -85,12 +96,6 @@ public class Item implements Serializable {
     this.cost = cost;
   }
 
-  /**
-   * An item is same if the name, and category are the same
-   *
-   * @param o an Object to compare
-   * @return true if both name and category are the same
-   */
   @Override
   public boolean equals(final Object o) {
     if (this == o) {
@@ -102,17 +107,12 @@ public class Item implements Serializable {
 
     final Item item = (Item) o;
 
-    if (!name.equals(item.name)) {
-      return false;
-    }
-    return category.equals(item.category);
+    return name.trim().equalsIgnoreCase(item.name.trim());
   }
 
   @Override
   public int hashCode() {
-    int result = name.hashCode();
-    result = 31 * result + category.hashCode();
-    return result;
+    return name.hashCode();
   }
 
   public String getDescription() {
@@ -144,6 +144,7 @@ public class Item implements Serializable {
   }
 
   @Override
+  @NonNull
   public String toString() {
     final StringBuffer sb = new StringBuffer("Item{");
     sb.append("id=").append(id);

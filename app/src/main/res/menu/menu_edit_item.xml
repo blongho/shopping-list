@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
-    <item
-        android:id="@+id/menu_clear_item"
-        android:icon="@drawable/ic_clear"
-        android:title="@string/Update"
-        app:showAsAction="ifRoom|withText"/>
-    <item
-        android:id="@+id/menu_save_item"
-        android:icon="@drawable/ic_save"
-        android:title="@string/Update"
-        app:showAsAction="always|withText"/>
+  xmlns:app="http://schemas.android.com/apk/res-auto">
+  <item
+    android:id="@+id/menu_clear_item"
+    android:icon="@drawable/ic_clear"
+    android:title="@string/item_edit_clear_button"
+    app:showAsAction="ifRoom|withText" />
+  <item
+    android:id="@+id/menu_save_item"
+    android:icon="@drawable/ic_save"
+    android:title="@string/Update"
+    app:showAsAction="always|withText" />
 </menu>

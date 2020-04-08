@@ -4,12 +4,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import com.annimon.stream.Collector;
-import com.annimon.stream.Collectors;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -34,10 +28,11 @@ public class ShoppingListTest {
   public void anUnIdentifiedShoppingListListIsOwnedByAnonymous() {
     assertEquals(shoppingList.getOwner(), "anonymous");
   }
-   @Test
-  public void aShoppingListWithItemsNotBoughtIsInComplete(){
+
+  @Test
+  public void aShoppingListWithItemsNotBoughtIsInComplete() {
     assertFalse(shoppingList.isComplete());
-    shoppingList.addItem(new Item(2,"item", "category",true, 45));
+    shoppingList.addItem(new Item(2, "item", "category", true, 45));
     assertTrue(shoppingList.isComplete());
-   }
+  }
 }

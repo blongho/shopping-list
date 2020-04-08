@@ -111,6 +111,11 @@ public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
   }
 
 
+  public interface OnItemClickListener {
+
+    void onItemClick(final Item item);
+  }
+
   /**
    * Item view holder
    */
@@ -127,10 +132,5 @@ public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
       itemViewBinding.setVariable(BR.item, obj);
       itemViewBinding.executePendingBindings();
     }
-  }
-
-  public interface OnItemClickListener {
-
-    void onItemClick(final Item item);
   }
 }
