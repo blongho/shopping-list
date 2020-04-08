@@ -3,10 +3,14 @@ package com.blongho.householdexpenses.model;
 import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.annotation.NonNull;
+import androidx.databinding.BaseObservable;
+import androidx.databinding.Bindable;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
+import com.blongho.householdexpenses.BR;
+import java.io.Serializable;
 import java.util.Date;
 
 /*
@@ -14,8 +18,19 @@ import java.util.Date;
  * An Item has a unique name
  */
 @Entity(tableName = "items")
-public class Item implements Parcelable {
+public class Item extends BaseObservable implements Parcelable, Serializable {
 
+  public static final Creator<Item> CREATOR = new Creator<Item>() {
+    @Override
+    public Item createFromParcel(Parcel in) {
+      return new Item(in);
+    }
+
+    @Override
+    public Item[] newArray(int size) {
+      return new Item[size];
+    }
+  };
   @PrimaryKey(autoGenerate = true)
   private int id;
   private String name;
@@ -57,56 +72,67 @@ public class Item implements Parcelable {
     this("", "", 0.0);
   }
 
-  public static final Creator<Item> CREATOR = new Creator<Item>() {
-    @Override
-    public Item createFromParcel(Parcel in) {
-      return new Item(in);
-    }
+  @Ignore
+  public Item(Parcel in) {
+    id = in.readInt();
+    name = in.readString();
+    category = in.readString();
+    description = in.readString();
+    isBought = Boolean.getBoolean(in.readString());
+    cost = in.readDouble();
+    created = new Date(in.readString());
+    updated = new Date(in.readString());
 
-    @Override
-    public Item[] newArray(int size) {
-      return new Item[size];
-    }
-  };
+  }
 
+  @Bindable
   public int getId() {
     return id;
   }
 
   public void setId(final int id) {
     this.id = id;
+    notifyPropertyChanged(BR.id);
   }
 
+  @Bindable
   public String getName() {
     return name;
   }
 
   public void setName(final String name) {
     this.name = name;
+    notifyPropertyChanged(BR.name);
   }
 
+  @Bindable
   public String getCategory() {
     return category;
   }
 
   public void setCategory(final String category) {
     this.category = category;
+    notifyPropertyChanged(BR.category);
   }
 
+  @Bindable
   public boolean isBought() {
     return isBought;
   }
 
   public void setBought(final boolean bought) {
     isBought = bought;
+    notifyPropertyChanged(BR.bought);
   }
 
+  @Bindable
   public double getCost() {
     return cost;
   }
 
   public void setCost(final double cost) {
     this.cost = cost;
+    notifyPropertyChanged(BR.cost);
   }
 
   @Override
@@ -128,14 +154,17 @@ public class Item implements Parcelable {
     return name.hashCode();
   }
 
+  @Bindable
   public String getDescription() {
     return description;
   }
 
   public void setDescription(final String description) {
     this.description = description;
+    notifyPropertyChanged(BR.description);
   }
 
+  @Bindable
   public Date getCreated() {
     return created;
   }
@@ -144,12 +173,14 @@ public class Item implements Parcelable {
     this.created = created;
   }
 
+  @Bindable
   public Date getUpdated() {
     return updated;
   }
 
   public void setUpdated(final Date updated) {
     this.updated = updated;
+    notifyPropertyChanged(BR.updated);
   }
 
   public String formattedCost() {
@@ -184,19 +215,6 @@ public class Item implements Parcelable {
   @Override
   public int describeContents() {
     return 0;
-  }
-
-  @Ignore
-  public Item(Parcel in) {
-    id = in.readInt();
-    name = in.readString();
-    category = in.readString();
-    description = in.readString();
-    isBought = Boolean.getBoolean(in.readString());
-    cost = in.readDouble();
-    created = new Date(in.readString());
-    updated = new Date(in.readString());
-
   }
 
   /**

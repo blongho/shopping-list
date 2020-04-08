@@ -47,10 +47,13 @@ public class AddItemFragment extends Fragment {
     final AutoCompleteTextView textView = binding.navigationAddItem.itemEditCategory;
     textView.setAdapter(adapter);
     textView.setOnClickListener(v -> textView.showDropDown());
+    //itemViewModel.setEditableItem(new Item());
     binding.setItem(new Item());
     itemViewModel.getEditableItem().observe(getViewLifecycleOwner(), binding::setItem);
 
     itemController = new ItemController(binding.navigationAddItem, itemViewModel);
+    binding.navigationAddItem.updatedContainer.setVisibility(View.GONE);
+    binding.navigationAddItem.createdBlock.setVisibility(View.GONE);
 
     binding.setLifecycleOwner(getActivity());
     return binding.getRoot();
@@ -59,7 +62,7 @@ public class AddItemFragment extends Fragment {
   @Override
   public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
     inflater.inflate(R.menu.menu_edit_item, menu);
-    ((MenuItem) menu.findItem(R.id.menu_save_item)).setTitle(R.string.add);
+    ((MenuItem) menu.findItem(R.id.menu_save_item)).setTitle(R.string.hint_add);
     super.onCreateOptionsMenu(menu, inflater);
   }
 
@@ -73,6 +76,7 @@ public class AddItemFragment extends Fragment {
             itemViewModel.insert(it);
             Navigation.findNavController(requireView()).navigateUp();
             Toasty.success(requireContext(), "Item [" + it.getName() + "] inserted").show();
+            itemViewModel.refresh();
           }
         }
         break;
@@ -85,4 +89,5 @@ public class AddItemFragment extends Fragment {
     }
     return super.onOptionsItemSelected(item);
   }
+
 }

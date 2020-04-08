@@ -1,7 +1,6 @@
 package com.blongho.householdexpenses.model;
 
 import com.annimon.stream.Stream;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -12,15 +11,11 @@ public class ShoppingList {
   private final String name;
   private int id;
   private String owner; // A username
-  private List<Item> items;
+  private List<ShoppingListCategory> listCategories;
 
-  public ShoppingList(final String name, final List<Item> items) {
-    this.name = name;
-    this.items = items;
-  }
 
   public ShoppingList(final String name) {
-    this(name, new ArrayList<>());
+    this.name = name;
     owner = "anonymous";
   }
 
@@ -40,37 +35,18 @@ public class ShoppingList {
     this.owner = owner;
   }
 
-  public List<Item> getItems() {
-    return (items == null ? new ArrayList<>() : items);
-  }
-
-  public void setItems(final List<Item> items) {
-    this.items = (items == null ? new ArrayList<>() : items);
-  }
 
   public void addItem(final Item... item) {
-    items.addAll(Stream.of(item).toList());
+
   }
 
   public double getCost() {
-    double cost = 0.0;
-    for (final Item item : items) {
-      cost += item.getCost();
-    }
-    return cost;
+    return Stream.of(listCategories).mapToDouble(ShoppingListCategory::getCategoryCost).sum();
   }
 
 
   public boolean isComplete() {
-    if (items.size() == 0) {
-      return false;
-    }
-    for (final Item item : items) {
-      if (!item.isBought()) {
-        return false;
-      }
-    }
-    return true;
+    return Stream.of(listCategories).allMatch(ShoppingListCategory::isAllBought);
   }
 
   public int getId() {
@@ -79,5 +55,53 @@ public class ShoppingList {
 
   public void setId(final int id) {
     this.id = id;
+  }
+
+  public void setListCategories(
+      final List<ShoppingListCategory> listCategories) {
+    this.listCategories = listCategories;
+  }
+
+  public static class ShoppingListCategory {
+
+    private String categoryName;
+    private List<Item> itemList;
+    private double categoryCost;
+
+    public ShoppingListCategory(final String categoryName,
+        final List<Item> itemList) {
+      this.categoryName = categoryName;
+      this.itemList = itemList;
+    }
+
+    public String getCategoryName() {
+      return categoryName;
+    }
+
+    public void setCategoryName(final String categoryName) {
+      this.categoryName = categoryName;
+    }
+
+    public List<Item> getItemList() {
+      return itemList;
+    }
+
+    public void setItemList(final List<Item> itemList) {
+      this.itemList = itemList;
+    }
+
+
+    public double getCategoryCost() {
+      categoryCost = Stream.of(itemList).mapToDouble(Item::getCost).sum();
+      return categoryCost;
+    }
+
+    public void setCategoryCost(final double categoryCost) {
+      this.categoryCost = categoryCost;
+    }
+
+    public boolean isAllBought() {
+      return Stream.of(itemList).allMatch(Item::isBought);
+    }
   }
 }

@@ -8,9 +8,7 @@
   <!-- TODO: Update blank fragment layout
   This will be an expandable list item
    -->
-  <TextView
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:text="@string/hello_blank_fragment" />
-
+  <include
+    android:id="@+id/expandable_list"
+    layout="@layout/expandable_root" />
 </FrameLayout>

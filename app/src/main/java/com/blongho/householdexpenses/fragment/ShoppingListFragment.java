@@ -4,8 +4,25 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ExpandableListView;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import com.blongho.householdexpenses.R;
+import com.blongho.householdexpenses.adapter.ShoppingListAdapter;
+import com.blongho.householdexpenses.adapter.ShoppingListAdapter.Category;
+import com.blongho.householdexpenses.adapter.ShoppingListAdapter.CategoryViewHolder;
+import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.model.ShoppingList.ShoppingListCategory;
+import com.blongho.householdexpenses.viewmodel.ItemViewModel;
+import com.thoughtbot.expandablerecyclerview.models.ExpandableGroup;
+import com.thoughtbot.expandablerecyclerview.models.ExpandableList;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 
 /**
@@ -18,7 +35,9 @@ public class ShoppingListFragment extends Fragment {
   // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
   private static final String ARG_PARAM1 = "param1";
   private static final String ARG_PARAM2 = "param2";
-
+  ShoppingListAdapter listAdapter;
+  ExpandableListView expListView;
+  private ItemViewModel itemViewModel;
   // TODO: Rename and change types of parameters
   private String mParam1;
   private String mParam2;
@@ -58,6 +77,24 @@ public class ShoppingListFragment extends Fragment {
   public View onCreateView(LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState) {
     // Inflate the layout for this fragment
-    return inflater.inflate(R.layout.fragment_shopping_list, container, false);
+    View root = inflater.inflate(R.layout.fragment_shopping_list, container, false);
+    itemViewModel = new ViewModelProvider(this).get(ItemViewModel.class);
+    RecyclerView recyclerView = (RecyclerView) root.findViewById(R.id.tv_expandable_list);
+    recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+    LinearLayoutManager layoutManager = new LinearLayoutManager(getContext());
+    CategoryViewHolder categoryViewHolder = new CategoryViewHolder(root.getRootView());
+    itemViewModel.getLiveData().observe(getViewLifecycleOwner(), new Observer<List<Item>>() {
+      @Override
+      public void onChanged(final List<Item> items){
+        Category category = new Category("food", itemViewModel.getItemsFromCategory("food").getValue());
+        Category pets = new Category("pets", itemViewModel.getItemsFromCategory("pets").getValue());
+        List<Category> categories = new ArrayList<>();
+        categories.add(category);
+        categories.add(pets);
+        ShoppingListAdapter adapter = new ShoppingListAdapter(categories);
+        recyclerView.setAdapter(adapter);
+      }
+    });
+    return root;
   }
 }

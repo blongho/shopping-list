@@ -42,7 +42,7 @@
   <string name="title_item_list">Item List</string>
   <string name="hint_item_cost">Estimated cost</string>
   <string name="item_add_submit_button">Add</string>
-  <string name="add">Add</string>
+  <string name="hint_add">Add</string>
   <string name="Update">Update</string>
   <string name="empty"> </string>
   <string name="error_item_name_duplicate">An Item with that name is already in the list</string>

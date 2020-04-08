@@ -22,75 +22,67 @@ import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 
 public class EditItemFragment extends Fragment {
 
-    private static final String TAG = "EditItemFragment";
-    private FragmentEditItemBinding binding;
-    private AutoCompleteTextView autoCompleteTextView;
-    private ItemViewModel itemViewModel;
-    private ItemController itemController;
+  private static final String TAG = "EditItemFragment";
+  private FragmentEditItemBinding binding;
+  private AutoCompleteTextView autoCompleteTextView;
+  private ItemViewModel itemViewModel;
+  private ItemController itemController;
 
-    public EditItemFragment() {
-        // Required empty public constructor
-    }
+  public EditItemFragment() {
+    // Required empty public constructor
+  }
 
 
-    @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
-        Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        binding = FragmentEditItemBinding.inflate(inflater, container, false);
-        setHasOptionsMenu(true);
-        autoCompleteTextView = (AutoCompleteTextView) binding.navigationEditItem.itemEditCategory;
-        itemController = new ItemController(binding.navigationEditItem, itemViewModel);
-       /* binding.navigationEditItem.itemEditAddButton.setVisibility(View.GONE);
-        binding.navigationEditItem.itemEditAddButton.setOnClickListener(v -> {
-            if (itemController.isValid()) {
-                final Item currentItem = binding.getItem();
-                itemViewModel.update(currentItem);
-                Navigation.findNavController(v).navigateUp();
-            }
-        });*/
+  @Override
+  public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
+      Bundle savedInstanceState) {
+    // Inflate the layout for this fragment
+    binding = FragmentEditItemBinding.inflate(inflater, container, false);
+    setHasOptionsMenu(true);
+    autoCompleteTextView = (AutoCompleteTextView) binding.navigationEditItem.itemEditCategory;
+    itemController = new ItemController(binding.navigationEditItem, itemViewModel);
+    itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
+    itemViewModel.getSelectedItem().observe(getViewLifecycleOwner(), new Observer<Item>() {
+      @Override
+      public void onChanged(final Item item) {
+        binding.setItem(item);
+        final String[] choices = getResources().getStringArray(R.array.categories);
+        final ArrayAdapter<String> adapter = new ArrayAdapter<>(
+            requireActivity().getApplicationContext(),
+            android.R.layout.simple_list_item_1, choices);
+        autoCompleteTextView.setAdapter(adapter);
+        autoCompleteTextView.setOnClickListener(v -> autoCompleteTextView.showDropDown());
+        autoCompleteTextView.setSelectAllOnFocus(true);
+      }
+    });
+    // return root;
+    binding.setLifecycleOwner(getActivity());
+    return binding.getRoot();
+  }
 
-        itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
-        itemViewModel.getSelectedItem().observe(getViewLifecycleOwner(), new Observer<Item>() {
-            @Override
-            public void onChanged(final Item item) {
-                binding.setItem(item);
-                final String[] choices = getResources().getStringArray(R.array.categories);
-                final ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                    requireActivity().getApplicationContext(),
-                    android.R.layout.simple_list_item_1, choices);
-                autoCompleteTextView.setAdapter(adapter);
-                autoCompleteTextView.setOnClickListener(v -> autoCompleteTextView.showDropDown());
-            }
-        });
-        // return root;
-        binding.setLifecycleOwner(getActivity());
-        return binding.getRoot();
-    }
+  @Override
+  public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
+    inflater.inflate(R.menu.menu_edit_item, menu);
+    super.onCreateOptionsMenu(menu, inflater);
+  }
 
-    @Override
-    public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
-        inflater.inflate(R.menu.menu_edit_item, menu);
-        super.onCreateOptionsMenu(menu, inflater);
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.menu_save_item:
-                if (itemController.isValid()) {
-                    final Item currentItem = binding.getItem();
-                    itemViewModel.update(currentItem);
-                    Navigation.findNavController(requireView()).navigateUp();
-                }
-                break;
-            case R.id.menu_clear_item:
-                itemController.clearFields();
-                break;
-            default:
-                return super.onOptionsItemSelected(item);
-
+  @Override
+  public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+    switch (item.getItemId()) {
+      case R.id.menu_save_item:
+        if (itemController.isValid()) {
+          itemViewModel.update(binding.getItem());
+          itemViewModel.refresh();
+          Navigation.findNavController(requireView()).navigateUp();
         }
+        break;
+      case R.id.menu_clear_item:
+        itemController.clearFields();
+        break;
+      default:
         return super.onOptionsItemSelected(item);
+
     }
+    return super.onOptionsItemSelected(item);
+  }
 }

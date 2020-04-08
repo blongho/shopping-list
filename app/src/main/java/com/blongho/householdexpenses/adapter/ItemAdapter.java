@@ -3,13 +3,11 @@ package com.blongho.householdexpenses.adapter;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
-import androidx.databinding.DataBindingUtil;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.DiffUtil.ItemCallback;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 import com.blongho.householdexpenses.BR;
-import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ItemAdapter.ItemHolder;
 import com.blongho.householdexpenses.databinding.ItemViewBinding;
 import com.blongho.householdexpenses.model.Item;
@@ -73,8 +71,8 @@ public class ItemAdapter extends ListAdapter<Item, ItemHolder> {
   @NonNull
   @Override
   public ItemHolder onCreateViewHolder(@NonNull final ViewGroup parent, final int viewType) {
-    ItemViewBinding binding = DataBindingUtil
-        .inflate(LayoutInflater.from(parent.getContext()), R.layout.item_view, parent, false);
+    ItemViewBinding binding = ItemViewBinding
+        .inflate(LayoutInflater.from(parent.getContext()), parent, false);
     return new ItemHolder(binding);
   }
 

@@ -6,6 +6,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import com.blongho.householdexpenses.database.ItemRepository;
 import com.blongho.householdexpenses.model.Item;
+import java.util.Date;
 import java.util.List;
 
 public class ItemViewModel extends AndroidViewModel {
@@ -31,6 +32,7 @@ public class ItemViewModel extends AndroidViewModel {
   }
 
   public void update(final Item item) {
+    item.setUpdated(new Date());
     repository.update(item);
   }
 
@@ -63,10 +65,19 @@ public class ItemViewModel extends AndroidViewModel {
   }
 
   public MutableLiveData<Item> getEditableItem() {
+    editableItem.setValue(new Item());
     return editableItem;
+  }
+
+  public void setEditableItem(Item item) {
+    this.editableItem.setValue(item);
   }
 
   public LiveData<List<Item>> getItemsFromCategory(final String category) {
     return repository.selectByCategory(category);
+  }
+
+  public void refresh() {
+    getLiveData();
   }
 }
