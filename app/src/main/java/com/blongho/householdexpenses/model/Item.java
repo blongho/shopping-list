@@ -1,11 +1,12 @@
 package com.blongho.householdexpenses.model;
 
+import android.os.Parcel;
+import android.os.Parcelable;
 import androidx.annotation.NonNull;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
-import java.io.Serializable;
 import java.util.Date;
 
 /*
@@ -13,7 +14,7 @@ import java.util.Date;
  * An Item has a unique name
  */
 @Entity(tableName = "items")
-public class Item implements Serializable {
+public class Item implements Parcelable {
 
   @PrimaryKey(autoGenerate = true)
   private int id;
@@ -55,6 +56,18 @@ public class Item implements Serializable {
   public Item() {
     this("", "", 0.0);
   }
+
+  public static final Creator<Item> CREATOR = new Creator<Item>() {
+    @Override
+    public Item createFromParcel(Parcel in) {
+      return new Item(in);
+    }
+
+    @Override
+    public Item[] newArray(int size) {
+      return new Item[size];
+    }
+  };
 
   public int getId() {
     return id;
@@ -139,7 +152,7 @@ public class Item implements Serializable {
     this.updated = updated;
   }
 
-  public String costToString() {
+  public String formattedCost() {
     return getCost() + " ";
   }
 
@@ -159,4 +172,50 @@ public class Item implements Serializable {
     return sb.toString();
   }
 
+  /**
+   * Describe the kinds of special objects contained in this Parcelable instance's marshaled
+   * representation. For example, if the object will include a file descriptor in the output of
+   * {@link #writeToParcel(Parcel, int)}, the return value of this method must include the {@link
+   * #CONTENTS_FILE_DESCRIPTOR} bit.
+   *
+   * @return a bitmask indicating the set of special object types marshaled by this Parcelable
+   * object instance.
+   */
+  @Override
+  public int describeContents() {
+    return 0;
+  }
+
+  @Ignore
+  public Item(Parcel in) {
+    id = in.readInt();
+    name = in.readString();
+    category = in.readString();
+    description = in.readString();
+    isBought = Boolean.getBoolean(in.readString());
+    cost = in.readDouble();
+    created = new Date(in.readString());
+    updated = new Date(in.readString());
+
+  }
+
+  /**
+   * Flatten this object in to a Parcel.
+   *
+   * @param dest The Parcel in which the object should be written.
+   * @param flags Additional flags about how the object should be written. May be 0 or {@link
+   * #PARCELABLE_WRITE_RETURN_VALUE}.
+   */
+  @Override
+  public void writeToParcel(final Parcel dest, final int flags) {
+    dest.writeInt(id);
+    dest.writeString(name);
+    dest.writeString(category);
+    dest.writeString(description);
+    dest.writeString(String.valueOf(isBought));
+    dest.writeDouble(cost);
+    dest.writeString(created.toString());
+    dest.writeString(updated.toString());
+
+  }
 }
