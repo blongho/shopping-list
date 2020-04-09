@@ -29,6 +29,10 @@
       android:text="@string/shopping_list_cost"
       android:textAppearance="?android:attr/textAppearanceLarge" />
   </LinearLayout>
+  <TextView
+    android:id="@+id/dummyItems"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content" />
   <include
     android:id="@+id/expandable_root"
     layout="@layout/expandable_root" />

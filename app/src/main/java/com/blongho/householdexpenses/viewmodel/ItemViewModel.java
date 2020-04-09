@@ -32,7 +32,8 @@ public class ItemViewModel extends AndroidViewModel {
   }
 
   public void update(final Item item) {
-    item.setUpdated(new Date());
+    item.setUpdated_at(new Date());
+    item.setUpdated(true);
     repository.update(item);
   }
 
@@ -73,11 +74,7 @@ public class ItemViewModel extends AndroidViewModel {
     this.editableItem.setValue(item);
   }
 
-  public LiveData<List<Item>> getItemsFromCategory(final String category) {
+  public List<Item> getItemsFromCategory(final String category) {
     return repository.selectByCategory(category);
-  }
-
-  public void refresh() {
-    getLiveData();
   }
 }

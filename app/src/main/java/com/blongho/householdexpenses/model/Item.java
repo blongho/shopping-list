@@ -9,7 +9,6 @@ import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
-import com.blongho.householdexpenses.BR;
 import java.io.Serializable;
 import java.util.Date;
 
@@ -40,9 +39,10 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
   private double cost;
   private String description;
   @ColumnInfo(name = "created_at", defaultValue = "CURRENT_TIMESTAMP")
-  private Date created;
+  private Date created_at;
   @ColumnInfo(name = "updated_at", defaultValue = "CURRENT_TIMESTAMP")
-  private Date updated;
+  private Date updated_at;
+  private boolean isUpdated;
 
   @Ignore
   public Item(final String name, final String category, final double cost) {
@@ -50,8 +50,8 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     this.category = category;
     this.cost = cost;
     this.isBought = false;
-    created = new Date();
-    updated = new Date();
+    created_at = new Date();
+    updated_at = new Date();
   }
 
   @Ignore
@@ -80,19 +80,17 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     description = in.readString();
     isBought = Boolean.getBoolean(in.readString());
     cost = in.readDouble();
-    created = new Date(in.readString());
-    updated = new Date(in.readString());
+    created_at = new Date(in.readString());
+    updated_at = new Date(in.readString());
 
   }
 
-  @Bindable
   public int getId() {
     return id;
   }
 
   public void setId(final int id) {
     this.id = id;
-    notifyPropertyChanged(BR.id);
   }
 
   @Bindable
@@ -102,37 +100,30 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
 
   public void setName(final String name) {
     this.name = name;
-    notifyPropertyChanged(BR.name);
   }
 
-  @Bindable
   public String getCategory() {
     return category;
   }
 
   public void setCategory(final String category) {
     this.category = category;
-    notifyPropertyChanged(BR.category);
   }
 
-  @Bindable
   public boolean isBought() {
     return isBought;
   }
 
   public void setBought(final boolean bought) {
     isBought = bought;
-    notifyPropertyChanged(BR.bought);
   }
 
-  @Bindable
   public double getCost() {
     return cost;
   }
 
   public void setCost(final double cost) {
     this.cost = cost;
-    notifyPropertyChanged(BR.cost);
   }
 
   @Override
@@ -154,33 +145,28 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     return name.hashCode();
   }
 
-  @Bindable
   public String getDescription() {
     return description;
   }
 
   public void setDescription(final String description) {
     this.description = description;
-    notifyPropertyChanged(BR.description);
   }
 
-  @Bindable
-  public Date getCreated() {
-    return created;
+  public Date getCreated_at() {
+    return created_at;
   }
 
-  public void setCreated(final Date created) {
-    this.created = created;
+  public void setCreated_at(final Date created_at) {
+    this.created_at = created_at;
   }
 
-  @Bindable
-  public Date getUpdated() {
-    return updated;
+  public Date getUpdated_at() {
+    return updated_at;
   }
 
-  public void setUpdated(final Date updated) {
-    this.updated = updated;
-    notifyPropertyChanged(BR.updated);
+  public void setUpdated_at(final Date updated_at) {
+    this.updated_at = updated_at;
   }
 
   public String formattedCost() {
@@ -197,8 +183,8 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     sb.append(", isBought=").append(isBought);
     sb.append(", cost=").append(cost);
     sb.append(", description='").append(description).append('\'');
-    sb.append(", created=").append(created);
-    sb.append(", updated=").append(updated);
+    sb.append(", created=").append(created_at);
+    sb.append(", updated=").append(updated_at);
     sb.append('}');
     return sb.toString();
   }
@@ -232,8 +218,17 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     dest.writeString(description);
     dest.writeString(String.valueOf(isBought));
     dest.writeDouble(cost);
-    dest.writeString(created.toString());
-    dest.writeString(updated.toString());
+    dest.writeString(created_at.toString());
+    dest.writeString(updated_at.toString());
 
   }
+
+  public boolean getUpdated() {
+    return isUpdated;
+  }
+
+  public void setUpdated(final boolean updated) {
+    isUpdated = updated;
+  }
+
 }

@@ -75,8 +75,8 @@ abstract class ItemDatabase extends RoomDatabase {
       }
       item.setCost(faker.number().randomDouble(2, 10, 1000));
       item.setDescription(faker.lorem().sentence(5));
-      item.setCreated(new Date());
-      item.setUpdated(new Date());
+      item.setCreated_at(new Date());
+      item.setUpdated_at(new Date());
       return item;
     }
 

@@ -76,7 +76,6 @@ public class FragmentAddItem extends Fragment {
             itemViewModel.insert(it);
             Navigation.findNavController(requireView()).navigateUp();
             Toasty.success(requireContext(), "Item [" + it.getName() + "] inserted").show();
-            itemViewModel.refresh();
           }
         }
         break;

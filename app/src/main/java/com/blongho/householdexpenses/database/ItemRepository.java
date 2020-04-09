@@ -2,16 +2,17 @@ package com.blongho.householdexpenses.database;
 
 import android.app.Application;
 import android.os.AsyncTask;
+import android.util.Log;
 import androidx.lifecycle.LiveData;
 import com.blongho.householdexpenses.model.Item;
-import com.blongho.householdexpenses.util.AppUtils;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 public class ItemRepository {
 
   private static final String TAG = "ItemRepository";
-  private ItemDao itemDao;
+  private final ItemDao itemDao;
   private LiveData<List<Item>> allNotes;
 
   public ItemRepository(Application application) {
@@ -21,15 +22,15 @@ public class ItemRepository {
   }
 
   public void insert(final Item... items) {
-    new InsertNoteAsyncTask(itemDao).execute(items);
+    new InsertItemAsyncTask(itemDao).execute(items);
   }
 
   public void update(final Item... items) {
-    new UpdateNoteAsyncTask(itemDao).execute(items);
+    new UpdateItemAsyncTask(itemDao).execute(items);
   }
 
   public void delete(final Item... items) {
-    new DeleteNoteAsyncTask(itemDao).execute(items);
+    new DeleteItemAsyncTask(itemDao).execute(items);
   }
 
   public Item selectById(final int itemId) {
@@ -37,10 +38,10 @@ public class ItemRepository {
       return new SelectAsyncById(itemDao).execute(itemId).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-      AppUtils.error(TAG, getClass().getName() + " " + e.getMessage());
+      Log.e(TAG, getClass().getName() + " " + e.getMessage());
     } catch (InterruptedException e) {
       e.printStackTrace();
-      AppUtils.error(TAG, getClass().getName() + " " + e.getMessage());
+      Log.e(TAG, getClass().getName() + " " + e.getMessage());
     }
     return new Item();
   }
@@ -50,16 +51,16 @@ public class ItemRepository {
       return new SelectAsyncByName(itemDao).execute(itemName).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-      AppUtils.error(TAG, getClass().getName() + " " + e.getMessage());
+      Log.e(TAG, getClass().getName() + " " + e.getMessage());
     } catch (InterruptedException e) {
       e.printStackTrace();
-      AppUtils.error(TAG, getClass().getName() + " " + e.getMessage());
+      Log.e(TAG, getClass().getName() + " " + e.getMessage());
     }
     return new Item();
   }
 
   public void deleteAllNotes() {
-    new DeleteAllNoteAsyncTask(itemDao).execute();
+    new DeleteAllItemAsyncTask(itemDao).execute();
   }
 
   public LiveData<List<Item>> getAll() {
@@ -70,22 +71,30 @@ public class ItemRepository {
     try {
       return new CountItemsAsync(itemDao).execute().get();
     } catch (ExecutionException e) {
-      AppUtils.error(TAG, getClass().getName() + " " + e.getMessage());
+      Log.e(TAG, getClass().getName() + " " + e.getMessage());
     } catch (InterruptedException e) {
-      AppUtils.error(TAG, getClass().getName() + " " + e.getMessage());
+      Log.e(TAG, getClass().getName() + " " + e.getMessage());
     }
     return -1;
   }
 
-  public LiveData<List<Item>> selectByCategory(final String category) {
-    return itemDao.getItemsFromCategory(category);
+  public List<Item> selectByCategory(final String category) {
+    List<Item> items = new ArrayList<>();
+    try {
+      items = new SelectItemByCategoryAsyncTask(itemDao).execute(category).get();
+    } catch (ExecutionException e) {
+      e.printStackTrace();
+    } catch (InterruptedException e) {
+      e.printStackTrace();
+    }
+    return items;
   }
 
-  private static class InsertNoteAsyncTask extends AsyncTask<Item, Void, Void> {
+  private static class InsertItemAsyncTask extends AsyncTask<Item, Void, Void> {
 
-    private ItemDao dao;
+    private final ItemDao dao;
 
-    private InsertNoteAsyncTask(ItemDao ItemDao) {
+    private InsertItemAsyncTask(ItemDao ItemDao) {
       this.dao = ItemDao;
     }
 
@@ -96,11 +105,11 @@ public class ItemRepository {
     }
   }
 
-  private static class UpdateNoteAsyncTask extends AsyncTask<Item, Void, Void> {
+  private static class UpdateItemAsyncTask extends AsyncTask<Item, Void, Void> {
 
-    private ItemDao itemDao;
+    private final ItemDao itemDao;
 
-    private UpdateNoteAsyncTask(ItemDao itemDao) {
+    private UpdateItemAsyncTask(ItemDao itemDao) {
       this.itemDao = itemDao;
     }
 
@@ -111,11 +120,11 @@ public class ItemRepository {
     }
   }
 
-  private static class DeleteNoteAsyncTask extends AsyncTask<Item, Void, Void> {
+  private static class DeleteItemAsyncTask extends AsyncTask<Item, Void, Void> {
 
-    private ItemDao itemDao;
+    private final ItemDao itemDao;
 
-    private DeleteNoteAsyncTask(ItemDao itemDao) {
+    private DeleteItemAsyncTask(ItemDao itemDao) {
       this.itemDao = itemDao;
     }
 
@@ -126,11 +135,11 @@ public class ItemRepository {
     }
   }
 
-  private static class DeleteAllNoteAsyncTask extends AsyncTask<Void, Void, Void> {
+  private static class DeleteAllItemAsyncTask extends AsyncTask<Void, Void, Void> {
 
-    private ItemDao itemDao;
+    private final ItemDao itemDao;
 
-    private DeleteAllNoteAsyncTask(ItemDao itemDao) {
+    private DeleteAllItemAsyncTask(ItemDao itemDao) {
       this.itemDao = itemDao;
     }
 
@@ -143,7 +152,7 @@ public class ItemRepository {
 
   private static class SelectAsyncById extends AsyncTask<Integer, Void, Item> {
 
-    private ItemDao itemDao;
+    private final ItemDao itemDao;
 
     private SelectAsyncById(final ItemDao itemDao) {
       this.itemDao = itemDao;
@@ -157,7 +166,7 @@ public class ItemRepository {
 
   private static class SelectAsyncByName extends AsyncTask<String, Void, Item> {
 
-    private ItemDao itemDao;
+    private final ItemDao itemDao;
 
     private SelectAsyncByName(final ItemDao itemDao) {
       this.itemDao = itemDao;
@@ -171,7 +180,7 @@ public class ItemRepository {
 
   private static class CountItemsAsync extends AsyncTask<Void, Void, Integer> {
 
-    private ItemDao itemDao;
+    private final ItemDao itemDao;
 
     private CountItemsAsync(final ItemDao dao) {
       this.itemDao = dao;
@@ -180,6 +189,22 @@ public class ItemRepository {
     @Override
     protected Integer doInBackground(final Void... voids) {
       return itemDao.count();
+    }
+  }
+
+  private static class SelectItemByCategoryAsyncTask extends AsyncTask<String, Void, List<Item>> {
+
+    private final ItemDao itemDao;
+
+    private SelectItemByCategoryAsyncTask(
+        final ItemDao itemDao) {
+      this.itemDao = itemDao;
+    }
+
+
+    @Override
+    protected List<Item> doInBackground(final String... strings) {
+      return itemDao.getItemsFromCategory(strings[0]);
     }
   }
 }

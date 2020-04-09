@@ -72,7 +72,6 @@ public class FragmentEditItem extends Fragment {
       case R.id.menu_save_item:
         if (itemController.isValid()) {
           itemViewModel.update(binding.getItem());
-          itemViewModel.refresh();
           Navigation.findNavController(requireView()).navigateUp();
         }
         break;

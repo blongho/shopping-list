@@ -35,7 +35,7 @@ public interface ItemDao {
   LiveData<List<Item>> getAll();
 
   @Query("SELECT * FROM ITEMS WHERE LOWER(category)=:category ORDER BY id DESC, updated_at ASC")
-  LiveData<List<Item>> getItemsFromCategory(final String category);
+  List<Item> getItemsFromCategory(final String category);
 
   @Query("SELECT COUNT(*) FROM items")
   Integer count();

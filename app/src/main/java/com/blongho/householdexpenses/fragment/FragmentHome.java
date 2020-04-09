@@ -54,7 +54,10 @@ public class FragmentHome extends Fragment implements AdapterItem.OnItemClickLis
     adapterItem.setListener(this);
     recyclerView.setAdapter(adapterItem);
     itemViewModel.getLiveData().observe(getViewLifecycleOwner(),
-        items -> adapterItem.submitList(items));
+        items -> {
+          adapterItem.submitList(items);
+          adapterItem.notifyDataSetChanged();
+        });
 
     enableLeftSwap();
     ((FloatingActionButton) root.findViewById(R.id.fab_home)).setOnClickListener((View v) -> {

@@ -48,4 +48,6 @@
   <string name="error_item_name_duplicate">An Item with that name is already in the list</string>
   <string name="shopping_list_name">My Shopping List</string>
   <string name="shopping_list_cost">Total Cost</string>
+  <string name="created_at">Created at :</string>
+  <string name="item_updated_at">"Last updated at: "</string>
 </resources>

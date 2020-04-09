@@ -110,13 +110,13 @@
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
-          android:text="Created at :"
+          android:text="@string/created_at"
           android:textAppearance="?android:attr/textAppearanceSmall" />
         <TextView
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
-          android:text="@{item.created + ``}"
+          android:text="@{item.created_at + ``}"
           android:textAppearance="?android:attr/textAppearanceSmall" />
       </LinearLayout>
       <LinearLayout
@@ -126,22 +126,21 @@
         android:layout_below="@id/created_block"
         android:layout_marginTop="@dimen/default_padding"
         android:layout_marginBottom="@dimen/default_padding"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:visibility="@{item.updated?View.VISIBLE: View.GONE}">
 
         <TextView
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
-          android:text="Updated :"
-          android:textAppearance="?android:attr/textAppearanceSmall"
-          android:visibility="@{(item.created + ``) == (item.updated + ``) ? View.GONE : View.VISIBLE}" />
+          android:text="@string/item_updated_at"
+          android:textAppearance="?android:attr/textAppearanceSmall" />
         <TextView
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
-          android:text="@{item.updated + ``}"
-          android:textAppearance="?android:attr/textAppearanceSmall"
-          android:visibility="@{(item.created + ``) == (item.updated + ``) ? View.GONE : View.VISIBLE}" />
+          android:text="@{item.updated_at + ``}"
+          android:textAppearance="?android:attr/textAppearanceSmall" />
       </LinearLayout>
       <LinearLayout
         android:layout_width="match_parent"
