@@ -14,52 +14,52 @@ import java.util.List;
 
 public class ShoppingListAdapter extends BaseExpandableListAdapter {
 
-  private Context context;
+  private OnChildSelected onChildSelected;
   private List<String> expandableListTitle;
   private HashMap<String, List<String>> expandableListDetail;
 
-  public ShoppingListAdapter(Context context, List<String> expandableListTitle,
+  public ShoppingListAdapter(List<String> expandableListTitle,
       HashMap<String, List<String>> expandableListDetail) {
-    this.context = context;
     this.expandableListTitle = expandableListTitle;
     this.expandableListDetail = expandableListDetail;
   }
 
   @Override
-  public Object getChild(int listPosition, int expandedListPosition) {
-    return this.expandableListDetail.get(this.expandableListTitle.get(listPosition))
-        .get(expandedListPosition);
+  public Object getChild(int groupPosition, int childPosition) {
+    return this.expandableListDetail.get(this.expandableListTitle.get(groupPosition))
+        .get(childPosition);
   }
 
   @Override
-  public long getChildId(int listPosition, int expandedListPosition) {
-    return expandedListPosition;
+  public long getChildId(int groupPosition, int childPosition) {
+    return childPosition;
   }
 
   @Override
-  public View getChildView(int listPosition, final int expandedListPosition,
+  public View getChildView(int groupPosition, final int childPosition,
       boolean isLastChild, View convertView, ViewGroup parent) {
-    final String expandedListText = (String) getChild(listPosition, expandedListPosition);
+    final String expandedListText = (String) getChild(groupPosition, childPosition);
     if (convertView == null) {
-      LayoutInflater layoutInflater = (LayoutInflater) this.context
+      LayoutInflater layoutInflater = (LayoutInflater) parent.getContext()
           .getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-      convertView = layoutInflater.inflate(R.layout.list_item, null);
+      convertView = layoutInflater.inflate(R.layout.list_item, parent, false);
     }
     TextView expandedListTextView = (TextView) convertView
         .findViewById(R.id.expandedListItem);
     expandedListTextView.setText(expandedListText);
+    ((TextView)convertView.findViewById(R.id.expandedListItemIndex)).setText((childPosition + 1)+ "");
     return convertView;
   }
 
   @Override
-  public int getChildrenCount(int listPosition) {
-    return this.expandableListDetail.get(this.expandableListTitle.get(listPosition))
+  public int getChildrenCount(int groupPosition) {
+    return this.expandableListDetail.get(this.expandableListTitle.get(groupPosition))
         .size();
   }
 
   @Override
-  public Object getGroup(int listPosition) {
-    return this.expandableListTitle.get(listPosition);
+  public Object getGroup(int groupPosition) {
+    return this.expandableListTitle.get(groupPosition);
   }
 
   @Override
@@ -73,11 +73,11 @@ public class ShoppingListAdapter extends BaseExpandableListAdapter {
   }
 
   @Override
-  public View getGroupView(int listPosition, boolean isExpanded,
+  public View getGroupView(int groupPosition, boolean isExpanded,
       View convertView, ViewGroup parent) {
-    String listTitle = (String) getGroup(listPosition);
+    String listTitle = (String) getGroup(groupPosition);
     if (convertView == null) {
-      LayoutInflater layoutInflater = (LayoutInflater) this.context.
+      LayoutInflater layoutInflater = (LayoutInflater) parent.getContext().
           getSystemService(Context.LAYOUT_INFLATER_SERVICE);
       convertView = layoutInflater.inflate(R.layout.list_group, null);
     }
@@ -94,12 +94,12 @@ public class ShoppingListAdapter extends BaseExpandableListAdapter {
   }
 
   @Override
-  public boolean isChildSelectable(int listPosition, int expandedListPosition) {
+  public boolean isChildSelectable(int groupPosition, int childPosition) {
     return true;
   }
 
   public interface OnChildSelected {
 
-    void selectedChild(final Item item);
+    void selectedChild(final String item);
   }
 }

@@ -50,4 +50,5 @@
   <string name="shopping_list_cost">Total Cost</string>
   <string name="created_at">Created at :</string>
   <string name="item_updated_at">"Last updated at: "</string>
+  <string name="item_number">1</string>
 </resources>

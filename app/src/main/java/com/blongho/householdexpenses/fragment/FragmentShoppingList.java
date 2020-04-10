@@ -6,6 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ExpandableListAdapter;
 import android.widget.ExpandableListView;
+import android.widget.TextView;
 import android.widget.Toast;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
@@ -17,7 +18,8 @@ import java.util.HashMap;
 import java.util.List;
 
 public class FragmentShoppingList extends Fragment {
-private  ItemViewModel viewModel;
+
+  private ItemViewModel viewModel;
   ExpandableListView expandableListView;
   ExpandableListAdapter expandableListAdapter;
   List<String> expandableListTitle;
@@ -45,9 +47,10 @@ private  ItemViewModel viewModel;
     expandableListView = (ExpandableListView) root.findViewById(R.id.expandableListView);
     expandableListDetail = viewModel.getData();
     expandableListTitle = new ArrayList<String>(expandableListDetail.keySet());
-    expandableListAdapter = new ShoppingListAdapter(requireContext(), expandableListTitle, expandableListDetail);
+    expandableListAdapter = new ShoppingListAdapter(expandableListTitle, expandableListDetail);
     expandableListView.setAdapter(expandableListAdapter);
-
+    ((TextView)root.findViewById(R.id.shopping_list_name)).setText("SHOPPING LIST");
+    ((TextView)root.findViewById(R.id.shopping_list_cost)).setText("2000");
     expandableListView.setOnGroupExpandListener(new ExpandableListView.OnGroupExpandListener() {
 
       @Override

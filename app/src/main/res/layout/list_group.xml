@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-  android:layout_height="match_parent"
   android:layout_width="match_parent"
+  android:layout_height="match_parent"
   android:orientation="vertical">
   <TextView
     android:id="@+id/listTitle"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_width="fill_parent"
-    android:paddingBottom="10dp"
+    android:paddingStart="?android:attr/expandableListPreferredItemPaddingLeft"
     android:paddingLeft="?android:attr/expandableListPreferredItemPaddingLeft"
-    android:paddingTop="10dp"
-    android:textColor="@android:color/black"
-    android:paddingStart="?android:attr/expandableListPreferredItemPaddingLeft" />
+    android:paddingTop="@dimen/default_padding"
+    android:paddingEnd="@dimen/default_padding"
+    android:paddingRight="@dimen/default_padding"
+    android:paddingBottom="@dimen/default_padding"
+    android:textAppearance="?android:attr/textAppearanceLarge"
+    android:textColor="@android:color/black" />
 </LinearLayout>
