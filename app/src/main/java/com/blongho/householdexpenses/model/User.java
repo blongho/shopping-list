@@ -1,7 +1,9 @@
 package com.blongho.householdexpenses.model;
 
+import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.Ignore;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
 /*
@@ -11,11 +13,19 @@ import androidx.room.PrimaryKey;
  * - email
  * - phone number
  */
-@Entity(tableName = "users")
+@Entity(
+    tableName = "users",
+    indices = {
+        @Index(value = "user_id", unique = true),
+        @Index(value = "username", unique = true),
+        @Index(value = "email", unique = true),
+        @Index(value = "phoneNumber", unique = true)
+    })
 public class User {
 
   @PrimaryKey(autoGenerate = true)
-  private int id;
+  @ColumnInfo(name = "user_id")
+  private long id;
   private String username;
   private String email;
   private String name;
@@ -49,11 +59,11 @@ public class User {
     this("user", "email@example.com", "anonymous", "+123456789", "password", "");
   }
 
-  public int getId() {
+  public long getId() {
     return id;
   }
 
-  public void setId(final int id) {
+  public void setId(final long id) {
     this.id = id;
   }
 

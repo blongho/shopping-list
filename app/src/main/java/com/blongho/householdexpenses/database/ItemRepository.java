@@ -4,9 +4,13 @@ import android.app.Application;
 import android.os.AsyncTask;
 import android.util.Log;
 import androidx.lifecycle.LiveData;
+import com.blongho.householdexpenses.database.dao.ItemDao;
 import com.blongho.householdexpenses.model.Item;
+import com.github.javafaker.Faker;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ExecutionException;
 
 public class ItemRepository {
@@ -16,8 +20,7 @@ public class ItemRepository {
   private LiveData<List<Item>> allNotes;
 
   public ItemRepository(Application application) {
-    ItemDatabase database = ItemDatabase.getInstance(application);
-    itemDao = database.itemDao();
+    itemDao = AppDatabase.getInstance(application).itemDao();
     allNotes = itemDao.getAll();
   }
 
@@ -67,7 +70,7 @@ public class ItemRepository {
     return allNotes;
   }
 
-  public int count() {
+  public Long count() {
     try {
       return new CountItemsAsync(itemDao).execute().get();
     } catch (ExecutionException e) {
@@ -75,7 +78,7 @@ public class ItemRepository {
     } catch (InterruptedException e) {
       Log.e(TAG, getClass().getName() + " " + e.getMessage());
     }
-    return -1;
+    return 0L;
   }
 
   public List<Item> selectByCategory(final String category) {
@@ -160,7 +163,8 @@ public class ItemRepository {
 
     @Override
     protected Item doInBackground(final Integer... integers) {
-      return itemDao.selectById(integers[0]);
+      final long compat = Long.parseLong(integers[0] + "");
+      return itemDao.selectById(compat);
     }
   }
 
@@ -178,7 +182,7 @@ public class ItemRepository {
     }
   }
 
-  private static class CountItemsAsync extends AsyncTask<Void, Void, Integer> {
+  private static class CountItemsAsync extends AsyncTask<Void, Void, Long> {
 
     private final ItemDao itemDao;
 
@@ -187,7 +191,7 @@ public class ItemRepository {
     }
 
     @Override
-    protected Integer doInBackground(final Void... voids) {
+    protected Long doInBackground(final Void... voids) {
       return itemDao.count();
     }
   }
@@ -207,4 +211,5 @@ public class ItemRepository {
       return itemDao.getItemsFromCategory(strings[0]);
     }
   }
+
 }

@@ -116,7 +116,7 @@
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
-          android:text="@{item.created_at + ``}"
+          android:text="@{item.createdAt + ``}"
           android:textAppearance="?android:attr/textAppearanceSmall" />
       </LinearLayout>
       <LinearLayout
@@ -139,7 +139,7 @@
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
-          android:text="@{item.updated_at + ``}"
+          android:text="@{item.updatedAt + ``}"
           android:textAppearance="?android:attr/textAppearanceSmall" />
       </LinearLayout>
       <LinearLayout

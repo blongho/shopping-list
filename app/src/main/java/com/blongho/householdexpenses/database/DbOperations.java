@@ -18,4 +18,5 @@ public interface DbOperations<T> {
   LiveData<List<T>> getItemsWithAttribute(final String attribute);
 
   LiveData<List<T>> getAll();
+
 }

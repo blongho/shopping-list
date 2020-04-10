@@ -4,7 +4,7 @@
 This project aims at providing a simple application for keeping track of the expenses of a household. 
 
 The features include
-1. The user can add arbitrary number of Items
+1. The ShoppingList can add arbitrary number of Items
 2. From the **ItemList**,  a **ShoppingList** can be created
 3. An Item can be updated from the list and Shopping list
 4. Each Item shall have a name(unique) and belong to a __category__. 
@@ -12,7 +12,7 @@ The features include
 6. A __ShoppingList__ can be re-used
 7. Items in the shopping list can be ordered by dragging them up or down
 8. For _premium flavour_ , 
-       - Users shall be authenticated via phone and/email
+       - ShoppingLists shall be authenticated via phone and/email
        - the app play list shall be synchronized across devices
        - More than one user can update a shopping list
 

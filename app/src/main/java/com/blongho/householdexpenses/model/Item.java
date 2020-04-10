@@ -8,6 +8,7 @@ import androidx.databinding.Bindable;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.Ignore;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 import java.io.Serializable;
 import java.util.Date;
@@ -16,22 +17,15 @@ import java.util.Date;
  * An Item can be in one or more Shopping List
  * An Item has a unique name
  */
-@Entity(tableName = "items")
+@Entity(tableName = "items",
+    indices = {
+        @Index(value = "name", unique = true)
+    })
 public class Item extends BaseObservable implements Parcelable, Serializable {
 
-  public static final Creator<Item> CREATOR = new Creator<Item>() {
-    @Override
-    public Item createFromParcel(Parcel in) {
-      return new Item(in);
-    }
-
-    @Override
-    public Item[] newArray(int size) {
-      return new Item[size];
-    }
-  };
   @PrimaryKey(autoGenerate = true)
-  private int id;
+  @ColumnInfo(name = "item_id")
+  private long id;
   private String name;
   private String category;
   @ColumnInfo(name = "bought")
@@ -39,9 +33,9 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
   private double cost;
   private String description;
   @ColumnInfo(name = "created_at", defaultValue = "CURRENT_TIMESTAMP")
-  private Date created_at;
+  private Date createdAt;
   @ColumnInfo(name = "updated_at", defaultValue = "CURRENT_TIMESTAMP")
-  private Date updated_at;
+  private Date updatedAt;
   private boolean isUpdated;
 
   @Ignore
@@ -50,12 +44,12 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     this.category = category;
     this.cost = cost;
     this.isBought = false;
-    created_at = new Date();
-    updated_at = new Date();
+    createdAt = new Date();
+    updatedAt = new Date();
   }
 
   @Ignore
-  public Item(final int id, final String name, final String category,
+  public Item(final long id, final String name, final String category,
       final boolean isBought,
       final double cost) {
     this(name, category, cost);
@@ -74,22 +68,22 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
 
   @Ignore
   public Item(Parcel in) {
-    id = in.readInt();
+    id = in.readLong();
     name = in.readString();
     category = in.readString();
     description = in.readString();
     isBought = Boolean.getBoolean(in.readString());
     cost = in.readDouble();
-    created_at = new Date(in.readString());
-    updated_at = new Date(in.readString());
+    createdAt = new Date(in.readString());
+    updatedAt = new Date(in.readString());
 
   }
 
-  public int getId() {
+  public long getId() {
     return id;
   }
 
-  public void setId(final int id) {
+  public void setId(final long id) {
     this.id = id;
   }
 
@@ -153,20 +147,28 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     this.description = description;
   }
 
-  public Date getCreated_at() {
-    return created_at;
+  public Date getCreatedAt() {
+    return createdAt;
   }
 
-  public void setCreated_at(final Date created_at) {
-    this.created_at = created_at;
+  public void setCreatedAt(final Date created_at) {
+    this.createdAt = created_at;
   }
 
-  public Date getUpdated_at() {
-    return updated_at;
+  public Date getUpdatedAt() {
+    return updatedAt;
   }
 
-  public void setUpdated_at(final Date updated_at) {
-    this.updated_at = updated_at;
+  public void setUpdatedAt(final Date updated_at) {
+    this.updatedAt = updated_at;
+  }
+
+  public boolean getUpdated() {
+    return isUpdated;
+  }
+
+  public void setUpdated(final boolean updated) {
+    isUpdated = updated;
   }
 
   public String formattedCost() {
@@ -183,8 +185,8 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     sb.append(", isBought=").append(isBought);
     sb.append(", cost=").append(cost);
     sb.append(", description='").append(description).append('\'');
-    sb.append(", created=").append(created_at);
-    sb.append(", updated=").append(updated_at);
+    sb.append(", created=").append(createdAt);
+    sb.append(", updated=").append(updatedAt);
     sb.append('}');
     return sb.toString();
   }
@@ -212,23 +214,26 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
    */
   @Override
   public void writeToParcel(final Parcel dest, final int flags) {
-    dest.writeInt(id);
+    dest.writeLong(id);
     dest.writeString(name);
     dest.writeString(category);
     dest.writeString(description);
     dest.writeString(String.valueOf(isBought));
     dest.writeDouble(cost);
-    dest.writeString(created_at.toString());
-    dest.writeString(updated_at.toString());
+    dest.writeString(createdAt.toString());
+    dest.writeString(updatedAt.toString());
 
   }
 
-  public boolean getUpdated() {
-    return isUpdated;
-  }
+  public static final Creator<Item> CREATOR = new Creator<Item>() {
+    @Override
+    public Item createFromParcel(Parcel in) {
+      return new Item(in);
+    }
 
-  public void setUpdated(final boolean updated) {
-    isUpdated = updated;
-  }
-
+    @Override
+    public Item[] newArray(int size) {
+      return new Item[size];
+    }
+  };
 }

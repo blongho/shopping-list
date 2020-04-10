@@ -26,7 +26,7 @@ public class ShoppingListTest {
 
   @Test
   public void anUnIdentifiedShoppingListListIsOwnedByAnonymous() {
-    assertEquals(shoppingList.getOwner(), "anonymous");
+    assertEquals(shoppingList.getUser(), "anonymous");
   }
 
   @Test

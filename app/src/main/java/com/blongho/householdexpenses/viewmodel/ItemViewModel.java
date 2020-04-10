@@ -34,7 +34,7 @@ public class ItemViewModel extends AndroidViewModel {
   }
 
   public void update(final Item item) {
-    item.setUpdated_at(new Date());
+    item.setUpdatedAt(new Date());
     item.setUpdated(true);
     repository.update(item);
   }
@@ -55,7 +55,7 @@ public class ItemViewModel extends AndroidViewModel {
     return repository.selectByName(name);
   }
 
-  public int count() {
+  public long count() {
     return repository.count();
   }
 

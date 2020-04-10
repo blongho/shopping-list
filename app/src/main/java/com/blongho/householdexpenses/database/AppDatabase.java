@@ -8,21 +8,54 @@ import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 import androidx.sqlite.db.SupportSQLiteDatabase;
+import com.blongho.householdexpenses.database.dao.ItemDao;
+import com.blongho.householdexpenses.database.dao.ShoppingListDao;
+import com.blongho.householdexpenses.database.dao.ShoppingListItemDao;
+import com.blongho.householdexpenses.database.dao.UserDao;
 import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.model.ShoppingList;
+import com.blongho.householdexpenses.model.ShoppingListItem;
+import com.blongho.householdexpenses.model.User;
 import com.github.javafaker.Faker;
 import java.util.Date;
 import java.util.Locale;
 
-@Database(entities = {Item.class}, version = 1, exportSchema = false)
+@Database(entities = {User.class, Item.class, ShoppingList.class,
+    ShoppingListItem.class}, version = 1, exportSchema = false)
 @TypeConverters({Converters.class})
-abstract class ItemDatabase extends RoomDatabase {
+abstract class AppDatabase extends RoomDatabase {
 
-  private static ItemDatabase instance;
+  private final static String dbname = "com.blongho.householdexpenses_db";
+  private static AppDatabase instance;
+
+  public static AppDatabase getInstance(final Context context) {
+    if (instance == null) {
+      synchronized (AppDatabase.class) {
+        if (instance == null) {
+          instance = Room.databaseBuilder(context, AppDatabase.class, dbname)
+              .fallbackToDestructiveMigration()
+              .addCallback(ROOM_CALLBACK)
+              .build();
+        }
+      }
+    }
+    return instance;
+  }
+
+  static void destroyInstance() {
+    if (instance != null) {
+      synchronized (AppDatabase.class) {
+        instance = null;
+      }
+    }
+  }
+
   private static RoomDatabase.Callback ROOM_CALLBACK = new RoomDatabase.Callback() {
+    AppDatabase database;
+
     @Override
     public void onCreate(@NonNull SupportSQLiteDatabase db) {
       super.onCreate(db);
-      new PopulateDbAsyncTask(instance).execute();
     }
 
     /**
@@ -33,31 +66,30 @@ abstract class ItemDatabase extends RoomDatabase {
     @Override
     public void onDestructiveMigration(@NonNull final SupportSQLiteDatabase db) {
       super.onDestructiveMigration(db);
+      db.execSQL("DROP TABLE IF EXISTS users");
       db.execSQL("DROP TABLE IF EXISTS items");
+      db.execSQL("DROP TABLE IF EXISTS shopping_list");
+      db.execSQL("DROP TABLE IF EXISTS shopping_list_items");
     }
   };
 
-  static ItemDatabase getInstance(Context context) {
-    if (instance == null) {
-      instance = Room
-          .databaseBuilder(context.getApplicationContext(), ItemDatabase.class, "item_db")
-          .fallbackToDestructiveMigration()
-          .addCallback(ROOM_CALLBACK)
-          .build();
-    }
-    return instance;
-  }
+  abstract UserDao userDao();
 
   abstract ItemDao itemDao();
 
-  private static class PopulateDbAsyncTask extends AsyncTask<Void, Void, Void> {
+  abstract ShoppingListDao shoppingListDao();
+
+  abstract ShoppingListItemDao shoppingListItemDao();
+
+
+  public static class PopulateDbAsyncTask extends AsyncTask<Void, Void, Void> {
 
     private static Faker faker = Faker.instance(new Locale(Locale.getDefault().getLanguage()));
     private static int anInt = 0;
     private ItemDao itemDao;
 
-    private PopulateDbAsyncTask(ItemDatabase db) {
-      this.itemDao = db.itemDao();
+    PopulateDbAsyncTask(final ItemDao dao) {
+      this.itemDao = dao;
     }
 
     static Item create() {
@@ -75,19 +107,18 @@ abstract class ItemDatabase extends RoomDatabase {
       }
       item.setCost(faker.number().randomDouble(2, 10, 1000));
       item.setDescription(faker.lorem().sentence(5));
-      item.setCreated_at(new Date());
-      item.setUpdated_at(new Date());
+      item.setCreatedAt(new Date());
+      item.setUpdatedAt(new Date());
       return item;
     }
 
     @Override
     protected Void doInBackground(Void... voids) {
-      for (int i = 0; i < 10; i++) {
+      for (int i = 0; i < 30; i++) {
         itemDao.insert(create());
       }
       return null;
     }
   }
+
 }
-
-

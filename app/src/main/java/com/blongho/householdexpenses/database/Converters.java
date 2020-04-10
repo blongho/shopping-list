@@ -3,7 +3,7 @@ package com.blongho.householdexpenses.database;
 import androidx.room.TypeConverter;
 import java.util.Date;
 
-class Converters {
+public class Converters {
 
   @TypeConverter
   public static Date fromTimestamp(Long value) {
