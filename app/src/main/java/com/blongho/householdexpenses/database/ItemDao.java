@@ -6,6 +6,7 @@ import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Transaction;
 import androidx.room.Update;
 import com.blongho.householdexpenses.model.Item;
 import java.util.List;
@@ -25,15 +26,19 @@ public interface ItemDao {
   @Query("DELETE FROM items")
   void deleteAll();
 
+  @Transaction
   @Query("SELECT * FROM items WHERE id=:itemId")
   Item selectById(final int itemId);
 
+  @Transaction
   @Query("SELECT * FROM items WHERE name=:itemName")
   Item selectByName(final String itemName);
 
+  @Transaction
   @Query("SELECT * FROM items ORDER BY id DESC, updated_at DESC, cost ASC")
   LiveData<List<Item>> getAll();
 
+  @Transaction
   @Query("SELECT * FROM ITEMS WHERE LOWER(category)=:category ORDER BY id DESC, updated_at ASC")
   List<Item> getItemsFromCategory(final String category);
 

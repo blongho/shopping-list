@@ -8,31 +8,6 @@
   <!-- TODO: Update blank fragment layout
   This will be an expandable list item
    -->
-  <LinearLayout
-    android:id="@+id/shopping_list_header"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_margin="@dimen/activity_default_margin"
-    android:orientation="horizontal">
-    <TextView
-      android:id="@+id/shopping_list_name"
-      android:layout_width="0dp"
-      android:layout_height="wrap_content"
-      android:layout_weight="1"
-      android:text="@string/shopping_list_name"
-      android:textAppearance="?android:attr/textAppearanceLarge" />
-    <TextView
-      android:id="@+id/shopping_list_cost"
-      android:layout_width="0dp"
-      android:layout_height="wrap_content"
-      android:layout_weight="1"
-      android:text="@string/shopping_list_cost"
-      android:textAppearance="?android:attr/textAppearanceLarge" />
-  </LinearLayout>
-  <TextView
-    android:id="@+id/dummyItems"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content" />
   <include
     android:id="@+id/expandable_root"
     layout="@layout/expandable_root" />

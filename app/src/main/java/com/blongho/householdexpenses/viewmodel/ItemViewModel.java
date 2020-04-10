@@ -4,9 +4,11 @@ import android.app.Application;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import com.annimon.stream.Stream;
 import com.blongho.householdexpenses.database.ItemRepository;
 import com.blongho.householdexpenses.model.Item;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 
 public class ItemViewModel extends AndroidViewModel {
@@ -76,5 +78,17 @@ public class ItemViewModel extends AndroidViewModel {
 
   public List<Item> getItemsFromCategory(final String category) {
     return repository.selectByCategory(category);
+  }
+
+  public HashMap<String, List<String>> getData() {
+    HashMap<String, List<String>> expandableListDetail = new HashMap<String, List<String>>();
+    List<Item> food = repository.selectByCategory("food");
+    List<Item> pets = repository.selectByCategory("pet");
+    List<Item> education = repository.selectByCategory("education");
+
+    expandableListDetail.put("Food", Stream.of(food).map(Item::getName).toList());
+    expandableListDetail.put("Pet", Stream.of(pets).map(Item::getName).toList());
+    expandableListDetail.put("education", Stream.of(education).map(Item::getName).toList());
+    return expandableListDetail;
   }
 }

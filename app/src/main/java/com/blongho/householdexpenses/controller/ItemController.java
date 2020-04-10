@@ -1,5 +1,8 @@
 package com.blongho.householdexpenses.controller;
 
+import android.text.Editable;
+import android.text.TextWatcher;
+import com.annimon.stream.Stream;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.databinding.ItemEditDetailsBinding;
 import com.blongho.householdexpenses.model.Item;
@@ -45,14 +48,13 @@ public class ItemController {
   public boolean isUniqueItem() {
     final String itemName = binding.itemEditName.getText().toString();
     List<Item> items = itemViewModel.getLiveData().getValue();
-    Item tmp = new Item(itemName);
-    for (final Item item : items) {
-      if (tmp.equals(item)) {
-        binding.itemEditError.setText(R.string.error_item_name_duplicate);
-        return false;
-      }
+    assert items != null;
+    final boolean itemExists = Stream.of(items).map(item -> item.getName().trim())
+        .anyMatch(itemName.trim()::equalsIgnoreCase);
+    if (itemExists) {
+      binding.itemEditError.setText(R.string.error_item_name_duplicate);
+      return false;
     }
     return true;
   }
-
 }
