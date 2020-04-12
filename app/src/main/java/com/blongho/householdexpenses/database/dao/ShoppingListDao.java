@@ -5,6 +5,7 @@ import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
+import androidx.room.Transaction;
 import androidx.room.Update;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.ShoppingListWithItems;
@@ -37,6 +38,7 @@ public interface ShoppingListDao {
   @Query("SELECT * FROM shopping_list WHERE LOWER(name) =:name")
   ShoppingList selectByName(final String name);
 
+  @Transaction
   @Query("SELECT * FROM SHOPPING_LIST")
   LiveData<List<ShoppingListWithItems>> getItemsInShoppingList();
 

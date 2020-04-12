@@ -1,5 +1,6 @@
 package com.blongho.householdexpenses.model;
 
+import androidx.databinding.BaseObservable;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.Ignore;
@@ -21,7 +22,7 @@ import androidx.room.PrimaryKey;
         @Index(value = "email", unique = true),
         @Index(value = "phoneNumber", unique = true)
     })
-public class User {
+public class User extends BaseObservable {
 
   @PrimaryKey(autoGenerate = true)
   @ColumnInfo(name = "uid")

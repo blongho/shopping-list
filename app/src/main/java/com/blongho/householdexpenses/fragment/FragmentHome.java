@@ -3,12 +3,14 @@ package com.blongho.householdexpenses.fragment;
 import android.app.Activity;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.ItemTouchHelper;
@@ -18,11 +20,14 @@ import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.AdapterItem;
 import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.model.User;
 import com.blongho.householdexpenses.util.SwipeItemHelper;
 import com.blongho.householdexpenses.util.SwipeItemHelper.Direction;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
+import com.blongho.householdexpenses.viewmodel.UserViewModel;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
+import java.util.List;
 
 public class FragmentHome extends Fragment implements AdapterItem.OnItemClickListener {
 
@@ -64,6 +69,15 @@ public class FragmentHome extends Fragment implements AdapterItem.OnItemClickLis
       Navigation.findNavController(v)
           .navigate(FragmentHomeDirections.actionNavigationHomeToNavigationAddItem());
     });
+    UserViewModel userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
+   userViewModel.getLiveData().observe(getViewLifecycleOwner(), new Observer<List<User>>() {
+     @Override
+     public void onChanged(final List<User> users) {
+       for (final User user : users) {
+         Log.i(TAG, "onChanged: " + user);
+       }
+     }
+   });
     return root;
   }
 

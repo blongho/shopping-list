@@ -10,6 +10,6 @@ import androidx.room.Index;
     })
 public class ShoppingListItemCrossRef {
 
-  public long item_id;
   public long list_id;
+  public long item_id;
 }

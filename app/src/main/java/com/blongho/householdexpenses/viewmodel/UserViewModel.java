@@ -4,48 +4,46 @@ import android.app.Application;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
-import com.blongho.householdexpenses.database.DbOperations;
+import com.blongho.householdexpenses.database.UserRepository;
 import com.blongho.householdexpenses.model.User;
 import java.util.List;
 
-public class UserViewModel extends AndroidViewModel implements DbOperations<User> {
+public class UserViewModel extends AndroidViewModel {
+
+  private final UserRepository repository;
+  private LiveData<List<User>> liveData;
 
   public UserViewModel(@NonNull Application application) {
     super(application);
+    repository = new UserRepository(application);
+    liveData = repository.getAll();
   }
 
-  @Override
   public void insert(User... users) {
-
+    repository.insert(users);
   }
 
-  @Override
   public void update(User... users) {
-
+    repository.update(users);
   }
 
-  @Override
   public void delete(User... users) {
-
+    repository.delete(users);
   }
 
-  @Override
-  public User selectItemById(int id) {
-    return null;
+  public User selectUserById(int id) {
+    return repository.selectItemById(id);
   }
 
-  @Override
   public void deleteAll() {
-
+    repository.deleteAll();
   }
 
-  @Override
-  public LiveData<List<User>> getItemsWithAttribute(String attribute) {
-    return null;
+  public User selectUserByUserNameOrEmail(final String emailOrUsername) {
+    return repository.getItemsWithAttribute(emailOrUsername);
   }
 
-  @Override
-  public LiveData<List<User>> getAll() {
-    return null;
+  public LiveData<List<User>> getLiveData() {
+    return liveData;
   }
 }
