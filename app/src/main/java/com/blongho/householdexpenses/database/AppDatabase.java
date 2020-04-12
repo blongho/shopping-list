@@ -10,18 +10,17 @@ import androidx.room.TypeConverters;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 import com.blongho.householdexpenses.database.dao.ItemDao;
 import com.blongho.householdexpenses.database.dao.ShoppingListDao;
-import com.blongho.householdexpenses.database.dao.ShoppingListItemDao;
 import com.blongho.householdexpenses.database.dao.UserDao;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
-import com.blongho.householdexpenses.model.ShoppingListItem;
+import com.blongho.householdexpenses.model.ShoppingListItemCrossRef;
 import com.blongho.householdexpenses.model.User;
 import com.github.javafaker.Faker;
 import java.util.Date;
 import java.util.Locale;
 
 @Database(entities = {User.class, Item.class, ShoppingList.class,
-    ShoppingListItem.class}, version = 1, exportSchema = false)
+    ShoppingListItemCrossRef.class}, version = 1, exportSchema = true)
 @TypeConverters({Converters.class})
 abstract class AppDatabase extends RoomDatabase {
 
@@ -79,7 +78,6 @@ abstract class AppDatabase extends RoomDatabase {
 
   abstract ShoppingListDao shoppingListDao();
 
-  abstract ShoppingListItemDao shoppingListItemDao();
 
 
   public static class PopulateDbAsyncTask extends AsyncTask<Void, Void, Void> {

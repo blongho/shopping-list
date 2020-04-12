@@ -6,41 +6,42 @@ import androidx.room.ForeignKey;
 import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
-import com.annimon.stream.Stream;
-import java.util.List;
 
 /**
- * A shopping list is made by a user, it has a name and contains items
- * Deleting a user, deletes all the shopping lists
+ * A shopping list is made by a user, it has a name and contains items Deleting a user, deletes all
+ * the shopping lists
  */
 @Entity(tableName = "shopping_list",
-    indices = {
-        @Index(value = {"shopping_list_id"}, unique = true),
-        @Index(value = {"name"}, unique = true),
-        @Index(value = {"user"})
-    },
     foreignKeys = {
         @ForeignKey(
             entity = User.class,
-            parentColumns = "user_id",
-            childColumns = "user",
+            parentColumns = "uid",
+            childColumns = "userId",
             onDelete = ForeignKey.CASCADE,
             onUpdate = ForeignKey.CASCADE
-        )
+        ),
+    },
+    indices = {
+        @Index(value = "userId", unique = true)
     }
 )
 public class ShoppingList {
+
   @PrimaryKey(autoGenerate = true)
-  @ColumnInfo(name = "shopping_list_id")
+  @ColumnInfo(name = "list_id")
   private long id;
-
+  private long userId; // User id
   private String name;
-  private String user; // A username
 
-@Ignore
+  @Ignore
+  public ShoppingList(final String name, final long userId) {
+    this.name = name;
+    this.userId = userId;
+  }
+
+  @Ignore
   public ShoppingList(final String name) {
     this.name = name;
-    user = "anonymous";
   }
 
   public ShoppingList() {
@@ -55,21 +56,20 @@ public class ShoppingList {
     return name;
   }
 
-  public String getUser() {
-    return user;
-  }
-
-  public void setUser(final String user) {
-    this.user = user;
-  }
-
-
   public long getId() {
     return id;
   }
 
   public void setId(final long id) {
     this.id = id;
+  }
+
+  public long getUserId() {
+    return userId;
+  }
+
+  public void setUserId(final long uid) {
+    this.userId = uid;
   }
 
 }

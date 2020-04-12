@@ -16,7 +16,7 @@ import androidx.room.PrimaryKey;
 @Entity(
     tableName = "users",
     indices = {
-        @Index(value = "user_id", unique = true),
+        @Index(value = "uid", unique = true),
         @Index(value = "username", unique = true),
         @Index(value = "email", unique = true),
         @Index(value = "phoneNumber", unique = true)
@@ -24,7 +24,7 @@ import androidx.room.PrimaryKey;
 public class User {
 
   @PrimaryKey(autoGenerate = true)
-  @ColumnInfo(name = "user_id")
+  @ColumnInfo(name = "uid")
   private long id;
   private String username;
   private String email;
