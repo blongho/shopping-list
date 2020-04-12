@@ -69,7 +69,7 @@ public class FragmentHome extends Fragment implements AdapterItem.OnItemClickLis
 
   @Override
   public void onItemClick(final Item item) {
-    itemViewModel.select(item);
+    itemViewModel.setSelectedItem(item);
     Navigation.findNavController(requireView())
         .navigate(FragmentHomeDirections.actionNavigationHomeToNavigationEditItem());
   }

@@ -10,8 +10,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ShoppingListAdapter;
+import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -76,14 +78,19 @@ public class FragmentShoppingList extends Fragment {
       @Override
       public boolean onChildClick(ExpandableListView parent, View v,
           int groupPosition, int childPosition, long id) {
-        Toast.makeText(
+        final Item item = viewModel.getItemByName(expandableListDetail.get(
+            expandableListTitle.get(groupPosition)).get(
+            childPosition));
+        viewModel.setSelectedItem(item);
+        Navigation.findNavController(requireView()).navigate(FragmentShoppingListDirections.actionNavigationShoppingListToNavigationEditItem());
+        /*Toast.makeText(
             requireContext(),
             expandableListTitle.get(groupPosition)
                 + " -> "
                 + expandableListDetail.get(
                 expandableListTitle.get(groupPosition)).get(
                 childPosition), Toast.LENGTH_SHORT
-        ).show();
+        ).show();*/
         return false;
       }
     });

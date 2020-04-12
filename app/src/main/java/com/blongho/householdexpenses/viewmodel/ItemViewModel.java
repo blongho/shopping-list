@@ -63,7 +63,7 @@ public class ItemViewModel extends AndroidViewModel {
     return selectedItem;
   }
 
-  public void select(final Item item) {
+  public void setSelectedItem(final Item item) {
     selectedItem.setValue(item);
   }
 
@@ -85,10 +85,16 @@ public class ItemViewModel extends AndroidViewModel {
     List<Item> food = repository.selectByCategory("food");
     List<Item> pets = repository.selectByCategory("pet");
     List<Item> education = repository.selectByCategory("education");
+    if (!food.isEmpty()) {
+      expandableListDetail.put("Food", Stream.of(food).map(Item::getName).toList());
 
-    expandableListDetail.put("Food", Stream.of(food).map(Item::getName).toList());
-    expandableListDetail.put("Pet", Stream.of(pets).map(Item::getName).toList());
-    expandableListDetail.put("education", Stream.of(education).map(Item::getName).toList());
+    }
+    if (!pets.isEmpty()) {
+      expandableListDetail.put("Pet", Stream.of(pets).map(Item::getName).toList());
+    }
+    if (!education.isEmpty()) {
+      expandableListDetail.put("education", Stream.of(education).map(Item::getName).toList());
+    }
     return expandableListDetail;
   }
 }
