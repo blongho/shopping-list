@@ -16,13 +16,13 @@
       android:layout_margin="@dimen/default_padding">
 
       <LinearLayout
-        android:id="@+id/item_edit_obligatory_fields"
+        android:id="@+id/item_edit_name_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/default_padding"
         android:layout_marginBottom="@dimen/default_padding"
         android:baselineAligned="false"
-        android:orientation="vertical">
+        android:orientation="horizontal">
         <com.google.android.material.textfield.TextInputLayout
           android:id="@+id/item_edit_name_field"
           android:layout_width="match_parent"
@@ -38,27 +38,36 @@
             android:text="@={item.name}" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <com.google.android.material.textfield.TextInputLayout
-          android:id="@+id/item_edit_category_field"
-          android:layout_width="match_parent"
+      </LinearLayout>
+      <LinearLayout
+        android:id="@+id/item_edit_category_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/item_edit_name_container"
+        android:layout_marginTop="@dimen/default_padding"
+        android:layout_marginBottom="@dimen/default_padding"
+        android:orientation="horizontal">
+        <com.google.android.material.textview.MaterialTextView
+          style="?android:attr/textAppearanceMedium"
+          android:layout_width="0dp"
           android:layout_height="wrap_content"
-          android:layout_marginTop="@dimen/default_padding"
-          android:layout_marginBottom="@dimen/default_padding"
-          android:hint="@string/hint_item_category">
-          <AutoCompleteTextView
-            android:id="@+id/item_edit_category"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:completionThreshold="1"
-            android:text="@={item.category}" />
-        </com.google.android.material.textfield.TextInputLayout>
+          android:layout_weight="1"
+          android:scrollbarStyle="insideInset"
+          android:text="@string/hint_item_category" />
+        <Spinner
+          android:id="@+id/item_edit_category"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:drawSelectorOnTop="true"
+          android:entries="@array/categories" />
       </LinearLayout>
 
       <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/item_edit_description_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/item_edit_obligatory_fields"
+        android:layout_below="@id/item_edit_category_container"
         android:layout_marginTop="@dimen/default_padding"
         android:layout_marginBottom="@dimen/default_padding"
         android:hint="@string/hint_item_description">
@@ -76,14 +85,14 @@
         android:layout_marginTop="@dimen/default_padding"
         android:layout_marginBottom="@dimen/default_padding"
         android:orientation="horizontal">
-        <TextView
+        <com.google.android.material.textview.MaterialTextView
           android:id="@+id/item_edit_cost_text"
           style="?android:attr/textAppearanceMedium"
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
           android:text="@string/item_edit_cost_text" />
-        <EditText
+        <com.google.android.material.textfield.TextInputEditText
           android:id="@+id/item_edit_cost"
           style="?android:attr/editTextStyle"
           android:layout_width="0dp"
@@ -95,8 +104,6 @@
           android:inputType="numberDecimal"
           android:text="@={item.cost + ``}" />
       </LinearLayout>
-
-
       <LinearLayout
         android:id="@+id/created_block"
         android:layout_width="match_parent"
@@ -106,13 +113,13 @@
         android:layout_marginBottom="@dimen/default_padding"
         android:orientation="horizontal">
 
-        <TextView
+        <com.google.android.material.textview.MaterialTextView
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
           android:text="@string/created_at"
           android:textAppearance="?android:attr/textAppearanceSmall" />
-        <TextView
+        <com.google.android.material.textview.MaterialTextView
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
@@ -129,13 +136,13 @@
         android:orientation="horizontal"
         android:visibility="@{item.updated?View.VISIBLE: View.GONE}">
 
-        <TextView
+        <com.google.android.material.textview.MaterialTextView
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
           android:text="@string/item_updated_at"
           android:textAppearance="?android:attr/textAppearanceSmall" />
-        <TextView
+        <com.google.android.material.textview.MaterialTextView
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
@@ -149,7 +156,7 @@
         android:layout_marginTop="@dimen/margin_horizontal_view"
         android:layout_marginBottom="@dimen/default_padding"
         android:orientation="horizontal">
-        <TextView
+        <com.google.android.material.textview.MaterialTextView
           android:id="@+id/item_edit_error"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"

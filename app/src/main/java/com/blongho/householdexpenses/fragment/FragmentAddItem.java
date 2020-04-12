@@ -7,9 +7,12 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.AdapterView.OnItemSelectedListener;
 import android.widget.ArrayAdapter;
-import android.widget.AutoCompleteTextView;
+import android.widget.Spinner;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
@@ -21,15 +24,21 @@ import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import es.dmoral.toasty.Toasty;
 
 
-public class FragmentAddItem extends Fragment {
+public class FragmentAddItem extends Fragment implements OnItemSelectedListener {
 
   private static final String TAG = "AddItemFragment";
   private ItemController itemController;
   private ItemViewModel itemViewModel;
   private FragmentAddItemBinding binding;
+  private Spinner spinner;
 
   public FragmentAddItem() {
     // Required empty public constructor
+  }
+
+  @Override
+  public void onCreate(@Nullable final Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
   }
 
   @Override
@@ -40,15 +49,13 @@ public class FragmentAddItem extends Fragment {
     setHasOptionsMenu(true);
     itemViewModel =
         new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
-    final String[] choices = getResources().getStringArray(R.array.categories);
-    final ArrayAdapter<String> adapter = new ArrayAdapter<>(
-        requireActivity().getApplicationContext(),
-        android.R.layout.simple_list_item_1, choices);
-    final AutoCompleteTextView textView = binding.navigationAddItem.itemEditCategory;
-    textView.setAdapter(adapter);
-    textView.setOnClickListener(v -> textView.showDropDown());
-    //itemViewModel.setEditableItem(new Item());
-    binding.setItem(new Item());
+    spinner = (Spinner) binding.navigationAddItem.itemEditCategory;
+    final ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(requireContext(),
+        R.array.categories, android.R.layout.simple_spinner_item);
+    adapter.setDropDownViewResource(android.R.layout.select_dialog_item);
+    spinner.setAdapter(adapter);
+    spinner.setOnItemSelectedListener(this);
+    itemViewModel.setEditableItem(binding.getItem());
     itemViewModel.getEditableItem().observe(getViewLifecycleOwner(), binding::setItem);
 
     itemController = new ItemController(binding.navigationAddItem, itemViewModel);
@@ -75,7 +82,7 @@ public class FragmentAddItem extends Fragment {
             final Item it = binding.getItem();
             itemViewModel.insert(it);
             Navigation.findNavController(requireView()).navigateUp();
-            Toasty.success(requireContext(), "Item [" + it.getName() + "] inserted").show();
+            Toasty.success(requireContext(), it.getName() + " inserted").show();
           }
         }
         break;
@@ -89,4 +96,21 @@ public class FragmentAddItem extends Fragment {
     return super.onOptionsItemSelected(item);
   }
 
+  @Override
+  public void onItemSelected(final AdapterView<?> parent, final View view, final int position,
+      final long id) {
+    binding.getItem().setCategory((String) spinner.getSelectedItem());
+    //Toasty.info(requireContext(), "Category changed to " + binding.getItem().getCategory()).show();
+  }
+
+  @Override
+  public void onNothingSelected(final AdapterView<?> parent) {
+
+  }
+
+  @Override
+  public void onViewStateRestored(@Nullable final Bundle savedInstanceState) {
+    super.onViewStateRestored(savedInstanceState);
+    onCreate(savedInstanceState);
+  }
 }

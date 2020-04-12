@@ -1,14 +1,18 @@
 package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.AdapterView.OnItemSelectedListener;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
+import android.widget.Spinner;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
@@ -20,14 +24,14 @@ import com.blongho.householdexpenses.databinding.FragmentEditItemBinding;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 
-public class FragmentEditItem extends Fragment {
+public class FragmentEditItem extends Fragment implements OnItemSelectedListener {
 
   private static final String TAG = "EditItemFragment";
   private FragmentEditItemBinding binding;
-  private AutoCompleteTextView autoCompleteTextView;
   private ItemViewModel itemViewModel;
   private ItemController itemController;
-
+  private ArrayAdapter<CharSequence> adapter;
+  private  Spinner spinner;
   public FragmentEditItem() {
     // Required empty public constructor
   }
@@ -39,20 +43,19 @@ public class FragmentEditItem extends Fragment {
     // Inflate the layout for this fragment
     binding = FragmentEditItemBinding.inflate(inflater, container, false);
     setHasOptionsMenu(true);
-    autoCompleteTextView = (AutoCompleteTextView) binding.navigationEditItem.itemEditCategory;
     itemController = new ItemController(binding.navigationEditItem, itemViewModel);
     itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
+    spinner =(Spinner) binding.navigationEditItem.itemEditCategory;
+    adapter = ArrayAdapter.createFromResource(requireContext(),
+        R.array.categories, android.R.layout.simple_spinner_item);
+    adapter.setDropDownViewResource(android.R.layout.select_dialog_item);
+    spinner.setAdapter(adapter);
+    spinner.setOnItemSelectedListener(this);
     itemViewModel.getSelectedItem().observe(getViewLifecycleOwner(), new Observer<Item>() {
       @Override
       public void onChanged(final Item item) {
         binding.setItem(item);
-        final String[] choices = getResources().getStringArray(R.array.categories);
-        final ArrayAdapter<String> adapter = new ArrayAdapter<>(
-            requireActivity().getApplicationContext(),
-            android.R.layout.simple_list_item_1, choices);
-        autoCompleteTextView.setAdapter(adapter);
-        autoCompleteTextView.setOnClickListener(v -> autoCompleteTextView.showDropDown());
-        autoCompleteTextView.setSelectAllOnFocus(true);
+        spinner.setSelection(adapter.getPosition(item.getCategory()));
       }
     });
     // return root;
@@ -83,5 +86,17 @@ public class FragmentEditItem extends Fragment {
 
     }
     return super.onOptionsItemSelected(item);
+  }
+
+  @Override
+  public void onItemSelected(final AdapterView<?> parent, final View view, final int position,
+      final long id) {
+    binding.getItem().setCategory((String)spinner.getSelectedItem());
+    Log.i(TAG, "onItemSelected: " + spinner.getSelectedItem());
+  }
+
+  @Override
+  public void onNothingSelected(final AdapterView<?> parent) {
+
   }
 }
