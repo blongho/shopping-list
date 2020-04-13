@@ -14,11 +14,11 @@ public class ItemRepository {
 
   private static final String TAG = "ItemRepository";
   private final ItemDao itemDao;
-  private LiveData<List<Item>> allNotes;
+  private LiveData<List<Item>> allItems;
 
   public ItemRepository(Application application) {
     itemDao = AppDatabase.getInstance(application).itemDao();
-    allNotes = itemDao.getAll();
+    allItems = itemDao.getAll();
   }
 
   public void insert(final Item... items) {
@@ -38,10 +38,10 @@ public class ItemRepository {
       return new SelectAsyncById(itemDao).execute(itemId).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-      Log.e(TAG, getClass().getName() + " " + e.getMessage());
+      Log.e(TAG, "selectById: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-      Log.e(TAG, getClass().getName() + " " + e.getMessage());
+      Log.e(TAG, "selectById: not good");
     }
     return new Item();
   }
@@ -51,10 +51,10 @@ public class ItemRepository {
       return new SelectAsyncByName(itemDao).execute(itemName).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-      Log.e(TAG, getClass().getName() + " " + e.getMessage());
+      Log.e(TAG, "selectByName: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-      Log.e(TAG, getClass().getName() + " " + e.getMessage());
+      Log.e(TAG, "selectByName: not good");
     }
     return new Item();
   }
@@ -64,7 +64,7 @@ public class ItemRepository {
   }
 
   public LiveData<List<Item>> getAll() {
-    return allNotes;
+    return allItems;
   }
 
   public List<String> selectItemNamesInCategory(final String category) {
@@ -72,8 +72,10 @@ public class ItemRepository {
       return new SelectItemNamesInCategoryAsyncTask(itemDao).execute(category).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
+      Log.e(TAG, "selectItemNamesInCategory: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
+      Log.e(TAG, "selectItemNamesInCategory: not good");
     }
     return new ArrayList<>();
   }
@@ -82,23 +84,26 @@ public class ItemRepository {
     try {
       return new CountItemsAsync(itemDao).execute().get();
     } catch (ExecutionException e) {
-      Log.e(TAG, getClass().getName() + " " + e.getMessage());
+      e.printStackTrace();
+      Log.e(TAG, "count: not good");
     } catch (InterruptedException e) {
-      Log.e(TAG, getClass().getName() + " " + e.getMessage());
+      e.printStackTrace();
+      Log.e(TAG, "count: not good");
     }
     return 0L;
   }
 
   public List<Item> selectByCategory(final String category) {
-    List<Item> items = new ArrayList<>();
     try {
-      items = new SelectItemByCategoryAsyncTask(itemDao).execute(category).get();
+      return new SelectItemByCategoryAsyncTask(itemDao).execute(category).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
+      Log.e(TAG, "selectByCategory: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
+      Log.e(TAG, "selectByCategory: not good");
     }
-    return items;
+    return new ArrayList<>();
   }
 
   private static class InsertItemAsyncTask extends AsyncTask<Item, Void, Void> {

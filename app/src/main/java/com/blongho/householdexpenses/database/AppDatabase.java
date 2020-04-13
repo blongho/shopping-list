@@ -50,8 +50,6 @@ abstract class AppDatabase extends RoomDatabase {
   }
 
   private static RoomDatabase.Callback ROOM_CALLBACK = new RoomDatabase.Callback() {
-    AppDatabase database;
-
     @Override
     public void onCreate(@NonNull SupportSQLiteDatabase db) {
       super.onCreate(db);
@@ -68,7 +66,7 @@ abstract class AppDatabase extends RoomDatabase {
       db.execSQL("DROP TABLE IF EXISTS users");
       db.execSQL("DROP TABLE IF EXISTS items");
       db.execSQL("DROP TABLE IF EXISTS shopping_list");
-      db.execSQL("DROP TABLE IF EXISTS shopping_list_items");
+      db.execSQL("DROP TABLE IF EXISTS ShoppingListItemCrossRef");
     }
   };
 

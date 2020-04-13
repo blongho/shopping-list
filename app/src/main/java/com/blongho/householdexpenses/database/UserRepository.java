@@ -2,6 +2,7 @@ package com.blongho.householdexpenses.database;
 
 import android.app.Application;
 import android.os.AsyncTask;
+import android.util.Log;
 import androidx.lifecycle.LiveData;
 import com.blongho.householdexpenses.database.dao.UserDao;
 import com.blongho.householdexpenses.model.User;
@@ -10,10 +11,11 @@ import java.util.concurrent.ExecutionException;
 
 public class UserRepository {
 
+  private static final String TAG = "UserRepository";
   private final UserDao dao;
 
   public UserRepository(Application application) {
-    this.dao = AppDatabase.getInstance(application.getApplicationContext()).userDao();
+    this.dao = AppDatabase.getInstance(application).userDao();
     getAll();
   }
 
@@ -34,8 +36,10 @@ public class UserRepository {
       return new SelectUserByIdAsyncTask(dao).execute(id).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
+      Log.e(TAG, "selectItemById: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
+      Log.e(TAG, "selectItemById: not good");
     }
     return new User();
   }
@@ -50,8 +54,10 @@ public class UserRepository {
       return new SelectUserByUserNameAsyncTask(dao).execute(attribute).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
+      Log.e(TAG, "getItemsWithAttribute: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
+      Log.e(TAG, "getItemsWithAttribute: not good");
     }
     return new User();
   }
