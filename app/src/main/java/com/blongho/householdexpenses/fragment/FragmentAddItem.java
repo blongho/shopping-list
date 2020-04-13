@@ -1,5 +1,6 @@
 package com.blongho.householdexpenses.fragment;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -20,20 +21,17 @@ import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.controller.ItemController;
 import com.blongho.householdexpenses.databinding.FragmentAddItemBinding;
 import com.blongho.householdexpenses.model.Item;
-import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
-import com.blongho.householdexpenses.viewmodel.ShoppingListItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import es.dmoral.toasty.Toasty;
 
 
 public class FragmentAddItem extends Fragment implements OnItemSelectedListener {
 
-  private static final String TAG = "AddItemFragment";
+  private static final String TAG = "FragmentAddItem";
   private ItemController itemController;
   private ItemViewModel itemViewModel;
   private ShoppingListViewModel listViewModel;
-  private ShoppingListItemViewModel listItemViewModel;
   private FragmentAddItemBinding binding;
   private Spinner spinner;
 
@@ -44,19 +42,20 @@ public class FragmentAddItem extends Fragment implements OnItemSelectedListener 
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
+    listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
   }
+
 
   @Override
   public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState) {
+
     // Inflate the layout for this fragment
     binding = FragmentAddItemBinding.inflate(inflater, container, false);
     setHasOptionsMenu(true);
     itemViewModel =
         new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
     listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
-    listItemViewModel = new ViewModelProvider(requireActivity())
-        .get(ShoppingListItemViewModel.class);
 
     spinner = (Spinner) binding.navigationAddItem.itemEditCategory;
     final ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(requireContext(),
@@ -122,4 +121,5 @@ public class FragmentAddItem extends Fragment implements OnItemSelectedListener 
     super.onViewStateRestored(savedInstanceState);
     onCreate(savedInstanceState);
   }
+
 }

@@ -48,6 +48,7 @@ abstract class AppDatabase extends RoomDatabase {
       super.onCreate(db);
     }
 
+
     /**
      * Called after the database was destructively migrated
      *

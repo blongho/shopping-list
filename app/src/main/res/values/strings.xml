@@ -51,4 +51,8 @@
   <string name="created_at">Created at :</string>
   <string name="item_updated_at">"Last updated at: "</string>
   <string name="item_number">1</string>
+  <string name="hint_shopping_list_name">Name of shopping list</string>
+  <string name="hint_shopping_list_title">Create a shopping list</string>
+  <string name="cancel">Cancel</string>
+  <string name="create">Create</string>
 </resources>

@@ -134,10 +134,13 @@ public class User extends BaseObservable {
   @Override
   public String toString() {
     final StringBuffer sb = new StringBuffer("User{");
-    sb.append("username='").append(username).append('\'');
+    sb.append("id=").append(id);
+    sb.append(", username='").append(username).append('\'');
     sb.append(", email='").append(email).append('\'');
-    sb.append(", name='").append(name).append('\'');
+    sb.append(", password='").append(password).append('\'');
     sb.append(", phoneNumber='").append(phoneNumber).append('\'');
+    sb.append(", name='").append(name).append('\'');
+    sb.append(", imageUrl='").append(imageUrl).append('\'');
     sb.append('}');
     return sb.toString();
   }

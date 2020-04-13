@@ -39,24 +39,21 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
   private Date updatedAt;
   private boolean isUpdated;
 
-  @Ignore
-  public Item(final String name, final String category, final double cost) {
-    this.name = name;
-    this.category = category;
-    this.cost = cost;
-    this.isBought = false;
-    createdAt = new Date();
-    updatedAt = new Date();
-  }
 
   @Ignore
-  public Item(final long id, final String name, final String category,
-      final boolean isBought,
-      final double cost) {
-    this(name, category, cost);
-    this.id = id;
+  public Item(final String name, final String category,final boolean isBought,  final double cost) {
+    this.name = name;
+    this.category = category;
     this.isBought = isBought;
+    this.cost = cost;
+    this.createdAt = new Date();
+    this.updatedAt = new Date();
   }
+  @Ignore
+  public Item(final String name, final String category, final double cost) {
+   this(name, category, false, cost);
+  }
+
 
   @Ignore
   public Item(final String name) {

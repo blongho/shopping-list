@@ -4,20 +4,27 @@ import android.app.Application;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
+import com.blongho.householdexpenses.database.ItemRepository;
+import com.blongho.householdexpenses.database.ShoppingListItemRepository;
 import com.blongho.householdexpenses.database.ShoppingListRepository;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
+import com.blongho.householdexpenses.model.ShoppingListItemCrossRef;
 import java.util.List;
 
 public class ShoppingListViewModel extends AndroidViewModel {
 
-  private MutableLiveData<String> mText;
   private final ShoppingListRepository repository;
+  private final ItemRepository itemRepository;
+  private final ShoppingListItemRepository itemListReference;
+  private LiveData<List<ShoppingList>> liveData;
 
   public ShoppingListViewModel(@NonNull final Application application) {
     super(application);
     repository = new ShoppingListRepository(application);
+    itemRepository = new ItemRepository(application);
+    itemListReference = new ShoppingListItemRepository(application);
+    liveData = repository.getAll();
   }
 
   public void insert(final ShoppingList... shoppingLists) {
@@ -36,8 +43,8 @@ public class ShoppingListViewModel extends AndroidViewModel {
     repository.deleteAll();
   }
 
-  public LiveData<List<ShoppingList>> getAll() {
-    return repository.getAll();
+  public LiveData<List<ShoppingList>> getLiveData() {
+    return liveData;
   }
 
   public long count() {
@@ -56,4 +63,8 @@ public class ShoppingListViewModel extends AndroidViewModel {
     return repository.getItemsInShoppingList(listId);
   }
 
+  public void addItem(final long listId, final Item item) {
+    itemRepository.insert(item);
+    itemListReference.insert(new ShoppingListItemCrossRef(listId, item.getId()));
+  }
 }
