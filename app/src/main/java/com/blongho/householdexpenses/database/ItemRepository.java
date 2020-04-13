@@ -106,6 +106,7 @@ public class ItemRepository {
     return new ArrayList<>();
   }
 
+  // ================================= ASYNC TASKS ===============================
   private static class InsertItemAsyncTask extends AsyncTask<Item, Void, Void> {
 
     private final ItemDao dao;

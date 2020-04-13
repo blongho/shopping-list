@@ -9,6 +9,7 @@ import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 import com.blongho.householdexpenses.database.dao.ItemDao;
+import com.blongho.householdexpenses.database.dao.ShoppingListCrossReferenceDao;
 import com.blongho.householdexpenses.database.dao.ShoppingListDao;
 import com.blongho.householdexpenses.database.dao.UserDao;
 import com.blongho.householdexpenses.model.Item;
@@ -75,6 +76,8 @@ abstract class AppDatabase extends RoomDatabase {
   abstract ItemDao itemDao();
 
   abstract ShoppingListDao shoppingListDao();
+
+  abstract ShoppingListCrossReferenceDao shoppingListCrossReferenceDao();
 
 
 
