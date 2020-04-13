@@ -4,9 +4,11 @@ import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Transaction;
 import androidx.room.Update;
+import com.blongho.householdexpenses.model.ShoppingListWithItems;
 import com.blongho.householdexpenses.model.User;
 import com.blongho.householdexpenses.model.UserWithShoppingListAndItems;
 import java.util.List;
@@ -14,10 +16,10 @@ import java.util.List;
 @Dao
 public interface UserDao {
 
-  @Insert
+  @Insert(onConflict = OnConflictStrategy.REPLACE)
   void insert(final User... users);
 
-  @Update
+  @Update(onConflict = OnConflictStrategy.REPLACE)
   void update(final User... users);
 
   @Delete
@@ -41,4 +43,5 @@ public interface UserDao {
   @Transaction
   @Query("SELECT * FROM users")
   List<UserWithShoppingListAndItems> getUserWithShoppingListAndItems();
+
 }

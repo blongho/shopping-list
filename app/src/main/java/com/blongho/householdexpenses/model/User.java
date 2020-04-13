@@ -29,31 +29,47 @@ public class User extends BaseObservable {
   private long id;
   private String username;
   private String email;
-  private String name;
-  private String phoneNumber;
   private String password;
+  private String phoneNumber;
+  private String name;
   private String imageUrl;
 
+  /**
+   * A User with all its attributes
+   *
+   * @param username The user name of the user
+   * @param email The Email
+   * @param password The password
+   * @param phoneNumber The phone number
+   * @param name The name
+   * @param imageUrl The Image url - path to the image
+   */
   @Ignore
-  public User(final String username, final String email, final String name,
+  public User(final String username, final String email, final String password,
       final String phoneNumber,
-      final String password, final String imageUrl) {
+      final String name, final String imageUrl) {
     this.username = username;
     this.email = email;
-    this.name = name;
-    this.phoneNumber = phoneNumber;
     this.password = password;
+    this.phoneNumber = phoneNumber;
+    this.name = name;
     this.imageUrl = imageUrl;
   }
 
+  /**
+   * Instantiate a user with username, email and password
+   * @param username The username
+   * @param email email
+   * @param password password
+   */
   @Ignore
   public User(final String username, final String email, final String password) {
-    this(username, email, "anonymous", "+123456789", password, "");
+    this(username, email, password, "+123456789", "anonymous", "");
   }
 
   @Ignore
   public User(final String username, final String email) {
-    this(username, "email@example.com", "password", email, "+123456789", "");
+    this(username, email,  "password", "+123456789","anonymous", "");
   }
 
   public User() {

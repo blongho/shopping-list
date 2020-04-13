@@ -1,5 +1,6 @@
 package com.blongho.householdexpenses.model;
 
+import androidx.databinding.BaseObservable;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
@@ -25,7 +26,7 @@ import androidx.room.PrimaryKey;
         @Index(value = "userId", unique = true)
     }
 )
-public class ShoppingList {
+public class ShoppingList extends BaseObservable {
 
   @PrimaryKey(autoGenerate = true)
   @ColumnInfo(name = "list_id")

@@ -6,11 +6,8 @@ import android.util.Log;
 import androidx.lifecycle.LiveData;
 import com.blongho.householdexpenses.database.dao.ItemDao;
 import com.blongho.householdexpenses.model.Item;
-import com.github.javafaker.Faker;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 import java.util.concurrent.ExecutionException;
 
 public class ItemRepository {
@@ -68,6 +65,17 @@ public class ItemRepository {
 
   public LiveData<List<Item>> getAll() {
     return allNotes;
+  }
+
+  public List<String> selectItemNamesInCategory(final String category) {
+    try {
+      return new SelectItemNamesInCategoryAsyncTask(itemDao).execute(category).get();
+    } catch (ExecutionException e) {
+      e.printStackTrace();
+    } catch (InterruptedException e) {
+      e.printStackTrace();
+    }
+    return new ArrayList<>();
   }
 
   public Long count() {
@@ -208,7 +216,23 @@ public class ItemRepository {
 
     @Override
     protected List<Item> doInBackground(final String... strings) {
-      return itemDao.getItemsFromCategory(strings[0]);
+      return itemDao.getItemsFromCategory(strings[0].toLowerCase());
+    }
+  }
+
+  private static class SelectItemNamesInCategoryAsyncTask extends
+      AsyncTask<String, Void, List<String>> {
+
+    private final ItemDao dao;
+
+    private SelectItemNamesInCategoryAsyncTask(
+        final ItemDao dao) {
+      this.dao = dao;
+    }
+
+    @Override
+    protected List<String> doInBackground(final String... strings) {
+      return dao.getItemNamesInCategory(strings[0].toLowerCase());
     }
   }
 

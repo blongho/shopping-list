@@ -236,4 +236,14 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
       return new Item[size];
     }
   };
+
+  public static class ItemCategoryNameTuple{
+    final String category;
+    final String name;
+
+    public ItemCategoryNameTuple(final String category, final String name) {
+      this.category = category;
+      this.name = name;
+    }
+  }
 }

@@ -1,18 +1,25 @@
 package com.blongho.householdexpenses.viewmodel;
 
 import android.app.Application;
+import android.content.Context;
+import android.util.Log;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import com.annimon.stream.Stream;
+import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.database.ItemRepository;
 import com.blongho.householdexpenses.model.Item;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 
 public class ItemViewModel extends AndroidViewModel {
 
+  private static final String TAG = "ItemViewModel";
+  private final Context context;
   private final MutableLiveData<Item> selectedItem = new MutableLiveData<>();
   private ItemRepository repository;
   private MutableLiveData<Item> editableItem = new MutableLiveData<>();
@@ -21,6 +28,7 @@ public class ItemViewModel extends AndroidViewModel {
   public ItemViewModel(Application application) {
     super(application);
     repository = new ItemRepository(application);
+    context = application.getApplicationContext();
     liveData = repository.getAll();
   }
 
@@ -80,21 +88,21 @@ public class ItemViewModel extends AndroidViewModel {
     return repository.selectByCategory(category);
   }
 
-  public HashMap<String, List<String>> getData() {
-    HashMap<String, List<String>> expandableListDetail = new HashMap<String, List<String>>();
-    List<Item> food = repository.selectByCategory("food");
-    List<Item> pets = repository.selectByCategory("pet");
-    List<Item> education = repository.selectByCategory("education");
-    if (!food.isEmpty()) {
-      expandableListDetail.put("Food", Stream.of(food).map(Item::getName).toList());
+  public List<String> getItemNamesInCategory(final String category){
+    return repository.selectItemNamesInCategory(category);
+  }
 
+  public HashMap<String, List<String>> getData() {
+    HashMap<String, List<String>> listHashMap = new HashMap<String, List<String>>();
+    final String[] categories = context.getResources().getStringArray(R.array.categories);
+    for (final String category : categories) {
+      List<String> items = getItemNamesInCategory(category);
+      if (!items.isEmpty()) {
+        Collections.sort(items, (o1, o2) -> o1.toLowerCase().compareTo(o2.toLowerCase()));
+        listHashMap.put(category, items);
+      }
     }
-    if (!pets.isEmpty()) {
-      expandableListDetail.put("Pet", Stream.of(pets).map(Item::getName).toList());
-    }
-    if (!education.isEmpty()) {
-      expandableListDetail.put("education", Stream.of(education).map(Item::getName).toList());
-    }
-    return expandableListDetail;
+
+    return listHashMap;
   }
 }
