@@ -3,7 +3,7 @@ package com.blongho.householdexpenses.database;
 import android.app.Application;
 import android.os.AsyncTask;
 import androidx.lifecycle.LiveData;
-import com.blongho.householdexpenses.database.dao.ShoppingListCrossReferenceDao;
+import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingListItemCrossRef;
 import java.util.List;
 
@@ -35,6 +35,10 @@ public class ShoppingListItemRepository {
     return dao.getAll();
   }
 
+  public List<Item> getItemsInShoppingList(final long listId){
+
+    return null;
+  }
   private static class InsertAsync extends AsyncTask<ShoppingListItemCrossRef, Void, Void> {
 
     private final ShoppingListCrossReferenceDao referenceDao;
@@ -98,4 +102,6 @@ public class ShoppingListItemRepository {
       return null;
     }
   }
+
+
 }

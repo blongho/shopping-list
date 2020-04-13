@@ -2,16 +2,13 @@ package com.blongho.householdexpenses.viewmodel;
 
 import android.app.Application;
 import android.content.Context;
-import android.util.Log;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import com.annimon.stream.Stream;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.database.ItemRepository;
 import com.blongho.householdexpenses.model.Item;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;

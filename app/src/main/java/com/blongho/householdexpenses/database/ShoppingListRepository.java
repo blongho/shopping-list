@@ -4,9 +4,9 @@ import android.app.Application;
 import android.os.AsyncTask;
 import android.util.Log;
 import androidx.lifecycle.LiveData;
-import com.blongho.householdexpenses.database.dao.ShoppingListDao;
+import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
-import com.blongho.householdexpenses.model.ShoppingListWithItems;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
@@ -58,10 +58,10 @@ public class ShoppingListRepository {
       return new SelectShoppingListByIdAsync(dao).execute(id).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-      Log.e(TAG, "selectById: not good" );
+      Log.e(TAG, "selectById: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-      Log.e(TAG, "selectById: not good" );
+      Log.e(TAG, "selectById: not good");
     }
     return new ShoppingList();
   }
@@ -79,8 +79,17 @@ public class ShoppingListRepository {
     return new ShoppingList();
   }
 
-  public LiveData<List<ShoppingListWithItems>> getItemsInShoppingList() {
-    return dao.getItemsInShoppingList();
+  public List<Item> getItemsInShoppingList(final long id) {
+    try {
+      return new ItemsInShoppingListAsync(dao).execute(id).get();
+    } catch (ExecutionException e) {
+      e.printStackTrace();
+      Log.e(TAG, "getItemsInShoppingList: not good");
+    } catch (InterruptedException e) {
+      e.printStackTrace();
+      Log.e(TAG, "getItemsInShoppingList: not good");
+    }
+    return new ArrayList<>();
   }
 
   // ================================== ASYNC TASKS ==============================
@@ -190,4 +199,18 @@ public class ShoppingListRepository {
     }
   }
 
+  private static class ItemsInShoppingListAsync extends AsyncTask<Long, Void, List<Item>> {
+
+    private final ShoppingListDao dao;
+
+    private ItemsInShoppingListAsync(
+        final ShoppingListDao dao) {
+      this.dao = dao;
+    }
+
+    @Override
+    protected List<Item> doInBackground(final Long... longs) {
+      return dao.getItemsInShoppingList(longs[0]);
+    }
+  }
 }

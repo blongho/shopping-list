@@ -4,8 +4,9 @@ import android.app.Application;
 import android.os.AsyncTask;
 import android.util.Log;
 import androidx.lifecycle.LiveData;
-import com.blongho.householdexpenses.database.dao.UserDao;
+import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.User;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
@@ -66,6 +67,19 @@ public class UserRepository {
     return dao.getAll();
   }
 
+  public List<ShoppingList> getShoppingLists(final int id) {
+    final long correct = Long.parseLong(id + "");
+    try {
+      return new GetShoppingListsAsync(dao).execute(correct).get();
+    } catch (ExecutionException e) {
+      e.printStackTrace();
+      Log.e(TAG, "getShoppingLists: not good");
+    } catch (InterruptedException e) {
+      e.printStackTrace();
+      Log.e(TAG, "getShoppingLists: not good");
+    }
+    return new ArrayList<>();
+  }
 
   // Async task for the User dao
   private static class AddUserAsyncTask extends AsyncTask<User, Void, Void> {
@@ -157,4 +171,17 @@ public class UserRepository {
     }
   }
 
+  private static class GetShoppingListsAsync extends AsyncTask<Long, Void, List<ShoppingList>> {
+
+    private final UserDao dao;
+
+    private GetShoppingListsAsync(final UserDao dao) {
+      this.dao = dao;
+    }
+
+    @Override
+    protected List<ShoppingList> doInBackground(final Long... longs) {
+      return dao.getShoppingList(longs[0]);
+    }
+  }
 }

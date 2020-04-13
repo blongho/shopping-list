@@ -20,7 +20,10 @@ import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.controller.ItemController;
 import com.blongho.householdexpenses.databinding.FragmentAddItemBinding;
 import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
+import com.blongho.householdexpenses.viewmodel.ShoppingListItemViewModel;
+import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import es.dmoral.toasty.Toasty;
 
 
@@ -29,6 +32,8 @@ public class FragmentAddItem extends Fragment implements OnItemSelectedListener 
   private static final String TAG = "AddItemFragment";
   private ItemController itemController;
   private ItemViewModel itemViewModel;
+  private ShoppingListViewModel listViewModel;
+  private ShoppingListItemViewModel listItemViewModel;
   private FragmentAddItemBinding binding;
   private Spinner spinner;
 
@@ -49,6 +54,10 @@ public class FragmentAddItem extends Fragment implements OnItemSelectedListener 
     setHasOptionsMenu(true);
     itemViewModel =
         new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
+    listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
+    listItemViewModel = new ViewModelProvider(requireActivity())
+        .get(ShoppingListItemViewModel.class);
+
     spinner = (Spinner) binding.navigationAddItem.itemEditCategory;
     final ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(requireContext(),
         R.array.categories, android.R.layout.simple_spinner_item);

@@ -4,7 +4,6 @@ import android.app.Application;
 import android.os.AsyncTask;
 import android.util.Log;
 import androidx.lifecycle.LiveData;
-import com.blongho.householdexpenses.database.dao.ItemDao;
 import com.blongho.householdexpenses.model.Item;
 import java.util.ArrayList;
 import java.util.List;

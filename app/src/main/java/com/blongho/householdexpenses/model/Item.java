@@ -10,6 +10,7 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
+import com.blongho.householdexpenses.database.Converters;
 import java.io.Serializable;
 import java.util.Date;
 
@@ -19,12 +20,12 @@ import java.util.Date;
  */
 @Entity(tableName = "items",
     indices = {
+        @Index(value = "id", unique = true),
         @Index(value = "name", unique = true)
     })
 public class Item extends BaseObservable implements Parcelable, Serializable {
 
   @PrimaryKey(autoGenerate = true)
-  @ColumnInfo(name = "item_id")
   private long id;
   private String name;
   private String category;
@@ -74,9 +75,8 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     description = in.readString();
     isBought = Boolean.getBoolean(in.readString());
     cost = in.readDouble();
-    createdAt = new Date(in.readString());
-    updatedAt = new Date(in.readString());
-
+    createdAt = Converters.fromTimestamp(Long.parseLong(in.readString()));
+    updatedAt = Converters.fromTimestamp(Long.parseLong(in.readString()));
   }
 
   public long getId() {
@@ -237,7 +237,8 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     }
   };
 
-  public static class ItemCategoryNameTuple{
+  public static class ItemCategoryNameTuple {
+
     final String category;
     final String name;
 

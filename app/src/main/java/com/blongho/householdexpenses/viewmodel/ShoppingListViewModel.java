@@ -6,8 +6,8 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import com.blongho.householdexpenses.database.ShoppingListRepository;
+import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
-import com.blongho.householdexpenses.model.ShoppingListWithItems;
 import java.util.List;
 
 public class ShoppingListViewModel extends AndroidViewModel {
@@ -52,8 +52,8 @@ public class ShoppingListViewModel extends AndroidViewModel {
     return repository.selectByName(name);
   }
 
-  public LiveData<List<ShoppingListWithItems>> getItemsInShoppingList() {
-    return repository.getItemsInShoppingList();
+  public List<Item> getItemsInShoppingList(final long listId) {
+    return repository.getItemsInShoppingList(listId);
   }
 
 }

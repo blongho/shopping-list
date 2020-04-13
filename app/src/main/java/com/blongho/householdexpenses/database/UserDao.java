@@ -1,4 +1,4 @@
-package com.blongho.householdexpenses.database.dao;
+package com.blongho.householdexpenses.database;
 
 import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
@@ -8,13 +8,12 @@ import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Transaction;
 import androidx.room.Update;
-import com.blongho.householdexpenses.model.ShoppingListWithItems;
+import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.User;
-import com.blongho.householdexpenses.model.UserWithShoppingListAndItems;
 import java.util.List;
 
 @Dao
-public interface UserDao {
+interface UserDao {
 
   @Insert(onConflict = OnConflictStrategy.REPLACE)
   void insert(final User... users);
@@ -34,14 +33,14 @@ public interface UserDao {
   @Query("SELECT COUNT (*)  FROM users")
   long count();
 
-  @Query("SELECT * FROM users WHERE uid=:id")
+  @Query("SELECT * FROM users WHERE id=:id")
   User selectById(final long id);
 
   @Query("SELECT * FROM users WHERE LOWER(username) =:usernameOrEmail OR LOWER(email)=:usernameOrEmail")
   User getUserByEmailOrEmail(final String usernameOrEmail);
 
   @Transaction
-  @Query("SELECT * FROM users")
-  List<UserWithShoppingListAndItems> getUserWithShoppingListAndItems();
+  @Query("SELECT * FROM shopping_list shl WHERE shl.userId =:user")
+  List<ShoppingList> getShoppingList(final long user);
 
 }

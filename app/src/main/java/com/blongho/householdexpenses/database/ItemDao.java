@@ -1,4 +1,4 @@
-package com.blongho.householdexpenses.database.dao;
+package com.blongho.householdexpenses.database;
 
 import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
@@ -12,7 +12,7 @@ import com.blongho.householdexpenses.model.Item;
 import java.util.List;
 
 @Dao
-public interface ItemDao {
+interface ItemDao {
 
   @Insert(onConflict = OnConflictStrategy.REPLACE)
   void insert(final Item... items);
@@ -27,7 +27,7 @@ public interface ItemDao {
   void deleteAll();
 
   @Transaction
-  @Query("SELECT * FROM items WHERE item_id=:itemId")
+  @Query("SELECT * FROM items WHERE id=:itemId")
   Item selectById(final long itemId);
 
   @Transaction
@@ -35,11 +35,11 @@ public interface ItemDao {
   Item selectByName(final String itemName);
 
   @Transaction
-  @Query("SELECT * FROM items ORDER BY item_id DESC, updated_at DESC, cost ASC")
+  @Query("SELECT * FROM items ORDER BY id DESC, updated_at DESC, cost ASC")
   LiveData<List<Item>> getAll();
 
   @Transaction
-  @Query("SELECT * FROM ITEMS WHERE LOWER(category)=:category ORDER BY item_id DESC, name DESC")
+  @Query("SELECT * FROM ITEMS WHERE LOWER(category)=:category ORDER BY id DESC, name DESC")
   List<Item> getItemsFromCategory(final String category);
 
   @Query("SELECT COUNT(*) FROM items")

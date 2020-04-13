@@ -1,7 +1,6 @@
 package com.blongho.householdexpenses.model;
 
 import androidx.databinding.BaseObservable;
-import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.Ignore;
@@ -16,20 +15,21 @@ import androidx.room.PrimaryKey;
     foreignKeys = {
         @ForeignKey(
             entity = User.class,
-            parentColumns = "uid",
+            parentColumns = "id",
             childColumns = "userId",
             onDelete = ForeignKey.CASCADE,
             onUpdate = ForeignKey.CASCADE
         ),
     },
     indices = {
-        @Index(value = "userId", unique = true)
+        @Index(value = "id", unique = true),
+        @Index(value = "userId", unique = true),
+        @Index(value = "name", unique = true)
     }
 )
 public class ShoppingList extends BaseObservable {
 
   @PrimaryKey(autoGenerate = true)
-  @ColumnInfo(name = "list_id")
   private long id;
   private long userId; // User id
   private String name;
@@ -48,6 +48,7 @@ public class ShoppingList extends BaseObservable {
   public ShoppingList() {
     this("unnamed");
   }
+
 
   public void setName(final String name) {
     this.name = name;

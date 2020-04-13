@@ -2,15 +2,15 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "cfb71ee9a11563d2d5867ad4d837b7f8",
+    "identityHash": "76145d0d23b7dcc82040964f1ad452b5",
     "entities": [
       {
         "tableName": "users",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`uid` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `username` TEXT, `email` TEXT, `name` TEXT, `phoneNumber` TEXT, `password` TEXT, `imageUrl` TEXT)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `username` TEXT, `email` TEXT, `password` TEXT, `phoneNumber` TEXT, `name` TEXT, `imageUrl` TEXT)",
         "fields": [
           {
             "fieldPath": "id",
-            "columnName": "uid",
+            "columnName": "id",
             "affinity": "INTEGER",
             "notNull": true
           },
@@ -27,8 +27,8 @@
             "notNull": false
           },
           {
-            "fieldPath": "name",
-            "columnName": "name",
+            "fieldPath": "password",
+            "columnName": "password",
             "affinity": "TEXT",
             "notNull": false
           },
@@ -39,8 +39,8 @@
             "notNull": false
           },
           {
-            "fieldPath": "password",
-            "columnName": "password",
+            "fieldPath": "name",
+            "columnName": "name",
             "affinity": "TEXT",
             "notNull": false
           },
@@ -53,18 +53,18 @@
         ],
         "primaryKey": {
           "columnNames": [
-            "uid"
+            "id"
           ],
           "autoGenerate": true
         },
         "indices": [
           {
-            "name": "index_users_uid",
+            "name": "index_users_id",
             "unique": true,
             "columnNames": [
-              "uid"
+              "id"
             ],
-            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_users_uid` ON `${TABLE_NAME}` (`uid`)"
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_users_id` ON `${TABLE_NAME}` (`id`)"
           },
           {
             "name": "index_users_username",
@@ -95,11 +95,11 @@
       },
       {
         "tableName": "items",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`item_id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `category` TEXT, `bought` INTEGER NOT NULL, `cost` REAL NOT NULL, `description` TEXT, `created_at` INTEGER DEFAULT CURRENT_TIMESTAMP, `updated_at` INTEGER DEFAULT CURRENT_TIMESTAMP, `isUpdated` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `category` TEXT, `bought` INTEGER NOT NULL, `cost` REAL NOT NULL, `description` TEXT, `created_at` INTEGER DEFAULT CURRENT_TIMESTAMP, `updated_at` INTEGER DEFAULT CURRENT_TIMESTAMP, `isUpdated` INTEGER NOT NULL)",
         "fields": [
           {
             "fieldPath": "id",
-            "columnName": "item_id",
+            "columnName": "id",
             "affinity": "INTEGER",
             "notNull": true
           },
@@ -156,11 +156,19 @@
         ],
         "primaryKey": {
           "columnNames": [
-            "item_id"
+            "id"
           ],
           "autoGenerate": true
         },
         "indices": [
+          {
+            "name": "index_items_id",
+            "unique": true,
+            "columnNames": [
+              "id"
+            ],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_items_id` ON `${TABLE_NAME}` (`id`)"
+          },
           {
             "name": "index_items_name",
             "unique": true,
@@ -174,11 +182,11 @@
       },
       {
         "tableName": "shopping_list",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`list_id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `userId` INTEGER NOT NULL, `name` TEXT, FOREIGN KEY(`userId`) REFERENCES `users`(`uid`) ON UPDATE CASCADE ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `userId` INTEGER NOT NULL, `name` TEXT, FOREIGN KEY(`userId`) REFERENCES `users`(`id`) ON UPDATE CASCADE ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
-            "columnName": "list_id",
+            "columnName": "id",
             "affinity": "INTEGER",
             "notNull": true
           },
@@ -197,11 +205,19 @@
         ],
         "primaryKey": {
           "columnNames": [
-            "list_id"
+            "id"
           ],
           "autoGenerate": true
         },
         "indices": [
+          {
+            "name": "index_shopping_list_id",
+            "unique": true,
+            "columnNames": [
+              "id"
+            ],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_shopping_list_id` ON `${TABLE_NAME}` (`id`)"
+          },
           {
             "name": "index_shopping_list_userId",
             "unique": true,
@@ -209,6 +225,14 @@
               "userId"
             ],
             "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_shopping_list_userId` ON `${TABLE_NAME}` (`userId`)"
+          },
+          {
+            "name": "index_shopping_list_name",
+            "unique": true,
+            "columnNames": [
+              "name"
+            ],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_shopping_list_name` ON `${TABLE_NAME}` (`name`)"
           }
         ],
         "foreignKeys": [
@@ -220,60 +244,96 @@
               "userId"
             ],
             "referencedColumns": [
-              "uid"
+              "id"
             ]
           }
         ]
       },
       {
-        "tableName": "ShoppingListItemCrossRef",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`list_id` INTEGER NOT NULL, `item_id` INTEGER NOT NULL, PRIMARY KEY(`item_id`, `list_id`))",
+        "tableName": "shopping_list_item",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `listId` INTEGER NOT NULL, `itemId` INTEGER NOT NULL, FOREIGN KEY(`itemId`) REFERENCES `items`(`id`) ON UPDATE CASCADE ON DELETE CASCADE , FOREIGN KEY(`listId`) REFERENCES `shopping_list`(`id`) ON UPDATE CASCADE ON DELETE CASCADE )",
         "fields": [
           {
-            "fieldPath": "list_id",
-            "columnName": "list_id",
+            "fieldPath": "id",
+            "columnName": "id",
             "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "item_id",
-            "columnName": "item_id",
+            "fieldPath": "listId",
+            "columnName": "listId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "itemId",
+            "columnName": "itemId",
             "affinity": "INTEGER",
             "notNull": true
           }
         ],
         "primaryKey": {
           "columnNames": [
-            "item_id",
-            "list_id"
+            "id"
           ],
-          "autoGenerate": false
+          "autoGenerate": true
         },
         "indices": [
           {
-            "name": "index_ShoppingListItemCrossRef_list_id",
+            "name": "index_shopping_list_item_id",
             "unique": true,
             "columnNames": [
-              "list_id"
+              "id"
             ],
-            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_ShoppingListItemCrossRef_list_id` ON `${TABLE_NAME}` (`list_id`)"
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_shopping_list_item_id` ON `${TABLE_NAME}` (`id`)"
           },
           {
-            "name": "index_ShoppingListItemCrossRef_item_id",
-            "unique": true,
+            "name": "index_shopping_list_item_listId",
+            "unique": false,
             "columnNames": [
-              "item_id"
+              "listId"
             ],
-            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_ShoppingListItemCrossRef_item_id` ON `${TABLE_NAME}` (`item_id`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_shopping_list_item_listId` ON `${TABLE_NAME}` (`listId`)"
+          },
+          {
+            "name": "index_shopping_list_item_itemId",
+            "unique": false,
+            "columnNames": [
+              "itemId"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_shopping_list_item_itemId` ON `${TABLE_NAME}` (`itemId`)"
           }
         ],
-        "foreignKeys": []
+        "foreignKeys": [
+          {
+            "table": "items",
+            "onDelete": "CASCADE",
+            "onUpdate": "CASCADE",
+            "columns": [
+              "itemId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "shopping_list",
+            "onDelete": "CASCADE",
+            "onUpdate": "CASCADE",
+            "columns": [
+              "listId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
       }
     ],
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'cfb71ee9a11563d2d5867ad4d837b7f8')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '76145d0d23b7dcc82040964f1ad452b5')"
     ]
   }
 }

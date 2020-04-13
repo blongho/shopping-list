@@ -8,7 +8,6 @@ import android.view.ViewGroup;
 import android.widget.BaseExpandableListAdapter;
 import android.widget.TextView;
 import com.blongho.householdexpenses.R;
-import com.blongho.householdexpenses.model.Item;
 import java.util.HashMap;
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.blongho.householdexpenses.database.dao;
+package com.blongho.householdexpenses.database;
 
 import static androidx.room.OnConflictStrategy.REPLACE;
 
@@ -12,7 +12,7 @@ import com.blongho.householdexpenses.model.ShoppingListItemCrossRef;
 import java.util.List;
 
 @Dao
-public interface ShoppingListCrossReferenceDao {
+interface ShoppingListCrossReferenceDao {
 
   @Insert(onConflict = REPLACE)
   void insert(ShoppingListItemCrossRef... itemCrossRef);
@@ -23,9 +23,9 @@ public interface ShoppingListCrossReferenceDao {
   @Delete
   void delete(ShoppingListItemCrossRef... itemCrossRefs);
 
-  @Query("DELETE FROM ShoppingListItemCrossRef")
+  @Query("DELETE FROM shopping_list_item")
   void deleteAll();
 
-  @Query("SELECT * FROM SHOPPINGLISTITEMCROSSREF")
+  @Query("SELECT * FROM shopping_list_item")
   LiveData<List<ShoppingListItemCrossRef>> getAll();
 }

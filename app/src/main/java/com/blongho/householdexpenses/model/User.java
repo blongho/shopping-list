@@ -1,7 +1,6 @@
 package com.blongho.householdexpenses.model;
 
 import androidx.databinding.BaseObservable;
-import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.Index;
@@ -17,7 +16,7 @@ import androidx.room.PrimaryKey;
 @Entity(
     tableName = "users",
     indices = {
-        @Index(value = "uid", unique = true),
+        @Index(value = "id", unique = true),
         @Index(value = "username", unique = true),
         @Index(value = "email", unique = true),
         @Index(value = "phoneNumber", unique = true)
@@ -25,7 +24,6 @@ import androidx.room.PrimaryKey;
 public class User extends BaseObservable {
 
   @PrimaryKey(autoGenerate = true)
-  @ColumnInfo(name = "uid")
   private long id;
   private String username;
   private String email;
@@ -58,6 +56,7 @@ public class User extends BaseObservable {
 
   /**
    * Instantiate a user with username, email and password
+   *
    * @param username The username
    * @param email email
    * @param password password
@@ -69,7 +68,7 @@ public class User extends BaseObservable {
 
   @Ignore
   public User(final String username, final String email) {
-    this(username, email,  "password", "+123456789","anonymous", "");
+    this(username, email, "password", "+123456789", "anonymous", "");
   }
 
   public User() {

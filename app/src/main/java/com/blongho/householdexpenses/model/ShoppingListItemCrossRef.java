@@ -1,15 +1,82 @@
 package com.blongho.householdexpenses.model;
 
 import androidx.room.Entity;
+import androidx.room.ForeignKey;
+import androidx.room.Ignore;
 import androidx.room.Index;
+import androidx.room.PrimaryKey;
 
-@Entity(primaryKeys = {"item_id", "list_id"},
+@Entity(tableName = "shopping_list_item",
+    foreignKeys = {
+        @ForeignKey(
+            entity = Item.class,
+            parentColumns = "id",
+            childColumns = "itemId",
+            onUpdate = ForeignKey.CASCADE,
+            onDelete = ForeignKey.CASCADE
+        ),
+        @ForeignKey(
+            entity = ShoppingList.class,
+            parentColumns = "id",
+            childColumns = "listId",
+            onUpdate = ForeignKey.CASCADE,
+            onDelete = ForeignKey.CASCADE
+        )
+    },
+    // gradle build complains if these indices are not defined separately
     indices = {
-        @Index(value = "list_id", unique = true),
-        @Index(value = "item_id", unique = true),
-    })
+        @Index(value = {"id"}, unique = true),
+        @Index(value = {"listId"}),
+        @Index(value = {"itemId"})
+    }
+)
 public class ShoppingListItemCrossRef {
 
-  public long list_id;
-  public long item_id;
+  @PrimaryKey(autoGenerate = true)
+  private long id;
+  private long listId;
+  private long itemId;
+
+  public ShoppingListItemCrossRef() {
+  }
+
+  @Ignore
+  public ShoppingListItemCrossRef(final long listId, final long itemId) {
+    this.listId = listId;
+    this.itemId = itemId;
+  }
+
+  public long getId() {
+    return id;
+  }
+
+  public void setId(final long id) {
+    this.id = id;
+  }
+
+  public long getListId() {
+    return listId;
+  }
+
+  public void setListId(final long listId) {
+    this.listId = listId;
+  }
+
+  public long getItemId() {
+    return itemId;
+  }
+
+  public void setItemId(final long itemId) {
+    this.itemId = itemId;
+  }
+
+  @Override
+  public String toString() {
+    final StringBuffer sb = new StringBuffer("ShoppingListItemCrossRef{");
+    sb.append("id=").append(id);
+    sb.append(", listId=").append(listId);
+    sb.append(", itemId=").append(itemId);
+    sb.append('}');
+    return sb.toString();
+  }
 }
