@@ -7,7 +7,6 @@ import android.view.ViewGroup;
 import android.widget.ExpandableListAdapter;
 import android.widget.ExpandableListView;
 import android.widget.TextView;
-import android.widget.Toast;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
@@ -15,6 +14,7 @@ import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ShoppingListAdapter;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
+import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -26,6 +26,7 @@ public class FragmentShoppingList extends Fragment {
   ExpandableListAdapter expandableListAdapter;
   List<String> expandableListTitle;
   HashMap<String, List<String>> expandableListDetail;
+  private ShoppingListViewModel listViewModel;
 
   public FragmentShoppingList() {
     // Required empty public constructor
@@ -44,6 +45,7 @@ public class FragmentShoppingList extends Fragment {
   public View onCreateView(LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState) {
     viewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
+    listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
     // Inflate the layout for this fragment
     View root = inflater.inflate(R.layout.fragment_shopping_list, container, false);
     expandableListView = (ExpandableListView) root.findViewById(R.id.expandableListView);
@@ -57,9 +59,9 @@ public class FragmentShoppingList extends Fragment {
 
       @Override
       public void onGroupExpand(int groupPosition) {
-        Toast.makeText(requireContext(),
+        /*Toast.makeText(requireContext(),
             expandableListTitle.get(groupPosition) + " List Expanded.",
-            Toast.LENGTH_SHORT).show();
+            Toast.LENGTH_SHORT).show();*/
       }
     });
 
@@ -67,9 +69,9 @@ public class FragmentShoppingList extends Fragment {
 
       @Override
       public void onGroupCollapse(int groupPosition) {
-        Toast.makeText(requireContext(),
+        /*Toast.makeText(requireContext(),
             expandableListTitle.get(groupPosition) + " List Collapsed.",
-            Toast.LENGTH_SHORT).show();
+            Toast.LENGTH_SHORT).show();*/
 
       }
     });

@@ -45,4 +45,7 @@ interface ShoppingListDao {
       "IN (SELECT li.itemId FROM shopping_list_item li " +
       "WHERE li.listId=:shoppingList)")
   List<Item> getItemsInShoppingList(final long shoppingList);
+
+  @Query("SELECT id FROM shopping_list WHERE LOWER(name)=:shoppingListName")
+  long getShoppingListId(final String shoppingListName);
 }

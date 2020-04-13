@@ -1,7 +1,7 @@
 package com.blongho.householdexpenses.fragment;
 
-import android.content.Context;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -18,6 +18,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import com.blongho.householdexpenses.R;
+import com.blongho.householdexpenses.service.UpdateCrossTableService;
 import com.blongho.householdexpenses.controller.ItemController;
 import com.blongho.householdexpenses.databinding.FragmentAddItemBinding;
 import com.blongho.householdexpenses.model.Item;
@@ -42,7 +43,6 @@ public class FragmentAddItem extends Fragment implements OnItemSelectedListener 
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
   }
 
 
@@ -56,7 +56,8 @@ public class FragmentAddItem extends Fragment implements OnItemSelectedListener 
     itemViewModel =
         new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
     listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
-
+    Log.i(TAG, "onCreateView: Shopping lists: " + listViewModel.count() + " " + listViewModel
+        .selectById(1));
     spinner = (Spinner) binding.navigationAddItem.itemEditCategory;
     final ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(requireContext(),
         R.array.categories, android.R.layout.simple_spinner_item);
@@ -90,7 +91,8 @@ public class FragmentAddItem extends Fragment implements OnItemSelectedListener 
             final Item it = binding.getItem();
             itemViewModel.insert(it);
             Navigation.findNavController(requireView()).navigateUp();
-            Toasty.success(requireContext(), it.getName() + " inserted").show();
+            Toasty.success(requireContext(), it + " inserted").show();
+            UpdateCrossTableService.insert(requireActivity().getApplication(), "Shopping list", it.getName());
           }
         }
         break;

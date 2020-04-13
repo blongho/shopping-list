@@ -1,30 +1,38 @@
 package com.blongho.householdexpenses.viewmodel;
 
 import android.app.Application;
+import android.content.Context;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+import com.annimon.stream.Stream;
+import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.database.ItemRepository;
 import com.blongho.householdexpenses.database.ShoppingListItemRepository;
 import com.blongho.householdexpenses.database.ShoppingListRepository;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
-import com.blongho.householdexpenses.model.ShoppingListItemCrossRef;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 
 public class ShoppingListViewModel extends AndroidViewModel {
 
   private final ShoppingListRepository repository;
-  private final ItemRepository itemRepository;
-  private final ShoppingListItemRepository itemListReference;
   private LiveData<List<ShoppingList>> liveData;
+  private MutableLiveData<ShoppingList> currentList = new MutableLiveData<>();
+  private final ItemRepository itemRepository;
+  private final ShoppingListItemRepository jointRepo;
+  private final Context context;
 
   public ShoppingListViewModel(@NonNull final Application application) {
     super(application);
+    context = application.getApplicationContext();
     repository = new ShoppingListRepository(application);
-    itemRepository = new ItemRepository(application);
-    itemListReference = new ShoppingListItemRepository(application);
     liveData = repository.getAll();
+    itemRepository = new ItemRepository(application);
+    jointRepo = new ShoppingListItemRepository(application);
   }
 
   public void insert(final ShoppingList... shoppingLists) {
@@ -63,8 +71,27 @@ public class ShoppingListViewModel extends AndroidViewModel {
     return repository.getItemsInShoppingList(listId);
   }
 
-  public void addItem(final long listId, final Item item) {
-    itemRepository.insert(item);
-    itemListReference.insert(new ShoppingListItemCrossRef(listId, item.getId()));
+  public void setCurrentList(final ShoppingList list) {
+    currentList.setValue(list);
+  }
+
+  public LiveData<ShoppingList> getCurrentList() {
+    return currentList;
+  }
+
+  public HashMap<String, List<String>> getData(final String shoppingList) {
+    final long id = repository.getShoppingListId(shoppingList);
+    List<Item> items = repository.getItemsInShoppingList(id);
+    HashMap<String, List<String>> listHashMap = new HashMap<String, List<String>>();
+    final String[] categories = context.getResources().getStringArray(R.array.categories);
+    for (final String category : categories) {
+      List<String> itemsInCategory = Stream.of(items).map(Item::getName).toList();
+      if (!itemsInCategory.isEmpty()) {
+        Collections.sort(itemsInCategory, (o1, o2) -> o1.toLowerCase().compareTo(o2.toLowerCase()));
+        listHashMap.put(category, itemsInCategory);
+      }
+    }
+
+    return listHashMap;
   }
 }

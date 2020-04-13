@@ -92,6 +92,19 @@ public class ShoppingListRepository {
     return new ArrayList<>();
   }
 
+  public long getShoppingListId(final String listName) {
+    try {
+      return new ShoppingListIdFromName(dao).execute(listName).get();
+    } catch (ExecutionException e) {
+      e.printStackTrace();
+      Log.e(TAG, "getShoppingListId: not good");
+    } catch (InterruptedException e) {
+      e.printStackTrace();
+      Log.e(TAG, "getShoppingListId: not good");
+    }
+    return 0L;
+  }
+
   // ================================== ASYNC TASKS ==============================
   private static class InsertShoppingListAsync extends AsyncTask<ShoppingList, Void, Void> {
 
@@ -195,7 +208,7 @@ public class ShoppingListRepository {
 
     @Override
     protected ShoppingList doInBackground(final String... strings) {
-      return dao.selectByName(strings[0]);
+      return dao.selectByName(strings[0].toLowerCase());
     }
   }
 
@@ -211,6 +224,20 @@ public class ShoppingListRepository {
     @Override
     protected List<Item> doInBackground(final Long... longs) {
       return dao.getItemsInShoppingList(longs[0]);
+    }
+  }
+
+  private static class ShoppingListIdFromName extends AsyncTask<String, Void, Long> {
+
+    private final ShoppingListDao dao;
+
+    private ShoppingListIdFromName(final ShoppingListDao dao) {
+      this.dao = dao;
+    }
+
+    @Override
+    protected Long doInBackground(final String... strings) {
+      return dao.getShoppingListId(strings[0].toLowerCase());
     }
   }
 }

@@ -85,7 +85,7 @@ public class ItemViewModel extends AndroidViewModel {
     return repository.selectByCategory(category);
   }
 
-  public List<String> getItemNamesInCategory(final String category){
+  public List<String> getItemNamesInCategory(final String category) {
     return repository.selectItemNamesInCategory(category);
   }
 
@@ -101,5 +101,9 @@ public class ItemViewModel extends AndroidViewModel {
     }
 
     return listHashMap;
+  }
+
+  long getItemId(final String itemName) {
+    return repository.getItemId(itemName);
   }
 }

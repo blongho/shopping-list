@@ -3,8 +3,7 @@ package com.blongho.householdexpenses.database;
 import android.app.Application;
 import android.os.AsyncTask;
 import androidx.lifecycle.LiveData;
-import com.blongho.householdexpenses.model.Item;
-import com.blongho.householdexpenses.model.ShoppingListItemCrossRef;
+import com.blongho.householdexpenses.model.ShoppingListItemJointTable;
 import java.util.List;
 
 public class ShoppingListItemRepository {
@@ -15,15 +14,15 @@ public class ShoppingListItemRepository {
     dao = AppDatabase.getInstance(application).shoppingListCrossReferenceDao();
   }
 
-  public void insert(ShoppingListItemCrossRef... itemCrossRef) {
+  public void insert(ShoppingListItemJointTable... itemCrossRef) {
     new InsertAsync(dao).execute(itemCrossRef);
   }
 
-  public void update(ShoppingListItemCrossRef... itemCrossRef) {
+  public void update(ShoppingListItemJointTable... itemCrossRef) {
     new UpdateAsync(dao).execute(itemCrossRef);
   }
 
-  public void delete(ShoppingListItemCrossRef... itemCrossRefs) {
+  public void delete(ShoppingListItemJointTable... itemCrossRefs) {
     new DeleteAsync(dao).execute(itemCrossRefs);
   }
 
@@ -31,15 +30,11 @@ public class ShoppingListItemRepository {
     new DeleteAllAsync(dao).execute();
   }
 
-  public LiveData<List<ShoppingListItemCrossRef>> getAll() {
+  public LiveData<List<ShoppingListItemJointTable>> getAll() {
     return dao.getAll();
   }
 
-  public List<Item> getItemsInShoppingList(final long listId){
-
-    return null;
-  }
-  private static class InsertAsync extends AsyncTask<ShoppingListItemCrossRef, Void, Void> {
+  private static class InsertAsync extends AsyncTask<ShoppingListItemJointTable, Void, Void> {
 
     private final ShoppingListCrossReferenceDao referenceDao;
 
@@ -49,13 +44,13 @@ public class ShoppingListItemRepository {
     }
 
     @Override
-    protected Void doInBackground(final ShoppingListItemCrossRef... itemCrossRefs) {
+    protected Void doInBackground(final ShoppingListItemJointTable... itemCrossRefs) {
       referenceDao.insert(itemCrossRefs);
       return null;
     }
   }
 
-  private static class UpdateAsync extends AsyncTask<ShoppingListItemCrossRef, Void, Void> {
+  private static class UpdateAsync extends AsyncTask<ShoppingListItemJointTable, Void, Void> {
 
     private final ShoppingListCrossReferenceDao referenceDao;
 
@@ -65,13 +60,13 @@ public class ShoppingListItemRepository {
     }
 
     @Override
-    protected Void doInBackground(final ShoppingListItemCrossRef... itemCrossRefs) {
+    protected Void doInBackground(final ShoppingListItemJointTable... itemCrossRefs) {
       referenceDao.update(itemCrossRefs);
       return null;
     }
   }
 
-  private static class DeleteAsync extends AsyncTask<ShoppingListItemCrossRef, Void, Void> {
+  private static class DeleteAsync extends AsyncTask<ShoppingListItemJointTable, Void, Void> {
 
     private final ShoppingListCrossReferenceDao referenceDao;
 
@@ -81,7 +76,7 @@ public class ShoppingListItemRepository {
     }
 
     @Override
-    protected Void doInBackground(final ShoppingListItemCrossRef... itemCrossRefs) {
+    protected Void doInBackground(final ShoppingListItemJointTable... itemCrossRefs) {
       referenceDao.delete(itemCrossRefs);
       return null;
     }

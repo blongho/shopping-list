@@ -1,17 +1,11 @@
 package com.blongho.householdexpenses;
 
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
-import com.blongho.householdexpenses.model.ShoppingList;
-import com.blongho.householdexpenses.model.User;
-import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
-import com.blongho.householdexpenses.viewmodel.UserViewModel;
 import com.github.javafaker.Faker;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -20,8 +14,6 @@ public class MainActivity extends AppCompatActivity {
   AppBarConfiguration appBarConfiguration;
   private final Faker faker = Faker.instance();
 
-  private SharedPreferences preferences;
-private boolean isFirst;
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);

@@ -9,11 +9,12 @@ import androidx.room.TypeConverters;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
-import com.blongho.householdexpenses.model.ShoppingListItemCrossRef;
+import com.blongho.householdexpenses.model.ShoppingListItemJointTable;
 import com.blongho.householdexpenses.model.User;
+import java.util.concurrent.Executors;
 
 @Database(entities = {User.class, Item.class, ShoppingList.class,
-    ShoppingListItemCrossRef.class}, version = 1, exportSchema = true)
+    ShoppingListItemJointTable.class}, version = 1, exportSchema = true)
 @TypeConverters({Converters.class})
 abstract class AppDatabase extends RoomDatabase {
 
@@ -46,6 +47,13 @@ abstract class AppDatabase extends RoomDatabase {
     @Override
     public void onCreate(@NonNull SupportSQLiteDatabase db) {
       super.onCreate(db);
+      if (instance != null) {
+        Executors.newSingleThreadExecutor().submit(() -> {
+          instance.userDao().insert(new User());
+          instance.shoppingListDao().insert(new ShoppingList("Shopping List", 1L));
+        });
+
+      }
     }
 
 

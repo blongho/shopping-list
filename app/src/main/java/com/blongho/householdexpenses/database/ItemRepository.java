@@ -105,6 +105,19 @@ public class ItemRepository {
     return new ArrayList<>();
   }
 
+  public long getItemId(final String itemName) {
+    try {
+      return new GetItemIdAsync(itemDao).execute(itemName).get();
+    } catch (ExecutionException e) {
+      e.printStackTrace();
+      Log.e(TAG, "getItemId: not good");
+    } catch (InterruptedException e) {
+      e.printStackTrace();
+      Log.e(TAG, "getItemId: not good");
+    }
+    return 0L;
+  }
+
   // ================================= ASYNC TASKS ===============================
   private static class InsertItemAsyncTask extends AsyncTask<Item, Void, Void> {
 
@@ -238,6 +251,20 @@ public class ItemRepository {
     @Override
     protected List<String> doInBackground(final String... strings) {
       return dao.getItemNamesInCategory(strings[0].toLowerCase());
+    }
+  }
+
+  private static class GetItemIdAsync extends AsyncTask<String, Void, Long> {
+
+    private final ItemDao dao;
+
+    private GetItemIdAsync(final ItemDao dao) {
+      this.dao = dao;
+    }
+
+    @Override
+    protected Long doInBackground(final String... strings) {
+      return dao.getItemId(strings[0].toLowerCase());
     }
   }
 

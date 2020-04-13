@@ -8,24 +8,24 @@ import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Update;
-import com.blongho.householdexpenses.model.ShoppingListItemCrossRef;
+import com.blongho.householdexpenses.model.ShoppingListItemJointTable;
 import java.util.List;
 
 @Dao
 interface ShoppingListCrossReferenceDao {
 
   @Insert(onConflict = REPLACE)
-  void insert(ShoppingListItemCrossRef... itemCrossRef);
+  void insert(ShoppingListItemJointTable... itemCrossRef);
 
   @Update(onConflict = REPLACE)
-  void update(ShoppingListItemCrossRef... itemCrossRef);
+  void update(ShoppingListItemJointTable... itemCrossRef);
 
   @Delete
-  void delete(ShoppingListItemCrossRef... itemCrossRefs);
+  void delete(ShoppingListItemJointTable... itemCrossRefs);
 
   @Query("DELETE FROM shopping_list_item")
   void deleteAll();
 
   @Query("SELECT * FROM shopping_list_item")
-  LiveData<List<ShoppingListItemCrossRef>> getAll();
+  LiveData<List<ShoppingListItemJointTable>> getAll();
 }

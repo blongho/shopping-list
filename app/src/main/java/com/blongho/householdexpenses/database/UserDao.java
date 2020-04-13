@@ -43,4 +43,6 @@ interface UserDao {
   @Query("SELECT * FROM shopping_list shl WHERE shl.userId =:user")
   List<ShoppingList> getShoppingList(final long user);
 
+  @Query("SELECT id FROM USERS WHERE LOWER(username) =:usernameOrEmail OR LOWER(email)=:usernameOrEmail")
+  long getUserId(final String usernameOrEmail);
 }

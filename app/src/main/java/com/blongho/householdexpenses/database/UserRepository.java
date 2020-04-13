@@ -32,6 +32,19 @@ public class UserRepository {
     new DeleteUserAsyncTask(dao).execute(users);
   }
 
+  public long getUserId(final String usernameOrEmail) {
+    try {
+      return new GetUserIdAsync(dao).execute(usernameOrEmail).get();
+    } catch (ExecutionException e) {
+      e.printStackTrace();
+      Log.e(TAG, "getUserId: not good");
+    } catch (InterruptedException e) {
+      e.printStackTrace();
+      Log.e(TAG, "getUserId: not good");
+    }
+    return 0L;
+  }
+
   public User selectItemById(final int id) {
     try {
       return new SelectUserByIdAsyncTask(dao).execute(id).get();
@@ -167,7 +180,7 @@ public class UserRepository {
 
     @Override
     protected User doInBackground(final String... strings) {
-      return dao.getUserByEmailOrEmail(strings[0]);
+      return dao.getUserByEmailOrEmail(strings[0].toLowerCase());
     }
   }
 
@@ -182,6 +195,20 @@ public class UserRepository {
     @Override
     protected List<ShoppingList> doInBackground(final Long... longs) {
       return dao.getShoppingList(longs[0]);
+    }
+  }
+
+  private static class GetUserIdAsync extends AsyncTask<String, Void, Long> {
+
+    private final UserDao dao;
+
+    private GetUserIdAsync(final UserDao dao) {
+      this.dao = dao;
+    }
+
+    @Override
+    protected Long doInBackground(final String... strings) {
+      return dao.getUserId(strings[0].toLowerCase());
     }
   }
 }

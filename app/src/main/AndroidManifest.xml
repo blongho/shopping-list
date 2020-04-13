@@ -9,10 +9,14 @@
     android:label="@string/app_name"
     android:roundIcon="@mipmap/ic_launcher_round"
     android:supportsRtl="true"
-    android:theme="@style/Theme.MaterialComponents.Light.DarkActionBar.Bridge">
+    android:theme="@style/AppTheme">
+    <service
+      android:name=".service.UpdateCrossTableService"
+      android:exported="false" />
+
     <activity
+      android:name=".MainActivity"
       android:configChanges="orientation|screenSize"
-      android:name="com.blongho.householdexpenses.MainActivity"
       android:label="@string/app_name">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />

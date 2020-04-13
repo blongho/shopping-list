@@ -48,4 +48,7 @@ interface ItemDao {
   @Transaction
   @Query("SELECT name FROM items WHERE LOWER(category)=:category")
   List<String> getItemNamesInCategory(final String category);
+
+  @Query("SELECT id FROM ITEMS WHERE LOWER(name)=:itemName")
+  long getItemId(final String itemName);
 }

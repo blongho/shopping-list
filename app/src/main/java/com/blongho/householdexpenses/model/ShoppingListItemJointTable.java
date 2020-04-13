@@ -30,18 +30,18 @@ import androidx.room.PrimaryKey;
         @Index(value = {"itemId"})
     }
 )
-public class ShoppingListItemCrossRef {
+public class ShoppingListItemJointTable {
 
   @PrimaryKey(autoGenerate = true)
   private long id;
   private long listId;
   private long itemId;
 
-  public ShoppingListItemCrossRef() {
+  public ShoppingListItemJointTable() {
   }
 
   @Ignore
-  public ShoppingListItemCrossRef(final long listId, final long itemId) {
+  public ShoppingListItemJointTable(final long listId, final long itemId) {
     this.listId = listId;
     this.itemId = itemId;
   }
