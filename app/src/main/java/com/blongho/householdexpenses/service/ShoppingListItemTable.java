@@ -14,7 +14,7 @@ import com.blongho.householdexpenses.model.ShoppingListItemJointTable;
  * <p>
  * TODO: Customize class - update intent actions, extra parameters and static helper methods.
  */
-public class UpdateCrossTableService extends IntentService {
+public class ShoppingListItemTable extends IntentService {
 
   private static final String TAG = "UpdateCrossTableService";
   private static ItemRepository itemRepository;
@@ -26,7 +26,7 @@ public class UpdateCrossTableService extends IntentService {
   private static final String LIST_ID = "com.blongho.householdexpenses.extra.LIST_ID";
   private static final String ITEM_ID = "com.blongho.householdexpenses.extra.ITEM_ID";
 
-  public UpdateCrossTableService() {
+  public ShoppingListItemTable() {
     super("UpdateCrossTableService");
   }
 
@@ -37,7 +37,7 @@ public class UpdateCrossTableService extends IntentService {
    * @see IntentService
    */
   public static void insert(Application application, String listName, String itemName) {
-    Intent intent = new Intent(application, UpdateCrossTableService.class);
+    Intent intent = new Intent(application, ShoppingListItemTable.class);
     jointTable = new ShoppingListItemRepository(application);
     itemRepository = new ItemRepository(application);
     shoppingListRepository = new ShoppingListRepository(application);
@@ -55,7 +55,7 @@ public class UpdateCrossTableService extends IntentService {
    */
   // TODO: Expose when necessary
   private static void update(Application application, String param1, String param2) {
-    Intent intent = new Intent(application, UpdateCrossTableService.class);
+    Intent intent = new Intent(application, ShoppingListItemTable.class);
     jointTable = new ShoppingListItemRepository(application);
     itemRepository = new ItemRepository(application);
     shoppingListRepository = new ShoppingListRepository(application);

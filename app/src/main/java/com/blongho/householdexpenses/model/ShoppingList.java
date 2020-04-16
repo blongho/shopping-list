@@ -82,16 +82,6 @@ public class ShoppingList extends BaseObservable {
     this.userId = uid;
   }
 
-  @Override
-  public String toString() {
-    final StringBuffer sb = new StringBuffer("ShoppingList{");
-    sb.append("id=").append(id);
-    sb.append(", userId=").append(userId);
-    sb.append(", name='").append(name).append('\'');
-    sb.append(", createdAt=").append(createdAt);
-    sb.append('}');
-    return sb.toString();
-  }
 
   public Date getCreatedAt() {
     return createdAt;

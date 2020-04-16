@@ -6,6 +6,8 @@ import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
+
+import com.blongho.householdexpenses.fragment.HomeFragmentDirections;
 import com.github.javafaker.Faker;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 

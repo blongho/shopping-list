@@ -44,6 +44,7 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
     listViewModel = new ViewModelProvider(requireActivity())
         .get(ShoppingListViewModel.class);
 
+
   }
 
   public View onCreateView(@NonNull LayoutInflater inflater,
@@ -56,6 +57,7 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
     adapterItem = new AdapterItem();
     adapterItem.setListener(this);
     recyclerView.setAdapter(adapterItem);
+    listViewModel.setCurrentList(listViewModel.getCurrentShoppingList());
     itemViewModel.getLiveData().observe(getViewLifecycleOwner(),
         items -> {
           adapterItem.submitList(items);
@@ -65,10 +67,10 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
     enableLeftSwap();
     ((FloatingActionButton) root.findViewById(R.id.fab_home)).setOnClickListener((View v) -> {
       if (listViewModel.count() == 0) {
-        Navigation.findNavController(v).navigate(R.id.action_navigation_home_to_createShoppingListFragment);
+        Navigation.findNavController(v).navigate(HomeFragmentDirections.actionNavigationHomeToCreateShoppingListFragment());
       } else {
         Navigation.findNavController(v)
-            .navigate(R.id.action_navigation_home_to_navigation_add_item);
+            .navigate(HomeFragmentDirections.actionNavigationHomeToNavigationAddItem());
       }
     });
     return root;

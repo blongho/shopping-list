@@ -55,7 +55,7 @@ public class UserRepository {
       e.printStackTrace();
       Log.e(TAG, "selectItemById: not good");
     }
-    return new User();
+    return null;
   }
 
   public void deleteAll() {
@@ -73,7 +73,7 @@ public class UserRepository {
       e.printStackTrace();
       Log.e(TAG, "getItemsWithAttribute: not good");
     }
-    return new User();
+    return null;
   }
 
   public LiveData<List<User>> getAll() {
@@ -91,7 +91,7 @@ public class UserRepository {
       e.printStackTrace();
       Log.e(TAG, "getShoppingLists: not good");
     }
-    return new ArrayList<>();
+    return null;
   }
 
   // Async task for the User dao

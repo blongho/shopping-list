@@ -79,6 +79,7 @@ public class ShoppingListViewModel extends AndroidViewModel {
     return currentList;
   }
 
+
   public HashMap<String, List<String>> getData(final String shoppingList) {
     final long id = repository.getShoppingListId(shoppingList);
     List<Item> items = repository.getItemsInShoppingList(id);

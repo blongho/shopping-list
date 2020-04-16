@@ -72,7 +72,7 @@ public class User extends BaseObservable {
   }
 
   public User() {
-    this("user", "email@example.com", "anonymous", "+123456789", "password", "");
+    this("username", "email@example.com", "anonymous", "+123456789", "password", "");
   }
 
   public long getId() {
