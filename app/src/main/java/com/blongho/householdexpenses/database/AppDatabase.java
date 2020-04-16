@@ -50,7 +50,6 @@ abstract class AppDatabase extends RoomDatabase {
       if (instance != null) {
         Executors.newSingleThreadExecutor().submit(() -> {
           instance.userDao().insert(new User());
-          instance.shoppingListDao().insert(new ShoppingList("Shopping List", 1L));
         });
 
       }
@@ -78,5 +77,5 @@ abstract class AppDatabase extends RoomDatabase {
 
   abstract ShoppingListDao shoppingListDao();
 
-  abstract ShoppingListCrossReferenceDao shoppingListCrossReferenceDao();
+  abstract ShoppingListItemDao shoppingListCrossReferenceDao();
 }

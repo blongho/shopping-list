@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:bind="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools">
+  <data>
+    <variable
+      name="shoppingList"
+      type="com.blongho.householdexpenses.model.ShoppingList" />
+    <variable
+      name="fragment"
+      type="com.blongho.householdexpenses.fragment.CreateShoppingListFragment" />
+  </data>
+  <FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".fragment.CreateShoppingListFragment">
+    <include
+      android:id="@+id/navigation_create_shopping_list"
+      layout="@layout/edit_text_view"
+      bind:fragment="@{fragment}"
+      bind:shoppingList="@{shoppingList}" />
+
+  </FrameLayout>
+</layout>

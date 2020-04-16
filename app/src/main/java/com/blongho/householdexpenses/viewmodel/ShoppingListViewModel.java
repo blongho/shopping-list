@@ -94,4 +94,18 @@ public class ShoppingListViewModel extends AndroidViewModel {
 
     return listHashMap;
   }
+
+  public ShoppingList getCurrentShoppingList() {
+    return repository.getCurrentShoppingList();
+  }
+
+  /**
+   * Get the Shopping lists owned by a user
+   *
+   * @param userId the user id of the user
+   * @return an ArrayList of shopping lists or an empty ArrayList
+   */
+  public List<ShoppingList> getShoppingListsByUserId(final long userId) {
+    return repository.getUserShoppingLists(userId);
+  }
 }

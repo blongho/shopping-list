@@ -13,6 +13,7 @@ import android.widget.AdapterView.OnItemSelectedListener;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
@@ -23,7 +24,7 @@ import com.blongho.householdexpenses.databinding.FragmentEditItemBinding;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 
-public class FragmentEditItem extends Fragment implements OnItemSelectedListener {
+public class EditItemFragment extends Fragment implements OnItemSelectedListener {
 
   private static final String TAG = "EditItemFragment";
   private FragmentEditItemBinding binding;
@@ -31,10 +32,15 @@ public class FragmentEditItem extends Fragment implements OnItemSelectedListener
   private ItemController itemController;
   private ArrayAdapter<CharSequence> adapter;
   private  Spinner spinner;
-  public FragmentEditItem() {
+  public EditItemFragment() {
     // Required empty public constructor
   }
 
+  @Override
+  public void onCreate(@Nullable final Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
+  }
 
   @Override
   public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
@@ -43,7 +49,6 @@ public class FragmentEditItem extends Fragment implements OnItemSelectedListener
     binding = FragmentEditItemBinding.inflate(inflater, container, false);
     setHasOptionsMenu(true);
     itemController = new ItemController(binding.navigationEditItem, itemViewModel);
-    itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
     spinner =(Spinner) binding.navigationEditItem.itemEditCategory;
     adapter = ArrayAdapter.createFromResource(requireContext(),
         R.array.categories, android.R.layout.simple_spinner_item);

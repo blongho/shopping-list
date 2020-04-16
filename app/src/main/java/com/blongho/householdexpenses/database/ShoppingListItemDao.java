@@ -12,7 +12,7 @@ import com.blongho.householdexpenses.model.ShoppingListItemJointTable;
 import java.util.List;
 
 @Dao
-interface ShoppingListCrossReferenceDao {
+interface ShoppingListItemDao {
 
   @Insert(onConflict = REPLACE)
   void insert(ShoppingListItemJointTable... itemCrossRef);

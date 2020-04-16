@@ -7,7 +7,7 @@
 
   <fragment
     android:id="@+id/navigation_home"
-    android:name="com.blongho.householdexpenses.fragment.FragmentHome"
+    android:name="com.blongho.householdexpenses.fragment.HomeFragment"
     android:label="@string/title_item_list"
     tools:layout="@layout/fragment_home">
     <action
@@ -20,13 +20,13 @@
       android:id="@+id/action_navigation_home_to_navigation_edit_item"
       app:destination="@id/navigation_edit_item" />
     <action
-      android:id="@+id/action_navigation_home_to_editTextAlertDialog"
-      app:destination="@id/editTextAlertDialog" />
+      android:id="@+id/action_navigation_home_to_createShoppingListFragment"
+      app:destination="@id/navigation_create_shopping_list" />
   </fragment>
 
   <fragment
     android:id="@+id/navigation_shopping_list"
-    android:name="com.blongho.householdexpenses.fragment.FragmentShoppingList"
+    android:name="com.blongho.householdexpenses.fragment.ShoppingListFragment"
     android:label="@string/title_shopping_list"
     tools:layout="@layout/fragment_shopping_list">
     <action
@@ -36,7 +36,7 @@
 
   <fragment
     android:id="@+id/navigation_add_item"
-    android:name="com.blongho.householdexpenses.fragment.FragmentAddItem"
+    android:name="com.blongho.householdexpenses.fragment.AddItemFragment"
     android:label="@string/title_add_item"
     tools:layout="@layout/fragment_add_item">
 
@@ -47,12 +47,12 @@
       android:id="@+id/action_navigation_add_item_to_navigation_home2"
       app:destination="@id/navigation_home" />
     <action
-      android:id="@+id/action_navigation_add_item_to_editTextAlertDialog"
-      app:destination="@id/editTextAlertDialog" />
+      android:id="@+id/action_navigation_add_item_to_navigation_create_shopping_list"
+      app:destination="@id/navigation_create_shopping_list" />
   </fragment>
   <fragment
     android:id="@+id/navigation_edit_item"
-    android:name="com.blongho.householdexpenses.fragment.FragmentEditItem"
+    android:name="com.blongho.householdexpenses.fragment.EditItemFragment"
     android:label="@string/title_edit_item"
     tools:layout="@layout/fragment_edit_item">
     <action
@@ -62,16 +62,16 @@
       android:id="@+id/action_navigation_edit_item_to_navigation_shopping_list"
       app:destination="@id/navigation_shopping_list" />
   </fragment>
-  <dialog
-    android:id="@+id/editTextAlertDialog"
-    android:name="com.blongho.householdexpenses.fragment.EditTextAlertDialog"
-    android:label="edit_text_dialog"
-    tools:layout="@layout/edit_text_dialog">
+  <fragment
+    android:id="@+id/navigation_create_shopping_list"
+    android:name="com.blongho.householdexpenses.fragment.CreateShoppingListFragment"
+    android:label="@string/create_fragment_title"
+    tools:layout="@layout/fragment_create_shopping_list">
     <action
-      android:id="@+id/action_editTextAlertDialog_to_navigation_home"
+      android:id="@+id/action_createShoppingListFragment_to_navigation_home"
       app:destination="@id/navigation_home" />
     <action
-      android:id="@+id/action_editTextAlertDialog_to_navigation_add_item"
+      android:id="@+id/action_createShoppingListFragment_to_navigation_add_item"
       app:destination="@id/navigation_add_item" />
-  </dialog>
+  </fragment>
 </navigation>

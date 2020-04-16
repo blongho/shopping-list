@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android">
-  <RelativeLayout
+  <data>
+    <variable
+      name="shoppingList"
+      type="com.blongho.householdexpenses.model.ShoppingList" />
+    <variable
+      name="fragment"
+      type="com.blongho.householdexpenses.fragment.CreateShoppingListFragment" />
+  </data>
+  <LinearLayout
     android:id="@+id/layout_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -20,15 +28,37 @@
       android:id="@+id/list_name_container"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:layout_below="@id/edit_text_dialog_input_title"
       android:layout_margin="@dimen/default_padding"
       android:hint="@string/hint_shopping_list_name">
       <com.google.android.material.textfield.TextInputEditText
         android:id="@+id/edit_text_dialog_input_value"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:inputType="textAutoComplete|textAutoCorrect|textShortMessage" />
+        android:inputType="textAutoComplete"
+        android:text="@={shoppingList.name}"
+        android:textAppearance="?android:attr/textAppearanceMedium" />
     </com.google.android.material.textfield.TextInputLayout>
-    <requestFocus />
-  </RelativeLayout>
+
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal">
+      <Button
+        android:id="@+id/button_cancel_create_list"
+        style="?android:attr/borderlessButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:onClick="@{()->fragment.cancelAction()}"
+        android:text="@string/cancel" />
+      <Button
+        android:id="@+id/button_create_list"
+        style="?android:attr/borderlessButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:onClick="@{()->fragment.proceedFurther()}"
+        android:text="@string/create" />
+    </LinearLayout>
+  </LinearLayout>
 </layout>

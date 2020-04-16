@@ -105,6 +105,31 @@ public class ShoppingListRepository {
     return 0L;
   }
 
+  public ShoppingList getCurrentShoppingList() {
+    try {
+      return new CurrentShoppingListAsync(dao).execute().get();
+    } catch (ExecutionException e) {
+      e.printStackTrace();
+      Log.e(TAG, "getCurrentShoppingList:  not good");
+    } catch (InterruptedException e) {
+      e.printStackTrace();
+      Log.e(TAG, "getCurrentShoppingList:  not good");
+    }
+    return new ShoppingList();
+  }
+
+  public List<ShoppingList> getUserShoppingLists(final long userId){
+    try {
+      return new ShoppingListsByUser(dao).execute(userId).get();
+    } catch (ExecutionException e) {
+      e.printStackTrace();
+      Log.e(TAG, "getUserShoppingLists: not good" );
+    } catch (InterruptedException e) {
+      e.printStackTrace();
+      Log.e(TAG, "getUserShoppingLists: not good" );
+    }
+    return new ArrayList<>();
+  }
   // ================================== ASYNC TASKS ==============================
   private static class InsertShoppingListAsync extends AsyncTask<ShoppingList, Void, Void> {
 
@@ -238,6 +263,34 @@ public class ShoppingListRepository {
     @Override
     protected Long doInBackground(final String... strings) {
       return dao.getShoppingListId(strings[0].toLowerCase());
+    }
+  }
+
+  private static class CurrentShoppingListAsync extends AsyncTask<Void, Void, ShoppingList> {
+
+    private final ShoppingListDao dao;
+
+    private CurrentShoppingListAsync(
+        final ShoppingListDao dao) {
+      this.dao = dao;
+    }
+
+    @Override
+    protected ShoppingList doInBackground(final Void... voids) {
+      return dao.currentShoppingList();
+    }
+  }
+
+  private static class ShoppingListsByUser extends  AsyncTask<Long, Void, List<ShoppingList>>{
+    private final ShoppingListDao dao;
+
+    private ShoppingListsByUser(final ShoppingListDao dao) {
+      this.dao = dao;
+    }
+
+    @Override
+    protected List<ShoppingList> doInBackground(final Long... longs) {
+      return dao.getUserShoppingLists(longs[0]);
     }
   }
 }

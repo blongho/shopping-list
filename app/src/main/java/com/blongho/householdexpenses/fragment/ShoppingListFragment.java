@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class FragmentShoppingList extends Fragment {
+public class ShoppingListFragment extends Fragment {
 
   private ItemViewModel viewModel;
   ExpandableListView expandableListView;
@@ -28,7 +28,7 @@ public class FragmentShoppingList extends Fragment {
   HashMap<String, List<String>> expandableListDetail;
   private ShoppingListViewModel listViewModel;
 
-  public FragmentShoppingList() {
+  public ShoppingListFragment() {
     // Required empty public constructor
   }
 
@@ -84,7 +84,7 @@ public class FragmentShoppingList extends Fragment {
             expandableListTitle.get(groupPosition)).get(
             childPosition));
         viewModel.setSelectedItem(item);
-        Navigation.findNavController(requireView()).navigate(FragmentShoppingListDirections.actionNavigationShoppingListToNavigationEditItem());
+        Navigation.findNavController(requireView()).navigate(R.id.action_navigation_shopping_list_to_navigation_edit_item);
         /*Toast.makeText(
             requireContext(),
             expandableListTitle.get(groupPosition)

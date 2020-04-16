@@ -9,7 +9,7 @@
   <FrameLayout xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".fragment.FragmentEditItem">
+    tools:context=".fragment.EditItemFragment">
 
     <include
       android:id="@+id/navigation_edit_item"

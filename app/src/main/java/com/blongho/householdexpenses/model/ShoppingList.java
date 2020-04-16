@@ -25,7 +25,7 @@ import java.util.Date;
     indices = {
         @Index(value = {"id"}, unique = true),
         @Index(value = {"userId"}),
-        @Index(value = {"name"})
+        @Index(value = {"name"}, unique = true)
     }
 )
 public class ShoppingList extends BaseObservable {
@@ -34,8 +34,10 @@ public class ShoppingList extends BaseObservable {
   private long id;
   private long userId; // User id
   private String name;
-
+  private boolean isCompleted; // Every item in the shopping list is satisfactory
+  private boolean isCurrent; // this is the current shopping list
   private Date createdAt;
+  private Date completedAt;
 
   @Ignore
   public ShoppingList(final String name, final long userId) {
@@ -99,4 +101,27 @@ public class ShoppingList extends BaseObservable {
     this.createdAt = createdAt;
   }
 
+  public boolean isCompleted() {
+    return isCompleted;
+  }
+
+  public void setCompleted(final boolean completed) {
+    isCompleted = completed;
+  }
+
+  public boolean isCurrent() {
+    return isCurrent;
+  }
+
+  public void setCurrent(final boolean current) {
+    isCurrent = current;
+  }
+
+  public Date getCompletedAt() {
+    return completedAt;
+  }
+
+  public void setCompletedAt(final Date completedAt) {
+    this.completedAt = completedAt;
+  }
 }

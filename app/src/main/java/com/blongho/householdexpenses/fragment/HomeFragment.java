@@ -20,15 +20,17 @@ import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.util.SwipeItemHelper;
 import com.blongho.householdexpenses.util.SwipeItemHelper.Direction;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
+import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 
-public class FragmentHome extends Fragment implements AdapterItem.OnItemClickListener {
+public class HomeFragment extends Fragment implements AdapterItem.OnItemClickListener {
 
   private static final String TAG = "FragmentHome";
   private ItemViewModel itemViewModel;
   private RecyclerView recyclerView;
   private AdapterItem adapterItem;
+  private ShoppingListViewModel listViewModel;
 
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
@@ -39,6 +41,9 @@ public class FragmentHome extends Fragment implements AdapterItem.OnItemClickLis
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
+    listViewModel = new ViewModelProvider(requireActivity())
+        .get(ShoppingListViewModel.class);
+
   }
 
   public View onCreateView(@NonNull LayoutInflater inflater,
@@ -59,8 +64,12 @@ public class FragmentHome extends Fragment implements AdapterItem.OnItemClickLis
 
     enableLeftSwap();
     ((FloatingActionButton) root.findViewById(R.id.fab_home)).setOnClickListener((View v) -> {
-      Navigation.findNavController(v)
-          .navigate(FragmentHomeDirections.actionNavigationHomeToNavigationAddItem());
+      if (listViewModel.count() == 0) {
+        Navigation.findNavController(v).navigate(R.id.action_navigation_home_to_createShoppingListFragment);
+      } else {
+        Navigation.findNavController(v)
+            .navigate(R.id.action_navigation_home_to_navigation_add_item);
+      }
     });
     return root;
   }
@@ -69,7 +78,7 @@ public class FragmentHome extends Fragment implements AdapterItem.OnItemClickLis
   public void onItemClick(final Item item) {
     itemViewModel.setSelectedItem(item);
     Navigation.findNavController(requireView())
-        .navigate(FragmentHomeDirections.actionNavigationHomeToNavigationEditItem());
+        .navigate(R.id.action_navigation_home_to_navigation_edit_item);
   }
 
   private void enableLeftSwap() {

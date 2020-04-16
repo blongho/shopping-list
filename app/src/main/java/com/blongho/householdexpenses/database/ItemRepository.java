@@ -5,6 +5,7 @@ import android.os.AsyncTask;
 import android.util.Log;
 import androidx.lifecycle.LiveData;
 import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.model.ShoppingList;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
@@ -267,5 +268,4 @@ public class ItemRepository {
       return dao.getItemId(strings[0].toLowerCase());
     }
   }
-
 }

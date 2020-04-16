@@ -8,7 +8,7 @@ import java.util.List;
 
 public class ShoppingListItemRepository {
 
-  private final ShoppingListCrossReferenceDao dao;
+  private final ShoppingListItemDao dao;
 
   public ShoppingListItemRepository(Application application) {
     dao = AppDatabase.getInstance(application).shoppingListCrossReferenceDao();
@@ -36,10 +36,10 @@ public class ShoppingListItemRepository {
 
   private static class InsertAsync extends AsyncTask<ShoppingListItemJointTable, Void, Void> {
 
-    private final ShoppingListCrossReferenceDao referenceDao;
+    private final ShoppingListItemDao referenceDao;
 
     private InsertAsync(
-        final ShoppingListCrossReferenceDao referenceDao) {
+        final ShoppingListItemDao referenceDao) {
       this.referenceDao = referenceDao;
     }
 
@@ -52,10 +52,10 @@ public class ShoppingListItemRepository {
 
   private static class UpdateAsync extends AsyncTask<ShoppingListItemJointTable, Void, Void> {
 
-    private final ShoppingListCrossReferenceDao referenceDao;
+    private final ShoppingListItemDao referenceDao;
 
     private UpdateAsync(
-        final ShoppingListCrossReferenceDao referenceDao) {
+        final ShoppingListItemDao referenceDao) {
       this.referenceDao = referenceDao;
     }
 
@@ -68,10 +68,10 @@ public class ShoppingListItemRepository {
 
   private static class DeleteAsync extends AsyncTask<ShoppingListItemJointTable, Void, Void> {
 
-    private final ShoppingListCrossReferenceDao referenceDao;
+    private final ShoppingListItemDao referenceDao;
 
     private DeleteAsync(
-        final ShoppingListCrossReferenceDao referenceDao) {
+        final ShoppingListItemDao referenceDao) {
       this.referenceDao = referenceDao;
     }
 
@@ -84,10 +84,10 @@ public class ShoppingListItemRepository {
 
   private static class DeleteAllAsync extends AsyncTask<Void, Void, Void> {
 
-    private final ShoppingListCrossReferenceDao referenceDao;
+    private final ShoppingListItemDao referenceDao;
 
     private DeleteAllAsync(
-        final ShoppingListCrossReferenceDao referenceDao) {
+        final ShoppingListItemDao referenceDao) {
       this.referenceDao = referenceDao;
     }
 

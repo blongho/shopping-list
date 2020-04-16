@@ -18,16 +18,16 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import com.blongho.householdexpenses.R;
-import com.blongho.householdexpenses.service.UpdateCrossTableService;
 import com.blongho.householdexpenses.controller.ItemController;
 import com.blongho.householdexpenses.databinding.FragmentAddItemBinding;
 import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.service.UpdateCrossTableService;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import es.dmoral.toasty.Toasty;
 
 
-public class FragmentAddItem extends Fragment implements OnItemSelectedListener {
+public class AddItemFragment extends Fragment implements OnItemSelectedListener {
 
   private static final String TAG = "FragmentAddItem";
   private ItemController itemController;
@@ -36,15 +36,24 @@ public class FragmentAddItem extends Fragment implements OnItemSelectedListener 
   private FragmentAddItemBinding binding;
   private Spinner spinner;
 
-  public FragmentAddItem() {
+  public AddItemFragment() {
     // Required empty public constructor
   }
 
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
+    itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
+    listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
   }
 
+  @Override
+  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
+    super.onActivityCreated(savedInstanceState);
+    if (listViewModel.count() == 0) {
+      Navigation.findNavController(requireView()).navigate(AddItemFragmentDirections.actionNavigationAddItemToNavigationCreateShoppingList());
+    }
+  }
 
   @Override
   public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
@@ -53,9 +62,7 @@ public class FragmentAddItem extends Fragment implements OnItemSelectedListener 
     // Inflate the layout for this fragment
     binding = FragmentAddItemBinding.inflate(inflater, container, false);
     setHasOptionsMenu(true);
-    itemViewModel =
-        new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
-    listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
+
     Log.i(TAG, "onCreateView: Shopping lists: " + listViewModel.count() + " " + listViewModel
         .selectById(1));
     spinner = (Spinner) binding.navigationAddItem.itemEditCategory;
@@ -92,7 +99,8 @@ public class FragmentAddItem extends Fragment implements OnItemSelectedListener 
             itemViewModel.insert(it);
             Navigation.findNavController(requireView()).navigateUp();
             Toasty.success(requireContext(), it + " inserted").show();
-            UpdateCrossTableService.insert(requireActivity().getApplication(), "Shopping list", it.getName());
+            UpdateCrossTableService
+                .insert(requireActivity().getApplication(), "Shopping list", it.getName());
           }
         }
         break;
