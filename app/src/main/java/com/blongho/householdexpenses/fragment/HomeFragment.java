@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.ItemTouchHelper;
+import androidx.recyclerview.widget.ItemTouchHelper.SimpleCallback;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerView.ViewHolder;
@@ -23,6 +24,8 @@ import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
+import java.util.Collections;
+import java.util.List;
 
 public class HomeFragment extends Fragment implements AdapterItem.OnItemClickListener {
 
@@ -65,6 +68,7 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
         });
 
     enableLeftSwap();
+    enableSwipeRight();
     ((FloatingActionButton) root.findViewById(R.id.fab_home)).setOnClickListener((View v) -> {
       if (listViewModel.count() == 0) {
         Navigation.findNavController(v).navigate(HomeFragmentDirections.actionNavigationHomeToCreateShoppingListFragment());
@@ -91,6 +95,7 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
         final int position = viewHolder.getAdapterPosition();
         final Item item = adapterItem.getItemAt(position);
         itemViewModel.delete(item);
+        adapterItem.notifyItemRemoved(position);
 
         Snackbar snackbar = Snackbar
             .make(requireView(), item.getName() + " deleted", Snackbar.LENGTH_LONG);
@@ -105,24 +110,58 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
   }
 
   private void enableSwipeRight() {
-    final SwipeItemHelper swipeItemHelper = new SwipeItemHelper(
-        requireActivity().getApplicationContext(), Direction.RIGHT) {
+    /*final SwipeItemHelper swipeItemHelper = new SwipeItemHelper(
+        requireActivity().getApplicationContext()) {
       @Override
       public void onSwiped(@NonNull final ViewHolder viewHolder, final int direction) {
         final int position = viewHolder.getAdapterPosition();
         final Item item = adapterItem.getItemAt(position);
-        itemViewModel.delete(item);
-
+        //itemViewModel.delete(item);
+  *//*
         Snackbar snackbar = Snackbar
             .make(requireView(), item.getName() + " added to shopping list", Snackbar.LENGTH_LONG);
         snackbar.setAction("UNDO", v -> itemViewModel.insert(item));
         snackbar.setActionTextColor(Color.WHITE);
         snackbar.setBackgroundTint(getResources().getColor(R.color.colorGood));
         snackbar.show();
+
+   *//*
+      }
+
+      @Override
+      public boolean onMove(@NonNull final RecyclerView recyclerView,
+          @NonNull final ViewHolder viewHolder, @NonNull final ViewHolder target) {
+        int from = viewHolder.getAdapterPosition();
+        int to = target.getAdapterPosition();
+        Collections.swap(adapterItem.getCurrentList(), from, to);
+        adapterItem.notifyItemMoved(from, to);
+        return super.onMove(recyclerView, viewHolder, target);
       }
     };
 
     ItemTouchHelper touchHelper = new ItemTouchHelper(swipeItemHelper);
+    touchHelper.attachToRecyclerView(recyclerView);
+  }*/
+
+    ItemTouchHelper touchHelper = new ItemTouchHelper(new SimpleCallback(ItemTouchHelper.UP, ItemTouchHelper.DOWN) {
+      @Override
+      public boolean onMove(@NonNull final RecyclerView recyclerView,
+          @NonNull final ViewHolder viewHolder,
+          @NonNull final ViewHolder target) {
+        int from = viewHolder.getAdapterPosition();
+        int to = target.getAdapterPosition();
+        final List<Item> items = adapterItem.getCurrentList();
+        Collections.swap(items, from, to);
+        adapterItem.notifyItemMoved(from, to);
+        return false;
+      }
+
+      @Override
+      public void onSwiped(@NonNull final ViewHolder viewHolder, final int direction) {
+
+      }
+    });
+
     touchHelper.attachToRecyclerView(recyclerView);
   }
 

@@ -7,6 +7,7 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.icu.lang.UProperty;
 import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
@@ -48,6 +49,11 @@ public class SwipeItemHelper extends ItemTouchHelper.SimpleCallback {
     }
   }
 
+  public SwipeItemHelper(final Context applicationContext) {
+    super(ItemTouchHelper.UP, ItemTouchHelper.DOWN);
+    direction=null;
+  }
+
 
   @Override
   public int getMovementFlags(@NonNull final RecyclerView recyclerView,
@@ -58,7 +64,7 @@ public class SwipeItemHelper extends ItemTouchHelper.SimpleCallback {
       case RIGHT:
         return makeMovementFlags(0, ItemTouchHelper.RIGHT);
     }
-    return makeMovementFlags(0, ItemTouchHelper.RIGHT | ItemTouchHelper.LEFT);
+    return makeMovementFlags(0, ItemTouchHelper.UP | ItemTouchHelper.DOWN);
   }
 
   /**

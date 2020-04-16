@@ -24,7 +24,7 @@
       app:destination="@id/navigation_create_shopping_list" />
     <action
         android:id="@+id/action_navigation_home_to_settingsFragment"
-        app:destination="@id/settingsFragment" />
+        app:destination="@id/navigation_settings" />
   </fragment>
 
   <fragment
@@ -78,11 +78,11 @@
       app:destination="@id/navigation_add_item" />
   </fragment>
   <fragment
-      android:id="@+id/settingsFragment"
-      android:name="com.blongho.householdexpenses.SettingsFragment"
-      android:label="SettingsFragment" >
+    android:id="@+id/navigation_settings"
+    android:name="com.blongho.householdexpenses.SettingsFragment"
+    android:label="@string/title_settings">
     <action
-        android:id="@+id/action_settingsFragment_to_navigation_home"
-        app:destination="@id/navigation_home" />
+      android:id="@+id/action_settingsFragment_to_navigation_home"
+      app:destination="@id/navigation_home" />
   </fragment>
 </navigation>
