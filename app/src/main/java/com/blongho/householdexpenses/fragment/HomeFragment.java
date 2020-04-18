@@ -9,7 +9,6 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.ItemTouchHelper;
@@ -21,8 +20,6 @@ import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.AdapterItem;
 import com.blongho.householdexpenses.databinding.FragmentHomeBinding;
 import com.blongho.householdexpenses.model.Item;
-import com.blongho.householdexpenses.model.ShoppingList;
-import com.blongho.householdexpenses.model.User;
 import com.blongho.householdexpenses.util.AppUtils;
 import com.blongho.householdexpenses.util.SwipeItemHelper;
 import com.blongho.householdexpenses.util.SwipeItemHelper.Direction;
@@ -58,7 +55,7 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
   public View onCreateView(@NonNull LayoutInflater inflater,
       ViewGroup container, Bundle savedInstanceState) {
     homeBinding = FragmentHomeBinding.inflate(inflater, container, false);
-    recyclerView = (RecyclerView) homeBinding.navigationHome.recyclerView;
+    recyclerView = homeBinding.navigationHome.recyclerView;
     recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
     recyclerView.setHasFixedSize(true);
     adapterItem = new AdapterItem();
@@ -75,7 +72,7 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
         });
 
     enableLeftSwap();
-    ((FloatingActionButton) homeBinding.fabHome).setOnClickListener((View v) -> {
+    homeBinding.fabHome.setOnClickListener((View v) -> {
       if (homeBinding.getShoppintList() == null) {
         Navigation.findNavController(v)
             .navigate(R.id.action_navigation_home_to_createShoppingListFragment);

@@ -13,8 +13,9 @@ import java.util.List;
 public class UserViewModel extends AndroidViewModel {
 
   private final UserRepository repository;
-  private LiveData<List<User>> allUsers;
   private final MutableLiveData<User> user = new MutableLiveData<>();
+  private LiveData<List<User>> allUsers;
+
   public UserViewModel(@NonNull Application application) {
     super(application);
     repository = new UserRepository(application);

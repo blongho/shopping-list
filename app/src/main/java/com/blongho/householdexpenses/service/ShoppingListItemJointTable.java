@@ -16,14 +16,13 @@ import com.blongho.householdexpenses.database.ShoppingListRepository;
 public class ShoppingListItemJointTable extends IntentService {
 
   private static final String TAG = "UpdateCrossTableService";
+  private static final String ACTION_INSERT = "com.blongho.householdexpenses.action.INSERT";
+  private static final String ACTION_UPDATE = "com.blongho.householdexpenses.action.UPDATE";
+  private static final String LIST_ID = "com.blongho.householdexpenses.extra.LIST_ID";
+  private static final String ITEM_ID = "com.blongho.householdexpenses.extra.ITEM_ID";
   private static ItemRepository itemRepository;
   private static ShoppingListRepository shoppingListRepository;
   private static ShoppingListItemRepository jointTable;
-  private static final String ACTION_INSERT = "com.blongho.householdexpenses.action.INSERT";
-  private static final String ACTION_UPDATE = "com.blongho.householdexpenses.action.UPDATE";
-
-  private static final String LIST_ID = "com.blongho.householdexpenses.extra.LIST_ID";
-  private static final String ITEM_ID = "com.blongho.householdexpenses.extra.ITEM_ID";
 
   public ShoppingListItemJointTable() {
     super("UpdateCrossTableService");
@@ -86,7 +85,8 @@ public class ShoppingListItemJointTable extends IntentService {
   private void handleInsertIntoItemListJointTable(final String list, final String item) {
     final long listId = shoppingListRepository.getShoppingListId(list);
     final long itemId = itemRepository.getItemId(item);
-    jointTable.insert(new com.blongho.householdexpenses.model.ShoppingListItemJointTable(listId, itemId));
+    jointTable
+        .insert(new com.blongho.householdexpenses.model.ShoppingListItemJointTable(listId, itemId));
   }
 
   /**

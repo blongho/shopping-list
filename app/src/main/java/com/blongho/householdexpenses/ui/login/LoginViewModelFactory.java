@@ -1,9 +1,8 @@
 package com.blongho.householdexpenses.ui.login;
 
+import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.annotation.NonNull;
-
 import com.blongho.householdexpenses.data.LoginDataSource;
 import com.blongho.householdexpenses.data.LoginRepository;
 

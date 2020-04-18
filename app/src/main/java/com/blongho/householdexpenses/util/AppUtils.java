@@ -4,7 +4,6 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Build;
 import android.os.LocaleList;
-import android.widget.Toast;
 import com.annimon.stream.Collectors;
 import com.annimon.stream.Stream;
 import com.blongho.householdexpenses.R;
@@ -112,7 +111,7 @@ public class AppUtils {
   }
 
   public void chooseShoppingList(Context context, ShoppingListViewModel viewModel) {
-    final List<ShoppingList> lists = viewModel.getLiveData().getValue();
+    final List<ShoppingList> lists = viewModel.getAllShoppingLists().getValue();
     if (!lists.isEmpty()) {
       List<String> items = Stream.of(lists).map(ShoppingList::getName)
           .collect(Collectors.toList());

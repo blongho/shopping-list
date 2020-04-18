@@ -73,7 +73,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
     binding = FragmentAddItemBinding.inflate(inflater, container, false);
     setHasOptionsMenu(true);
 
-    spinner = (Spinner) binding.navigationAddItem.itemEditCategory;
+    spinner = binding.navigationAddItem.itemEditCategory;
     final ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(requireContext(),
         R.array.categories, android.R.layout.simple_spinner_item);
     adapter.setDropDownViewResource(android.R.layout.select_dialog_item);
@@ -116,7 +116,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
   @Override
   public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
     inflater.inflate(R.menu.menu_edit_item, menu);
-    ((MenuItem) menu.findItem(R.id.menu_save_item)).setTitle(R.string.hint_add);
+    menu.findItem(R.id.menu_save_item).setTitle(R.string.hint_add);
     super.onCreateOptionsMenu(menu, inflater);
   }
 
@@ -180,7 +180,8 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
   @Override
   public void onClick(final View v) {
     final Context context = v.getContext();
-    final List<ShoppingList> lists = listViewModel.getShoppingListsByUserId(binding.getUser().getId());
+    final List<ShoppingList> lists = listViewModel
+        .getShoppingListsByUserId(binding.getUser().getId());
     if (!lists.isEmpty()) {
       List<String> items = Stream.of(lists).map(ShoppingList::getName)
           .collect(Collectors.toList());

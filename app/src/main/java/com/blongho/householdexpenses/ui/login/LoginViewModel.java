@@ -1,14 +1,13 @@
 package com.blongho.householdexpenses.ui.login;
 
+import android.util.Patterns;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
-import android.util.Patterns;
-
+import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.data.LoginRepository;
 import com.blongho.householdexpenses.data.Result;
 import com.blongho.householdexpenses.data.model.LoggedInUser;
-import com.blongho.householdexpenses.R;
 
 public class LoginViewModel extends ViewModel {
 

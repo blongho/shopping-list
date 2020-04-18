@@ -43,10 +43,11 @@ public class ShoppingListAdapter extends BaseExpandableListAdapter {
           .getSystemService(Context.LAYOUT_INFLATER_SERVICE);
       convertView = layoutInflater.inflate(R.layout.list_item, parent, false);
     }
-    TextView expandedListTextView = (TextView) convertView
+    TextView expandedListTextView = convertView
         .findViewById(R.id.expandedListItem);
     expandedListTextView.setText(expandedListText);
-    ((TextView)convertView.findViewById(R.id.expandedListItemIndex)).setText((childPosition + 1)+ "");
+    ((TextView) convertView.findViewById(R.id.expandedListItemIndex))
+        .setText((childPosition + 1) + "");
     return convertView;
   }
 
@@ -80,7 +81,7 @@ public class ShoppingListAdapter extends BaseExpandableListAdapter {
           getSystemService(Context.LAYOUT_INFLATER_SERVICE);
       convertView = layoutInflater.inflate(R.layout.list_group, null);
     }
-    TextView listTitleTextView = (TextView) convertView
+    TextView listTitleTextView = convertView
         .findViewById(R.id.listTitle);
     listTitleTextView.setTypeface(null, Typeface.BOLD);
     listTitleTextView.setText(listTitle);

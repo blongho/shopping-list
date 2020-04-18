@@ -1,7 +1,6 @@
 package com.blongho.householdexpenses.data;
 
 import com.blongho.householdexpenses.data.model.LoggedInUser;
-
 import java.io.IOException;
 
 /**

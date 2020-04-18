@@ -10,7 +10,6 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
-import com.blongho.householdexpenses.BR;
 import com.blongho.householdexpenses.database.Converters;
 import java.io.Serializable;
 import java.util.Date;
@@ -26,6 +25,17 @@ import java.util.Date;
     })
 public class Item extends BaseObservable implements Parcelable, Serializable {
 
+  public static final Creator<Item> CREATOR = new Creator<Item>() {
+    @Override
+    public Item createFromParcel(Parcel in) {
+      return new Item(in);
+    }
+
+    @Override
+    public Item[] newArray(int size) {
+      return new Item[size];
+    }
+  };
   @PrimaryKey(autoGenerate = true)
   private long id;
   private String name;
@@ -39,7 +49,6 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
   @ColumnInfo(name = "updated_at", defaultValue = "CURRENT_TIMESTAMP")
   private Date updatedAt;
   private boolean isUpdated;
-
   @Ignore
   private String error;
 
@@ -53,11 +62,11 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     this.updatedAt = new Date();
   }
 
+
   @Ignore
   public Item(final String name, final String category, final double cost) {
     this(name, category, false, cost);
   }
-
 
   @Ignore
   public Item(final String name) {
@@ -225,16 +234,4 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     dest.writeString(updatedAt.toString());
 
   }
-
-  public static final Creator<Item> CREATOR = new Creator<Item>() {
-    @Override
-    public Item createFromParcel(Parcel in) {
-      return new Item(in);
-    }
-
-    @Override
-    public Item[] newArray(int size) {
-      return new Item[size];
-    }
-  };
 }

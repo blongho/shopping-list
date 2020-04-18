@@ -14,35 +14,12 @@ import com.blongho.householdexpenses.model.User;
 import java.util.concurrent.Executors;
 
 @Database(entities = {User.class, Item.class, ShoppingList.class,
-    ShoppingListItemJointTable.class}, version = 1, exportSchema = true)
+    ShoppingListItemJointTable.class}, version = 2, exportSchema = true)
 @TypeConverters({Converters.class})
 abstract class AppDatabase extends RoomDatabase {
 
   private final static String dbname = "com.blongho.householdexpenses_db";
   private static AppDatabase instance;
-
-  static AppDatabase getInstance(final Context context) {
-    if (instance == null) {
-      synchronized (AppDatabase.class) {
-        if (instance == null) {
-          instance = Room.databaseBuilder(context, AppDatabase.class, dbname)
-              .fallbackToDestructiveMigration()
-              .addCallback(ROOM_CALLBACK)
-              .build();
-        }
-      }
-    }
-    return instance;
-  }
-
-  static void destroyInstance() {
-    if (instance != null) {
-      synchronized (AppDatabase.class) {
-        instance = null;
-      }
-    }
-  }
-
   private static RoomDatabase.Callback ROOM_CALLBACK = new RoomDatabase.Callback() {
     @Override
     public void onCreate(@NonNull SupportSQLiteDatabase db) {
@@ -66,9 +43,31 @@ abstract class AppDatabase extends RoomDatabase {
       db.execSQL("DROP TABLE IF EXISTS users");
       db.execSQL("DROP TABLE IF EXISTS items");
       db.execSQL("DROP TABLE IF EXISTS shopping_list");
-      db.execSQL("DROP TABLE IF EXISTS ShoppingListItemCrossRef");
+      db.execSQL("DROP TABLE IF EXISTS shopping_list_item");
     }
   };
+
+  static AppDatabase getInstance(final Context context) {
+    if (instance == null) {
+      synchronized (AppDatabase.class) {
+        if (instance == null) {
+          instance = Room.databaseBuilder(context, AppDatabase.class, dbname)
+              .fallbackToDestructiveMigration()
+              .addCallback(ROOM_CALLBACK)
+              .build();
+        }
+      }
+    }
+    return instance;
+  }
+
+  static void destroyInstance() {
+    if (instance != null) {
+      synchronized (AppDatabase.class) {
+        instance = null;
+      }
+    }
+  }
 
   abstract UserDao userDao();
 

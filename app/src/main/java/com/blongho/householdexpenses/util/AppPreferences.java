@@ -3,68 +3,66 @@ package com.blongho.householdexpenses.util;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
-
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 public class AppPreferences {
-    private final SharedPreferences.Editor editor;
-    private final SharedPreferences preferences;
 
-    @SuppressLint("CommitPrefEdits")
-    public AppPreferences(Context context) {
-        editor = context.getSharedPreferences(context.getPackageName() + ".pref",
-                Context.MODE_PRIVATE).edit();
-        preferences = context.getSharedPreferences(context.getPackageName() + ".pref",
-                Context.MODE_PRIVATE);
-    }
+  public final static String CURRENT_USER_NAME = "current_user";
+  public final static String CURRENT_SHOPPING_LIST = "current_shopping_list";
+  private final SharedPreferences.Editor editor;
+  private final SharedPreferences preferences;
 
-    /**
-     * Update A string value in
-     *
-     * @param key the key
-     * @param value the value to be updated
-     */
-    public void updateString(@NonNull final String key, @Nullable final String value) {
-        editor.putString(key, value).apply();
-    }
+  @SuppressLint("CommitPrefEdits")
+  public AppPreferences(Context context) {
+    editor = context.getSharedPreferences(context.getPackageName() + ".pref",
+        Context.MODE_PRIVATE).edit();
+    preferences = context.getSharedPreferences(context.getPackageName() + ".pref",
+        Context.MODE_PRIVATE);
+  }
 
-    /**
-     * Updates a long value
-     *
-     * @param key the key
-     * @param value the value
-     */
-    public void updateLong(final String key, @NonNull final Long value) {
-        editor.putLong(key, value).apply();
-    }
+  /**
+   * Update A string value in
+   *
+   * @param key the key
+   * @param value the value to be updated
+   */
+  public void updateString(@NonNull final String key, @Nullable final String value) {
+    editor.putString(key, value).apply();
+  }
 
-    public void updateBoolean(final String key, @NonNull final Boolean value) {
-        editor.putBoolean(key, value).apply();
-    }
+  /**
+   * Updates a long value
+   *
+   * @param key the key
+   * @param value the value
+   */
+  public void updateLong(final String key, @NonNull final Long value) {
+    editor.putLong(key, value).apply();
+  }
 
-    public void updateInteger(final String key, @NonNull final Integer value) {
-        editor.putInt(key, value).apply();
-    }
+  public void updateBoolean(final String key, @NonNull final Boolean value) {
+    editor.putBoolean(key, value).apply();
+  }
 
+  public void updateInteger(final String key, @NonNull final Integer value) {
+    editor.putInt(key, value).apply();
+  }
 
-    public final String getString(final String key, @Nullable final String defaultValue) {
-        return preferences.getString(key, (defaultValue == null ? " " : defaultValue));
-    }
+  public final String getString(final String key, @Nullable final String defaultValue) {
+    return preferences.getString(key, (defaultValue == null ? " " : defaultValue));
+  }
 
-    public final Long getLong(final String key, final Long defaultValue) {
-        return preferences.getLong(key, defaultValue);
-    }
+  public final Long getLong(final String key, final Long defaultValue) {
+    return preferences.getLong(key, defaultValue);
+  }
 
-    public final Integer getInteger(final String key, final int defaultValue) {
-        return preferences.getInt(key, defaultValue);
-    }
+  public final Integer getInteger(final String key, final int defaultValue) {
+    return preferences.getInt(key, defaultValue);
+  }
 
-    public final Boolean getBoolean(final String key, final boolean defaultValue) {
-        return preferences.getBoolean(key, defaultValue);
-    }
-
-    public final static String CURRENT_USER_NAME = "current_user";
-    public final static String CURRENT_SHOPPING_LIST = "current_shopping_list";
+  public final Boolean getBoolean(final String key, final boolean defaultValue) {
+    return preferences.getBoolean(key, defaultValue);
+  }
 
 }

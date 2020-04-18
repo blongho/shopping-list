@@ -67,7 +67,7 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
     super.onActivityCreated(savedInstanceState);
-    spinner = (Spinner) binding.navigationEditItem.itemEditCategory;
+    spinner = binding.navigationEditItem.itemEditCategory;
     adapter = ArrayAdapter.createFromResource(requireContext(),
         R.array.categories, android.R.layout.simple_spinner_item);
     adapter.setDropDownViewResource(android.R.layout.select_dialog_item);

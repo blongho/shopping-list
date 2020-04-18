@@ -10,9 +10,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.NavBackStackEntry;
 import androidx.navigation.Navigation;
-import androidx.navigation.ui.NavigationUI;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.controller.ShoppingListController;
 import com.blongho.householdexpenses.databinding.FragmentCreateShoppingListBinding;
@@ -25,10 +23,10 @@ import es.dmoral.toasty.Toasty;
 
 public class CreateShoppingListFragment extends Fragment {
 
-  private ShoppingListViewModel shoppingListViewModel;
-  FragmentCreateShoppingListBinding binding;
-  private UserViewModel userViewModel;
   private static final String TAG = "CreateShoppingListFragm";
+  FragmentCreateShoppingListBinding binding;
+  private ShoppingListViewModel shoppingListViewModel;
+  private UserViewModel userViewModel;
   private ShoppingListController listController;
 
   @Override

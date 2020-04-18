@@ -13,24 +13,26 @@ import com.blongho.householdexpenses.database.ShoppingListItemRepository;
 import com.blongho.householdexpenses.database.ShoppingListRepository;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 
 public class ShoppingListViewModel extends AndroidViewModel {
 
+  private static final String TAG = "ShoppingListViewModel";
   private final ShoppingListRepository repository;
-  private LiveData<List<ShoppingList>> liveData;
-  private MutableLiveData<ShoppingList> currentList = new MutableLiveData<>();
   private final ItemRepository itemRepository;
   private final ShoppingListItemRepository jointRepo;
   private final Context context;
+  private LiveData<List<ShoppingList>> allShoppingLists;
+  private MutableLiveData<ShoppingList> currentList = new MutableLiveData<>();
 
   public ShoppingListViewModel(@NonNull final Application application) {
     super(application);
     context = application.getApplicationContext();
     repository = new ShoppingListRepository(application);
-    liveData = repository.getAll();
+    allShoppingLists = repository.getAll();
     itemRepository = new ItemRepository(application);
     jointRepo = new ShoppingListItemRepository(application);
     currentList.setValue(repository.getCurrentShoppingList());
@@ -52,8 +54,8 @@ public class ShoppingListViewModel extends AndroidViewModel {
     repository.deleteAll();
   }
 
-  public LiveData<List<ShoppingList>> getLiveData() {
-    return liveData;
+  public LiveData<List<ShoppingList>> getAllShoppingLists() {
+    return allShoppingLists;
   }
 
   public long count() {
@@ -72,22 +74,34 @@ public class ShoppingListViewModel extends AndroidViewModel {
     return repository.getItemsInShoppingList(listId);
   }
 
-  public void setCurrentList(final ShoppingList list) {
-    currentList.setValue(list);
-  }
-
   public LiveData<ShoppingList> getCurrentList() {
     return currentList;
   }
 
+  public void setCurrentList(final ShoppingList list) {
+    currentList.setValue(list);
+  }
 
   public HashMap<String, List<String>> getData(final String shoppingList) {
-    final long id = repository.getShoppingListId(shoppingList);
-    List<Item> items = repository.getItemsInShoppingList(id);
+    final ShoppingList currentList = selectByName(shoppingList);
+    final long id = currentList.getId();
+    final List<Item> items = repository.getItemsInShoppingList(id);
+    if (items.isEmpty()) {
+      return new HashMap<>();
+    }
+    final double cost = Stream.of(items).mapToDouble(Item::getCost).sum();
+    currentList.setCost(cost);
+    this.currentList.postValue(currentList);
+
     HashMap<String, List<String>> listHashMap = new HashMap<String, List<String>>();
+
     final String[] categories = context.getResources().getStringArray(R.array.categories);
+
+    List<String> itemsInCategory = new ArrayList<>();
+
     for (final String category : categories) {
-      List<String> itemsInCategory = Stream.of(items).map(Item::getName).toList();
+      itemsInCategory = itemRepository.selectItemNamesInCategory(category);
+
       if (!itemsInCategory.isEmpty()) {
         Collections.sort(itemsInCategory, (o1, o2) -> o1.toLowerCase().compareTo(o2.toLowerCase()));
         listHashMap.put(category, itemsInCategory);
