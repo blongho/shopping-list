@@ -1,8 +1,10 @@
 package com.blongho.householdexpenses.fragment;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -19,19 +21,26 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
+import com.annimon.stream.Collectors;
+import com.annimon.stream.Stream;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.controller.ItemController;
 import com.blongho.householdexpenses.controller.ShoppingListController;
 import com.blongho.householdexpenses.databinding.FragmentAddItemBinding;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
+import com.blongho.householdexpenses.model.User;
 import com.blongho.householdexpenses.service.ShoppingListItemJointTable;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
+import com.blongho.householdexpenses.viewmodel.UserViewModel;
+import com.yarolegovich.lovelydialog.LovelyChoiceDialog;
 import es.dmoral.toasty.Toasty;
+import java.util.List;
 
 
-public class AddItemFragment extends Fragment implements OnItemSelectedListener {
+public class AddItemFragment extends Fragment implements OnItemSelectedListener,
+    View.OnClickListener {
 
   private static final String TAG = "FragmentAddItem";
   private ItemController itemController;
@@ -40,6 +49,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
   private FragmentAddItemBinding binding;
   private Spinner spinner;
   private ShoppingListController listController;
+  private UserViewModel userViewModel;
 
   public AddItemFragment() {
     // Required empty public constructor
@@ -51,6 +61,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
     itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
     listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
     listController = new ShoppingListController(listViewModel);
+    userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
   }
 
 
@@ -73,7 +84,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
     binding.navigationAddItem.itemEditCreatedBlock.setVisibility(View.GONE);
     binding.navigationAddItem.itemEditUpdatedBlock.setVisibility(View.GONE);
     binding.navigationAddItem.itemEditBoughtBlock.setVisibility(View.GONE);
-
+    binding.navigationAddItem.itemEdtCurrentShoppingList.setOnClickListener(this);
     binding.setLifecycleOwner(getActivity());
     return binding.getRoot();
   }
@@ -93,6 +104,13 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
             binding.setCurrentList(shoppingList);
           }
         });
+
+    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), new Observer<User>() {
+      @Override
+      public void onChanged(final User user) {
+        binding.setUser(user);
+      }
+    });
   }
 
   @Override
@@ -158,4 +176,27 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
     onCreate(savedInstanceState);
   }
 
+
+  @Override
+  public void onClick(final View v) {
+    final Context context = v.getContext();
+    final List<ShoppingList> lists = listViewModel.getShoppingListsByUserId(binding.getUser().getId());
+    if (!lists.isEmpty()) {
+      List<String> items = Stream.of(lists).map(ShoppingList::getName)
+          .collect(Collectors.toList());
+      new LovelyChoiceDialog(context)
+          .setTopColor(context.getResources().getColor(R.color.colorGood))
+          .setTitle(context.getResources().getString(R.string.action_choose_shopping_list))
+          .setMessage(context.getString(R.string.info_select_shopping_list))
+          .setIcon(R.mipmap.ic_launcher_round)
+          .setItems(items, new LovelyChoiceDialog.OnItemSelectedListener<String>() {
+            @Override
+            public void onItemSelected(final int position, final String item) {
+              Toasty.info(context, "Item selected is " + item).show();
+              Log.i(TAG, "onItemSelected: " + item + " " + position);
+            }
+          })
+          .show();
+    }
+  }
 }

@@ -38,6 +38,7 @@ public class ShoppingList extends BaseObservable {
   private boolean isCurrent; // this is the current shopping list
   private Date createdAt;
   private Date completedAt;
+  private double cost;
 
   @Ignore
   public ShoppingList(final String name, final long userId) {
@@ -113,5 +114,13 @@ public class ShoppingList extends BaseObservable {
 
   public void setCompletedAt(final Date completedAt) {
     this.completedAt = completedAt;
+  }
+
+  public double getCost() {
+    return cost;
+  }
+
+  public void setCost(final double cost) {
+    this.cost = cost;
   }
 }

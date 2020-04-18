@@ -87,4 +87,7 @@
   <string name="info_inserted">inserted</string>
   <string name="info_list_created">created</string>
   <string name="error_empty_shopping_list">Shopping list must have a name</string>
+  <string name="action_choose_shopping_list">Shopping List choice</string>
+  <string name="info_select_shopping_list">Select one of the your lists</string>
+  <string name="confirm">Confirm</string>
 </resources>

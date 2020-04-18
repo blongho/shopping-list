@@ -3,11 +3,11 @@
   xmlns:bind="http://schemas.android.com/apk/res-auto">
   <data>
     <variable
-      name="item"
-      type="com.blongho.householdexpenses.model.Item" />
-    <variable
       name="currentList"
       type="com.blongho.householdexpenses.model.ShoppingList" />
+    <variable
+      name="item"
+      type="com.blongho.householdexpenses.model.Item" />
   </data>
   <FrameLayout xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"

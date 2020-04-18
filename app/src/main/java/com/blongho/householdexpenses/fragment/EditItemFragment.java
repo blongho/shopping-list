@@ -28,7 +28,6 @@ import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
-import es.dmoral.toasty.Toasty;
 
 public class EditItemFragment extends Fragment implements OnItemSelectedListener {
 
@@ -59,6 +58,8 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
       Bundle savedInstanceState) {
     // Inflate the layout for this fragment
     binding = FragmentEditItemBinding.inflate(inflater, container, false);
+    binding.navigationEditItem.itemEditShoppingListNameBlock.setVisibility(View.GONE);
+    binding.navigationEditItem.divider2.setVisibility(View.GONE);
     // return root;
     return binding.getRoot();
   }
@@ -72,13 +73,10 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
     adapter.setDropDownViewResource(android.R.layout.select_dialog_item);
     spinner.setAdapter(adapter);
     spinner.setOnItemSelectedListener(this);
-    itemViewModel.getSelectedItem().observe(getViewLifecycleOwner(), new Observer<Item>() {
-      @Override
-      public void onChanged(final Item item) {
-        binding.setItem(item);
-        Log.i(TAG, "onChanged: " + item);
-        spinner.setSelection(adapter.getPosition(item.getCategory()));
-      }
+    itemViewModel.getSelectedItem().observe(getViewLifecycleOwner(), item -> {
+      binding.setItem(item);
+      Log.i(TAG, "onChanged: " + item);
+      spinner.setSelection(adapter.getPosition(item.getCategory()));
     });
     itemController = new ItemController(binding.navigationEditItem, itemViewModel);
 
@@ -122,7 +120,7 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
       if (!itemController.isValid()) {
         return;
       }
-     itemViewModel.update(binding.getItem());
+      itemViewModel.update(binding.getItem());
       Navigation.findNavController(requireView()).navigateUp();
     });
   }

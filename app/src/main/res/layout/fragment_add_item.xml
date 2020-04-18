@@ -10,6 +10,9 @@
     <variable
       name="item"
       type="com.blongho.householdexpenses.model.Item" />
+    <variable
+      name="user"
+      type="com.blongho.householdexpenses.model.User" />
   </data>
 
   <FrameLayout
