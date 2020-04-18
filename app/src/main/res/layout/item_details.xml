@@ -62,7 +62,7 @@
     </LinearLayout>
 
     <LinearLayout
-      android:id="@+id/linearLayoutCost"
+      android:id="@+id/item_edit_cost_block"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:layout_below="@+id/linearLayout"
@@ -93,7 +93,7 @@
     <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:layout_below="@id/linearLayoutCost"
+      android:layout_below="@id/item_edit_cost_block"
       android:gravity="center_horizontal">
 
       <Button

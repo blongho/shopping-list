@@ -11,7 +11,7 @@
     android:supportsRtl="true"
     android:theme="@style/AppTheme">
     <service
-      android:name=".service.ShoppingListItemTable"
+      android:name=".service.ShoppingListItemJointTable"
       android:exported="false" />
 
     <activity

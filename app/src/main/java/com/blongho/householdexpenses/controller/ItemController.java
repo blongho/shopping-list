@@ -39,7 +39,7 @@ public class ItemController {
 
     public boolean isUniqueItem() {
         final String itemName = binding.itemEditName.getText().toString();
-        List<Item> items = itemViewModel.getLiveData().getValue();
+        List<Item> items = itemViewModel.getAllItems().getValue();
         assert items != null;
         final boolean itemExists = Stream.of(items).map(item -> item.getName().trim())
                 .anyMatch(itemName.trim()::equalsIgnoreCase);

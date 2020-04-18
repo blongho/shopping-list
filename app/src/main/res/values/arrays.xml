@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string-array name="categories">
+    <item>Undefined</item>
     <item>Education</item>
     <item>Entertainment</item>
     <item>Food</item>
@@ -11,7 +12,6 @@
     <item>Personal care</item>
     <item>Pet</item>
     <item>Transportation</item>
-    <item>Undefined</item>
   </string-array>
   <!-- Reply Preference -->
   <string-array name="reply_entries">

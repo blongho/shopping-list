@@ -1,8 +1,6 @@
 package com.blongho.householdexpenses.database;
 
 import android.content.Context;
-import android.content.SharedPreferences;
-
 import androidx.annotation.NonNull;
 import androidx.room.Database;
 import androidx.room.Room;
@@ -53,7 +51,6 @@ abstract class AppDatabase extends RoomDatabase {
         Executors.newSingleThreadExecutor().submit(() -> {
           instance.userDao().insert(new User());
         });
-
       }
     }
 

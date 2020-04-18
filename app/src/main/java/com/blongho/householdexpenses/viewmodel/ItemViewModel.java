@@ -20,18 +20,18 @@ public class ItemViewModel extends AndroidViewModel {
   private final MutableLiveData<Item> selectedItem = new MutableLiveData<>();
   private ItemRepository repository;
   private MutableLiveData<Item> editableItem = new MutableLiveData<>();
-  private LiveData<List<Item>> liveData;
+  private LiveData<List<Item>> allItems;
 
   public ItemViewModel(Application application) {
     super(application);
     repository = new ItemRepository(application);
     context = application.getApplicationContext();
-    liveData = repository.getAll();
+    allItems = repository.getAll();
   }
 
 
-  public LiveData<List<Item>> getLiveData() {
-    return liveData;
+  public LiveData<List<Item>> getAllItems() {
+    return allItems;
   }
 
   public void delete(final Item item) {

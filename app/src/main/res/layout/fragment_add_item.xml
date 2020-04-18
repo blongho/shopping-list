@@ -4,7 +4,9 @@
   xmlns:tools="http://schemas.android.com/tools">
 
   <data>
-
+    <variable
+      name="currentList"
+      type="com.blongho.householdexpenses.model.ShoppingList" />
     <variable
       name="item"
       type="com.blongho.householdexpenses.model.Item" />
@@ -18,6 +20,7 @@
     <include
       android:id="@+id/navigation_add_item"
       layout="@layout/item_edit_details"
+      bind:currentList="@{currentList}"
       bind:item="@{item}" />
 
   </FrameLayout>

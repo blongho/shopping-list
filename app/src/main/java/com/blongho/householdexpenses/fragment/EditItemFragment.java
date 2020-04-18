@@ -1,6 +1,8 @@
 package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -20,9 +22,13 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.controller.ItemController;
+import com.blongho.householdexpenses.controller.ShoppingListController;
 import com.blongho.householdexpenses.databinding.FragmentEditItemBinding;
 import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
+import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
+import es.dmoral.toasty.Toasty;
 
 public class EditItemFragment extends Fragment implements OnItemSelectedListener {
 
@@ -30,8 +36,11 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
   private FragmentEditItemBinding binding;
   private ItemViewModel itemViewModel;
   private ItemController itemController;
+  private ShoppingListController listController;
+  private ShoppingListViewModel listViewModel;
   private ArrayAdapter<CharSequence> adapter;
-  private  Spinner spinner;
+  private Spinner spinner;
+
   public EditItemFragment() {
     // Required empty public constructor
   }
@@ -40,6 +49,9 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
+    listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
+    listController = new ShoppingListController(listViewModel);
+    setHasOptionsMenu(true);
   }
 
   @Override
@@ -47,9 +59,14 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
       Bundle savedInstanceState) {
     // Inflate the layout for this fragment
     binding = FragmentEditItemBinding.inflate(inflater, container, false);
-    setHasOptionsMenu(true);
-    itemController = new ItemController(binding.navigationEditItem, itemViewModel);
-    spinner =(Spinner) binding.navigationEditItem.itemEditCategory;
+    // return root;
+    return binding.getRoot();
+  }
+
+  @Override
+  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
+    super.onActivityCreated(savedInstanceState);
+    spinner = (Spinner) binding.navigationEditItem.itemEditCategory;
     adapter = ArrayAdapter.createFromResource(requireContext(),
         R.array.categories, android.R.layout.simple_spinner_item);
     adapter.setDropDownViewResource(android.R.layout.select_dialog_item);
@@ -59,28 +76,34 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
       @Override
       public void onChanged(final Item item) {
         binding.setItem(item);
+        Log.i(TAG, "onChanged: " + item);
         spinner.setSelection(adapter.getPosition(item.getCategory()));
       }
     });
-    // return root;
+    itemController = new ItemController(binding.navigationEditItem, itemViewModel);
+
+    listViewModel.getCurrentList().observe(getViewLifecycleOwner(), new Observer<ShoppingList>() {
+      @Override
+      public void onChanged(final ShoppingList shoppingList) {
+        binding.setCurrentList(shoppingList);
+      }
+    });
     binding.setLifecycleOwner(getActivity());
-    return binding.getRoot();
   }
+
 
   @Override
   public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
     inflater.inflate(R.menu.menu_edit_item, menu);
     super.onCreateOptionsMenu(menu, inflater);
+
   }
 
   @Override
   public boolean onOptionsItemSelected(@NonNull MenuItem item) {
     switch (item.getItemId()) {
       case R.id.menu_save_item:
-        if (itemController.isValid()) {
-          itemViewModel.update(binding.getItem());
-          Navigation.findNavController(requireView()).navigateUp();
-        }
+        processItem();
         break;
       case R.id.menu_clear_item:
         itemController.clearFields();
@@ -92,11 +115,24 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
     return super.onOptionsItemSelected(item);
   }
 
+  private void processItem() {
+    new Handler(Looper.getMainLooper()).post(() -> {
+      final Item current = binding.getItem();
+      final ShoppingList currentList = binding.getCurrentList();
+      if (!itemController.isValid()) {
+        return;
+      }
+     itemViewModel.update(binding.getItem());
+      Navigation.findNavController(requireView()).navigateUp();
+    });
+  }
+
   @Override
   public void onItemSelected(final AdapterView<?> parent, final View view, final int position,
       final long id) {
-    binding.getItem().setCategory((String)spinner.getSelectedItem());
-    Log.i(TAG, "onItemSelected: " + spinner.getSelectedItem());
+    binding.getItem().setCategory((String) spinner.getSelectedItem());
+    spinner.setSelection(position);
+    Log.i(TAG, "onItemSelected: " + binding.getItem());
   }
 
   @Override

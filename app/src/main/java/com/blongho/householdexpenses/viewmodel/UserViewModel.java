@@ -4,6 +4,7 @@ import android.app.Application;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
 import com.blongho.householdexpenses.database.UserRepository;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.User;
@@ -12,12 +13,13 @@ import java.util.List;
 public class UserViewModel extends AndroidViewModel {
 
   private final UserRepository repository;
-  private LiveData<List<User>> liveData;
-
+  private LiveData<List<User>> allUsers;
+  private final MutableLiveData<User> user = new MutableLiveData<>();
   public UserViewModel(@NonNull Application application) {
     super(application);
     repository = new UserRepository(application);
-    liveData = repository.getAll();
+    allUsers = repository.getAll();
+    user.setValue(repository.getCurrentUser());
   }
 
   public void insert(User... users) {
@@ -44,11 +46,19 @@ public class UserViewModel extends AndroidViewModel {
     return repository.getItemsWithAttribute(emailOrUsername);
   }
 
-  public LiveData<List<User>> getLiveData() {
-    return liveData;
+  public LiveData<List<User>> getAllUsers() {
+    return allUsers;
   }
 
   public List<ShoppingList> getShoppingLists(final int userId) {
     return repository.getShoppingLists(userId);
+  }
+
+  public LiveData<User> getCurrentUser() {
+    return user;
+  }
+
+  public void setCurrentUser(final User currentUser) {
+    this.user.setValue(currentUser);
   }
 }

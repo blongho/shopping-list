@@ -33,6 +33,7 @@ public class ShoppingListViewModel extends AndroidViewModel {
     liveData = repository.getAll();
     itemRepository = new ItemRepository(application);
     jointRepo = new ShoppingListItemRepository(application);
+    currentList.setValue(repository.getCurrentShoppingList());
   }
 
   public void insert(final ShoppingList... shoppingLists) {

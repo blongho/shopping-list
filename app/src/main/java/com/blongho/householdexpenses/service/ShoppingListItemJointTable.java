@@ -6,7 +6,6 @@ import android.content.Intent;
 import com.blongho.householdexpenses.database.ItemRepository;
 import com.blongho.householdexpenses.database.ShoppingListItemRepository;
 import com.blongho.householdexpenses.database.ShoppingListRepository;
-import com.blongho.householdexpenses.model.ShoppingListItemJointTable;
 
 /**
  * An {@link IntentService} subclass for handling asynchronous task requests in a service on a
@@ -14,7 +13,7 @@ import com.blongho.householdexpenses.model.ShoppingListItemJointTable;
  * <p>
  * TODO: Customize class - update intent actions, extra parameters and static helper methods.
  */
-public class ShoppingListItemTable extends IntentService {
+public class ShoppingListItemJointTable extends IntentService {
 
   private static final String TAG = "UpdateCrossTableService";
   private static ItemRepository itemRepository;
@@ -26,7 +25,7 @@ public class ShoppingListItemTable extends IntentService {
   private static final String LIST_ID = "com.blongho.householdexpenses.extra.LIST_ID";
   private static final String ITEM_ID = "com.blongho.householdexpenses.extra.ITEM_ID";
 
-  public ShoppingListItemTable() {
+  public ShoppingListItemJointTable() {
     super("UpdateCrossTableService");
   }
 
@@ -37,7 +36,7 @@ public class ShoppingListItemTable extends IntentService {
    * @see IntentService
    */
   public static void insert(Application application, String listName, String itemName) {
-    Intent intent = new Intent(application, ShoppingListItemTable.class);
+    Intent intent = new Intent(application, ShoppingListItemJointTable.class);
     jointTable = new ShoppingListItemRepository(application);
     itemRepository = new ItemRepository(application);
     shoppingListRepository = new ShoppingListRepository(application);
@@ -55,7 +54,7 @@ public class ShoppingListItemTable extends IntentService {
    */
   // TODO: Expose when necessary
   private static void update(Application application, String param1, String param2) {
-    Intent intent = new Intent(application, ShoppingListItemTable.class);
+    Intent intent = new Intent(application, ShoppingListItemJointTable.class);
     jointTable = new ShoppingListItemRepository(application);
     itemRepository = new ItemRepository(application);
     shoppingListRepository = new ShoppingListRepository(application);
@@ -87,7 +86,7 @@ public class ShoppingListItemTable extends IntentService {
   private void handleInsertIntoItemListJointTable(final String list, final String item) {
     final long listId = shoppingListRepository.getShoppingListId(list);
     final long itemId = itemRepository.getItemId(item);
-    jointTable.insert(new ShoppingListItemJointTable(listId, itemId));
+    jointTable.insert(new com.blongho.householdexpenses.model.ShoppingListItemJointTable(listId, itemId));
   }
 
   /**

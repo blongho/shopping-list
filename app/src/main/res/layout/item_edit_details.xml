@@ -6,17 +6,46 @@
     <variable
       name="item"
       type="com.blongho.householdexpenses.model.Item" />
+    <variable
+      name="currentList"
+      type="com.blongho.householdexpenses.model.ShoppingList" />
   </data>
   <androidx.core.widget.NestedScrollView
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-    <RelativeLayout
+    <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:layout_margin="@dimen/default_padding">
-
+      android:layout_margin="@dimen/default_padding"
+      android:orientation="vertical">
       <LinearLayout
-        android:id="@+id/item_edit_name_container"
+        android:id="@+id/item_edit_shopping_list_name_block"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/activity_default_margin"
+        android:orientation="horizontal">
+        <com.google.android.material.textview.MaterialTextView
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:text="@string/title_shopping_list"
+          android:textAppearance="?android:attr/textAppearanceLarge" />
+        <com.google.android.material.textview.MaterialTextView
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_gravity="center"
+          android:layout_weight="1"
+          android:text="@{currentList.name, default=@string/current_shopping_list}"
+          android:textAppearance="?android:attr/textAppearanceLarge" />
+      </LinearLayout>
+
+      <View
+        android:id="@+id/divider2"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="?android:attr/listDivider" />
+      <LinearLayout
+        android:id="@+id/item_edit_name_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/default_padding"
@@ -30,30 +59,29 @@
           android:layout_marginTop="@dimen/default_padding"
           android:layout_marginBottom="@dimen/default_padding"
           android:hint="@string/hint_item_name">
-
           <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/item_edit_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:maxLength="20"
             android:text="@={item.name}" />
         </com.google.android.material.textfield.TextInputLayout>
 
       </LinearLayout>
       <LinearLayout
-        android:id="@+id/item_edit_category_container"
+        android:id="@+id/item_edit_category_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/item_edit_name_container"
         android:layout_marginTop="@dimen/default_padding"
         android:layout_marginBottom="@dimen/default_padding"
         android:orientation="horizontal">
         <com.google.android.material.textview.MaterialTextView
-          style="?android:attr/textAppearanceMedium"
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
           android:scrollbarStyle="insideInset"
-          android:text="@string/hint_item_category" />
+          android:text="@string/hint_item_category"
+          android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
         <Spinner
           android:id="@+id/item_edit_category"
           android:layout_width="0dp"
@@ -67,7 +95,6 @@
         android:id="@+id/item_edit_description_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/item_edit_category_container"
         android:layout_marginTop="@dimen/default_padding"
         android:layout_marginBottom="@dimen/default_padding"
         android:hint="@string/hint_item_description">
@@ -78,20 +105,19 @@
           android:text="@={item.description}" />
       </com.google.android.material.textfield.TextInputLayout>
       <LinearLayout
-        android:id="@+id/linearLayoutCost"
+        android:id="@+id/item_edit_cost_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/item_edit_description_text"
         android:layout_marginTop="@dimen/default_padding"
         android:layout_marginBottom="@dimen/default_padding"
         android:orientation="horizontal">
         <com.google.android.material.textview.MaterialTextView
           android:id="@+id/item_edit_cost_text"
-          style="?android:attr/textAppearanceMedium"
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
-          android:text="@string/item_edit_cost_text" />
+          android:text="@string/item_edit_cost_text"
+          android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
         <com.google.android.material.textfield.TextInputEditText
           android:id="@+id/item_edit_cost"
           style="?android:attr/editTextStyle"
@@ -99,16 +125,30 @@
           android:layout_height="wrap_content"
           android:layout_weight="1"
           android:autofillHints="Enter cost if known"
-          android:ems="10"
           android:hint="@string/hint_item_cost"
           android:inputType="numberDecimal"
-          android:text="@={item.cost + ``}" />
+          android:text="@={item.cost + ``, default=0.0}" />
       </LinearLayout>
       <LinearLayout
-        android:id="@+id/created_block"
+        android:id="@+id/item_edit_bought_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/linearLayoutCost"
+        android:layout_marginTop="@dimen/default_padding"
+        android:layout_marginBottom="@dimen/activity_default_margin">
+        <com.google.android.material.checkbox.MaterialCheckBox
+          android:id="@+id/item_edit_bought"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:checked="@={item.bought}"
+          android:text="@string/item_set_as_bought"
+          android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
+
+      </LinearLayout>
+
+      <LinearLayout
+        android:id="@+id/item_edit_created_block"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/default_padding"
         android:layout_marginBottom="@dimen/default_padding"
         android:orientation="horizontal">
@@ -118,19 +158,18 @@
           android:layout_height="wrap_content"
           android:layout_weight="1"
           android:text="@string/created_at"
-          android:textAppearance="?android:attr/textAppearanceSmall" />
+          android:textAppearance="@style/TextAppearance.AppCompat.Small" />
         <com.google.android.material.textview.MaterialTextView
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
           android:text="@{item.createdAt + ``}"
-          android:textAppearance="?android:attr/textAppearanceSmall" />
+          android:textAppearance="@style/TextAppearance.AppCompat.Small" />
       </LinearLayout>
       <LinearLayout
-        android:id="@+id/updated_container"
+        android:id="@+id/item_edit_updated_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/created_block"
         android:layout_marginTop="@dimen/default_padding"
         android:layout_marginBottom="@dimen/default_padding"
         android:orientation="horizontal"
@@ -141,7 +180,7 @@
           android:layout_height="wrap_content"
           android:layout_weight="1"
           android:text="@string/item_updated_at"
-          android:textAppearance="?android:attr/textAppearanceSmall" />
+          android:textAppearance="@style/TextAppearance.AppCompat.Small" />
         <com.google.android.material.textview.MaterialTextView
           android:layout_width="0dp"
           android:layout_height="wrap_content"
@@ -152,7 +191,6 @@
       <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/linearLayoutCost"
         android:layout_marginTop="@dimen/margin_horizontal_view"
         android:layout_marginBottom="@dimen/default_padding"
         android:orientation="horizontal">
@@ -162,9 +200,14 @@
           android:layout_height="wrap_content"
           android:layout_marginTop="@dimen/default_padding"
           android:text="@string/empty"
-          android:textAppearance="?android:attr/textAppearanceMedium"
+          android:textAppearance="@style/TextAppearance.AppCompat.Medium"
           android:textColor="@color/colorError" />
       </LinearLayout>
-    </RelativeLayout>
+      <View
+        android:id="@+id/divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?android:attr/listDivider" />
+    </LinearLayout>
   </androidx.core.widget.NestedScrollView>
 </layout>

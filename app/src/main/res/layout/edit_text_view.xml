@@ -2,8 +2,8 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android">
   <data>
     <variable
-      name="shoppingList"
-      type="com.blongho.householdexpenses.model.ShoppingList" />
+      name="user"
+      type="com.blongho.householdexpenses.model.User" />
     <variable
       name="fragment"
       type="com.blongho.householdexpenses.fragment.CreateShoppingListFragment" />
@@ -35,6 +35,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:inputType="textAutoComplete"
+        android:text="@string/empty"
         android:textAppearance="?android:attr/textAppearanceMedium" />
     </com.google.android.material.textfield.TextInputLayout>
 

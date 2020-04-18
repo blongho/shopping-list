@@ -1,10 +1,12 @@
 package com.blongho.householdexpenses.util;
 
 import android.annotation.SuppressLint;
-import android.util.Log;
-import android.util.Patterns;
+import android.os.Build;
+import android.os.LocaleList;
+import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Locale;
 import java.util.Random;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -13,62 +15,6 @@ public class AppUtils {
 
   private static final boolean debugging = true; // TODO change this to false before sharing the app
   private static final String tag = "com.blongho.household";
-
-  /**
-   * Log some info
-   *
-   * @param TAG the tag identifying the instance
-   * @param message the message to log
-   */
-  public static void info(final String TAG, final String message) {
-    Log.i(tag, TAG + ":" + message);
-  }
-
-  /**
-   * For debugging
-   *
-   * @param TAG the tag identifying the instance
-   * @param message The message to log
-   */
-  public static void debug(final String TAG, final String message) {
-    Log.d(tag, TAG + ":" + message);
-  }
-
-  /**
-   * For displaying error messages
-   *
-   * @param TAG The tag identifying the instance
-   * @param message The error message
-   */
-  public static void error(final String TAG, final String message) {
-    Log.e(tag, TAG + ":" + message);
-  }
-
-  /**
-   * For displaying warning messages
-   *
-   * @param TAG The tag identifying the instance
-   * @param message the warning message
-   */
-  public static void warn(final String TAG, final String message) {
-    Log.w(tag, TAG + ":" + message);
-  }
-
-  /**
-   * Validate an email before passing processing
-   *
-   * @param email The email address entered
-   * @return true if it matches, false otherwise
-   */
-  public static boolean isValidEmail(final String email) {
-    return Patterns.EMAIL_ADDRESS.matcher(email).matches();
-  }
-
-  public static void info(final String message) {
-    if (debugging) {
-      Log.i("BCL", message);
-    }
-  }
 
   /**
    * Validate a password. Conditions for valid password <br>
@@ -136,5 +82,21 @@ public class AppUtils {
     }
 
     return stringBuffer.toString();
+  }
+
+  public static String getCurrentLocaleLanguage() {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+      return LocaleList.getDefault().get(0).getLanguage();
+    } else {
+      return Locale.getDefault().getLanguage();
+    }
+  }
+
+  public static String formattedDouble(final double value) {
+    final NumberFormat numberFormat = NumberFormat
+        .getNumberInstance(new Locale(getCurrentLocaleLanguage()));
+    numberFormat.setGroupingUsed(true);
+    numberFormat.setMaximumFractionDigits(2);
+    return numberFormat.format(value);
   }
 }

@@ -6,7 +6,6 @@ import android.util.Log;
 import androidx.lifecycle.LiveData;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.User;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
@@ -92,6 +91,19 @@ public class UserRepository {
       Log.e(TAG, "getShoppingLists: not good");
     }
     return null;
+  }
+
+  public User getCurrentUser() {
+    User user = null;
+    try {
+      user = new GetCurrentUser(dao).execute().get();
+    } catch (ExecutionException e) {
+      e.printStackTrace();
+      Log.e(TAG, "getCurrentUser: not good");
+    } catch (InterruptedException e) {
+      Log.e(TAG, "getCurrentUser: not good");
+    }
+    return user == null ? new User() : user;
   }
 
   // Async task for the User dao
@@ -209,6 +221,20 @@ public class UserRepository {
     @Override
     protected Long doInBackground(final String... strings) {
       return dao.getUserId(strings[0].toLowerCase());
+    }
+  }
+
+  private static class GetCurrentUser extends AsyncTask<Void, Void, User> {
+
+    private final UserDao dao;
+
+    public GetCurrentUser(final UserDao dao) {
+      this.dao = dao;
+    }
+
+    @Override
+    protected User doInBackground(final Void... voids) {
+      return dao.currentUser();
     }
   }
 }

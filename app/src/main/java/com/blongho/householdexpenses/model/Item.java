@@ -10,6 +10,7 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
+import com.blongho.householdexpenses.BR;
 import com.blongho.householdexpenses.database.Converters;
 import java.io.Serializable;
 import java.util.Date;
@@ -39,9 +40,11 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
   private Date updatedAt;
   private boolean isUpdated;
 
+  @Ignore
+  private String error;
 
   @Ignore
-  public Item(final String name, final String category,final boolean isBought,  final double cost) {
+  public Item(final String name, final String category, final boolean isBought, final double cost) {
     this.name = name;
     this.category = category;
     this.isBought = isBought;
@@ -49,9 +52,10 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     this.createdAt = new Date();
     this.updatedAt = new Date();
   }
+
   @Ignore
   public Item(final String name, final String category, final double cost) {
-   this(name, category, false, cost);
+    this(name, category, false, cost);
   }
 
 
@@ -233,15 +237,4 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
       return new Item[size];
     }
   };
-
-  public static class ItemCategoryNameTuple {
-
-    final String category;
-    final String name;
-
-    public ItemCategoryNameTuple(final String category, final String name) {
-      this.category = category;
-      this.name = name;
-    }
-  }
 }
