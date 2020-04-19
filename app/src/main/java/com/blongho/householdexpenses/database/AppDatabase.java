@@ -14,7 +14,7 @@ import com.blongho.householdexpenses.model.User;
 import java.util.concurrent.Executors;
 
 @Database(entities = {User.class, Item.class, ShoppingList.class,
-    ShoppingListItemJointTable.class}, version = 2, exportSchema = true)
+    ShoppingListItemJointTable.class}, version = 1, exportSchema = true)
 @TypeConverters({Converters.class})
 abstract class AppDatabase extends RoomDatabase {
 
