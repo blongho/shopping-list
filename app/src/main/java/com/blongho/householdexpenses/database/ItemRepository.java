@@ -5,6 +5,7 @@ import android.os.AsyncTask;
 import android.util.Log;
 import androidx.lifecycle.LiveData;
 import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.service.DatabaseUpdateService;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
@@ -13,14 +14,17 @@ public class ItemRepository {
   private static final String TAG = "ItemRepository";
   private final ItemDao itemDao;
   private LiveData<List<Item>> allItems;
+  private final Application app;
 
   public ItemRepository(Application application) {
     itemDao = AppDatabase.getInstance(application).itemDao();
     allItems = itemDao.getAll();
+    this.app = application;
   }
 
   public void insert(final Item... items) {
     new InsertItemAsyncTask(itemDao).execute(items);
+    DatabaseUpdateService.updateItemCategory(app, items[0]);
   }
 
   public void update(final Item... items) {
@@ -48,7 +52,7 @@ public class ItemRepository {
   public Item selectByName(final String itemName) {
     Item item = null;
     try {
-      item =  new SelectAsyncByName(itemDao).execute(itemName).get();
+      item = new SelectAsyncByName(itemDao).execute(itemName).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
       Log.e(TAG, "selectByName: not good");
@@ -64,7 +68,7 @@ public class ItemRepository {
   }
 
   public LiveData<List<Item>> getAll() {
-    return  itemDao.getAll();
+    return allItems;
   }
 
   public List<String> selectItemNamesInCategory(final String category) {
@@ -84,7 +88,7 @@ public class ItemRepository {
   public Long count() {
     long counter = 0;
     try {
-      counter =  new CountItemsAsync(itemDao).execute().get();
+      counter = new CountItemsAsync(itemDao).execute().get();
     } catch (ExecutionException e) {
       e.printStackTrace();
       Log.e(TAG, "count: not good");
@@ -98,7 +102,7 @@ public class ItemRepository {
   public List<Item> selectByCategory(final String category) {
     List<Item> items = null;
     try {
-      items =  new SelectItemByCategoryAsyncTask(itemDao).execute(category).get();
+      items = new SelectItemByCategoryAsyncTask(itemDao).execute(category).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
       Log.e(TAG, "selectByCategory: not good");
@@ -112,7 +116,7 @@ public class ItemRepository {
   public long getItemId(final String itemName) {
     long id = 0;
     try {
-      id =  new GetItemIdAsync(itemDao).execute(itemName).get();
+      id = new GetItemIdAsync(itemDao).execute(itemName).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
       Log.e(TAG, "getItemId: not good");

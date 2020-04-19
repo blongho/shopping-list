@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "8cf57e1eef42cc787bd08cddfca779ca",
+    "identityHash": "0db93506d4118e3dba1a9ed7f9456d45",
     "entities": [
       {
         "tableName": "users",
@@ -95,7 +95,7 @@
       },
       {
         "tableName": "items",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `category` TEXT, `bought` INTEGER NOT NULL, `cost` REAL NOT NULL, `description` TEXT, `created_at` INTEGER DEFAULT CURRENT_TIMESTAMP, `updated_at` INTEGER DEFAULT CURRENT_TIMESTAMP, `isUpdated` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `category` TEXT, `bought` INTEGER NOT NULL, `cost` REAL NOT NULL, `description` TEXT, `created_at` INTEGER DEFAULT CURRENT_TIMESTAMP, `updated_at` INTEGER DEFAULT CURRENT_TIMESTAMP, `isUpdated` INTEGER NOT NULL, `quantity` INTEGER NOT NULL)",
         "fields": [
           {
             "fieldPath": "id",
@@ -150,6 +150,12 @@
           {
             "fieldPath": "isUpdated",
             "columnName": "isUpdated",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "quantity",
+            "columnName": "quantity",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -358,12 +364,69 @@
             ]
           }
         ]
+      },
+      {
+        "tableName": "item_category",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `item` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "item",
+            "columnName": "item",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "id"
+          ],
+          "autoGenerate": true
+        },
+        "indices": [
+          {
+            "name": "index_item_category_id",
+            "unique": true,
+            "columnNames": [
+              "id"
+            ],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_item_category_id` ON `${TABLE_NAME}` (`id`)"
+          },
+          {
+            "name": "index_item_category_name",
+            "unique": true,
+            "columnNames": [
+              "name"
+            ],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_item_category_name` ON `${TABLE_NAME}` (`name`)"
+          },
+          {
+            "name": "index_item_category_item",
+            "unique": false,
+            "columnNames": [
+              "item"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_item_category_item` ON `${TABLE_NAME}` (`item`)"
+          }
+        ],
+        "foreignKeys": []
       }
     ],
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '8cf57e1eef42cc787bd08cddfca779ca')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '0db93506d4118e3dba1a9ed7f9456d45')"
     ]
   }
 }

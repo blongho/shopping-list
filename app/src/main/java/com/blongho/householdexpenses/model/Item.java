@@ -49,8 +49,7 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
   @ColumnInfo(name = "updated_at", defaultValue = "CURRENT_TIMESTAMP")
   private Date updatedAt;
   private boolean isUpdated;
-  @Ignore
-  private String error;
+  private int quantity;
 
   @Ignore
   public Item(final String name, final String category, final boolean isBought, final double cost) {
@@ -60,6 +59,7 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     this.cost = cost;
     this.createdAt = new Date();
     this.updatedAt = new Date();
+    quantity = 1;
   }
 
 
@@ -123,7 +123,7 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
   }
 
   public double getCost() {
-    return cost;
+    return cost * quantity;
   }
 
   public void setCost(final double cost) {
@@ -181,9 +181,6 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     isUpdated = updated;
   }
 
-  public String formattedCost() {
-    return getCost() + " ";
-  }
 
   @Override
   @NonNull
@@ -233,5 +230,13 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     dest.writeString(createdAt.toString());
     dest.writeString(updatedAt.toString());
 
+  }
+
+  public int getQuantity() {
+    return quantity;
+  }
+
+  public void setQuantity(final int quantity) {
+    this.quantity = quantity;
   }
 }

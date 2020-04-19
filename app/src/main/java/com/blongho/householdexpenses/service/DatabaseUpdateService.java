@@ -3,9 +3,12 @@ package com.blongho.householdexpenses.service;
 import android.app.Application;
 import android.app.IntentService;
 import android.content.Intent;
+import com.blongho.householdexpenses.database.ItemCategoryRepository;
 import com.blongho.householdexpenses.database.ItemRepository;
 import com.blongho.householdexpenses.database.ShoppingListItemRepository;
 import com.blongho.householdexpenses.database.ShoppingListRepository;
+import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.model.ItemCategory;
 
 /**
  * An {@link IntentService} subclass for handling asynchronous task requests in a service on a
@@ -13,18 +16,21 @@ import com.blongho.householdexpenses.database.ShoppingListRepository;
  * <p>
  * TODO: Customize class - update intent actions, extra parameters and static helper methods.
  */
-public class ShoppingListItemJointTable extends IntentService {
+public class DatabaseUpdateService extends IntentService {
 
   private static final String TAG = "UpdateCrossTableService";
   private static final String ACTION_INSERT = "com.blongho.householdexpenses.action.INSERT";
-  private static final String ACTION_UPDATE = "com.blongho.householdexpenses.action.UPDATE";
+  private static final String ACTION_UPDATE = "com.blongho.householdexpenses.action.UPDATE_CATEGORY";
   private static final String LIST_ID = "com.blongho.householdexpenses.extra.LIST_ID";
   private static final String ITEM_ID = "com.blongho.householdexpenses.extra.ITEM_ID";
+  private static final String ITEM_NAME = "com.blongho.householdexpenses.extra.ITEM_NAME";
+  private static final String ITEM_CATEGORY = "com.blongho.householdexpenses.extra.ITEM_CATEGORY";
   private static ItemRepository itemRepository;
   private static ShoppingListRepository shoppingListRepository;
   private static ShoppingListItemRepository jointTable;
+  private static ItemCategoryRepository itemCategoryRepository;
 
-  public ShoppingListItemJointTable() {
+  public DatabaseUpdateService() {
     super("UpdateCrossTableService");
   }
 
@@ -35,7 +41,7 @@ public class ShoppingListItemJointTable extends IntentService {
    * @see IntentService
    */
   public static void insert(Application application, String listName, String itemName) {
-    Intent intent = new Intent(application, ShoppingListItemJointTable.class);
+    Intent intent = new Intent(application, DatabaseUpdateService.class);
     jointTable = new ShoppingListItemRepository(application);
     itemRepository = new ItemRepository(application);
     shoppingListRepository = new ShoppingListRepository(application);
@@ -45,22 +51,14 @@ public class ShoppingListItemJointTable extends IntentService {
     application.getApplicationContext().startService(intent);
   }
 
-  /**
-   * Starts this service to perform action Baz with the given parameters. If the service is already
-   * performing a task this action will be queued.
-   *
-   * @see IntentService
-   */
-  // TODO: Expose when necessary
-  private static void update(Application application, String param1, String param2) {
-    Intent intent = new Intent(application, ShoppingListItemJointTable.class);
-    jointTable = new ShoppingListItemRepository(application);
-    itemRepository = new ItemRepository(application);
-    shoppingListRepository = new ShoppingListRepository(application);
+
+  public static void updateItemCategory(Application application, final Item item) {
+    Intent intent = new Intent(application, DatabaseUpdateService.class);
+    itemCategoryRepository = new ItemCategoryRepository(application);
     intent.setAction(ACTION_UPDATE);
-    intent.putExtra(LIST_ID, param1);
-    intent.putExtra(ITEM_ID, param2);
-    application.startService(intent);
+    intent.putExtra(ITEM_NAME, item.getName());
+    intent.putExtra(ITEM_CATEGORY, item.getCategory());
+    application.getApplicationContext().startService(intent);
   }
 
   @Override
@@ -72,9 +70,9 @@ public class ShoppingListItemJointTable extends IntentService {
         final String itemId = intent.getStringExtra(ITEM_ID);
         handleInsertIntoItemListJointTable(listId, itemId);
       } else if (ACTION_UPDATE.equals(action)) {
-        final String param1 = intent.getStringExtra(LIST_ID);
-        final String param2 = intent.getStringExtra(ITEM_ID);
-        handleUpdateIntoItemListJointTable(param1, param2);
+        final String item = intent.getStringExtra(ITEM_NAME);
+        final String category = intent.getStringExtra(ITEM_CATEGORY);
+        handleUpdateItemCategoryTable(item, category);
       }
     }
   }
@@ -92,8 +90,8 @@ public class ShoppingListItemJointTable extends IntentService {
   /**
    * Handle action Baz in the provided background thread with the provided parameters.
    */
-  private void handleUpdateIntoItemListJointTable(String param1, String param2) {
-    // TODO: Handle action Baz
-    throw new UnsupportedOperationException("Not yet implemented");
+  private void handleUpdateItemCategoryTable(String item, String category) {
+    final ItemCategory itemCategory = new ItemCategory(category, item);
+    itemCategoryRepository.insert(itemCategory);
   }
 }

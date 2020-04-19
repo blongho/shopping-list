@@ -8,7 +8,6 @@ import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.View.OnFocusChangeListener;
 import android.view.ViewGroup;
 import android.widget.ExpandableListAdapter;
 import android.widget.ExpandableListView;
@@ -25,7 +24,7 @@ import com.blongho.householdexpenses.controller.ShoppingListController;
 import com.blongho.householdexpenses.databinding.LayoutFragmentShoppingListBinding;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
-import com.blongho.householdexpenses.service.ShoppingListItemJointTable;
+import com.blongho.householdexpenses.service.DatabaseUpdateService;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
@@ -140,12 +139,12 @@ public class ShoppingListFragment extends Fragment {
       @Override
       public void onTextChanged(final CharSequence s, final int start, final int before,
           final int count) {
-        hideNavBar();
+        //hideNavBar();
       }
 
       @Override
       public void afterTextChanged(final Editable s) {
-
+        hideNavBar();
       }
     });
   }
@@ -175,7 +174,7 @@ public class ShoppingListFragment extends Fragment {
         itemViewModel.insert(it);
         Toasty.success(requireContext(), it.getName() + " " + getString(R.string.info_inserted))
             .show();
-        ShoppingListItemJointTable
+        DatabaseUpdateService
             .insert(requireActivity().getApplication(),
                 list.getName(),
                 it.getName());

@@ -27,7 +27,7 @@ import com.blongho.householdexpenses.databinding.LayoutFragmentAddItemBinding;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.User;
-import com.blongho.householdexpenses.service.ShoppingListItemJointTable;
+import com.blongho.householdexpenses.service.DatabaseUpdateService;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
@@ -142,7 +142,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
         itemViewModel.insert(it);
         Toasty.success(requireContext(), it.getName() + " " + getString(R.string.info_inserted))
             .show();
-        ShoppingListItemJointTable
+        DatabaseUpdateService
             .insert(requireActivity().getApplication(),
                 list.getName(),
                 it.getName());
