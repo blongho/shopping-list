@@ -38,6 +38,9 @@
     <action
       android:id="@+id/action_navigation_shopping_list_to_navigation_add_item"
       app:destination="@id/navigation_add_item" />
+    <action
+      android:id="@+id/action_navigation_shopping_list_self"
+      app:destination="@id/navigation_shopping_list" />
   </fragment>
 
   <fragment

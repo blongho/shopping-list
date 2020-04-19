@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-  xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools">
   <data>
     <import type="com.blongho.householdexpenses.util.AppUtils" />
     <variable
       name="shoppingList"
       type="com.blongho.householdexpenses.model.ShoppingList" />
+    <variable
+      name="fragment"
+      type="com.blongho.householdexpenses.fragment.ShoppingListFragment" />
   </data>
   <FrameLayout
     android:id="@+id/navigation_shopping_list"
@@ -52,7 +54,7 @@
         android:dividerHeight="0.5dp"
         android:indicatorLeft="?android:attr/expandableListPreferredItemIndicatorLeft" />
     </LinearLayout>
-
+    <!--
     <com.google.android.material.floatingactionbutton.FloatingActionButton
       android:id="@+id/fab"
       android:layout_width="wrap_content"
@@ -62,9 +64,38 @@
       android:layout_marginRight="@dimen/activity_vertical_margin"
       android:layout_marginBottom="64dp"
       android:elevation="@dimen/margin_horizontal_view"
+      android:onClick="@{(v)->fragment.addItemAction(v)}"
       app:backgroundTint="@color/colorAccent"
       app:srcCompat="@drawable/ic_add_to_list"
       tools:targetApi="lollipop" />
+    -->
+    <androidx.appcompat.widget.LinearLayoutCompat
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_gravity="bottom"
+      android:layout_marginEnd="@dimen/activity_vertical_margin"
+      android:layout_marginRight="@dimen/activity_vertical_margin"
+      android:layout_marginBottom="64dp">
+      <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.8"
+        android:hint="@string/hint_item_name">
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/add_item_input"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content" />
+      </com.google.android.material.textfield.TextInputLayout>
+      <Button
+        style="@style/Widget.AppCompat.Button.Small"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.2"
+        android:background="@color/defaultTextColor"
+        android:hapticFeedbackEnabled="true"
+        android:onClick="@{()->fragment.processItem()}"
+        android:text="@string/hint_add" />
+    </androidx.appcompat.widget.LinearLayoutCompat>
 
   </FrameLayout>
 </layout>

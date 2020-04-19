@@ -3,7 +3,6 @@ package com.blongho.householdexpenses.database;
 import android.content.Context;
 import android.util.Log;
 import androidx.annotation.NonNull;
-import androidx.core.util.TimeUtils;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
@@ -13,7 +12,6 @@ import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.ShoppingListItemJointTable;
 import com.blongho.householdexpenses.model.User;
-import java.util.Timer;
 import java.util.concurrent.Executors;
 
 @Database(entities = {User.class, Item.class, ShoppingList.class,
@@ -29,7 +27,7 @@ abstract class AppDatabase extends RoomDatabase {
     public void onCreate(@NonNull SupportSQLiteDatabase db) {
       super.onCreate(db);
       long start = System.currentTimeMillis();
-      Log.i(TAG, "onCreate: " );
+      Log.i(TAG, "onCreate: ");
       if (instance != null) {
         Log.i(TAG, "onCreate: db created " + (System.currentTimeMillis() - start));
         start = System.currentTimeMillis();
@@ -51,10 +49,7 @@ abstract class AppDatabase extends RoomDatabase {
     @Override
     public void onDestructiveMigration(@NonNull final SupportSQLiteDatabase db) {
       super.onDestructiveMigration(db);
-      db.execSQL("DROP TABLE IF EXISTS users");
-      db.execSQL("DROP TABLE IF EXISTS items");
-      db.execSQL("DROP TABLE IF EXISTS shopping_list");
-      db.execSQL("DROP TABLE IF EXISTS shopping_list_item");
+      Log.i(TAG, "onDestructiveMigration: db destroyed");
     }
   };
 
