@@ -30,7 +30,7 @@ public class ShoppingListFragment extends Fragment {
   private ExpandableListView expandableListView;
   private ExpandableListAdapter expandableListAdapter;
   private List<String> expandableListTitle;
-  private HashMap<String, List<String>> expandableListDetail;
+  private HashMap<String, List<Item>> expandableListDetail;
   private ShoppingListViewModel listViewModel;
   private FragmentShoppingListBinding listBinding;
   private UserViewModel userViewModel;
@@ -86,9 +86,9 @@ public class ShoppingListFragment extends Fragment {
     });
 
     expandableListView.setOnChildClickListener((parent, v, groupPosition, childPosition, id) -> {
-      final Item item = itemViewModel.getItemByName(expandableListDetail.get(
-          expandableListTitle.get(groupPosition)).get(
-          childPosition));
+      final Item item = expandableListDetail
+          .get(expandableListTitle.get(groupPosition))
+          .get(childPosition);
       itemViewModel.setSelectedItem(item);
       Navigation.findNavController(requireView())
           .navigate(R.id.action_navigation_shopping_list_to_navigation_edit_item);

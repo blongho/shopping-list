@@ -82,7 +82,7 @@ public class ShoppingListViewModel extends AndroidViewModel {
     currentList.setValue(list);
   }
 
-  public HashMap<String, List<String>> getData(final String shoppingList) {
+  public HashMap<String, List<Item>> getData(final String shoppingList) {
     final ShoppingList currentList = selectByName(shoppingList);
     final long id = currentList.getId();
     final List<Item> items = repository.getItemsInShoppingList(id);
@@ -93,17 +93,15 @@ public class ShoppingListViewModel extends AndroidViewModel {
     currentList.setCost(cost);
     this.currentList.postValue(currentList);
 
-    HashMap<String, List<String>> listHashMap = new HashMap<String, List<String>>();
+    HashMap<String, List<Item>> listHashMap = new HashMap<String, List<Item>>();
 
     final String[] categories = context.getResources().getStringArray(R.array.categories);
 
-    List<String> itemsInCategory = new ArrayList<>();
+    List<Item> itemsInCategory = new ArrayList<>();
 
     for (final String category : categories) {
-      itemsInCategory = itemRepository.selectItemNamesInCategory(category);
-
-      if (!itemsInCategory.isEmpty()) {
-        Collections.sort(itemsInCategory, (o1, o2) -> o1.toLowerCase().compareTo(o2.toLowerCase()));
+      itemsInCategory = itemRepository.selectByCategory(category);
+       if (!itemsInCategory.isEmpty()) {
         listHashMap.put(category, itemsInCategory);
       }
     }

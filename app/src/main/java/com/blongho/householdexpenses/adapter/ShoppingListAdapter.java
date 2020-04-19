@@ -1,13 +1,13 @@
 package com.blongho.householdexpenses.adapter;
 
-import android.content.Context;
-import android.graphics.Typeface;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseExpandableListAdapter;
-import android.widget.TextView;
 import com.blongho.householdexpenses.R;
+import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.util.AppUtils;
+import com.google.android.material.textview.MaterialTextView;
 import java.util.HashMap;
 import java.util.List;
 
@@ -15,10 +15,10 @@ public class ShoppingListAdapter extends BaseExpandableListAdapter {
 
   private OnChildSelected onChildSelected;
   private List<String> expandableListTitle;
-  private HashMap<String, List<String>> expandableListDetail;
+  private HashMap<String, List<Item>> expandableListDetail;
 
   public ShoppingListAdapter(List<String> expandableListTitle,
-      HashMap<String, List<String>> expandableListDetail) {
+      HashMap<String, List<Item>> expandableListDetail) {
     this.expandableListTitle = expandableListTitle;
     this.expandableListDetail = expandableListDetail;
   }
@@ -37,17 +37,16 @@ public class ShoppingListAdapter extends BaseExpandableListAdapter {
   @Override
   public View getChildView(int groupPosition, final int childPosition,
       boolean isLastChild, View convertView, ViewGroup parent) {
-    final String expandedListText = (String) getChild(groupPosition, childPosition);
     if (convertView == null) {
-      LayoutInflater layoutInflater = (LayoutInflater) parent.getContext()
-          .getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-      convertView = layoutInflater.inflate(R.layout.list_item, parent, false);
+      convertView = LayoutInflater.from(parent.getContext())
+          .inflate(R.layout.list_item, parent, false);
     }
-    TextView expandedListTextView = convertView
-        .findViewById(R.id.expandedListItem);
-    expandedListTextView.setText(expandedListText);
-    ((TextView) convertView.findViewById(R.id.expandedListItemIndex))
-        .setText((childPosition + 1) + "");
+    final Item item = (Item) getChild(groupPosition, childPosition);
+    ((MaterialTextView) convertView.findViewById(R.id.expandable_item_name))
+        .setText(item.getName());
+    ((MaterialTextView) convertView.findViewById(R.id.expandable_item_cost))
+        .setText(AppUtils.formattedDouble(item.getCost()));
+
     return convertView;
   }
 
@@ -75,16 +74,12 @@ public class ShoppingListAdapter extends BaseExpandableListAdapter {
   @Override
   public View getGroupView(int groupPosition, boolean isExpanded,
       View convertView, ViewGroup parent) {
-    String listTitle = (String) getGroup(groupPosition);
     if (convertView == null) {
-      LayoutInflater layoutInflater = (LayoutInflater) parent.getContext().
-          getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-      convertView = layoutInflater.inflate(R.layout.list_group, null);
+      convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.list_group, null);
     }
-    TextView listTitleTextView = convertView
-        .findViewById(R.id.listTitle);
-    listTitleTextView.setTypeface(null, Typeface.BOLD);
-    listTitleTextView.setText(listTitle);
+    final String listTitle = (String) getGroup(groupPosition);
+    ((MaterialTextView) convertView.findViewById(R.id.listTitle)).setText(listTitle);
+
     return convertView;
   }
 
