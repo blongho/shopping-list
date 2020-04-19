@@ -20,21 +20,21 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
+import com.blongho.householdexpenses.BR;
 import com.blongho.householdexpenses.R;
-import com.blongho.householdexpenses.controller.ItemController;
 import com.blongho.householdexpenses.controller.ShoppingListController;
-import com.blongho.householdexpenses.databinding.FragmentEditItemBinding;
+import com.blongho.householdexpenses.databinding.LayoutFragmentEditItemBinding;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
+import es.dmoral.toasty.Toasty;
 
 public class EditItemFragment extends Fragment implements OnItemSelectedListener {
 
   private static final String TAG = "EditItemFragment";
-  private FragmentEditItemBinding binding;
+  private LayoutFragmentEditItemBinding binding;
   private ItemViewModel itemViewModel;
-  private ItemController itemController;
   private ShoppingListController listController;
   private ShoppingListViewModel listViewModel;
   private ArrayAdapter<CharSequence> adapter;
@@ -57,9 +57,9 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
   public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState) {
     // Inflate the layout for this fragment
-    binding = FragmentEditItemBinding.inflate(inflater, container, false);
-    binding.navigationEditItem.itemEditShoppingListNameBlock.setVisibility(View.GONE);
-    binding.navigationEditItem.divider2.setVisibility(View.GONE);
+    binding = LayoutFragmentEditItemBinding.inflate(inflater, container, false);
+
+    binding.setLifecycleOwner(getActivity());
     // return root;
     return binding.getRoot();
   }
@@ -78,7 +78,6 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
       Log.i(TAG, "onChanged: " + item);
       spinner.setSelection(adapter.getPosition(item.getCategory()));
     });
-    itemController = new ItemController(binding.navigationEditItem, itemViewModel);
 
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(), new Observer<ShoppingList>() {
       @Override
@@ -86,7 +85,6 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
         binding.setCurrentList(shoppingList);
       }
     });
-    binding.setLifecycleOwner(getActivity());
   }
 
 
@@ -104,7 +102,8 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
         processItem();
         break;
       case R.id.menu_clear_item:
-        itemController.clearFields();
+        binding.setVariable(BR.item, new Item());
+        binding.executePendingBindings();
         break;
       default:
         return super.onOptionsItemSelected(item);
@@ -115,9 +114,10 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
 
   private void processItem() {
     new Handler(Looper.getMainLooper()).post(() -> {
-      final Item current = binding.getItem();
-      final ShoppingList currentList = binding.getCurrentList();
-      if (!itemController.isValid()) {
+      final String value = binding.navigationEditItem.itemEditName.getText().toString();
+      if (value.isEmpty()) {
+        binding.navigationEditItem.itemEditName.setError(getString(R.string.error_item_name_empty));
+        Toasty.warning(requireContext(), getString(R.string.error_item_name_empty)).show();
         return;
       }
       itemViewModel.update(binding.getItem());

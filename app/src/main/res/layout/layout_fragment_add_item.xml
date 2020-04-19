@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-  xmlns:bind="http://schemas.android.com/apk/res-auto">
+  xmlns:bind="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools">
+
   <data>
     <variable
       name="currentList"
@@ -8,15 +10,19 @@
     <variable
       name="item"
       type="com.blongho.householdexpenses.model.Item" />
+    <variable
+      name="user"
+      type="com.blongho.householdexpenses.model.User" />
   </data>
-  <FrameLayout xmlns:tools="http://schemas.android.com/tools"
+
+  <FrameLayout
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".fragment.EditItemFragment">
+    tools:context=".fragment.AddItemFragment">
 
     <include
-      android:id="@+id/navigation_edit_item"
-      layout="@layout/item_edit_details"
+      android:id="@+id/navigation_add_item"
+      layout="@layout/layout_item_edit_details"
       bind:currentList="@{currentList}"
       bind:item="@{item}" />
 

@@ -10,6 +10,6 @@
       android:id="@+id/recycler_view"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      tools:listitem="@layout/item_view" />
+      tools:listitem="@layout/layout_item_view" />
   </androidx.core.widget.NestedScrollView>
 </layout>

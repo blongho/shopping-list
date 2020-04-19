@@ -13,7 +13,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.controller.ShoppingListController;
-import com.blongho.householdexpenses.databinding.FragmentCreateShoppingListBinding;
+import com.blongho.householdexpenses.databinding.LayoutFragmentCreateShoppingListBinding;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.User;
 import com.blongho.householdexpenses.util.AppPreferences;
@@ -24,7 +24,7 @@ import es.dmoral.toasty.Toasty;
 public class CreateShoppingListFragment extends Fragment {
 
   private static final String TAG = "CreateShoppingListFragm";
-  FragmentCreateShoppingListBinding binding;
+  LayoutFragmentCreateShoppingListBinding binding;
   private ShoppingListViewModel shoppingListViewModel;
   private UserViewModel userViewModel;
   private ShoppingListController listController;
@@ -44,7 +44,7 @@ public class CreateShoppingListFragment extends Fragment {
   public View onCreateView(@NonNull final LayoutInflater inflater,
       @Nullable final ViewGroup container,
       @Nullable final Bundle savedInstanceState) {
-    binding = FragmentCreateShoppingListBinding
+    binding = LayoutFragmentCreateShoppingListBinding
         .inflate(inflater, container, false);
     binding.setFragment(this);
     return binding.getRoot();

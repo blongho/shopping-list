@@ -18,7 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.AdapterItem;
-import com.blongho.householdexpenses.databinding.FragmentHomeBinding;
+import com.blongho.householdexpenses.databinding.LayoutFragmentHomeBinding;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.util.AppUtils;
 import com.blongho.householdexpenses.util.SwipeItemHelper;
@@ -26,7 +26,6 @@ import com.blongho.householdexpenses.util.SwipeItemHelper.Direction;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 import es.dmoral.toasty.Toasty;
 import java.util.Collections;
@@ -40,7 +39,7 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
   private AdapterItem adapterItem;
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
-  private FragmentHomeBinding homeBinding;
+  private LayoutFragmentHomeBinding homeBinding;
 
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
@@ -54,7 +53,7 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
 
   public View onCreateView(@NonNull LayoutInflater inflater,
       ViewGroup container, Bundle savedInstanceState) {
-    homeBinding = FragmentHomeBinding.inflate(inflater, container, false);
+    homeBinding = LayoutFragmentHomeBinding.inflate(inflater, container, false);
     recyclerView = homeBinding.navigationHome.recyclerView;
     recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
     recyclerView.setHasFixedSize(true);

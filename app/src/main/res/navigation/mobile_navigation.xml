@@ -9,7 +9,7 @@
     android:id="@+id/navigation_home"
     android:name="com.blongho.householdexpenses.fragment.HomeFragment"
     android:label="@string/title_item_list"
-    tools:layout="@layout/fragment_home">
+    tools:layout="@layout/layout_fragment_home">
     <action
       android:id="@+id/action_navigation_home_to_navigation_add_item"
       app:destination="@id/navigation_add_item" />
@@ -31,7 +31,7 @@
     android:id="@+id/navigation_shopping_list"
     android:name="com.blongho.householdexpenses.fragment.ShoppingListFragment"
     android:label="@string/title_shopping_list"
-    tools:layout="@layout/fragment_shopping_list">
+    tools:layout="@layout/layout_fragment_shopping_list">
     <action
       android:id="@+id/action_navigation_shopping_list_to_navigation_edit_item"
       app:destination="@id/navigation_edit_item" />
@@ -41,7 +41,7 @@
     android:id="@+id/navigation_add_item"
     android:name="com.blongho.householdexpenses.fragment.AddItemFragment"
     android:label="@string/title_add_item"
-    tools:layout="@layout/fragment_add_item">
+    tools:layout="@layout/layout_fragment_add_item">
 
     <action
       android:id="@+id/action_navigation_add_item_to_navigation_shopping_list"
@@ -57,7 +57,7 @@
     android:id="@+id/navigation_edit_item"
     android:name="com.blongho.householdexpenses.fragment.EditItemFragment"
     android:label="@string/title_edit_item"
-    tools:layout="@layout/fragment_edit_item">
+    tools:layout="@layout/layout_fragment_edit_item">
     <action
       android:id="@+id/action_navigation_edit_item_to_navigation_home"
       app:destination="@id/navigation_home" />
@@ -69,7 +69,7 @@
     android:id="@+id/navigation_create_shopping_list"
     android:name="com.blongho.householdexpenses.fragment.CreateShoppingListFragment"
     android:label="@string/create_fragment_title"
-    tools:layout="@layout/fragment_create_shopping_list">
+    tools:layout="@layout/layout_fragment_create_shopping_list">
     <action
       android:id="@+id/action_createShoppingListFragment_to_navigation_home"
       app:destination="@id/navigation_home" />

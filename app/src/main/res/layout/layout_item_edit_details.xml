@@ -20,33 +20,6 @@
       android:layout_margin="@dimen/default_padding"
       android:orientation="vertical">
       <LinearLayout
-        android:id="@+id/item_edit_shopping_list_name_block"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/activity_default_margin"
-        android:orientation="horizontal">
-        <com.google.android.material.textview.MaterialTextView
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_weight="1"
-          android:text="@string/title_shopping_list"
-          android:textAppearance="?android:attr/textAppearanceLarge" />
-        <com.google.android.material.textview.MaterialTextView
-          android:id="@+id/item_edt_current_shopping_list"
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_gravity="center"
-          android:layout_weight="1"
-          android:text="@{currentList.name, default=@string/current_shopping_list}"
-          android:textAppearance="?android:attr/textAppearanceLarge" />
-      </LinearLayout>
-
-      <View
-        android:id="@+id/divider2"
-        android:layout_width="match_parent"
-        android:layout_height="2dp"
-        android:background="?android:attr/listDivider" />
-      <LinearLayout
         android:id="@+id/item_edit_name_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

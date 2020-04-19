@@ -5,26 +5,23 @@
 
   <data>
     <variable
-      name="currentList"
-      type="com.blongho.householdexpenses.model.ShoppingList" />
-    <variable
-      name="item"
-      type="com.blongho.householdexpenses.model.Item" />
-    <variable
       name="user"
       type="com.blongho.householdexpenses.model.User" />
+    <variable
+      name="fragment"
+      type="com.blongho.householdexpenses.fragment.CreateShoppingListFragment" />
   </data>
 
   <FrameLayout
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".fragment.AddItemFragment">
+    android:hapticFeedbackEnabled="true"
+    tools:context=".fragment.CreateShoppingListFragment">
 
     <include
-      android:id="@+id/navigation_add_item"
-      layout="@layout/item_edit_details"
-      bind:currentList="@{currentList}"
-      bind:item="@{item}" />
-
+      android:id="@+id/navigation_create_shopping_list"
+      layout="@layout/layout_create_list"
+      bind:fragment="@{fragment}"
+      bind:user="@{user}" />
   </FrameLayout>
 </layout>

@@ -90,4 +90,5 @@
   <string name="action_choose_shopping_list">Shopping List choice</string>
   <string name="info_select_shopping_list">Select one of the your lists</string>
   <string name="confirm">Confirm</string>
+  <string name="error_item_name_empty">Item name cannot be empty</string>
 </resources>

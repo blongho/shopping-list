@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <color name="colorPrimary">#6200EE</color>
-  <color name="colorPrimaryDark">#3700B3</color>
-  <color name="colorAccent">#03DAC5</color>
-  <color name="colorError">#FA8072</color>
+  <color name="colorPrimary">#397367</color>
+  <color name="colorPrimaryDark">#2F5F55</color>
+  <color name="colorAccent">#539096</color>
+  <color name="colorError">#F64740</color>
   <color name="colorGood">#11AB04</color>
   <color name="colorBackgroundGood">#88F2B5</color>
+  <color name="colorSecondary">@color/colorPrimaryDark</color>
+  <color name="my_app_background_color">#F9FBF7</color>
 </resources>

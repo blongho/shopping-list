@@ -13,19 +13,18 @@ import java.util.List;
 
 public class ShoppingListAdapter extends BaseExpandableListAdapter {
 
-  private OnChildSelected onChildSelected;
   private List<String> expandableListTitle;
-  private HashMap<String, List<Item>> expandableListDetail;
+  private HashMap<String, List<Item>> titleItemMap;
 
   public ShoppingListAdapter(List<String> expandableListTitle,
-      HashMap<String, List<Item>> expandableListDetail) {
+      HashMap<String, List<Item>> titleItemMap) {
     this.expandableListTitle = expandableListTitle;
-    this.expandableListDetail = expandableListDetail;
+    this.titleItemMap = titleItemMap;
   }
 
   @Override
   public Object getChild(int groupPosition, int childPosition) {
-    return this.expandableListDetail.get(this.expandableListTitle.get(groupPosition))
+    return this.titleItemMap.get(this.expandableListTitle.get(groupPosition))
         .get(childPosition);
   }
 
@@ -39,7 +38,7 @@ public class ShoppingListAdapter extends BaseExpandableListAdapter {
       boolean isLastChild, View convertView, ViewGroup parent) {
     if (convertView == null) {
       convertView = LayoutInflater.from(parent.getContext())
-          .inflate(R.layout.list_item, parent, false);
+          .inflate(R.layout.layout_expandable_list_item, parent, false);
     }
     final Item item = (Item) getChild(groupPosition, childPosition);
     ((MaterialTextView) convertView.findViewById(R.id.expandable_item_name))
@@ -52,7 +51,7 @@ public class ShoppingListAdapter extends BaseExpandableListAdapter {
 
   @Override
   public int getChildrenCount(int groupPosition) {
-    return this.expandableListDetail.get(this.expandableListTitle.get(groupPosition))
+    return this.titleItemMap.get(this.expandableListTitle.get(groupPosition))
         .size();
   }
 
@@ -75,7 +74,7 @@ public class ShoppingListAdapter extends BaseExpandableListAdapter {
   public View getGroupView(int groupPosition, boolean isExpanded,
       View convertView, ViewGroup parent) {
     if (convertView == null) {
-      convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.list_group, null);
+      convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.layout_expandable_list_group_header, null);
     }
     final String listTitle = (String) getGroup(groupPosition);
     ((MaterialTextView) convertView.findViewById(R.id.listTitle)).setText(listTitle);
@@ -93,8 +92,4 @@ public class ShoppingListAdapter extends BaseExpandableListAdapter {
     return true;
   }
 
-  public interface OnChildSelected {
-
-    void selectedChild(final String item);
-  }
 }

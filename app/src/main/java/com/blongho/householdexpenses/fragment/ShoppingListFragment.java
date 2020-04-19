@@ -14,7 +14,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ShoppingListAdapter;
-import com.blongho.householdexpenses.databinding.FragmentShoppingListBinding;
+import com.blongho.householdexpenses.databinding.LayoutFragmentShoppingListBinding;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
@@ -32,7 +32,7 @@ public class ShoppingListFragment extends Fragment {
   private List<String> expandableListTitle;
   private HashMap<String, List<Item>> expandableListDetail;
   private ShoppingListViewModel listViewModel;
-  private FragmentShoppingListBinding listBinding;
+  private LayoutFragmentShoppingListBinding listBinding;
   private UserViewModel userViewModel;
 
   public ShoppingListFragment() {
@@ -53,7 +53,7 @@ public class ShoppingListFragment extends Fragment {
       Bundle savedInstanceState) {
 
     // Inflate the layout for this fragment
-    listBinding = FragmentShoppingListBinding.inflate(inflater, container, false);
+    listBinding = LayoutFragmentShoppingListBinding.inflate(inflater, container, false);
     expandableListView = listBinding.expandableListView;
     //expandableListDetail = itemViewModel.getData();
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(), new Observer<ShoppingList>() {

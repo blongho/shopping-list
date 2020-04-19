@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 import com.blongho.householdexpenses.BR;
 import com.blongho.householdexpenses.adapter.AdapterItem.ItemHolder;
-import com.blongho.householdexpenses.databinding.ItemViewBinding;
+import com.blongho.householdexpenses.databinding.LayoutItemViewBinding;
 import com.blongho.householdexpenses.model.Item;
 
 public class AdapterItem extends ListAdapter<Item, ItemHolder> {
@@ -71,7 +71,7 @@ public class AdapterItem extends ListAdapter<Item, ItemHolder> {
   @NonNull
   @Override
   public ItemHolder onCreateViewHolder(@NonNull final ViewGroup parent, final int viewType) {
-    ItemViewBinding binding = ItemViewBinding
+    LayoutItemViewBinding binding = LayoutItemViewBinding
         .inflate(LayoutInflater.from(parent.getContext()), parent, false);
     return new ItemHolder(binding);
   }
@@ -119,9 +119,9 @@ public class AdapterItem extends ListAdapter<Item, ItemHolder> {
    */
   static class ItemHolder extends RecyclerView.ViewHolder {
 
-    private final ItemViewBinding itemViewBinding;
+    private final LayoutItemViewBinding itemViewBinding;
 
-    ItemHolder(ItemViewBinding binding) {
+    ItemHolder(LayoutItemViewBinding binding) {
       super(binding.getRoot());
       this.itemViewBinding = binding;
     }
