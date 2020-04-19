@@ -40,8 +40,9 @@ public class ShoppingListRepository {
   }
 
   public long count() {
+    long count = 0;
     try {
-      return new CountShoppingListAsync(dao).execute().get();
+      count =  new CountShoppingListAsync(dao).execute().get();
     } catch (ExecutionException e) {
       e.printStackTrace();
       Log.e(TAG, "count: not good");
@@ -49,12 +50,13 @@ public class ShoppingListRepository {
       e.printStackTrace();
       Log.e(TAG, "count: not good");
     }
-    return 0L;
+    return count;
   }
 
   public ShoppingList selectById(final long id) {
+    ShoppingList shoppingList = null;
     try {
-      return new SelectShoppingListByIdAsync(dao).execute(id).get();
+     shoppingList =  new SelectShoppingListByIdAsync(dao).execute(id).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
       Log.e(TAG, "selectById: not good");
@@ -62,12 +64,13 @@ public class ShoppingListRepository {
       e.printStackTrace();
       Log.e(TAG, "selectById: not good");
     }
-    return null;
+    return shoppingList;
   }
 
   public ShoppingList selectByName(final String name) {
+    ShoppingList shoppingList = null;
     try {
-      return new SelectShoppingListByName(dao).execute(name).get();
+      shoppingList =  new SelectShoppingListByName(dao).execute(name).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
       Log.e(TAG, "selectByName: not good");
@@ -75,12 +78,13 @@ public class ShoppingListRepository {
       e.printStackTrace();
       Log.e(TAG, "selectByName: not good");
     }
-    return null;
+    return shoppingList;
   }
 
   public List<Item> getItemsInShoppingList(final long id) {
+    List<Item> items = null;
     try {
-      return new ItemsInShoppingListAsync(dao).execute(id).get();
+      items =  new ItemsInShoppingListAsync(dao).execute(id).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
       Log.e(TAG, "getItemsInShoppingList: not good");
@@ -88,12 +92,13 @@ public class ShoppingListRepository {
       e.printStackTrace();
       Log.e(TAG, "getItemsInShoppingList: not good");
     }
-    return null;
+    return items;
   }
 
   public long getShoppingListId(final String listName) {
+    long id =0;
     try {
-      return new ShoppingListIdFromName(dao).execute(listName).get();
+      id =  new ShoppingListIdFromName(dao).execute(listName).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
       Log.e(TAG, "getShoppingListId: not good");
@@ -101,12 +106,13 @@ public class ShoppingListRepository {
       e.printStackTrace();
       Log.e(TAG, "getShoppingListId: not good");
     }
-    return 0L;
+    return id;
   }
 
   public ShoppingList getCurrentShoppingList() {
+    ShoppingList list = null;
     try {
-      return new CurrentShoppingListAsync(dao).execute().get();
+      list = new CurrentShoppingListAsync(dao).execute().get();
     } catch (ExecutionException e) {
       e.printStackTrace();
       Log.e(TAG, "getCurrentShoppingList:  not good");
@@ -114,12 +120,13 @@ public class ShoppingListRepository {
       e.printStackTrace();
       Log.e(TAG, "getCurrentShoppingList:  not good");
     }
-    return null;
+    return list;
   }
 
   public List<ShoppingList> getUserShoppingLists(final long userId) {
+    List<ShoppingList> shoppingLists = null;
     try {
-      return new ShoppingListsByUser(dao).execute(userId).get();
+      shoppingLists =  new ShoppingListsByUser(dao).execute(userId).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
       Log.e(TAG, "getUserShoppingLists: not good");
@@ -127,7 +134,7 @@ public class ShoppingListRepository {
       e.printStackTrace();
       Log.e(TAG, "getUserShoppingLists: not good");
     }
-    return null;
+    return shoppingLists;
   }
 
   // ================================== ASYNC TASKS ==============================

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+  <data>
+    <import type="com.blongho.householdexpenses.util.AppUtils" />
+    <variable
+      name="shoppingList"
+      type="com.blongho.householdexpenses.model.ShoppingList" />
+  </data>
+  <androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+    <com.google.android.material.textview.MaterialTextView
+      android:id="@+id/bottom_sheet_list_name"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="0.7"
+      android:text="@{shoppingList.name, default=@string/shopping_list_name}" />
+    <com.google.android.material.textview.MaterialTextView
+      android:id="@+id/bottom_sheet_list_cost"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="0.3"
+      android:text="@{AppUtils.formattedDouble(shoppingList.cost), default=@string/shopping_list_cost}" />
+  </androidx.appcompat.widget.LinearLayoutCompat>
+</layout>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools">
   <data>
     <import type="com.blongho.householdexpenses.util.AppUtils" />
@@ -39,7 +40,7 @@
           android:layout_height="wrap_content"
           android:layout_weight="1"
           android:gravity="start"
-          android:text="@{AppUtils.formattedDouble(shoppingList.cost), default=0.0}"
+          android:text="@{AppUtils.formattedDouble(shoppingList.cost), default=@string/empty}"
           android:textAlignment="textStart"
           android:textAppearance="?android:attr/textAppearanceLarge" />
       </LinearLayout>
@@ -51,5 +52,19 @@
         android:dividerHeight="0.5dp"
         android:indicatorLeft="?android:attr/expandableListPreferredItemIndicatorLeft" />
     </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+      android:id="@+id/fab"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_gravity="bottom|end"
+      android:layout_marginEnd="@dimen/activity_vertical_margin"
+      android:layout_marginRight="@dimen/activity_vertical_margin"
+      android:layout_marginBottom="64dp"
+      android:elevation="@dimen/margin_horizontal_view"
+      app:backgroundTint="@color/colorAccent"
+      app:srcCompat="@drawable/ic_add_to_list"
+      tools:targetApi="lollipop" />
+
   </FrameLayout>
 </layout>

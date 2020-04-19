@@ -22,6 +22,11 @@ public class ShoppingListAdapter extends BaseExpandableListAdapter {
     this.titleItemMap = titleItemMap;
   }
 
+  public void submitMap(HashMap<String, List<Item>> titleItemMap) {
+    this.titleItemMap = titleItemMap;
+    notifyDataSetChanged();
+  }
+
   @Override
   public Object getChild(int groupPosition, int childPosition) {
     return this.titleItemMap.get(this.expandableListTitle.get(groupPosition))
@@ -74,7 +79,8 @@ public class ShoppingListAdapter extends BaseExpandableListAdapter {
   public View getGroupView(int groupPosition, boolean isExpanded,
       View convertView, ViewGroup parent) {
     if (convertView == null) {
-      convertView = LayoutInflater.from(parent.getContext()).inflate(R.layout.layout_expandable_list_group_header, null);
+      convertView = LayoutInflater.from(parent.getContext())
+          .inflate(R.layout.layout_expandable_list_group_header, null);
     }
     final String listTitle = (String) getGroup(groupPosition);
     ((MaterialTextView) convertView.findViewById(R.id.listTitle)).setText(listTitle);

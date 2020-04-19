@@ -32,8 +32,9 @@ public class UserRepository {
   }
 
   public long getUserId(final String usernameOrEmail) {
+    long id = 0;
     try {
-      return new GetUserIdAsync(dao).execute(usernameOrEmail).get();
+      id = new GetUserIdAsync(dao).execute(usernameOrEmail).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
       Log.e(TAG, "getUserId: not good");
@@ -41,12 +42,13 @@ public class UserRepository {
       e.printStackTrace();
       Log.e(TAG, "getUserId: not good");
     }
-    return 0L;
+    return id;
   }
 
   public User selectItemById(final int id) {
+    User user = null;
     try {
-      return new SelectUserByIdAsyncTask(dao).execute(id).get();
+      user = new SelectUserByIdAsyncTask(dao).execute(id).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
       Log.e(TAG, "selectItemById: not good");
@@ -54,7 +56,7 @@ public class UserRepository {
       e.printStackTrace();
       Log.e(TAG, "selectItemById: not good");
     }
-    return null;
+    return user;
   }
 
   public void deleteAll() {
@@ -62,9 +64,9 @@ public class UserRepository {
   }
 
   public User getItemsWithAttribute(final String attribute) {
-
+    User user = null;
     try {
-      return new SelectUserByUserNameAsyncTask(dao).execute(attribute).get();
+      user = new SelectUserByUserNameAsyncTask(dao).execute(attribute).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
       Log.e(TAG, "getItemsWithAttribute: not good");
@@ -72,7 +74,7 @@ public class UserRepository {
       e.printStackTrace();
       Log.e(TAG, "getItemsWithAttribute: not good");
     }
-    return null;
+    return user;
   }
 
   public LiveData<List<User>> getAll() {
@@ -81,8 +83,9 @@ public class UserRepository {
 
   public List<ShoppingList> getShoppingLists(final int id) {
     final long correct = Long.parseLong(id + "");
+    List<ShoppingList> shoppingLists = null;
     try {
-      return new GetShoppingListsAsync(dao).execute(correct).get();
+      shoppingLists = new GetShoppingListsAsync(dao).execute(correct).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
       Log.e(TAG, "getShoppingLists: not good");
@@ -90,7 +93,7 @@ public class UserRepository {
       e.printStackTrace();
       Log.e(TAG, "getShoppingLists: not good");
     }
-    return null;
+    return shoppingLists;
   }
 
   public User getCurrentUser() {
@@ -103,7 +106,7 @@ public class UserRepository {
     } catch (InterruptedException e) {
       Log.e(TAG, "getCurrentUser: not good");
     }
-    return user == null ? new User() : user;
+    return user;
   }
 
   // Async task for the User dao

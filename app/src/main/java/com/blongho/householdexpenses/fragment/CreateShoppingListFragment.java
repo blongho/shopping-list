@@ -24,7 +24,7 @@ import es.dmoral.toasty.Toasty;
 public class CreateShoppingListFragment extends Fragment {
 
   private static final String TAG = "CreateShoppingListFragm";
-  LayoutFragmentCreateShoppingListBinding binding;
+  private LayoutFragmentCreateShoppingListBinding binding;
   private ShoppingListViewModel shoppingListViewModel;
   private UserViewModel userViewModel;
   private ShoppingListController listController;
@@ -82,19 +82,18 @@ public class CreateShoppingListFragment extends Fragment {
       return;
     }
 
+    Log.d(TAG, "proceedFurther: current user from binder " + binding.getUser());
+    Log.d(TAG,
+        "proceedFurther: current user from viewmodel " + userViewModel.getCurrentUser().getValue());
     final ShoppingList list = new ShoppingList(value, binding.getUser().getId());
     list.setCurrent(true);
 
     new AppPreferences(requireContext()).updateString(AppPreferences.CURRENT_SHOPPING_LIST,
         list.getName());
     shoppingListViewModel.insert(list);
-    shoppingListViewModel.setCurrentList(list);
+    shoppingListViewModel.setCurrentList(shoppingListViewModel.getCurrentShoppingList());
     Toasty.success(requireContext(), list.getName() + " " + getString(R.string.info_list_created))
         .show();
-    Navigation.findNavController(requireView())
-        .navigate(CreateShoppingListFragmentDirections
-            .actionCreateShoppingListFragmentToNavigationAddItem());
-
-
+    Navigation.findNavController(requireView()).navigateUp();
   }
 }

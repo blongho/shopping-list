@@ -89,9 +89,9 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
     super.onActivityCreated(savedInstanceState);
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
+        // todo send user to authentication
         Log.e(TAG, "onChanged: Current user is null");
         Toasty.info(requireContext(), "Exiting because of authentication").show();
-        getActivity().finish();
       }
       homeBinding.setUser(user);
     });

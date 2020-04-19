@@ -122,4 +122,19 @@ public class ShoppingList extends BaseObservable {
   public void setCost(final double cost) {
     this.cost = cost;
   }
+
+  @Override
+  public String toString() {
+    final StringBuffer sb = new StringBuffer("ShoppingList{");
+    sb.append("id=").append(id);
+    sb.append(", userId=").append(userId);
+    sb.append(", name='").append(name).append('\'');
+    sb.append(", isCompleted=").append(isCompleted);
+    sb.append(", isCurrent=").append(isCurrent);
+    sb.append(", createdAt=").append(createdAt);
+    sb.append(", completedAt=").append(completedAt);
+    sb.append(", cost=").append(cost);
+    sb.append('}');
+    return sb.toString();
+  }
 }

@@ -3,6 +3,7 @@ package com.blongho.householdexpenses.fragment;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -90,6 +91,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
                     .actionNavigationAddItemToNavigationCreateShoppingList());
           }
           binding.setCurrentList(shoppingList);
+          Log.i(TAG, "onActivityCreated: current shopping list " + binding.getCurrentList());
         });
 
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), new Observer<User>() {
@@ -115,6 +117,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
         processItem();
         break;
       case R.id.menu_clear_item:
+        binding.navigationAddItem.itemEditName.setError(null);
         binding.setVariable(BR.item, new Item());
         binding.executePendingBindings();
         break;
