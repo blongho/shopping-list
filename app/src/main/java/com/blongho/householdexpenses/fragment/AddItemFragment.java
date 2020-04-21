@@ -1,8 +1,16 @@
 package com.blongho.householdexpenses.fragment;
 
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.IBinder;
 import android.os.Looper;
+import android.os.Messenger;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -32,7 +40,6 @@ import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
-
 
 public class AddItemFragment extends Fragment implements OnItemSelectedListener {
 
@@ -67,7 +74,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
     setHasOptionsMenu(true);
 
     spinner = (Spinner) binding.navigationAddItem.itemEditCategory;
-    final ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(requireContext(),
+    ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(requireContext(),
         R.array.categories, android.R.layout.simple_spinner_item);
     adapter.setDropDownViewResource(android.R.layout.select_dialog_item);
     spinner.setAdapter(adapter);
@@ -100,6 +107,8 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
         binding.setUser(user);
       }
     });
+
+    costUpdater();
   }
 
   @Override
@@ -148,6 +157,8 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
                 it.getName());
         Navigation.findNavController(requireView()).navigateUp();
 
+      } else {
+        Toasty.warning(requireContext(), getString(R.string.error_item_name_duplicate)).show();
       }
     });
   }
@@ -169,4 +180,57 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
     super.onViewStateRestored(savedInstanceState);
     onCreate(savedInstanceState);
   }
+
+
+  private void costUpdater() {
+    binding.navigationAddItem.itemEditUnitCost.addTextChangedListener(new TextWatcher() {
+      @Override
+      public void beforeTextChanged(final CharSequence s, final int start, final int count,
+          final int after) {
+
+      }
+
+      @Override
+      public void onTextChanged(final CharSequence s, final int start, final int before,
+          final int count) {
+        final String quantity = binding.navigationAddItem.itemEditQuantity.getText().toString();
+        final double items = quantity.isEmpty() ? 0 : Double.parseDouble(quantity);
+        final double unitCost = s.toString().isEmpty() ? 0 : Double.parseDouble(s.toString());
+        binding.getItem().setUnitCost(unitCost);
+        binding.getItem().setQuantity((int) items);
+        binding.getItem().setCost(unitCost * items);
+      }
+
+      @Override
+      public void afterTextChanged(final Editable s) {
+
+      }
+    });
+
+    binding.navigationAddItem.itemEditQuantity.addTextChangedListener(new TextWatcher() {
+      @Override
+      public void beforeTextChanged(final CharSequence s, final int start, final int count,
+          final int after) {
+
+      }
+
+      @Override
+      public void onTextChanged(final CharSequence s, final int start, final int before,
+          final int count) {
+        final String unit = binding.navigationAddItem.itemEditUnitCost.getText().toString();
+        final double unitCost = unit.isEmpty() ? 0 : Double.parseDouble(unit);
+        final double quantity = s.toString().isEmpty() ? 0 : Double.parseDouble(s.toString());
+        binding.getItem().setUnitCost(unitCost);
+        binding.getItem().setQuantity((int) quantity);
+        binding.getItem().setCost(unitCost * quantity);
+      }
+
+      @Override
+      public void afterTextChanged(final Editable s) {
+
+      }
+    });
+  }
+
+
 }

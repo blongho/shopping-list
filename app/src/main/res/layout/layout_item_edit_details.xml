@@ -3,7 +3,9 @@
 
   <data>
     <import type="android.view.View" />
+    <import type="com.blongho.householdexpenses.util.AppUtils" />
     <import type="android.content.Context" />
+
     <variable
       name="currentList"
       type="com.blongho.householdexpenses.model.ShoppingList" />
@@ -80,6 +82,65 @@
           android:text="@={item.description}" />
       </com.google.android.material.textfield.TextInputLayout>
       <LinearLayout
+        android:id="@+id/item_edit_bought_block"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/default_padding"
+        android:layout_marginBottom="@dimen/activity_default_margin">
+        <com.google.android.material.checkbox.MaterialCheckBox
+          android:id="@+id/item_edit_bought"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:checked="@={item.bought}"
+          android:text="@string/item_set_as_bought"
+          android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
+      </LinearLayout>
+      <LinearLayout
+        android:id="@+id/item_edit_cost_calculation_block"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/default_padding"
+        android:layout_marginBottom="@dimen/default_padding"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+        <com.google.android.material.textfield.TextInputLayout
+          android:id="@+id/item_edit_quantity_hint"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/default_padding"
+          android:layout_marginBottom="@dimen/default_padding"
+          android:layout_weight="1"
+          android:hint="@string/hint_item_quantity">
+          <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/item_edit_quantity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:inputType="numberDecimal"
+            android:text="@{item.quantity + ``, default=@string/item_default_quantity}"
+            android:textAlignment="center" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+          android:id="@+id/item_edit_unit_cost_hint"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/default_padding"
+          android:layout_marginBottom="@dimen/default_padding"
+          android:layout_weight="1"
+          android:hint="@string/hint_item_unit_cost">
+          <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/item_edit_unit_cost"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:inputType="numberDecimal"
+            android:text="@{item.unitCost + ``, default=@string/item_default_unit_cost}"
+            android:textAlignment="center" />
+        </com.google.android.material.textfield.TextInputLayout>
+      </LinearLayout>
+      <LinearLayout
         android:id="@+id/item_edit_cost_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -93,33 +154,15 @@
           android:layout_weight="1"
           android:text="@string/item_edit_cost_text"
           android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
-        <com.google.android.material.textfield.TextInputEditText
+        <com.google.android.material.textview.MaterialTextView
           android:id="@+id/item_edit_cost"
-          style="?android:attr/editTextStyle"
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
-          android:autofillHints="Enter cost if known"
-          android:hint="@string/hint_item_cost"
           android:inputType="numberDecimal"
-          android:text="@={item.cost + ``, default=0.0}" />
-      </LinearLayout>
-      <LinearLayout
-        android:id="@+id/item_edit_bought_block"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/default_padding"
-        android:layout_marginBottom="@dimen/activity_default_margin">
-        <com.google.android.material.checkbox.MaterialCheckBox
-          android:id="@+id/item_edit_bought"
-          android:layout_width="match_parent"
-          android:layout_height="match_parent"
-          android:checked="@={item.bought}"
-          android:text="@string/item_set_as_bought"
+          android:text="@={item.cost +`` , default=0.0}"
           android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
-
       </LinearLayout>
-
       <LinearLayout
         android:id="@+id/item_edit_created_block"
         android:layout_width="match_parent"
@@ -178,11 +221,6 @@
           android:textAppearance="@style/TextAppearance.AppCompat.Medium"
           android:textColor="@color/colorError" />
       </LinearLayout>
-      <View
-        android:id="@+id/divider"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?android:attr/listDivider" />
     </LinearLayout>
   </androidx.core.widget.NestedScrollView>
 </layout>

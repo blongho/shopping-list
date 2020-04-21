@@ -10,6 +10,7 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
+import com.blongho.householdexpenses.BR;
 import com.blongho.householdexpenses.database.Converters;
 import java.io.Serializable;
 import java.util.Date;
@@ -50,6 +51,7 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
   private Date updatedAt;
   private boolean isUpdated;
   private int quantity;
+  private double unitCost;
 
   @Ignore
   public Item(final String name, final String category, final boolean isBought, final double cost) {
@@ -59,7 +61,6 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     this.cost = cost;
     this.createdAt = new Date();
     this.updatedAt = new Date();
-    quantity = 1;
   }
 
 
@@ -97,7 +98,6 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     this.id = id;
   }
 
-  @Bindable
   public String getName() {
     return name;
   }
@@ -122,12 +122,15 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     isBought = bought;
   }
 
+  @Bindable
   public double getCost() {
-    return cost * quantity;
+    return cost;
   }
+
 
   public void setCost(final double cost) {
     this.cost = cost;
+    notifyPropertyChanged(BR.cost);
   }
 
   @Override
@@ -238,5 +241,13 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
 
   public void setQuantity(final int quantity) {
     this.quantity = quantity;
+  }
+
+  public double getUnitCost() {
+    return unitCost;
+  }
+
+  public void setUnitCost(final double unitCost) {
+    this.unitCost = unitCost;
   }
 }

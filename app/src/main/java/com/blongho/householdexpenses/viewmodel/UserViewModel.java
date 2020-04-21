@@ -36,7 +36,7 @@ public class UserViewModel extends AndroidViewModel {
   }
 
   public User selectUserById(int id) {
-    return repository.selectItemById(id);
+    return repository.selectById(id);
   }
 
   public void deleteAll() {

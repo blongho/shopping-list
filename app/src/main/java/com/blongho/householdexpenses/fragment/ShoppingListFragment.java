@@ -3,15 +3,17 @@ package com.blongho.householdexpenses.fragment;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.util.Log;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.widget.EditText;
 import android.widget.ExpandableListAdapter;
 import android.widget.ExpandableListView;
 import android.widget.ExpandableListView.OnGroupClickListener;
+import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -33,7 +35,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class ShoppingListFragment extends Fragment {
+public class ShoppingListFragment extends Fragment implements EditText.OnEditorActionListener {
 
   private ItemViewModel itemViewModel;
   private ExpandableListView expandableListView;
@@ -128,25 +130,7 @@ public class ShoppingListFragment extends Fragment {
     }
     listBinding.setFragment(this);
     listBinding.setLifecycleOwner(getActivity());
-
-    listBinding.addItemInput.addTextChangedListener(new TextWatcher() {
-      @Override
-      public void beforeTextChanged(final CharSequence s, final int start, final int count,
-          final int after) {
-
-      }
-
-      @Override
-      public void onTextChanged(final CharSequence s, final int start, final int before,
-          final int count) {
-        //hideNavBar();
-      }
-
-      @Override
-      public void afterTextChanged(final Editable s) {
-        hideNavBar();
-      }
-    });
+    listBinding.addItemInput.setOnEditorActionListener(this);
   }
 
   public void addItemAction(View v) {
@@ -160,7 +144,7 @@ public class ShoppingListFragment extends Fragment {
     }
   }
 
-  public void processItem() {
+  private void processItem() {
     new Handler(Looper.getMainLooper()).post(() -> {
       final String value = listBinding.addItemInput.getText().toString();
       if (value.isEmpty()) {
@@ -180,18 +164,18 @@ public class ShoppingListFragment extends Fragment {
                 it.getName());
         Navigation.findNavController(requireView())
             .navigate(ShoppingListFragmentDirections.actionNavigationShoppingListSelf());
+        listBinding.addItemInput.setFocusable(true);
       }
     });
   }
 
-  public void hideNavBar() {
-    View decorView = requireActivity().getWindow().getDecorView();
-// Hide both the navigation bar and the status bar.
-// SYSTEM_UI_FLAG_FULLSCREEN is only available on Android 4.1 and higher, but as
-// a general rule, you should design your app to hide the status bar whenever you
-// hide the navigation bar.
-    int uiOptions = View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-        | View.SYSTEM_UI_FLAG_FULLSCREEN;
-    decorView.setSystemUiVisibility(uiOptions);
+
+  @Override
+  public boolean onEditorAction(final TextView v, final int actionId, final KeyEvent event) {
+    if (actionId == EditorInfo.IME_ACTION_DONE) {
+      processItem();
+      return true;
+    }
+    return false;
   }
 }

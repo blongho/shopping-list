@@ -3,6 +3,8 @@ package com.blongho.householdexpenses.fragment;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -59,7 +61,6 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
     // Inflate the layout for this fragment
     binding = LayoutFragmentEditItemBinding.inflate(inflater, container, false);
 
-    binding.setLifecycleOwner(getActivity());
     // return root;
     return binding.getRoot();
   }
@@ -85,6 +86,8 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
         binding.setCurrentList(shoppingList);
       }
     });
+    binding.setLifecycleOwner(getActivity());
+    costUpdater();
   }
 
 
@@ -137,4 +140,56 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
   public void onNothingSelected(final AdapterView<?> parent) {
 
   }
+
+  private void costUpdater() {
+    binding.navigationEditItem.itemEditUnitCost.addTextChangedListener(new TextWatcher() {
+      @Override
+      public void beforeTextChanged(final CharSequence s, final int start, final int count,
+          final int after) {
+
+      }
+
+      @Override
+      public void onTextChanged(final CharSequence s, final int start, final int before,
+          final int count) {
+        final String quantity = binding.navigationEditItem.itemEditQuantity.getText().toString();
+        final double items = quantity.isEmpty() ? 0 : Double.parseDouble(quantity);
+        final double unitCost = s.toString().isEmpty() ? 0 : Double.parseDouble(s.toString());
+        binding.getItem().setUnitCost(unitCost);
+        binding.getItem().setQuantity((int) items);
+        binding.getItem().setCost(unitCost * items);
+      }
+
+      @Override
+      public void afterTextChanged(final Editable s) {
+
+      }
+    });
+
+    binding.navigationEditItem.itemEditQuantity.addTextChangedListener(new TextWatcher() {
+      @Override
+      public void beforeTextChanged(final CharSequence s, final int start, final int count,
+          final int after) {
+
+      }
+
+      @Override
+      public void onTextChanged(final CharSequence s, final int start, final int before,
+          final int count) {
+        final String unit = binding.navigationEditItem.itemEditUnitCost.getText().toString();
+        final double unitCost = unit.isEmpty() ? 0 : Double.parseDouble(unit);
+        final double quantity = s.toString().isEmpty() ? 0 : Double.parseDouble(s.toString());
+        binding.getItem().setUnitCost(unitCost);
+        binding.getItem().setQuantity((int) quantity);
+        binding.getItem().setCost(unitCost * quantity);
+      }
+
+      @Override
+      public void afterTextChanged(final Editable s) {
+
+      }
+    });
+  }
+
+
 }

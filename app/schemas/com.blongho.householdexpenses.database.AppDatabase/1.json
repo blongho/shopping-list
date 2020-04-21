@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "0db93506d4118e3dba1a9ed7f9456d45",
+    "identityHash": "6f9164d2e9b85d576554e4f0b87302cb",
     "entities": [
       {
         "tableName": "users",
@@ -95,7 +95,7 @@
       },
       {
         "tableName": "items",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `category` TEXT, `bought` INTEGER NOT NULL, `cost` REAL NOT NULL, `description` TEXT, `created_at` INTEGER DEFAULT CURRENT_TIMESTAMP, `updated_at` INTEGER DEFAULT CURRENT_TIMESTAMP, `isUpdated` INTEGER NOT NULL, `quantity` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `category` TEXT, `bought` INTEGER NOT NULL, `cost` REAL NOT NULL, `description` TEXT, `created_at` INTEGER DEFAULT CURRENT_TIMESTAMP, `updated_at` INTEGER DEFAULT CURRENT_TIMESTAMP, `isUpdated` INTEGER NOT NULL, `quantity` INTEGER NOT NULL, `unitCost` REAL NOT NULL)",
         "fields": [
           {
             "fieldPath": "id",
@@ -157,6 +157,12 @@
             "fieldPath": "quantity",
             "columnName": "quantity",
             "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "unitCost",
+            "columnName": "unitCost",
+            "affinity": "REAL",
             "notNull": true
           }
         ],
@@ -426,7 +432,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '0db93506d4118e3dba1a9ed7f9456d45')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6f9164d2e9b85d576554e4f0b87302cb')"
     ]
   }
 }

@@ -28,19 +28,25 @@ abstract class AppDatabase extends RoomDatabase {
     public void onCreate(@NonNull SupportSQLiteDatabase db) {
       super.onCreate(db);
       long start = System.currentTimeMillis();
-      Log.i(TAG, "onCreate: ");
-      if (instance != null) {
-        Log.i(TAG, "onCreate: db created " + (System.currentTimeMillis() - start));
-        start = System.currentTimeMillis();
-        final long finalStart = start;
-        Executors.newSingleThreadExecutor().submit(() -> {
-          Log.i(TAG, "onCreate: Inserting user...");
+      Executors.newCachedThreadPool().submit(() -> {
+        if (instance != null) {
           instance.userDao().insert(new User());
-          Log.i(TAG, "onCreate: User inserted..." + (System.currentTimeMillis() - finalStart));
-        });
-      }
+          instance.itemCategoryDao().insert(
+              new ItemCategory("Food"),
+              new ItemCategory("Pet"),
+              new ItemCategory("Education"),
+              new ItemCategory("Housing"),
+              new ItemCategory("Insurance"),
+              new ItemCategory("Loans"),
+              new ItemCategory("Entertainment"),
+              new ItemCategory("Personal Care"),
+              new ItemCategory("Transportation"),
+              new ItemCategory("Health care")
+          );
+        }
+        Log.i(TAG, "onCreate: db created " + (System.currentTimeMillis() - start));
+      });
     }
-
 
     /**
      * Called after the database was destructively migrated
@@ -85,4 +91,5 @@ abstract class AppDatabase extends RoomDatabase {
   abstract ShoppingListItemDao shoppingListCrossReferenceDao();
 
   abstract ItemCategoryDao itemCategoryDao();
+
 }

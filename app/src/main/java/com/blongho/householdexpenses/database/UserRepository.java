@@ -31,7 +31,7 @@ public class UserRepository {
     new DeleteUserAsyncTask(dao).execute(users);
   }
 
-  public long getUserId(final String usernameOrEmail) {
+  public long getUserIdFromEmailOrUserName(final String usernameOrEmail) {
     long id = 0;
     try {
       id = new GetUserIdAsync(dao).execute(usernameOrEmail).get();
@@ -45,7 +45,7 @@ public class UserRepository {
     return id;
   }
 
-  public User selectItemById(final int id) {
+  public User selectById(final int id) {
     User user = null;
     try {
       user = new SelectUserByIdAsyncTask(dao).execute(id).get();

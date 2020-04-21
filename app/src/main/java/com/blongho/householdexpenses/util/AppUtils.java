@@ -15,6 +15,7 @@ import es.dmoral.toasty.Toasty;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Currency;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
@@ -130,5 +131,18 @@ public class AppUtils {
           .show();
     }
 
+  }
+
+  public static String currencySymbol(Context context) {
+    final Locale current = context.getResources().getConfiguration().locale;
+    final Currency currency = Currency.getInstance(current);
+    return currency.getSymbol();
+  }
+
+  public static String formatCurrency(Context context, final double number) {
+    final Locale current = context.getResources().getConfiguration().locale;
+    NumberFormat numberFormat = NumberFormat.getCurrencyInstance(current);
+    numberFormat.setMaximumFractionDigits(2);
+    return numberFormat.format(number);
   }
 }

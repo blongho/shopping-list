@@ -22,7 +22,7 @@
   <string name="item_edit">Update item</string>
   <string name="item_edit_cost_default">0.0</string>
   <string name="item_edit_cost_text">Cost</string>
-  <string name="hint_item_name">Name</string>
+  <string name="hint_item_name">Item name</string>
   <string name="hint_item_category">Category</string>
   <string name="hint_item_description">Description/Note</string>
   <string name="item_edit_add_text">Add to current list</string>
@@ -91,4 +91,10 @@
   <string name="info_select_shopping_list">Select one of the your lists</string>
   <string name="confirm">Confirm</string>
   <string name="error_item_name_empty">Item name cannot be empty</string>
+  <string name="item_edit_unit_cost_text">Unit Cost</string>
+  <string name="hint_item_quantity">Quantity</string>
+  <string name="hint_item_unit_cost">Unit cost</string>
+  <string name="item_default_quantity">1</string>
+  <string name="item_default_unit_cost">0</string>
+  <string name="hint_add_item">Add an item</string>
 </resources>
