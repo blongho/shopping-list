@@ -147,7 +147,7 @@ public class ShoppingListFragment extends Fragment implements EditText.OnEditorA
     }
   }
 
-  private void processItem() {
+ public void processItem() {
     new Handler(Looper.getMainLooper()).post(() -> {
       final String value = listBinding.addItemInput.getText().toString();
       if (value.isEmpty()) {

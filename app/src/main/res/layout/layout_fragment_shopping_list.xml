@@ -79,28 +79,44 @@
     <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:orientation="horizontal"
       android:layout_gravity="bottom"
       android:layout_marginEnd="@dimen/activity_vertical_margin"
       android:layout_marginRight="@dimen/activity_vertical_margin"
       android:layout_marginBottom="60dp"
-      android:baselineAligned="false">
+      android:baselineAligned="false"
+      android:orientation="horizontal">
       <com.google.android.material.textfield.TextInputLayout
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_weight="0.9"
         android:hint="@string/hint_add_item">
-        <EditText
+        <com.google.android.material.textfield.TextInputEditText
           android:id="@+id/add_item_input"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
+          android:autofillHints="no"
+          android:hint="@string/empty"
           android:imeActionId="@integer/send"
-          android:inputType="textAutoComplete"
           android:imeActionLabel="@+string/send_label"
           android:imeOptions="actionDone"
+          android:inputType="textAutoComplete"
           android:maxLines="1"
-          android:hint="@string/empty"
-          android:autofillHints="no" />
+          android:padding="@dimen/activity_default_margin" />
       </com.google.android.material.textfield.TextInputLayout>
+      <Button
+        android:id="@+id/add_item_send"
+        style="@style/Widget.AppCompat.Button.Borderless"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:autofillHints="no"
+        android:drawableEnd="@drawable/ic_menu_send"
+        android:drawableRight="@drawable/ic_menu_send"
+        android:gravity="end|center"
+        android:hapticFeedbackEnabled="true"
+        android:hint="@string/empty"
+        android:onClick="@{()->fragment.processItem()}"
+        android:padding="@dimen/activity_default_margin" />
     </LinearLayout>
 
   </FrameLayout>
