@@ -12,8 +12,8 @@
     android:title="@string/title_shopping_list" />
 
   <item
-    android:id="@+id/navigation_add_item"
-    android:icon="@drawable/ic_add_to_list"
-    android:title="@string/title_add_item" />
+    android:id="@+id/navigation_settings"
+    android:icon="@drawable/ic_settings"
+    android:title="@string/title_app_settings" />
 
 </menu>

@@ -8,6 +8,7 @@ import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.ExpandableListAdapter;
@@ -35,7 +36,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class ShoppingListFragment extends Fragment implements EditText.OnEditorActionListener {
+public class ShoppingListFragment extends Fragment implements EditText.OnEditorActionListener,
+    View.OnClickListener {
 
   private ItemViewModel itemViewModel;
   private ExpandableListView expandableListView;
@@ -131,6 +133,7 @@ public class ShoppingListFragment extends Fragment implements EditText.OnEditorA
     listBinding.setFragment(this);
     listBinding.setLifecycleOwner(getActivity());
     listBinding.addItemInput.setOnEditorActionListener(this);
+    listBinding.addItemInput.setOnClickListener(this);
   }
 
   public void addItemAction(View v) {
@@ -165,8 +168,11 @@ public class ShoppingListFragment extends Fragment implements EditText.OnEditorA
         Navigation.findNavController(requireView())
             .navigate(ShoppingListFragmentDirections.actionNavigationShoppingListSelf());
         listBinding.addItemInput.setFocusable(true);
+      } else {
+        Toasty.warning(requireContext(), getString(R.string.error_item_name_duplicate)).show();
       }
     });
+    requireActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
   }
 
 
@@ -177,5 +183,13 @@ public class ShoppingListFragment extends Fragment implements EditText.OnEditorA
       return true;
     }
     return false;
+  }
+
+  @Override
+  public void onClick(final View v) {
+    if (v.getId() == listBinding.addItemInput.getId()) {
+      requireActivity().getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
+          WindowManager.LayoutParams.FLAG_FULLSCREEN);
+    }
   }
 }

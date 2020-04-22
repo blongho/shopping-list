@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  tools:context=".fragment.SettingsRootFragment">
+  <GridLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="@dimen/card_view_horizontal_margin"
+    android:layout_marginTop="@dimen/card_view_vertical_margin"
+    android:layout_marginRight="@dimen/card_view_horizontal_margin"
+    android:layout_marginBottom="@dimen/card_view_vertical_margin"
+    android:columnCount="2"
+    android:foreground="?android:attr/selectableItemBackground"
+    android:rowCount="2">
+
+    <de.hdodenhof.circleimageview.CircleImageView
+      android:id="@+id/profile_image"
+      android:layout_width="36dp"
+      android:layout_height="36dp"
+      android:layout_rowSpan="2"
+      android:layout_column="0"
+      app:civ_border_color="#FF000000"
+      app:civ_border_width="2dp"
+      app:srcCompat="@drawable/ic_person" />
+
+    <com.google.android.material.textview.MaterialTextView
+      android:id="@+id/profile_username"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_row="0"
+      android:layout_column="1"
+      android:layout_marginStart="@dimen/default_padding"
+      android:layout_marginLeft="@dimen/default_padding"
+      android:layout_marginTop="@dimen/default_padding"
+      android:text="@string/profile_user_name"
+      android:textAppearance="?textAppearanceHeadline2" />
+
+    <com.google.android.material.textview.MaterialTextView
+      android:id="@+id/profile_user_email"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_row="1"
+      android:layout_column="1"
+      android:layout_marginStart="@dimen/default_padding"
+      android:layout_marginLeft="@dimen/default_padding"
+      android:layout_marginTop="@dimen/default_padding"
+      android:text="@string/profile_user_email"
+      android:textAppearance="?textAppearanceHeadline2" />
+  </GridLayout>
+
+</FrameLayout>

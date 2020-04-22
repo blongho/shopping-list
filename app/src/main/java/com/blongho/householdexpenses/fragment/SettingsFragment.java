@@ -1,7 +1,8 @@
-package com.blongho.householdexpenses;
+package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
 import androidx.preference.PreferenceFragmentCompat;
+import com.blongho.householdexpenses.R;
 
 public class SettingsFragment extends PreferenceFragmentCompat {
 
