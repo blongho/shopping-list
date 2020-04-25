@@ -61,6 +61,7 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     this.cost = cost;
     this.createdAt = new Date();
     this.updatedAt = new Date();
+    quantity = 1;
   }
 
 
