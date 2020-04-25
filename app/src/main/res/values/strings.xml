@@ -106,5 +106,11 @@
   <!-- facebook auth -->
   <string name="facebook_app_id">520071582233768</string>
   <string name="fb_login_protocol_scheme">fb520071582233768</string>
-
+  <!-- end of facebook auth -->
+  <string name="hint_user_profile_username">Display name</string>
+  <string name="hint_user_profile_email">Email address </string>
+  <string name="hint_user_profile_phone">Phone number</string>
+  <string name="hint_user_profile_full_name">Full name</string>
+  <string name="hint_user_profile_password">Password</string>
+  <string name="save">Save</string>
 </resources>

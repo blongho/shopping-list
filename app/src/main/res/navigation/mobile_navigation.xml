@@ -25,6 +25,9 @@
     <action
         android:id="@+id/action_navigation_home_to_settingsFragment"
         app:destination="@id/navigation_settings" />
+    <action
+      android:id="@+id/action_navigation_home_to_navigation_user_profile"
+      app:destination="@id/navigation_user_profile" />
   </fragment>
 
   <fragment
@@ -109,4 +112,16 @@
       app:destination="@id/navigation_home" />
   </fragment>
   <action android:id="@+id/action_global_navigation_create_shopping_list" app:destination="@id/navigation_create_shopping_list"/>
+  <fragment
+    android:id="@+id/navigation_user_profile"
+    android:name="com.blongho.householdexpenses.UserProfileFragment"
+    android:label="layout_fragment_user_profile"
+    tools:layout="@layout/layout_fragment_user_profile" >
+    <action
+      android:id="@+id/action_navigation_user_profile_to_navigation_home"
+      app:destination="@id/navigation_home" />
+    <action
+      android:id="@+id/action_navigation_user_profile_self"
+      app:destination="@id/navigation_user_profile" />
+  </fragment>
 </navigation>
