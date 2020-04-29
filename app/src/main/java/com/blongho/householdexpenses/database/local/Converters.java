@@ -1,4 +1,4 @@
-package com.blongho.householdexpenses.database;
+package com.blongho.householdexpenses.database.local;
 
 import androidx.room.TypeConverter;
 import java.util.Date;

@@ -6,7 +6,7 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import com.blongho.householdexpenses.R;
-import com.blongho.householdexpenses.database.ItemRepository;
+import com.blongho.householdexpenses.database.local.ItemRepository;
 import com.blongho.householdexpenses.model.Item;
 import java.util.Collections;
 import java.util.Date;

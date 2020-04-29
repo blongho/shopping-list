@@ -47,11 +47,21 @@
     <item name="android:layout_marginBottom">@dimen/default_padding</item>
   </style>
 
-  <style name="MyTextInputEditText" parent="FirebaseUI.TextInputEditText">
+  <style name="MyTextInputEditText" parent="Widget.AppCompat.EditText">
     <item name="android:textAppearance">?android:attr/textAppearanceMedium</item>
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:hint">@string/empty</item>
+  </style>
+  <style name="MyButtonFullWidth" parent="Widget.AppCompat.Button.Borderless">
+    <item name="android:textAppearance">?android:attr/textAppearanceMedium</item>
+    <item name="android:padding">@dimen/default_padding</item>
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:hint">@string/empty</item>
+    <item name="android:clickable">true</item>
+    <item name="android:gravity">start</item>
+    <item name="android:layout_marginRight">@dimen/activity_default_margin</item>
   </style>
   <!-- New MaterialComponents attributes.
   <item name="colorPrimaryVariant">@color/colorAccent</item>

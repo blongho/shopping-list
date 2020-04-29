@@ -54,6 +54,12 @@ public class User extends BaseObservable {
     this.imageUrl = imageUrl;
   }
 
+  @Ignore
+  public User(final String username, final String email, final String phoneNumber,
+      final String imageUrl) {
+    this(username, email, "", phoneNumber, "", imageUrl);
+  }
+
   /**
    * Instantiate a user with username, email and password
    *

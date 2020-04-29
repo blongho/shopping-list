@@ -3,10 +3,10 @@ package com.blongho.householdexpenses.service;
 import android.app.Application;
 import android.app.IntentService;
 import android.content.Intent;
-import com.blongho.householdexpenses.database.ItemCategoryRepository;
-import com.blongho.householdexpenses.database.ItemRepository;
-import com.blongho.householdexpenses.database.ShoppingListItemRepository;
-import com.blongho.householdexpenses.database.ShoppingListRepository;
+import com.blongho.householdexpenses.database.local.ItemCategoryRepository;
+import com.blongho.householdexpenses.database.local.ItemRepository;
+import com.blongho.householdexpenses.database.local.ShoppingListItemRepository;
+import com.blongho.householdexpenses.database.local.ShoppingListRepository;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ItemCategory;
 

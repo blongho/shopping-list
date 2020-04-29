@@ -5,7 +5,7 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import com.annimon.stream.Stream;
-import com.blongho.householdexpenses.database.ItemCategoryRepository;
+import com.blongho.householdexpenses.database.local.ItemCategoryRepository;
 import com.blongho.householdexpenses.model.ItemCategory;
 import java.util.List;
 import java.util.concurrent.Executors;

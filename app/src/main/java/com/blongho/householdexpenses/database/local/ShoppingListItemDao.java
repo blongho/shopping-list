@@ -1,4 +1,4 @@
-package com.blongho.householdexpenses.database;
+package com.blongho.householdexpenses.database.local;
 
 import static androidx.room.OnConflictStrategy.REPLACE;
 

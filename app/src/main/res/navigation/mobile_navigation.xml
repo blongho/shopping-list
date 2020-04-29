@@ -23,8 +23,8 @@
       android:id="@+id/action_navigation_home_to_createShoppingListFragment"
       app:destination="@id/navigation_create_shopping_list" />
     <action
-        android:id="@+id/action_navigation_home_to_settingsFragment"
-        app:destination="@id/navigation_settings" />
+      android:id="@+id/action_navigation_home_to_settingsFragment"
+      app:destination="@id/navigation_settings" />
     <action
       android:id="@+id/action_navigation_home_to_navigation_user_profile"
       app:destination="@id/navigation_user_profile" />
@@ -83,7 +83,6 @@
       app:destination="@id/navigation_home"
       app:enterAnim="@anim/fragment_open_enter"
       app:exitAnim="@anim/fragment_open_exit"
-      app:launchSingleTop="?android:attr/windowOverscan"
       app:popEnterAnim="@android:anim/slide_in_left"
       app:popExitAnim="@anim/fragment_fade_exit"
       app:popUpToInclusive="false" />
@@ -111,12 +110,14 @@
       android:id="@+id/action_settingsFragment_to_navigation_home"
       app:destination="@id/navigation_home" />
   </fragment>
-  <action android:id="@+id/action_global_navigation_create_shopping_list" app:destination="@id/navigation_create_shopping_list"/>
+  <action
+    android:id="@+id/action_global_navigation_create_shopping_list"
+    app:destination="@id/navigation_create_shopping_list" />
   <fragment
     android:id="@+id/navigation_user_profile"
-    android:name="com.blongho.householdexpenses.UserProfileFragment"
+    android:name="com.blongho.householdexpenses.fragment.UserProfileFragment"
     android:label="layout_fragment_user_profile"
-    tools:layout="@layout/layout_fragment_user_profile" >
+    tools:layout="@layout/layout_fragment_user_profile">
     <action
       android:id="@+id/action_navigation_user_profile_to_navigation_home"
       app:destination="@id/navigation_home" />
@@ -124,4 +125,14 @@
       android:id="@+id/action_navigation_user_profile_self"
       app:destination="@id/navigation_user_profile" />
   </fragment>
+  <fragment
+    android:id="@+id/navigation_login_fragment"
+    android:name="com.blongho.householdexpenses.fragment.LoginFragment"
+    android:label="Login"
+    tools:layout="@layout/layout_fragment_login" />
+  <fragment
+    android:id="@+id/navigation_settings_root"
+    android:name="com.blongho.householdexpenses.fragment.SettingsRootFragment"
+    android:label="@string/title_settings_root"
+    tools:layout="@layout/layout_fragment_settings_root" />
 </navigation>

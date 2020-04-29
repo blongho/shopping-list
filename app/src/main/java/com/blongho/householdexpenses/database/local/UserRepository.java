@@ -1,4 +1,4 @@
-package com.blongho.householdexpenses.database;
+package com.blongho.householdexpenses.database.local;
 
 import android.app.Application;
 import android.os.AsyncTask;

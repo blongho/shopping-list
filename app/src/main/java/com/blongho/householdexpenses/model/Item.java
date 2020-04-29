@@ -11,7 +11,7 @@ import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 import com.blongho.householdexpenses.BR;
-import com.blongho.householdexpenses.database.Converters;
+import com.blongho.householdexpenses.database.local.Converters;
 import java.io.Serializable;
 import java.util.Date;
 

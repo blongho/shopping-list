@@ -4,17 +4,10 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Build;
 import android.os.LocaleList;
-import com.annimon.stream.Collectors;
-import com.annimon.stream.Stream;
-import com.blongho.householdexpenses.R;
-import com.blongho.householdexpenses.model.ShoppingList;
-import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
-import es.dmoral.toasty.Toasty;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Currency;
-import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 import java.util.regex.Matcher;
@@ -48,7 +41,15 @@ public class AppUtils {
 
     return matcher.matches();
   }
-
+  public static boolean isValidEmail(final String email)
+  {
+    Pattern pattern;
+    Matcher matcher;
+    final String EMAIL_PATTERN = "^[_A-Za-z0-9-]+(\\.[_A-Za-z0-9-]+)*@[A-Za-z0-9]+(\\.[A-Za-z0-9]+)*(\\.[A-Za-z]{2,})$";
+    pattern = Pattern.compile(EMAIL_PATTERN);
+    matcher = pattern.matcher(email);
+    return matcher.matches();
+  }
   public static String generateKey(final String key, final int length) {
     final String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
     StringBuilder salt = new StringBuilder();
@@ -109,7 +110,7 @@ public class AppUtils {
     return numberFormat.format(value);
   }
 
-    public static String currencySymbol(Context context) {
+  public static String currencySymbol(Context context) {
     final Locale current = context.getResources().getConfiguration().locale;
     final Currency currency = Currency.getInstance(current);
     return currency.getSymbol();

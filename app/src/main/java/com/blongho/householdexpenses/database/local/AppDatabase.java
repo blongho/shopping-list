@@ -1,4 +1,4 @@
-package com.blongho.householdexpenses.database;
+package com.blongho.householdexpenses.database.local;
 
 import android.content.Context;
 import android.util.Log;
