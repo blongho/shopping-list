@@ -3,7 +3,6 @@ package com.blongho.householdexpenses;
 import android.os.Bundle;
 import android.util.Log;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.lifecycle.LiveData;
 import androidx.lifecycle.Observer;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
@@ -12,22 +11,23 @@ import androidx.navigation.ui.NavigationUI;
 import com.blongho.householdexpenses.database.remote.RemoteUserRepository;
 import com.blongho.householdexpenses.database.remote.RemoteUserRepository.RemoteUserRepositoryListener;
 import com.blongho.householdexpenses.model.User;
-import com.facebook.FacebookSdk;
-import com.facebook.appevents.AppEventsLogger;
+import com.blongho.householdexpenses.util.AppPreferences;
+import com.blongho.householdexpenses.util.AppUtils;
 import com.github.javafaker.Faker;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
 
   private static final String TAG = "MainActivity";
-  private final Faker faker = Faker.instance();
   AppBarConfiguration appBarConfiguration;
- private RemoteUserRepositoryListener listener;
+  private RemoteUserRepositoryListener listener;
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     setContentView(R.layout.layout_activity_main);
+    final AppPreferences appPreferences = new AppPreferences(getApplicationContext());
     BottomNavigationView navView = findViewById(R.id.nav_view);
     // Passing each menu ID as a set of Ids because each
     // menu should be considered as top level destinations.
@@ -48,8 +48,12 @@ public class MainActivity extends AppCompatActivity {
       }
     });
 
-
     remoteUserRepository.insert(new User("tasse", "tasse.tufoin@gmail.com"));
+    if (!appPreferences.getBoolean(AppPreferences.APP_LANGUAGE_SET, false)) {
+      updateLanguage();
+      recreate();
+      appPreferences.updateBoolean(AppPreferences.APP_LANGUAGE_SET, true);
+    }
   }
 
   @Override
@@ -59,17 +63,30 @@ public class MainActivity extends AppCompatActivity {
         || super.onSupportNavigateUp();
   }
 
-  private void setListener(){
+  private void setListener() {
     listener = new RemoteUserRepositoryListener() {
       @Override
       public void onSuccess(final Object object) {
-        Log.i(TAG, "onSuccess: " + (String)object);
+        Log.i(TAG, "onSuccess: " + (String) object);
       }
 
       @Override
       public void onFailure(final String failure) {
-        Log.e(TAG, "onFailure: "  + failure);
+        Log.e(TAG, "onFailure: " + failure);
       }
     };
+  }
+
+  @Override
+  protected void onResume() {
+    super.onResume();
+    updateLanguage();
+  }
+
+  private void updateLanguage() {
+    final String lang = new AppPreferences(MainActivity.this)
+        .getString(AppPreferences.CURRENT_LANGUAGE, Locale.getDefault().getLanguage());
+    AppUtils.setLocale(MainActivity.this, lang);
+
   }
 }

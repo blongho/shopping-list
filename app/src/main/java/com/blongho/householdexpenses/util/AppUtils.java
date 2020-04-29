@@ -2,8 +2,12 @@ package com.blongho.householdexpenses.util;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.os.Build;
 import android.os.LocaleList;
+import android.util.Log;
+import androidx.annotation.Nullable;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -15,6 +19,7 @@ import java.util.regex.Pattern;
 
 public class AppUtils {
 
+  private static final String TAG = "AppUtils";
   private static final boolean debugging = true; // TODO change this to false before sharing the app
   private static final String tag = "com.blongho.household";
 
@@ -41,8 +46,8 @@ public class AppUtils {
 
     return matcher.matches();
   }
-  public static boolean isValidEmail(final String email)
-  {
+
+  public static boolean isValidEmail(final String email) {
     Pattern pattern;
     Matcher matcher;
     final String EMAIL_PATTERN = "^[_A-Za-z0-9-]+(\\.[_A-Za-z0-9-]+)*@[A-Za-z0-9]+(\\.[A-Za-z0-9]+)*(\\.[A-Za-z]{2,})$";
@@ -50,6 +55,7 @@ public class AppUtils {
     matcher = pattern.matcher(email);
     return matcher.matches();
   }
+
   public static String generateKey(final String key, final int length) {
     final String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
     StringBuilder salt = new StringBuilder();
@@ -121,5 +127,20 @@ public class AppUtils {
     NumberFormat numberFormat = NumberFormat.getCurrencyInstance(current);
     numberFormat.setMaximumFractionDigits(2);
     return numberFormat.format(number);
+  }
+
+  public static void setLocale(Context context, @Nullable final String lang) {
+    Locale locale = null;
+    if (lang == null) {
+      locale = new Locale(getCurrentLocaleLanguage());
+    } else {
+      locale = new Locale(lang.toLowerCase());
+    }
+    final Resources resources = context.getResources();
+    final Configuration configuration = resources.getConfiguration();
+    configuration.setLocale(locale);
+    resources.updateConfiguration(configuration, null);
+    Log.i(TAG, "setLocale: current language is " + lang);
+    new AppPreferences(context).updateString(AppPreferences.CURRENT_LANGUAGE, lang);
   }
 }

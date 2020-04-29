@@ -1,5 +1,16 @@
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
-    <PreferenceCategory app:title="@string/messages_header">
+  <PreferenceCategory app:title="@string/language_header">
+    <ListPreference
+      app:defaultValue="English"
+      app:entries="@array/app_languages"
+      app:entryValues="@array/app_languages"
+      app:key="language"
+      app:title="@string/settings_title_language"
+      app:useSimpleSummaryProvider="true" />
+
+  </PreferenceCategory>
+  <!--
+  <PreferenceCategory app:title="@string/messages_header">
     <EditTextPreference
       app:key="signature"
       app:title="@string/signature_title"
@@ -29,5 +40,5 @@
       app:title="@string/attachment_title" />
 
   </PreferenceCategory>
-
+-->
 </PreferenceScreen>

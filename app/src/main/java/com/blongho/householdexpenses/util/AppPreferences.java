@@ -8,8 +8,10 @@ import androidx.annotation.Nullable;
 
 public class AppPreferences {
 
-  public final static String CURRENT_USER_NAME = "current_user";
-  public final static String CURRENT_SHOPPING_LIST = "current_shopping_list";
+  public final static String CURRENT_USER_NAME = "com.blongho.householdexpenses.current_user";
+  public final static String CURRENT_SHOPPING_LIST = "com.blongho.householdexpenses.current_shopping_list";
+  public final static String CURRENT_LANGUAGE = "com.blongho.householdexpenses.app_language";
+  public final static String APP_LANGUAGE_SET = "com.blongho.householdexpenses.app_language_set";
   private final SharedPreferences.Editor editor;
   private final SharedPreferences preferences;
 

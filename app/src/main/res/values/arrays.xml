@@ -23,4 +23,9 @@
     <item>reply</item>
     <item>reply_all</item>
   </string-array>
+
+  <string-array name="app_languages">
+    <item>English</item>
+    <item>Swedish</item>
+  </string-array>
 </resources>
