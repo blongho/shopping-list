@@ -6,6 +6,7 @@ import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Build;
 import android.os.LocaleList;
+import android.util.DisplayMetrics;
 import android.util.Log;
 import androidx.annotation.Nullable;
 import java.text.NumberFormat;
@@ -143,4 +144,31 @@ public class AppUtils {
     Log.i(TAG, "setLocale: current language is " + lang);
     new AppPreferences(context).updateString(AppPreferences.CURRENT_LANGUAGE, lang);
   }
+
+
+/*
+  public static void setLocale(Context context, @Nullable final String lang){
+    Locale locale = null;
+    if (lang == null) {
+      locale = new Locale(getCurrentLocaleLanguage());
+    } else {
+      locale = new Locale(lang.toLowerCase());
+    }
+    Resources resources = context.getResources();
+    Configuration configuration = resources.getConfiguration();
+    DisplayMetrics displayMetrics = resources.getDisplayMetrics();
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1){
+      configuration.setLocale(locale);
+    } else{
+      configuration.locale=locale;
+    }
+    if (Build.VERSION.SDK_INT > Build.VERSION_CODES.N){
+      context.createConfigurationContext(configuration);
+    } else {
+      resources.updateConfiguration(configuration,displayMetrics);
+    }
+    new AppPreferences(context).updateString(AppPreferences.CURRENT_LANGUAGE, lang);
+  }
+
+ */
 }

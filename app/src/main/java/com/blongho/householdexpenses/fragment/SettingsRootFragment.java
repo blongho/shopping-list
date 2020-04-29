@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
+import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.databinding.LayoutFragmentSettingsRootBinding;
 import com.blongho.householdexpenses.model.User;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
@@ -20,8 +21,8 @@ import es.dmoral.toasty.Toasty;
 public class SettingsRootFragment extends Fragment {
 
   private static final String TAG = "SettingsRootFragment";
-  LayoutFragmentSettingsRootBinding binding;
-  UserViewModel userViewModel;
+  private LayoutFragmentSettingsRootBinding binding;
+  private UserViewModel userViewModel;
 
   public SettingsRootFragment() {
     // Required empty public constructor
@@ -56,26 +57,26 @@ public class SettingsRootFragment extends Fragment {
   }
 
   public void shareApp() {
-    Toasty.info(requireContext(), "Sharing app").show();
+    Toasty.info(requireContext(), getString(R.string.menu_share_app)).show();
   }
 
   public void rateApp() {
-    Toasty.info(requireContext(), "rate app").show();
+    Toasty.info(requireContext(), getString(R.string.menu_rate_app)).show();
 
   }
 
   public void contactUs() {
-    Toasty.info(requireContext(), "Contact us").show();
+    Toasty.info(requireContext(), getString(R.string.menu_contact_us)).show();
 
   }
 
   public void privacyPolicy() {
-    Toasty.info(requireContext(), "Privacy policy").show();
+    Toasty.info(requireContext(), getString(R.string.menu_privacy_policy)).show();
 
   }
 
   public void aboutUs() {
-    Toasty.info(requireContext(), "About us").show();
+    Toasty.info(requireContext(), getString(R.string.menu_about_us)).show();
   }
 
   public void goToSettings(View v) {
