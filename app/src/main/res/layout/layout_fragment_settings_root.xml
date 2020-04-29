@@ -1,111 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-  xmlns:app="http://schemas.android.com/apk/res-auto"
-  xmlns:tools="http://schemas.android.com/tools"
-  android:id="@+id/navigation_settings_root"
-  android:layout_width="match_parent"
-  android:layout_height="match_parent"
-  tools:context=".fragment.SettingsRootFragment">
-  <androidx.core.widget.NestedScrollView
+<layout xmlns:bind="http://schemas.android.com/apk/res-auto">
+  <data>
+    <variable
+      name="user"
+      type="com.blongho.householdexpenses.model.User" />
+    <variable
+      name="fragment"
+      type="com.blongho.householdexpenses.fragment.SettingsRootFragment" />
+  </data>
+
+  <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation_settings_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_margin="@dimen/activity_default_margin">
-    <LinearLayout
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:orientation="vertical">
-      <GridLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="@dimen/card_view_horizontal_margin"
-        android:layout_marginTop="@dimen/card_view_vertical_margin"
-        android:layout_marginRight="@dimen/card_view_horizontal_margin"
-        android:layout_marginBottom="@dimen/card_view_vertical_margin"
-        android:columnCount="2"
-        android:foreground="?android:attr/selectableItemBackground"
-        android:rowCount="2">
-
-        <de.hdodenhof.circleimageview.CircleImageView
-          android:id="@+id/profile_image"
-          android:layout_width="96dp"
-          android:layout_height="96dp"
-          android:layout_rowSpan="2"
-          android:layout_column="0"
-          android:layout_gravity="start"
-          android:src="@drawable/ic_person"
-          app:civ_border_color="#FF000000"
-          app:civ_border_width="2dp" />
-
-        <com.google.android.material.textview.MaterialTextView
-          android:id="@+id/profile_username"
-          android:layout_width="match_parent"
-          android:layout_height="wrap_content"
-          android:layout_row="0"
-          android:layout_column="1"
-          android:layout_marginStart="@dimen/default_padding"
-          android:layout_marginLeft="@dimen/default_padding"
-          android:layout_marginTop="@dimen/default_padding"
-          android:text="@string/profile_user_name"
-          android:textAppearance="?android:attr/textAppearanceMedium" />
-
-        <com.google.android.material.textview.MaterialTextView
-          android:id="@+id/profile_user_email"
-          android:layout_width="match_parent"
-          android:layout_height="wrap_content"
-          android:layout_row="1"
-          android:layout_column="1"
-          android:layout_marginStart="@dimen/default_padding"
-          android:layout_marginLeft="@dimen/default_padding"
-          android:layout_marginTop="@dimen/default_padding"
-          android:text="@string/profile_user_email"
-          android:textAppearance="?android:attr/textAppearanceMedium" />
-      </GridLayout>
-
-      <View
-        android:layout_width="match_parent"
-        android:layout_height="2dp"
-        android:layout_margin="@dimen/default_padding"
-        android:background="?android:attr/colorBackground" />
-
-      <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/settings_action_settings"
-        style="@style/MyButtonFullWidth"
-        android:drawableEnd="@drawable/ic_settings"
-        android:drawableRight="@drawable/ic_settings"
-        android:text="@string/title_application_settings" />
-
-      <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/settings_action_share_app"
-        style="@style/MyButtonFullWidth"
-        android:drawableEnd="@drawable/ic_menu_share"
-        android:drawableRight="@drawable/ic_menu_share"
-        android:text="@string/menu_share_app" />
-
-      <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/settings_action_rate_app"
-        style="@style/MyButtonFullWidth"
-        android:drawableEnd="@drawable/ic_rate_app"
-        android:drawableRight="@drawable/ic_rate_app"
-        android:text="@string/menu_rate_app" />
-
-      <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/settings_action_contact"
-        style="@style/MyButtonFullWidth"
-        android:drawableEnd="@drawable/ic_contact_us"
-        android:drawableRight="@drawable/ic_contact_us"
-        android:text="@string/menu_contact_us" />
-      <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/settings_action_about_us"
-        style="@style/MyButtonFullWidth"
-        android:drawableEnd="@drawable/ic_info"
-        android:drawableRight="@drawable/ic_info"
-        android:text="@string/menu_about_us" />
-      <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/settings_action_privacy_policy"
-        style="@style/MyButtonFullWidth"
-        android:drawableEnd="@drawable/ic_privacy"
-        android:drawableRight="@drawable/ic_privacy"
-        android:text="@string/menu_privacy_policy" />
-    </LinearLayout>
-  </androidx.core.widget.NestedScrollView>
-</FrameLayout>
+    tools:context=".fragment.SettingsRootFragment">
+    <include
+      android:id="@+id/settings_root_view"
+      layout="@layout/layout_settings_root"
+      bind:fragment="@{fragment}"
+      bind:user="@{user}" />
+  </FrameLayout>
+</layout>

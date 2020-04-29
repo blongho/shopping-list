@@ -1,6 +1,11 @@
 package com.blongho.householdexpenses.model;
 
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.widget.ImageView;
+import androidx.annotation.DrawableRes;
 import androidx.databinding.BaseObservable;
+import androidx.databinding.BindingAdapter;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.Index;
@@ -31,6 +36,8 @@ public class User extends BaseObservable {
   private String phoneNumber;
   private String name;
   private String imageUrl;
+  @DrawableRes
+  private int drawable;
 
   /**
    * A User with all its attributes
@@ -177,5 +184,37 @@ public class User extends BaseObservable {
     result = 31 * result + (email != null ? email.hashCode() : 0);
     result = 31 * result + phoneNumber.hashCode();
     return result;
+  }
+
+  public int getDrawable() {
+    return drawable;
+  }
+
+  public void setDrawable(final int drawable) {
+    this.drawable = drawable;
+  }
+
+  @BindingAdapter("android:src")
+  public static void setImageUri(ImageView view, String imageUri) {
+    if (imageUri == null) {
+      view.setImageURI(null);
+    } else {
+      view.setImageURI(Uri.parse(imageUri));
+    }
+  }
+
+  @BindingAdapter("android:src")
+  public static void setImageUri(ImageView view, Uri imageUri) {
+    view.setImageURI(imageUri);
+  }
+
+  @BindingAdapter("android:src")
+  public static void setImageDrawable(ImageView view, Drawable drawable) {
+    view.setImageDrawable(drawable);
+  }
+
+  @BindingAdapter("android:src")
+  public static void setImageResource(ImageView imageView, int resource){
+    imageView.setImageResource(resource);
   }
 }

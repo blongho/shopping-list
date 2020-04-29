@@ -121,4 +121,6 @@
   <string name="menu_contact_us">Contact us</string>
   <string name="menu_about_us">About us</string>
   <string name="menu_privacy_policy">Privacy policy</string>
+  <string name="default_email">example@email.com</string>
+  <string name="default_username">anonymous</string>
 </resources>
