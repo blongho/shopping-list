@@ -12,7 +12,7 @@
     android:title="@string/title_shopping_list" />
 
   <item
-    android:id="@+id/navigation_settings_root"
+    android:id="@+id/navigation_auth"
     android:icon="@drawable/ic_settings"
     android:title="@string/title_app_settings"
      />

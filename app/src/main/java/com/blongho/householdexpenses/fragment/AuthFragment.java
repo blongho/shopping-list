@@ -1,11 +1,26 @@
 package com.blongho.householdexpenses.fragment;
 
+import static android.app.Activity.RESULT_OK;
+
+import android.content.Intent;
 import android.os.Bundle;
-import androidx.fragment.app.Fragment;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
+import androidx.fragment.app.Fragment;
 import com.blongho.householdexpenses.R;
+import com.firebase.ui.auth.AuthUI;
+import com.firebase.ui.auth.AuthUI.IdpConfig;
+import com.firebase.ui.auth.ErrorCodes;
+import com.firebase.ui.auth.IdpResponse;
+import com.google.android.material.snackbar.Snackbar;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import java.util.Arrays;
+import java.util.List;
 
 
 /**
@@ -18,10 +33,12 @@ public class AuthFragment extends Fragment {
   // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
   private static final String ARG_PARAM1 = "param1";
   private static final String ARG_PARAM2 = "param2";
+  private static final int RC_SIGN_IN = 21;
 
   // TODO: Rename and change types of parameters
   private String mParam1;
   private String mParam2;
+  private static final String TAG = "AuthFragment";
 
   public AuthFragment() {
     // Required empty public constructor
@@ -59,5 +76,72 @@ public class AuthFragment extends Fragment {
       Bundle savedInstanceState) {
     // Inflate the layout for this fragment
     return inflater.inflate(R.layout.layout_fragment_auth, container, false);
+  }
+
+  @Override
+  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
+    super.onActivityCreated(savedInstanceState);
+    // Choose authentication providers
+    List<IdpConfig> providers = Arrays.asList(
+        new AuthUI.IdpConfig.EmailBuilder().build(),
+        new AuthUI.IdpConfig.PhoneBuilder().build(),
+        new AuthUI.IdpConfig.GoogleBuilder().build());
+
+// Create and launch sign-in intent
+    startActivityForResult(
+        AuthUI.getInstance()
+            .createSignInIntentBuilder()
+            .setAvailableProviders(providers)
+            .setLogo(R.mipmap.ic_launcher)
+            .setTheme(R.style.AppTheme)
+            .enableAnonymousUsersAutoUpgrade()
+            .build(),
+        RC_SIGN_IN);
+  }
+
+  @Override
+  public void onActivityResult(int requestCode, int resultCode, Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+
+    if (requestCode == RC_SIGN_IN) {
+      IdpResponse response = IdpResponse.fromResultIntent(data);
+      if (response != null) {
+        Log.i(TAG, "onActivityResult: " + response.toString());
+      }
+
+      if (resultCode == RESULT_OK) {
+        // Successfully signed in
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        Log.i(TAG, "onActivityResult: current user " + user.getEmail() + " " + user.getUid()
+            + " " + user.getDisplayName() + " " + user.getPhoneNumber());
+        // ...
+      } else {
+        // Sign in failed. If response is null the user canceled the
+        // sign-in flow using the back button. Otherwise check
+        // response.getError().getErrorCode() and handle the error.
+        // ...
+        Log.i(TAG, "onActivityResult: error occured");
+        // Sign in failed
+        if (response == null) {
+          // User pressed back button
+          showSnackbar(R.string.error_sign_in_cancelled);
+          return;
+        }
+
+        if (response.getError().getErrorCode() == ErrorCodes.NO_NETWORK) {
+          showSnackbar(R.string.error_no_internet_connection);
+          return;
+        }
+
+        showSnackbar(R.string.error_sign_in_unknown);
+        Log.e(TAG, "Sign-in error: ", response.getError());
+
+
+      }
+    }
+  }
+
+  private void showSnackbar(@StringRes final int message) {
+    Snackbar.make(requireView(), message, Snackbar.LENGTH_SHORT).show();
   }
 }

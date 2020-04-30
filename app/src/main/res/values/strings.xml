@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <resources>
-  <string name="app_name">House Hold Expenses</string>
+  <string name="app_name">Shopping List</string>
   <string name="nav_header_subtitle" translatable="false">android.studio@android.com</string>
   <string name="action_settings">Settings</string>
 
@@ -117,4 +117,7 @@
   <string name="default_username">anonymous</string>
   <string name="language_header">Language</string>
   <string name="settings_title_language">Choose your language</string>
+  <string name="error_sign_in_unknown">An unknown error occured</string>
+  <string name="error_no_internet_connection">"No internet connection. "</string>
+  <string name="error_sign_in_cancelled">Sign in incomplete</string>
 </resources>
