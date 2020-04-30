@@ -49,6 +49,8 @@ public class SettingsFragment extends PreferenceFragmentCompat implements
             requireActivity().recreate();
           });
           return true;
+        default:
+          return false;
       }
     }
     return false;
