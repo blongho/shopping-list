@@ -147,5 +147,20 @@
     app:destination="@id/navigation_user_profile" />
   <action
     android:id="@+id/action_global_navigation_settings_root"
-    app:destination="@id/navigation_settings_root" /><action android:id="@+id/action_global_navigation_settings" app:destination="@id/navigation_settings"/>
+    app:destination="@id/navigation_settings_root" />
+  <action
+    android:id="@+id/action_global_navigation_settings"
+    app:destination="@id/navigation_settings" />
+  <fragment
+    android:id="@+id/navigation_auth"
+    android:name="com.blongho.householdexpenses.fragment.AuthFragment"
+    android:label="layout_fragment_auth"
+    tools:layout="@layout/layout_fragment_auth">
+    <action
+      android:id="@+id/action_navigation_auth_self"
+      app:destination="@id/navigation_auth" />
+  </fragment>
+  <action
+    android:id="@+id/action_global_navigation_auth"
+    app:destination="@id/navigation_auth" />
 </navigation>
