@@ -1,9 +1,6 @@
 package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.util.Log;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -21,12 +18,11 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import com.blongho.householdexpenses.R;
-import com.blongho.householdexpenses.data.AuthRepository.AuthRepositoryListener;
 import com.blongho.householdexpenses.model.User;
 import com.blongho.householdexpenses.viewmodel.LoginViewModel;
 import es.dmoral.toasty.Toasty;
 
-public class LoginFragment extends Fragment implements AuthRepositoryListener {
+public class LoginFragment extends Fragment {
 
   private static final String TAG = "LoginFragment";
   private LoginViewModel loginViewModel;
@@ -62,7 +58,6 @@ public class LoginFragment extends Fragment implements AuthRepositoryListener {
       }
     });
 
-
     passwordEditText.setOnEditorActionListener(new TextView.OnEditorActionListener() {
 
       @Override
@@ -95,15 +90,4 @@ public class LoginFragment extends Fragment implements AuthRepositoryListener {
     }
   }
 
-  @Override
-  public void onSuccess(final User user) {
-    Toasty.info(requireContext(), "onSuccess says current user is " + user).show();
-    Log.i(TAG, "onSuccess: current user is " + user);
-  }
-
-  @Override
-  public void onFailure(final String failure) {
-    Log.e(TAG, "onFailure: Error " + failure);
-    Toasty.error(requireContext(), "error " + failure).show();
-  }
 }

@@ -1,14 +1,8 @@
 package com.blongho.householdexpenses.fragment;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
 import android.os.Bundle;
 import android.os.Handler;
-import android.os.IBinder;
 import android.os.Looper;
-import android.os.Messenger;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
@@ -28,7 +22,6 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
-import com.blongho.householdexpenses.BR;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.controller.ShoppingListController;
 import com.blongho.householdexpenses.databinding.LayoutFragmentAddItemBinding;
@@ -124,11 +117,6 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
     switch (item.getItemId()) {
       case R.id.menu_save_item:
         processItem();
-        break;
-      case R.id.menu_clear_item:
-        binding.navigationAddItem.itemEditName.setError(null);
-        binding.setVariable(BR.item, new Item());
-        binding.executePendingBindings();
         break;
       default:
         return super.onOptionsItemSelected(item);

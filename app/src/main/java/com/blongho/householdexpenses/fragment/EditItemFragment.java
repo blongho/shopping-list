@@ -22,11 +22,9 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
-import com.blongho.householdexpenses.BR;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.controller.ShoppingListController;
 import com.blongho.householdexpenses.databinding.LayoutFragmentEditItemBinding;
-import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
@@ -103,10 +101,6 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
     switch (item.getItemId()) {
       case R.id.menu_save_item:
         processItem();
-        break;
-      case R.id.menu_clear_item:
-        binding.setVariable(BR.item, new Item());
-        binding.executePendingBindings();
         break;
       default:
         return super.onOptionsItemSelected(item);
