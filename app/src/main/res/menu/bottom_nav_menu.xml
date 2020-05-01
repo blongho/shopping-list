@@ -12,8 +12,18 @@
     android:title="@string/title_shopping_list" />
 
   <item
-    android:id="@+id/navigation_auth"
+    android:id="@+id/navigation_settings_root"
     android:icon="@drawable/ic_settings"
     android:title="@string/title_app_settings"
      />
+  <item
+    android:id="@+id/navigation_user_profile"
+    android:icon="@drawable/ic_person"
+    android:title="@string/pref_title_user_profile"
+    />
+  <item
+    android:id="@+id/navigation_login_fragment"
+    android:icon="@drawable/common_google_signin_btn_icon_light"
+    android:title="@string/action_sign_in"
+    />
 </menu>

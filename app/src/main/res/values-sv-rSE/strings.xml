@@ -16,8 +16,7 @@
   <string name="item_edit_add_text">Lägg till varan till listan</string>
   <string name="item_edit_submit_button">Updatera</string>
   <string name="item_edit_clear_button">Radera</string>
-  <string name="edit_item">Redigera varan</string>
-  <string name="menu_edit_item">Redigera varan</string>
+  <string name="menu_edit_item">@string/title_edit_item</string>
   <string name="title_home">Hem</string>
   <string name="title_shopping_list">Inköpslista</string>
   <string name="title_add_item">Lägg till varan</string>
@@ -29,7 +28,7 @@
   <string name="Update">Updatera</string>
   <string name="error_item_name_duplicate">En vara med samma namn finns redan i listan</string>
   <string name="created_at">Skapades:</string>
-  <string name="item_updated_at">"Updaterades senaste: "</string>
+  <string name="item_updated_at">"Updaterades: "</string>
   <string name="hint_shopping_list_name">Inköpslistans namn</string>
   <string name="hint_shopping_list_title">Skapa en inköpslista</string>
   <string name="cancel">Annullera</string>
@@ -80,7 +79,7 @@
   <string name="error_empty_shopping_list">Inköpslista måste ha ett namn</string>
   <string name="action_choose_shopping_list">Inköpslista val</string>
   <string name="confirm">Bekräfta</string>
-  <string name="error_item_name_empty">Varan kan inte var namnlös</string>
+  <string name="error_item_name_empty">Varan kan inte vara namnlös</string>
   <string name="info_select_shopping_list">Välj en av dina lista</string>
   <string name="sync_header">Synkronisera</string>
   <string name="language_header">Språk</string>

@@ -1,10 +1,6 @@
 package com.blongho.householdexpenses;
 
-import android.content.res.Configuration;
-import android.content.res.Resources;
-import android.os.Build;
 import android.os.Bundle;
-import android.util.DisplayMetrics;
 import android.util.Log;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.Observer;
@@ -16,10 +12,8 @@ import com.blongho.householdexpenses.database.remote.RemoteUserRepository;
 import com.blongho.householdexpenses.database.remote.RemoteUserRepository.RemoteUserRepositoryListener;
 import com.blongho.householdexpenses.model.User;
 import com.blongho.householdexpenses.util.AppPreferences;
-import com.blongho.householdexpenses.util.AppUtils;
-import com.github.javafaker.Faker;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import java.util.Locale;
+import com.google.android.material.bottomnavigation.LabelVisibilityMode;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -36,12 +30,13 @@ public class MainActivity extends AppCompatActivity {
     // Passing each menu ID as a set of Ids because each
     // menu should be considered as top level destinations.
     appBarConfiguration = new AppBarConfiguration.Builder(
-        R.id.navigation_home, R.id.navigation_settings_root, R.id.navigation_shopping_list)
+        R.id.navigation_home, R.id.navigation_settings_root, R.id.navigation_shopping_list, R.id.navigation_login_fragment)
         .build();
 
     NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
     NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
     NavigationUI.setupWithNavController(navView, navController);
+    navView.setLabelVisibilityMode(LabelVisibilityMode.LABEL_VISIBILITY_LABELED);
     final RemoteUserRepository remoteUserRepository = RemoteUserRepository.getInstance();
     setListener();
     remoteUserRepository.setListener(listener);
@@ -53,11 +48,7 @@ public class MainActivity extends AppCompatActivity {
     });
 
     remoteUserRepository.insert(new User("tasse", "tasse.tufoin@gmail.com"));
-    if (!appPreferences.getBoolean(AppPreferences.APP_LANGUAGE_SET, false)) {
-      updateLanguage();
-      recreate();
-      appPreferences.updateBoolean(AppPreferences.APP_LANGUAGE_SET, true);
-    }
+
   }
 
   @Override
@@ -84,13 +75,6 @@ public class MainActivity extends AppCompatActivity {
   @Override
   protected void onResume() {
     super.onResume();
-    updateLanguage();
   }
 
-  private void updateLanguage() {
-    final String lang = new AppPreferences(MainActivity.this)
-        .getString(AppPreferences.CURRENT_LANGUAGE, Locale.getDefault().getLanguage());
-    AppUtils.setLocale(MainActivity.this, lang);
-
-  }
 }

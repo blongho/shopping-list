@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <!--<color name="colorPrimary">#397367</color>-->
-  <color name="colorPrimary">#1768AC</color>
-  <color name="colorPrimaryDark">#051954</color>
-  <color name="colorAccent">#539096</color>
+  <color name="colorPrimary">#239A64</color>
+  <color name="colorPrimaryDark">#239A64</color>
+  <color name="colorAccent">#FF007F</color>
   <color name="colorError">#F64740</color>
   <color name="colorGood">#11AB04</color>
-  <color name="colorBackgroundGood">#88F2B5</color>
-  <color name="colorSecondary">@color/colorPrimaryDark</color>
+  <color name="colorBackground">#EEF8FF</color>
+  <color name="colorSecondary">#902D41</color>
   <color name="my_app_background_color">#F9FBF7</color>
   <color name="material_green_50">#E8F5E9</color>
   <color name="material_green_500">#4CAF50</color>
