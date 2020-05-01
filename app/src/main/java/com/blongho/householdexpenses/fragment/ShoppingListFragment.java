@@ -67,12 +67,7 @@ public class ShoppingListFragment extends Fragment {
     expandableListView = listBinding.expandableListView;
     listBinding.setShoppingList(listViewModel.getCurrentShoppingList());
     //expandableListDetail = itemViewModel.getData();
-    listViewModel.getCurrentList().observe(getViewLifecycleOwner(), new Observer<ShoppingList>() {
-      @Override
-      public void onChanged(final ShoppingList shoppingList) {
-        listBinding.setShoppingList(shoppingList);
-      }
-    });
+
     setHasOptionsMenu(true);
     if (listBinding.getShoppingList() != null) {
       Log.i(TAG, "onCreateView: shopping list " + listBinding.getShoppingList());
@@ -130,18 +125,7 @@ public class ShoppingListFragment extends Fragment {
     listBinding.addItemInput.setOnEditorActionListener(this);
     listBinding.addItemInput.setOnClickListener(this);
     */
-    listViewModel.getCurrentList().observe(getViewLifecycleOwner(), new Observer<ShoppingList>() {
-      @Override
-      public void onChanged(final ShoppingList shoppingList) {
-        requireActivity().setTitle(shoppingList.getName());
-        final List<Item> items = listViewModel.getItemsInShoppingList(shoppingList.getId());
-        if(items.isEmpty()){
-          listBinding.shoppingListInfo.setText(getString(R.string.shopping_list_empty));
-        }else{
-          listBinding.shoppingListInfo.setText(getString(R.string.shopping_list_your_items));
-        }
-      }
-    });
+
   }
 
   public void addItemAction(View v) {
@@ -154,7 +138,29 @@ public class ShoppingListFragment extends Fragment {
               ShoppingListFragmentDirections.actionNavigationShoppingListToNavigationAddItem());
     }
   }
-/*
+
+  @Override
+  public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
+    super.onViewCreated(view, savedInstanceState);
+    listViewModel.getCurrentList().observe(getViewLifecycleOwner(), new Observer<ShoppingList>() {
+      @Override
+      public void onChanged(final ShoppingList shoppingList) {
+        listBinding.setShoppingList(shoppingList);
+        Navigation.findNavController(requireView())
+            .getCurrentDestination().setLabel(shoppingList.getName());
+
+        final List<Item> items = listViewModel.getItemsInShoppingList(shoppingList.getId());
+        if (items.isEmpty()) {
+          listBinding.shoppingListInfo
+              .setText(getString(R.string.shopping_list_empty, shoppingList.getName()));
+        } else {
+          listBinding.shoppingListInfo.setText(
+              getString(R.string.shopping_list_your_items, shoppingList.getName(), items.size()));
+        }
+      }
+    });
+  }
+  /*
  public void processItem() {
     new Handler(Looper.getMainLooper()).post(() -> {
       final String value = listBinding.addItemInput.getText().toString();

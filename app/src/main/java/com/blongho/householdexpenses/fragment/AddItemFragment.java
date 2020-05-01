@@ -114,14 +114,11 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
 
   @Override
   public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-    switch (item.getItemId()) {
-      case R.id.menu_save_item:
-        processItem();
-        break;
-      default:
-        return super.onOptionsItemSelected(item);
-
+    if (item.getItemId() == R.id.menu_save_item) {
+      processItem();
+      return true;
     }
+
     return super.onOptionsItemSelected(item);
   }
 
