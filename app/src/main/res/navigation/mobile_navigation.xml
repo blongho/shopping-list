@@ -28,6 +28,9 @@
     <action
       android:id="@+id/action_navigation_home_to_navigation_user_profile"
       app:destination="@id/navigation_user_profile" />
+    <action
+      android:id="@+id/action_navigation_home_to_shoppingListGalleryFragment"
+      app:destination="@id/navigation_shopping_list_gallery" />
   </fragment>
 
   <fragment
@@ -101,6 +104,9 @@
     <action
       android:id="@+id/action_createShoppingListFragment_to_navigation_add_item"
       app:destination="@id/navigation_add_item" />
+    <action
+      android:id="@+id/action_navigation_create_shopping_list_to_shoppingListGalleryFragment"
+      app:destination="@id/navigation_shopping_list_gallery" />
   </fragment>
   <fragment
     android:id="@+id/navigation_settings"
@@ -163,4 +169,16 @@
   <action
     android:id="@+id/action_global_navigation_auth"
     app:destination="@id/navigation_auth" />
+  <fragment
+    android:id="@+id/navigation_shopping_list_gallery"
+    android:name="com.blongho.householdexpenses.fragment.ShoppingListGalleryFragment"
+    android:label="ShoppingListGalleryFragment" >
+    <action
+      android:id="@+id/action_shoppingListGalleryFragment_to_navigation_home"
+      app:destination="@id/navigation_home" />
+    <action
+      android:id="@+id/action_shoppingListGalleryFragment_to_navigation_create_shopping_list"
+      app:destination="@id/navigation_create_shopping_list" />
+  </fragment>
+  <action android:id="@+id/action_global_shoppingListGalleryFragment" app:destination="@id/navigation_shopping_list_gallery" />
 </navigation>

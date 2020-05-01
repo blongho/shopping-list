@@ -1,6 +1,8 @@
 package com.blongho.householdexpenses.model;
 
 import androidx.databinding.BaseObservable;
+import androidx.databinding.Bindable;
+import androidx.databinding.library.baseAdapters.BR;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.Ignore;
@@ -39,12 +41,15 @@ public class ShoppingList extends BaseObservable {
   private Date createdAt;
   private Date completedAt;
   private double cost;
+  private Date updated;
+  private int itemCount;
 
   @Ignore
   public ShoppingList(final String name, final long userId) {
     this.name = name;
     this.userId = userId;
     createdAt = new Date();
+
   }
 
   @Ignore
@@ -56,6 +61,8 @@ public class ShoppingList extends BaseObservable {
   public ShoppingList() {
     this("unnamed");
     createdAt = new Date();
+    itemCount = 0;
+    cost = 0.0;
   }
 
   public String getName() {
@@ -81,7 +88,6 @@ public class ShoppingList extends BaseObservable {
   public void setUserId(final long uid) {
     this.userId = uid;
   }
-
 
   public Date getCreatedAt() {
     return createdAt;
@@ -134,7 +140,56 @@ public class ShoppingList extends BaseObservable {
     sb.append(", createdAt=").append(createdAt);
     sb.append(", completedAt=").append(completedAt);
     sb.append(", cost=").append(cost);
+    sb.append(", updated=").append(updated);
     sb.append('}');
     return sb.toString();
+  }
+
+  @Override
+  public boolean equals(final Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+
+    final ShoppingList list = (ShoppingList) o;
+
+    if (userId != list.userId) {
+      return false;
+    }
+    if (!name.equals(list.name)) {
+      return false;
+    }
+    return createdAt.equals(list.createdAt);
+  }
+
+  @Override
+  public int hashCode() {
+    int result = (int) (userId ^ (userId >>> 32));
+    result = 31 * result + name.hashCode();
+    result = 31 * result + createdAt.hashCode();
+    return result;
+  }
+
+  public void updated(final Date date) {
+    updated = date;
+    notifyPropertyChanged(BR.updated);
+  }
+
+  @Bindable
+  public Date getUpdated() {
+    return updated;
+  }
+
+  @Bindable
+  public int getItemCount() {
+    return itemCount;
+  }
+
+  public void setItemCount(final int itemCount) {
+    this.itemCount = itemCount;
+    notifyPropertyChanged(BR.itemCount);
   }
 }

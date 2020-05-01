@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "dfbef67ddc1df9dede4f6fc4c7f8f825",
+    "identityHash": "c821dfe58efe83b5052d39af12d3f1b1",
     "entities": [
       {
         "tableName": "users",
@@ -200,7 +200,7 @@
       },
       {
         "tableName": "shopping_list",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `userId` INTEGER NOT NULL, `name` TEXT, `isCompleted` INTEGER NOT NULL, `isCurrent` INTEGER NOT NULL, `createdAt` INTEGER, `completedAt` INTEGER, `cost` REAL NOT NULL, FOREIGN KEY(`userId`) REFERENCES `users`(`id`) ON UPDATE CASCADE ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `userId` INTEGER NOT NULL, `name` TEXT, `isCompleted` INTEGER NOT NULL, `isCurrent` INTEGER NOT NULL, `createdAt` INTEGER, `completedAt` INTEGER, `cost` REAL NOT NULL, `updated` INTEGER, `itemCount` INTEGER NOT NULL, FOREIGN KEY(`userId`) REFERENCES `users`(`id`) ON UPDATE CASCADE ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -248,6 +248,18 @@
             "fieldPath": "cost",
             "columnName": "cost",
             "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updated",
+            "columnName": "updated",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "itemCount",
+            "columnName": "itemCount",
+            "affinity": "INTEGER",
             "notNull": true
           }
         ],
@@ -438,7 +450,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'dfbef67ddc1df9dede4f6fc4c7f8f825')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c821dfe58efe83b5052d39af12d3f1b1')"
     ]
   }
 }

@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
+import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.ItemTouchHelper.SimpleCallback;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -57,6 +58,7 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
     recyclerView = homeBinding.navigationHome.recyclerView;
     recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
     recyclerView.setHasFixedSize(true);
+    recyclerView.setItemAnimator(new DefaultItemAnimator());
     adapterItem = new AdapterItem();
     adapterItem.setListener(this);
     recyclerView.setAdapter(adapterItem);
@@ -72,7 +74,7 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
 
     enableLeftSwap();
     homeBinding.fabHome.setOnClickListener((View v) -> {
-      if (homeBinding.getShoppintList() == null) {
+      if (homeBinding.getShoppingList() == null) {
         Navigation.findNavController(v)
             .navigate(R.id.action_navigation_home_to_createShoppingListFragment);
       } else {
@@ -80,7 +82,6 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
             .navigate(R.id.action_navigation_home_to_navigation_add_item);
       }
     });
-    homeBinding.setLifecycleOwner(requireActivity());
     return homeBinding.getRoot();
   }
 
@@ -96,7 +97,8 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
       homeBinding.setUser(user);
     });
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
-        shoppingList -> homeBinding.setShoppintList(shoppingList));
+        shoppingList -> homeBinding.setShoppingList(shoppingList));
+    homeBinding.setLifecycleOwner(requireActivity());
   }
 
 

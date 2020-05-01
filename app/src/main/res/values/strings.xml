@@ -123,4 +123,7 @@
   <string name="menu_rename_shopping_list">Rename</string>
   <string name="title_view_shopping_list">Open</string>
   <string name="title_delete_shopping_list">Delete</string>
+  <string name="shopping_list_created_on">Created on %1$s</string>
+  <string name="shopping_list_updated">Last updated on %1$s</string>
+  <string name="shopping_list_items">Items %1$d</string>
 </resources>

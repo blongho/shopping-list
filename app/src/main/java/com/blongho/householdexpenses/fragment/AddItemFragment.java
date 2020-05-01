@@ -22,6 +22,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
+import com.blongho.householdexpenses.DataBinderMapperImpl;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.controller.ShoppingListController;
 import com.blongho.householdexpenses.databinding.LayoutFragmentAddItemBinding;
@@ -33,6 +34,7 @@ import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
+import java.util.Date;
 
 public class AddItemFragment extends Fragment implements OnItemSelectedListener {
 
@@ -134,6 +136,8 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
       final ShoppingList list = binding.getCurrentList();
       if (!listController.isDuplicateItem(it.getName(), list.getId())) {
         itemViewModel.insert(it);
+        list.updated(new Date());
+        listViewModel.update(list);
         Toasty.success(requireContext(), it.getName() + " " + getString(R.string.info_inserted))
             .show();
         DatabaseUpdateService

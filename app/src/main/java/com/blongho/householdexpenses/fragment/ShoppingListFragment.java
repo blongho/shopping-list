@@ -115,10 +115,7 @@ public class ShoppingListFragment extends Fragment {
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
     super.onActivityCreated(savedInstanceState);
-    if (listBinding.getShoppingList() == null) {
-      Navigation.findNavController(requireView())
-          .navigate(R.id.action_global_navigation_create_shopping_list);
-    }
+
     listBinding.setFragment(this);
     listBinding.setLifecycleOwner(getActivity());
     /*
@@ -142,6 +139,11 @@ public class ShoppingListFragment extends Fragment {
   @Override
   public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
     super.onViewCreated(view, savedInstanceState);
+    if (listBinding.getShoppingList() == null) {
+      Navigation.findNavController(requireView())
+          .navigate(R.id.action_global_navigation_create_shopping_list);
+      return;
+    }
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(), new Observer<ShoppingList>() {
       @Override
       public void onChanged(final ShoppingList shoppingList) {

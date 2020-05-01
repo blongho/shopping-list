@@ -4,7 +4,7 @@
   xmlns:tools="http://schemas.android.com/tools">
   <data>
     <variable
-      name="shoppintList"
+      name="shoppingList"
       type="com.blongho.householdexpenses.model.ShoppingList" />
     <variable
       name="user"

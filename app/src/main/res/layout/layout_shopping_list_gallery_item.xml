@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+  <data>
+    <variable
+      name="shoppingList"
+      type="com.blongho.householdexpenses.model.ShoppingList" />
+  </data>
+
+  <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/default_padding"
+    app:cardBackgroundColor="@color/colorBackground"
+    app:cardCornerRadius="@dimen/default_padding"
+    app:cardElevation="5dp"
+    app:cardUseCompatPadding="true">
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:orientation="vertical">
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <com.google.android.material.textview.MaterialTextView
+          android:id="@+id/shopping_list_name"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="0.9"
+          android:padding="1dp"
+          android:text="@{shoppingList.name ,default=@string/shopping_list_name}"
+          android:textColor="@android:color/black"
+          android:textStyle="bold" />
+        <ImageView
+          android:id="@+id/shopping_list_actions"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="0.1"
+          android:contentDescription="@string/empty"
+          app:srcCompat="@drawable/ic_more_vertical" />
+      </LinearLayout>
+      <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/shopping_list_item_count"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="1dp"
+        android:text="@{@string/shopping_list_items(shoppingList.itemCount)}" />
+      <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/shopping_list_creation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="1dp"
+        android:text="@{@string/shopping_list_created_on(shoppingList.createdAt), default=@string/empty}" />
+
+      <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/shopping_list_last_updated"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="1dp"
+        android:text="@{@string/shopping_list_updated(shoppingList.updated), default=@string/empty}" />
+    </LinearLayout>
+  </androidx.cardview.widget.CardView>
+</layout>
