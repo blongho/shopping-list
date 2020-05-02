@@ -7,7 +7,6 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import com.annimon.stream.Stream;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.database.local.ItemRepository;
 import com.blongho.householdexpenses.database.local.ShoppingListItemRepository;
@@ -82,13 +81,9 @@ public class ShoppingListViewModel extends AndroidViewModel {
 
   public void setCurrentList(@Nullable final ShoppingList list) {
     if (list != null) {
-      final List<Item> items = repository.getItemsInShoppingList(list.getId());
-      final double cost = Stream.of(items)
-          .filterNot(Item::isBought)
-          .mapToDouble(Item::getCost).sum();
-      list.setCost(cost);
+      repository.resetCurrentList();
       list.setCurrent(true);
-      list.setItemCount(items.size());
+      repository.update(list);
       currentList.setValue(list);
     } else {
       currentList.setValue(null);
@@ -103,35 +98,33 @@ public class ShoppingListViewModel extends AndroidViewModel {
     }
   }
 
-  public HashMap<String, List<Item>> getData(final String shoppingList) {
-    final ShoppingList currentList = selectByName(shoppingList.toLowerCase());
-    final long id = currentList.getId();
-    final List<Item> items = repository.getItemsInShoppingList(id);
-    for (final Item item : items) {
-      AppLogger.info(TAG, "getData: " + item);
-    }
-    if (items.isEmpty()) {
-      return new HashMap<>();
-    }
-    final double cost = Stream.of(items).mapToDouble(Item::getCost).sum();
-    currentList.setCost(cost);
-    currentList.setItemCount(items.size());
-    this.currentList.setValue(currentList);
-
-    HashMap<String, List<Item>> listHashMap = new HashMap<String, List<Item>>();
-
-    final String[] categories = context.getResources().getStringArray(R.array.categories);
-
-    List<Item> itemsInCategory = new ArrayList<>();
-
-    for (final String category : categories) {
-      itemsInCategory = itemRepository.selectByCategory(category);
-      if (!itemsInCategory.isEmpty()) {
-        listHashMap.put(category, itemsInCategory);
+  public HashMap<String, List<Item>> getData() {
+    final ShoppingList currentList = getCurrentShoppingList();
+    if (currentList != null) {
+      final List<Item> items = currentList.getItems();
+      for (final Item item : items) {
+        AppLogger.info(TAG, "getData: " + item.getName());
       }
-    }
+      if (items.isEmpty()) {
+        return new HashMap<>();
+      }
+      this.currentList.setValue(currentList);
 
-    return listHashMap;
+      HashMap<String, List<Item>> listHashMap = new HashMap<String, List<Item>>();
+
+      final String[] categories = context.getResources().getStringArray(R.array.categories);
+
+      List<Item> itemsInCategory = new ArrayList<>();
+
+      for (final String category : categories) {
+        itemsInCategory = itemRepository.selectByCategory(category);
+        if (!itemsInCategory.isEmpty()) {
+          listHashMap.put(category, itemsInCategory);
+        }
+      }
+      return listHashMap;
+    }
+    return new HashMap<>();
   }
 
   public ShoppingList getCurrentShoppingList() {

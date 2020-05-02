@@ -135,7 +135,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
       final ShoppingList list = binding.getCurrentList();
       if (!listController.isDuplicateItem(it.getName(), list.getId())) {
         itemViewModel.insert(it);
-        list.updated(new Date());
+        list.setUpdated(new Date());
         listViewModel.update(list);
         Toasty.success(requireContext(), it.getName() + " " + getString(R.string.info_inserted))
             .show();
@@ -143,7 +143,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
             .insert(requireActivity().getApplication(),
                 list.getName(),
                 it.getName());
-        Navigation.findNavController(requireView()).navigateUp();
+        Navigation.findNavController(requireView()).navigate(R.id.action_navigation_add_item_pop);
 
       } else {
         Toasty.warning(requireContext(), getString(R.string.error_item_name_duplicate)).show();
@@ -219,6 +219,5 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
       }
     });
   }
-
 
 }

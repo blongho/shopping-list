@@ -91,6 +91,14 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     updatedAt = Converters.fromTimestamp(Long.parseLong(in.readString()));
   }
 
+  public boolean isUpdated() {
+    return isUpdated;
+  }
+
+  public void setUpdated(final boolean updated) {
+    isUpdated = updated;
+  }
+
   public long getId() {
     return id;
   }
@@ -128,7 +136,6 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     return cost;
   }
 
-
   public void setCost(final double cost) {
     this.cost = cost;
     notifyPropertyChanged(BR.cost);
@@ -142,9 +149,7 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-
     final Item item = (Item) o;
-
     return name.trim().equalsIgnoreCase(item.name.trim());
   }
 
@@ -177,13 +182,6 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
     this.updatedAt = updated_at;
   }
 
-  public boolean getUpdated() {
-    return isUpdated;
-  }
-
-  public void setUpdated(final boolean updated) {
-    isUpdated = updated;
-  }
 
 
   @Override
@@ -251,4 +249,5 @@ public class Item extends BaseObservable implements Parcelable, Serializable {
   public void setUnitCost(final double unitCost) {
     this.unitCost = unitCost;
   }
+
 }

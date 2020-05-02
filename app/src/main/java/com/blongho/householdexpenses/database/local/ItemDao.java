@@ -36,6 +36,10 @@ interface ItemDao {
 
   @Transaction
   @Query("SELECT * FROM items WHERE bought=0 ORDER BY id DESC, updated_at DESC, cost ASC")
+  LiveData<List<Item>> getAllNotBought();
+
+  @Transaction
+  @Query("SELECT * FROM items ORDER BY id DESC, updated_at DESC, cost ASC")
   LiveData<List<Item>> getAll();
 
   @Transaction

@@ -57,22 +57,19 @@ public class ShoppingListGalleryFragment extends Fragment implements
 
     recyclerView.setHasFixedSize(true);
     recyclerView.setItemAnimator(new DefaultItemAnimator());
+    recyclerView
+        .setLayoutManager(new GridLayoutManager(requireContext(), 1));
     adapter = new ShoppingListGalleryAdapter();
     recyclerView.setAdapter(adapter);
     adapter.setListener(this);
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       final List<ShoppingList> shoppingLists = listViewModel
           .getShoppingListsByUserId(user.getId());
-      for (final ShoppingList shoppingList : shoppingLists) {
-        shoppingList
-            .setItemCount(listViewModel.getItemsInShoppingList(shoppingList.getId()).size());
-      }
-      if (shoppingLists.size() > 1) {
-        recyclerView
-            .setLayoutManager(new GridLayoutManager(requireContext(), 2));
+      if (shoppingLists.isEmpty()) {
+        binding.galleryNoShoppingList.setVisibility(View.VISIBLE);
+        binding.galleryNoShoppingList.setOnClickListener(v -> addList());
       } else {
-        recyclerView
-            .setLayoutManager(new GridLayoutManager(requireContext(), 1));
+        binding.galleryNoShoppingList.setVisibility(View.GONE);
       }
       adapter.submitList(shoppingLists);
 
@@ -100,7 +97,8 @@ public class ShoppingListGalleryFragment extends Fragment implements
         edit_bundle.putString("list", shoppingList.getName());
         Navigation.findNavController(binding.getRoot())
             .navigate(R.id.action_global_navigation_create_shopping_list, edit_bundle);
-        Toasty.info(binding.getRoot().getContext(), getString(R.string.editing) + " " + shoppingList.getName())
+        Toasty.info(binding.getRoot().getContext(),
+            getString(R.string.editing) + " " + shoppingList.getName())
             .show();
         AppLogger.info(TAG, "Editing " + shoppingList.getName());
         break;

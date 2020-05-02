@@ -40,7 +40,7 @@
             android:id="@+id/item_edit_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:maxLength="20"
+            android:maxLength="50"
             android:text="@={item.name}" />
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -203,7 +203,7 @@
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
-          android:text="@{item.updatedAt + ``}"
+          android:text="@{item.updated + ``}"
           android:textAppearance="?android:attr/textAppearanceSmall" />
       </LinearLayout>
       <LinearLayout

@@ -96,7 +96,7 @@ public class ShoppingListFragment extends Fragment {
     });
     if (listViewModel.getCurrentList() != null) {
       expandableListDetail = listViewModel
-          .getData(listViewModel.getCurrentShoppingList().getName().toLowerCase());
+          .getData();
       expandableListTitle = new ArrayList<String>(expandableListDetail.keySet());
       expandableListAdapter = new ShoppingListAdapter(expandableListTitle,
           expandableListDetail);

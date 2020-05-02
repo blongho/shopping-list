@@ -87,8 +87,7 @@ public class CreateShoppingListFragment extends Fragment {
   }
 
   public void cancelAction() {
-    Navigation.findNavController(requireView()).navigateUp();
-    requireActivity().finish();
+    Navigation.findNavController(requireView()).navigate(CreateShoppingListFragmentDirections.actionNavigationCreateShoppingListPop());
   }
 
 
@@ -109,13 +108,10 @@ public class CreateShoppingListFragment extends Fragment {
       switch (getAction().toLowerCase()) {
         case "create":
           AppLogger.info(TAG, "Creating a shopping list");
-          if (!list.isCurrent()) {  // This
-            list.setCurrent(true);
-          }
           listViewModel.insert(list);
           new AppPreferences(requireContext()).updateString(AppPreferences.CURRENT_SHOPPING_LIST,
               list.getName());
-          listViewModel.setCurrentList(listViewModel.getCurrentShoppingList());
+          //listViewModel.setCurrentList(listViewModel.getCurrentShoppingList());
           Toasty
               .success(requireContext(),
                   list.getName() + " " + getString(R.string.info_list_created))
@@ -152,4 +148,6 @@ public class CreateShoppingListFragment extends Fragment {
   private void setAction(final String action) {
     this.action = action;
   }
+
+
 }

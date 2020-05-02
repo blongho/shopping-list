@@ -3,19 +3,24 @@ package com.blongho.householdexpenses.database.local;
 import android.app.Application;
 import android.os.AsyncTask;
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+import com.annimon.stream.Stream;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.util.AppUtils.AppLogger;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 public class ShoppingListRepository {
 
+  private final ItemRepository itemRepository;
   private static final String TAG = "ShoppingListRepository";
   private final ShoppingListDao dao;
 
   public ShoppingListRepository(Application application) {
     this.dao = AppDatabase.getInstance(application).shoppingListDao();
+    itemRepository = new ItemRepository(application);
     getAll();
   }
 
@@ -35,20 +40,35 @@ public class ShoppingListRepository {
     new DeleteAllShoppingListAsync(dao).execute();
   }
 
+  public void resetCurrentList() {
+    new ResetCurrentAsync(dao).execute();
+  }
+
   public LiveData<List<ShoppingList>> getAll() {
-    return dao.getAll();
+    MutableLiveData<List<ShoppingList>> mutableLiveData = new MutableLiveData<>();
+    LiveData<List<ShoppingList>> listLiveData = dao.getAll();
+    List<ShoppingList> shoppingLists = new ArrayList<>();
+    if (listLiveData.getValue() != null) {
+      shoppingLists = listLiveData.getValue();
+      for (final ShoppingList shoppingList : shoppingLists) {
+        getItemsAndCost(shoppingList);
+      }
+    }
+    mutableLiveData.setValue(shoppingLists);
+
+    return mutableLiveData;
   }
 
   public long count() {
     long count = 0;
     try {
-      count =  new CountShoppingListAsync(dao).execute().get();
+      count = new CountShoppingListAsync(dao).execute().get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "count: not good");
+      AppLogger.error(TAG, "count: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "count: not good");
+      AppLogger.error(TAG, "count: not good");
     }
     return count;
   }
@@ -56,13 +76,14 @@ public class ShoppingListRepository {
   public ShoppingList selectById(final long id) {
     ShoppingList shoppingList = null;
     try {
-     shoppingList =  new SelectShoppingListByIdAsync(dao).execute(id).get();
+      shoppingList = new SelectShoppingListByIdAsync(dao).execute(id).get();
+      getItemsAndCost(shoppingList);
     } catch (ExecutionException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "selectById: not good");
+      AppLogger.error(TAG, "selectById: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "selectById: not good");
+      AppLogger.error(TAG, "selectById: not good");
     }
     return shoppingList;
   }
@@ -70,13 +91,14 @@ public class ShoppingListRepository {
   public ShoppingList selectByName(final String name) {
     ShoppingList shoppingList = null;
     try {
-      shoppingList =  new SelectShoppingListByName(dao).execute(name).get();
+      shoppingList = new SelectShoppingListByName(dao).execute(name).get();
+      getItemsAndCost(shoppingList);
     } catch (ExecutionException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "selectByName: not good");
+      AppLogger.error(TAG, "selectByName: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "selectByName: not good");
+      AppLogger.error(TAG, "selectByName: not good");
     }
     return shoppingList;
   }
@@ -84,27 +106,27 @@ public class ShoppingListRepository {
   public List<Item> getItemsInShoppingList(final long id) {
     List<Item> items = null;
     try {
-      items =  new ItemsInShoppingListAsync(dao).execute(id).get();
+      items = new ItemsInShoppingListAsync(dao).execute(id).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "getItemsInShoppingList: not good");
+      AppLogger.error(TAG, "getItemsInShoppingList: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "getItemsInShoppingList: not good");
+      AppLogger.error(TAG, "getItemsInShoppingList: not good");
     }
     return items;
   }
 
   public long getShoppingListId(final String listName) {
-    long id =0;
+    long id = 0;
     try {
-      id =  new ShoppingListIdFromName(dao).execute(listName).get();
+      id = new ShoppingListIdFromName(dao).execute(listName).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "getShoppingListId: not good");
+      AppLogger.error(TAG, "getShoppingListId: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "getShoppingListId: not good");
+      AppLogger.error(TAG, "getShoppingListId: not good");
     }
     return id;
   }
@@ -113,12 +135,13 @@ public class ShoppingListRepository {
     ShoppingList list = null;
     try {
       list = new CurrentShoppingListAsync(dao).execute().get();
+      getItemsAndCost(list);
     } catch (ExecutionException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "getCurrentShoppingList:  not good");
+      AppLogger.error(TAG, "getCurrentShoppingList:  not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "getCurrentShoppingList:  not good");
+      AppLogger.error(TAG, "getCurrentShoppingList:  not good");
     }
     return list;
   }
@@ -126,15 +149,29 @@ public class ShoppingListRepository {
   public List<ShoppingList> getUserShoppingLists(final long userId) {
     List<ShoppingList> shoppingLists = null;
     try {
-      shoppingLists =  new ShoppingListsByUser(dao).execute(userId).get();
+      shoppingLists = new ShoppingListsByUser(dao).execute(userId).get();
+      for (final ShoppingList shoppingList : shoppingLists) {
+        getItemsAndCost(shoppingList);
+      }
     } catch (ExecutionException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "getUserShoppingLists: not good");
+      AppLogger.error(TAG, "getUserShoppingLists: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "getUserShoppingLists: not good");
+      AppLogger.error(TAG, "getUserShoppingLists: not good");
     }
     return shoppingLists;
+  }
+
+  private void getItemsAndCost(final ShoppingList list) {
+    if (list != null) {
+      final List<Item> items = getItemsInShoppingList(list.getId());
+      list.setItems(items);
+      list.setItemCount(items.size());
+      list.setCost(Stream.of(items)
+          .filterNot(Item::isBought)
+          .mapToDouble(Item::getCost).sum());
+    }
   }
 
   // ================================== ASYNC TASKS ==============================
@@ -299,6 +336,22 @@ public class ShoppingListRepository {
     @Override
     protected List<ShoppingList> doInBackground(final Long... longs) {
       return dao.getUserShoppingLists(longs[0]);
+    }
+  }
+
+  private static class ResetCurrentAsync extends AsyncTask<Void, Void, Void> {
+
+    private final ShoppingListDao dao;
+
+    private ResetCurrentAsync(
+        final ShoppingListDao dao) {
+      this.dao = dao;
+    }
+
+    @Override
+    protected Void doInBackground(final Void... voids) {
+      dao.resetPreviousCurrent();
+      return null;
     }
   }
 }

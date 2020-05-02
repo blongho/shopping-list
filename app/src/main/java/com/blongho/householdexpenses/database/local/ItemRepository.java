@@ -41,12 +41,16 @@ public class ItemRepository {
       item = new SelectAsyncById(itemDao).execute(itemId).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "selectById: not good");
+      AppLogger.error(TAG, "selectById: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "selectById: not good");
+      AppLogger.error(TAG, "selectById: not good");
     }
     return item;
+  }
+
+  LiveData<List<Item>> getAllNotBought() {
+    return itemDao.getAllNotBought();
   }
 
   public Item selectByName(final String itemName) {
@@ -55,10 +59,10 @@ public class ItemRepository {
       item = new SelectAsyncByName(itemDao).execute(itemName).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "selectByName: not good");
+      AppLogger.error(TAG, "selectByName: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "selectByName: not good");
+      AppLogger.error(TAG, "selectByName: not good");
     }
     return item;
   }
@@ -77,10 +81,10 @@ public class ItemRepository {
       names = new SelectItemNamesInCategoryAsyncTask(itemDao).execute(category).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "selectItemNamesInCategory: not good");
+      AppLogger.error(TAG, "selectItemNamesInCategory: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "selectItemNamesInCategory: not good");
+      AppLogger.error(TAG, "selectItemNamesInCategory: not good");
     }
     return names;
   }
@@ -91,10 +95,10 @@ public class ItemRepository {
       counter = new CountItemsAsync(itemDao).execute().get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "count: not good");
+      AppLogger.error(TAG, "count: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "count: not good");
+      AppLogger.error(TAG, "count: not good");
     }
     return counter;
   }
@@ -105,10 +109,10 @@ public class ItemRepository {
       items = new SelectItemByCategoryAsyncTask(itemDao).execute(category).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "selectByCategory: not good");
+      AppLogger.error(TAG, "selectByCategory: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "selectByCategory: not good");
+      AppLogger.error(TAG, "selectByCategory: not good");
     }
     return items;
   }
@@ -119,10 +123,10 @@ public class ItemRepository {
       id = new GetItemIdAsync(itemDao).execute(itemName).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "getItemId: not good");
+      AppLogger.error(TAG, "getItemId: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-     AppLogger.error(TAG, "getItemId: not good");
+      AppLogger.error(TAG, "getItemId: not good");
     }
     return id;
   }

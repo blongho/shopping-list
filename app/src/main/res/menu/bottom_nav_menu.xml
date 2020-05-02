@@ -7,18 +7,12 @@
     android:title="@string/title_home" />
 
   <item
-    android:id="@+id/navigation_shopping_list"
+    android:id="@+id/navigation_shopping_list_gallery"
     android:icon="@drawable/ic_dashboard_black_24dp"
     android:title="@string/title_shopping_list" />
-
   <item
     android:id="@+id/navigation_settings_root"
     android:icon="@drawable/ic_settings"
-    android:title="@string/title_app_settings"
-     />
-  <item
-    android:id="@+id/navigation_shopping_list_gallery"
-    android:icon="@drawable/ic_add_shopping_list"
-    android:title="@string/title_shopping_list"
-    />
- </menu>
+    android:title="@string/title_app_settings" />
+
+</menu>

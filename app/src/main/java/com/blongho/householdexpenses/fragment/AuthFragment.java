@@ -145,4 +145,5 @@ public class AuthFragment extends Fragment {
   private void showSnackbar(@StringRes final int message) {
     Snackbar.make(requireView(), message, Snackbar.LENGTH_SHORT).show();
   }
+
 }

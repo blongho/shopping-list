@@ -2,13 +2,14 @@ package com.blongho.householdexpenses.model;
 
 import androidx.databinding.BaseObservable;
 import androidx.databinding.Bindable;
-import androidx.databinding.library.baseAdapters.BR;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
+import com.blongho.householdexpenses.BR;
 import java.util.Date;
+import java.util.List;
 
 /**
  * A shopping list is made by a user, it has a name and contains items Deleting a user, deletes all
@@ -44,6 +45,10 @@ public class ShoppingList extends BaseObservable {
   private Date updated;
   private int itemCount;
 
+
+  @Ignore
+  private List<Item> items;
+
   @Ignore
   public ShoppingList(final String name, final long userId) {
     this.name = name;
@@ -59,7 +64,7 @@ public class ShoppingList extends BaseObservable {
   }
 
   public ShoppingList() {
-    this("unnamed");
+    this("");
     createdAt = new Date();
     itemCount = 0;
     cost = 0.0;
@@ -121,12 +126,14 @@ public class ShoppingList extends BaseObservable {
     this.completedAt = completedAt;
   }
 
+  @Bindable
   public double getCost() {
     return cost;
   }
 
   public void setCost(final double cost) {
     this.cost = cost;
+    notifyPropertyChanged(BR.cost);
   }
 
   @Override
@@ -173,10 +180,6 @@ public class ShoppingList extends BaseObservable {
     return result;
   }
 
-  public void updated(final Date date) {
-    updated = date;
-    notifyPropertyChanged(BR.updated);
-  }
 
   @Bindable
   public Date getUpdated() {
@@ -192,4 +195,19 @@ public class ShoppingList extends BaseObservable {
     this.itemCount = itemCount;
     notifyPropertyChanged(BR.itemCount);
   }
+
+  public void setUpdated(final Date updated) {
+    this.updated = updated;
+    notifyPropertyChanged(BR.updated);
+
+  }
+
+  public List<Item> getItems() {
+    return items;
+  }
+
+  public void setItems(final List<Item> items) {
+    this.items = items;
+  }
+
 }

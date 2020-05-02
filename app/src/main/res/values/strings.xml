@@ -130,4 +130,5 @@
   <string name="edit_list">Change name of \'%1$s\'</string>
   <string name="edit">Edit</string>
   <string name="editing">Editing</string>
+  <string name="no_shopping_lists">You have no shopping lists. Click here to create one</string>
 </resources>

@@ -1,9 +1,14 @@
 package com.blongho.householdexpenses;
 
 import android.os.Bundle;
+import android.view.View;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.Observer;
 import androidx.navigation.NavController;
+import androidx.navigation.NavController.OnDestinationChangedListener;
+import androidx.navigation.NavDestination;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
@@ -26,17 +31,17 @@ public class MainActivity extends AppCompatActivity {
     super.onCreate(savedInstanceState);
     setContentView(R.layout.layout_activity_main);
     final AppPreferences appPreferences = new AppPreferences(getApplicationContext());
-    BottomNavigationView navView = findViewById(R.id.nav_view);
+    BottomNavigationView bottomNavigationView = findViewById(R.id.nav_view);
     // Passing each menu ID as a set of Ids because each
     // menu should be considered as top level destinations.
     appBarConfiguration = new AppBarConfiguration.Builder(
-        R.id.navigation_home, R.id.navigation_settings_root, R.id.navigation_shopping_list, R.id.navigation_shopping_list_gallery)
+        R.id.navigation_home, R.id.navigation_settings_root, R.id.navigation_shopping_list_gallery)
         .build();
 
     NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
     NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
-    NavigationUI.setupWithNavController(navView, navController);
-    navView.setLabelVisibilityMode(LabelVisibilityMode.LABEL_VISIBILITY_LABELED);
+    NavigationUI.setupWithNavController(bottomNavigationView, navController);
+    bottomNavigationView.setLabelVisibilityMode(LabelVisibilityMode.LABEL_VISIBILITY_LABELED);
     final RemoteUserRepository remoteUserRepository = RemoteUserRepository.getInstance();
     setListener();
     remoteUserRepository.setListener(listener);
@@ -49,6 +54,22 @@ public class MainActivity extends AppCompatActivity {
 
     remoteUserRepository.insert(new User("tasse", "tasse.tufoin@gmail.com"));
 
+    navController.addOnDestinationChangedListener(new OnDestinationChangedListener() {
+      @Override
+      public void onDestinationChanged(@NonNull final NavController controller,
+          @NonNull final NavDestination destination, @Nullable final Bundle arguments) {
+        final int id = destination.getId();
+
+        if (id == R.id.navigation_home
+            || id == R.id.navigation_settings_root
+            || id == R.id.navigation_shopping_list_gallery) {
+          bottomNavigationView.setVisibility(View.VISIBLE);
+        } else {
+          bottomNavigationView.setVisibility(View.GONE);
+        }
+
+      }
+    });
   }
 
   @Override
@@ -67,7 +88,7 @@ public class MainActivity extends AppCompatActivity {
 
       @Override
       public void onFailure(final String failure) {
-       AppLogger.error(TAG, "onFailure: " + failure);
+        AppLogger.error(TAG, "onFailure: " + failure);
       }
     };
   }

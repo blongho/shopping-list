@@ -54,4 +54,8 @@ interface ShoppingListDao {
 
   @Query("SELECT * FROM shopping_list WHERE userId =:userId")
   List<ShoppingList> getUserShoppingLists(final long userId);
+
+  @Transaction
+  @Query("UPDATE shopping_list SET isCurrent=0")
+  void resetPreviousCurrent();
 }
