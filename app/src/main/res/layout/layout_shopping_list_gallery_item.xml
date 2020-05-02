@@ -4,6 +4,7 @@
     <variable
       name="shoppingList"
       type="com.blongho.householdexpenses.model.ShoppingList" />
+    <import type="android.view.View" />
   </data>
 
   <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
@@ -58,7 +59,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="1dp"
-        android:text="@{@string/shopping_list_updated(shoppingList.updated), default=@string/empty}" />
+        android:text="@{@string/shopping_list_updated(shoppingList.updated), default=@string/empty}"
+        android:visibility="@{shoppingList.updated == null? View.GONE: View.VISIBLE}" />
     </LinearLayout>
   </androidx.cardview.widget.CardView>
 </layout>

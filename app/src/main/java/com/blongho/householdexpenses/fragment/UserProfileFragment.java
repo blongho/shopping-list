@@ -1,7 +1,6 @@
 package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,6 +12,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import com.blongho.householdexpenses.databinding.LayoutFragmentUserProfileBinding;
 import com.blongho.householdexpenses.model.User;
+import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
 
 
@@ -33,7 +33,7 @@ public class UserProfileFragment extends Fragment {
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
-    Log.i(TAG, "onCreate: ");
+    AppLogger.info(TAG, "onCreate: ");
   }
 
   @Override
@@ -41,21 +41,21 @@ public class UserProfileFragment extends Fragment {
       Bundle savedInstanceState) {
     // Inflate the layout for this fragment
     binding = LayoutFragmentUserProfileBinding.inflate(inflater, container, false);
-    Log.i(TAG, "onCreateView: ");
+    AppLogger.info(TAG, "onCreateView: ");
     return binding.getRoot();
   }
 
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
     super.onActivityCreated(savedInstanceState);
-    Log.i(TAG, "onActivityCreated: ");
+    AppLogger.info(TAG, "onActivityCreated: ");
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), new Observer<User>() {
       @Override
       public void onChanged(final User user) {
-        Log.i(TAG, "onChanged: Current user before null check " + user);
+        AppLogger.info(TAG, "onChanged: Current user before null check " + user);
 
         if (user != null) {
-          Log.i(TAG, "onChanged: Current user " + user);
+          AppLogger.info(TAG, "onChanged: Current user " + user);
           binding.setUser(user);
           //userViewModel.setCurrentUser(user);
         }

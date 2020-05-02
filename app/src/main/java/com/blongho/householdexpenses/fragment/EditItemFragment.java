@@ -5,7 +5,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -26,6 +25,7 @@ import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.controller.ShoppingListController;
 import com.blongho.householdexpenses.databinding.LayoutFragmentEditItemBinding;
 import com.blongho.householdexpenses.model.ShoppingList;
+import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import es.dmoral.toasty.Toasty;
@@ -74,7 +74,7 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
     spinner.setOnItemSelectedListener(this);
     itemViewModel.getSelectedItem().observe(getViewLifecycleOwner(), item -> {
       binding.setItem(item);
-      Log.i(TAG, "onChanged: " + item);
+      AppLogger.info(TAG, "onChanged: " + item);
       spinner.setSelection(adapter.getPosition(item.getCategory()));
     });
 
@@ -127,7 +127,7 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
       final long id) {
     binding.getItem().setCategory((String) spinner.getSelectedItem());
     spinner.setSelection(position);
-    Log.i(TAG, "onItemSelected: " + binding.getItem());
+   AppLogger.info(TAG, "onItemSelected: " + binding.getItem());
   }
 
   @Override

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-  xmlns:bind="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools">
 
   <data>
@@ -10,18 +9,69 @@
     <variable
       name="fragment"
       type="com.blongho.householdexpenses.fragment.CreateShoppingListFragment" />
+    <variable
+      name="shoppingList"
+      type="com.blongho.householdexpenses.model.ShoppingList" />
   </data>
 
   <FrameLayout
+    android:id="@+id/navigation_create_shopping_list"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:hapticFeedbackEnabled="true"
     tools:context=".fragment.CreateShoppingListFragment">
+    <androidx.appcompat.widget.LinearLayoutCompat
+      android:id="@+id/layout_root"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_margin="@dimen/activity_default_margin"
+      android:orientation="vertical"
+      android:padding="@dimen/default_padding">
 
-    <include
-      android:id="@+id/navigation_create_shopping_list"
-      layout="@layout/layout_create_list"
-      bind:fragment="@{fragment}"
-      bind:user="@{user}" />
+      <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/edit_text_dialog_input_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/default_padding"
+        android:text="@string/hint_shopping_list_title"
+        android:textAppearance="?android:attr/textAppearanceLarge" />
+
+      <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/list_name_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/default_padding"
+        android:hint="@string/hint_shopping_list_name">
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/edit_text_dialog_input_value"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:inputType="textAutoComplete"
+          android:text="@={shoppingList.name}"
+          android:textAppearance="?android:attr/textAppearanceMedium" />
+      </com.google.android.material.textfield.TextInputLayout>
+
+      <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <Button
+          android:id="@+id/button_cancel_create_list"
+          style="?android:attr/borderlessButtonStyle"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:onClick="@{()->fragment.cancelAction()}"
+          android:text="@string/cancel" />
+        <Button
+          android:id="@+id/button_create_list"
+          style="?android:attr/borderlessButtonStyle"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:onClick="@{()->fragment.proceedFurther()}"
+          android:text="@string/create" />
+      </androidx.appcompat.widget.LinearLayoutCompat>
+    </androidx.appcompat.widget.LinearLayoutCompat>
   </FrameLayout>
 </layout>

@@ -1,7 +1,6 @@
 package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,6 +13,7 @@ import androidx.navigation.Navigation;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.databinding.LayoutFragmentSettingsRootBinding;
 import com.blongho.householdexpenses.model.User;
+import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
 
@@ -85,9 +85,9 @@ public class SettingsRootFragment extends Fragment {
   }
 
   public void toToUserProfile(View v) {
-    Log.i(TAG, "toToUserProfile: before");
+    AppLogger.info(TAG, "toToUserProfile: before");
     Navigation.findNavController(v)
         .navigate(SettingsRootFragmentDirections.actionGlobalNavigationUserProfile());
-    Log.i(TAG, "toToUserProfile: after");
+    AppLogger.info(TAG, "toToUserProfile: after");
   }
 }

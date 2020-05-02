@@ -5,7 +5,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -22,7 +21,6 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
-import com.blongho.householdexpenses.DataBinderMapperImpl;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.controller.ShoppingListController;
 import com.blongho.householdexpenses.databinding.LayoutFragmentAddItemBinding;
@@ -30,6 +28,7 @@ import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.User;
 import com.blongho.householdexpenses.service.DatabaseUpdateService;
+import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
@@ -93,7 +92,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
                     .actionNavigationAddItemToNavigationCreateShoppingList());
           }
           binding.setCurrentList(shoppingList);
-          Log.i(TAG, "onActivityCreated: current shopping list " + binding.getCurrentList());
+          AppLogger.info(TAG, "onActivityCreated: current shopping list " + binding.getCurrentList());
         });
 
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), new Observer<User>() {

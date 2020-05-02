@@ -2,8 +2,8 @@ package com.blongho.householdexpenses.viewmodel;
 
 import android.app.Application;
 import android.content.Context;
-import android.util.Log;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
@@ -14,6 +14,7 @@ import com.blongho.householdexpenses.database.local.ShoppingListItemRepository;
 import com.blongho.householdexpenses.database.local.ShoppingListRepository;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
+import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -79,35 +80,42 @@ public class ShoppingListViewModel extends AndroidViewModel {
     return currentList;
   }
 
-  public void setCurrentList(final ShoppingList list) {
+  public void setCurrentList(@Nullable final ShoppingList list) {
     if (list != null) {
-      final double cost = Stream.of(repository.getItemsInShoppingList(list.getId()))
+      final List<Item> items = repository.getItemsInShoppingList(list.getId());
+      final double cost = Stream.of(items)
           .filterNot(Item::isBought)
           .mapToDouble(Item::getCost).sum();
       list.setCost(cost);
       list.setCurrent(true);
+      list.setItemCount(items.size());
+      currentList.setValue(list);
+    } else {
+      currentList.setValue(null);
     }
 
-    currentList.setValue(list);
   }
 
-  public void setCurrentList(final String listName) {
-    final ShoppingList list = repository.selectByName(listName);
-    setCurrentList(list);
+  public void setCurrentListFromName(@Nullable final String listName) {
+    if (listName != null) {
+      final ShoppingList list = repository.selectByName(listName.toLowerCase());
+      setCurrentList(list);
+    }
   }
 
   public HashMap<String, List<Item>> getData(final String shoppingList) {
-    final ShoppingList currentList = selectByName(shoppingList);
+    final ShoppingList currentList = selectByName(shoppingList.toLowerCase());
     final long id = currentList.getId();
     final List<Item> items = repository.getItemsInShoppingList(id);
     for (final Item item : items) {
-      Log.i(TAG, "getData: " + item);
+      AppLogger.info(TAG, "getData: " + item);
     }
     if (items.isEmpty()) {
       return new HashMap<>();
     }
     final double cost = Stream.of(items).mapToDouble(Item::getCost).sum();
     currentList.setCost(cost);
+    currentList.setItemCount(items.size());
     this.currentList.setValue(currentList);
 
     HashMap<String, List<Item>> listHashMap = new HashMap<String, List<Item>>();

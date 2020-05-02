@@ -54,7 +54,7 @@ public class ShoppingListGalleryAdapter extends ListAdapter<ShoppingList, Shoppi
       final PopupMenu popupMenu = new PopupMenu(holder.itemView.getContext(), v);
       popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_list, popupMenu.getMenu());
       popupMenu.setOnMenuItemClickListener(item -> {
-        listener.onMenuSelected(item);
+        listener.onMenuSelected(list, item);
         return true;
       });
       popupMenu.show();
@@ -85,6 +85,6 @@ public class ShoppingListGalleryAdapter extends ListAdapter<ShoppingList, Shoppi
 
   public interface OnShoppingListMenuItemClicked {
 
-    void onMenuSelected(final MenuItem item);
+    void onMenuSelected(final ShoppingList shoppingList, final MenuItem item);
   }
 }

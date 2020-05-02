@@ -6,9 +6,9 @@ import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Build;
 import android.os.LocaleList;
-import android.util.DisplayMetrics;
 import android.util.Log;
 import androidx.annotation.Nullable;
+import com.blongho.householdexpenses.BuildConfig;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -141,7 +141,7 @@ public class AppUtils {
     final Configuration configuration = resources.getConfiguration();
     configuration.setLocale(locale);
     resources.updateConfiguration(configuration, null);
-    Log.i(TAG, "setLocale: current language is " + lang);
+    AppLogger.info(TAG, "setLocale: current language is " + lang);
     new AppPreferences(context).updateString(AppPreferences.CURRENT_LANGUAGE, lang);
   }
 
@@ -171,4 +171,32 @@ public class AppUtils {
   }
 
  */
+
+  public static final class AppLogger {
+
+    public static void error(final String TAG, final String message) {
+      if (BuildConfig.DEBUG) {
+        Log.e(TAG, "SHL_BLONGHO " + message);
+      }
+    }
+
+    public static void info(final String TAG, final String message) {
+      if (BuildConfig.DEBUG) {
+        Log.i(TAG, "SHL_BLONGHO " + message);
+      }
+    }
+
+    public static void debug(final String TAG, final String message) {
+      if (BuildConfig.DEBUG) {
+        Log.d(TAG, "SHL_BLONGHO " + message);
+      }
+    }
+
+    public static void warn(final String TAG, final String message) {
+      if (BuildConfig.DEBUG) {
+        Log.w(TAG, "SHL_BLONGHO " + message);
+      }
+    }
+  }
+
 }

@@ -1,7 +1,6 @@
 package com.blongho.householdexpenses;
 
 import android.os.Bundle;
-import android.util.Log;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.Observer;
 import androidx.navigation.NavController;
@@ -12,6 +11,7 @@ import com.blongho.householdexpenses.database.remote.RemoteUserRepository;
 import com.blongho.householdexpenses.database.remote.RemoteUserRepository.RemoteUserRepositoryListener;
 import com.blongho.householdexpenses.model.User;
 import com.blongho.householdexpenses.util.AppPreferences;
+import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.bottomnavigation.LabelVisibilityMode;
 
@@ -43,7 +43,7 @@ public class MainActivity extends AppCompatActivity {
     remoteUserRepository.getCurrentUser().observe(this, new Observer<User>() {
       @Override
       public void onChanged(final User user) {
-        Log.i(TAG, "onChanged: Current user is " + user);
+        AppLogger.info(TAG, "onChanged: Current user is " + user);
       }
     });
 
@@ -62,12 +62,12 @@ public class MainActivity extends AppCompatActivity {
     listener = new RemoteUserRepositoryListener() {
       @Override
       public void onSuccess(final Object object) {
-        Log.i(TAG, "onSuccess: " + (String) object);
+        AppLogger.info(TAG, "onSuccess: " + (String) object);
       }
 
       @Override
       public void onFailure(final String failure) {
-        Log.e(TAG, "onFailure: " + failure);
+       AppLogger.error(TAG, "onFailure: " + failure);
       }
     };
   }

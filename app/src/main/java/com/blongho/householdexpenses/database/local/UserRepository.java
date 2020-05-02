@@ -2,10 +2,10 @@ package com.blongho.householdexpenses.database.local;
 
 import android.app.Application;
 import android.os.AsyncTask;
-import android.util.Log;
 import androidx.lifecycle.LiveData;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.User;
+import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
@@ -37,10 +37,10 @@ public class UserRepository {
       id = new GetUserIdAsync(dao).execute(usernameOrEmail).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-      Log.e(TAG, "getUserId: not good");
+     AppLogger.error(TAG, "getUserId: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-      Log.e(TAG, "getUserId: not good");
+     AppLogger.error(TAG, "getUserId: not good");
     }
     return id;
   }
@@ -51,10 +51,10 @@ public class UserRepository {
       user = new SelectUserByIdAsyncTask(dao).execute(id).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-      Log.e(TAG, "selectItemById: not good");
+     AppLogger.error(TAG, "selectItemById: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-      Log.e(TAG, "selectItemById: not good");
+     AppLogger.error(TAG, "selectItemById: not good");
     }
     return user;
   }
@@ -69,10 +69,10 @@ public class UserRepository {
       user = new SelectUserByUserNameAsyncTask(dao).execute(attribute).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-      Log.e(TAG, "getItemsWithAttribute: not good");
+     AppLogger.error(TAG, "getItemsWithAttribute: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-      Log.e(TAG, "getItemsWithAttribute: not good");
+     AppLogger.error(TAG, "getItemsWithAttribute: not good");
     }
     return user;
   }
@@ -88,10 +88,10 @@ public class UserRepository {
       shoppingLists = new GetShoppingListsAsync(dao).execute(correct).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-      Log.e(TAG, "getShoppingLists: not good");
+     AppLogger.error(TAG, "getShoppingLists: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-      Log.e(TAG, "getShoppingLists: not good");
+     AppLogger.error(TAG, "getShoppingLists: not good");
     }
     return shoppingLists;
   }
@@ -102,9 +102,9 @@ public class UserRepository {
       user = new GetCurrentUser(dao).execute().get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-      Log.e(TAG, "getCurrentUser: not good");
+     AppLogger.error(TAG, "getCurrentUser: not good");
     } catch (InterruptedException e) {
-      Log.e(TAG, "getCurrentUser: not good");
+     AppLogger.error(TAG, "getCurrentUser: not good");
     }
     return user;
   }

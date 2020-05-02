@@ -1,7 +1,6 @@
 package com.blongho.householdexpenses.database.local;
 
 import android.content.Context;
-import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.room.Database;
 import androidx.room.Room;
@@ -13,6 +12,7 @@ import com.blongho.householdexpenses.model.ItemCategory;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.ShoppingListItemJointTable;
 import com.blongho.householdexpenses.model.User;
+import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import java.util.concurrent.Executors;
 
 @Database(entities = {User.class, Item.class, ShoppingList.class,
@@ -44,7 +44,7 @@ abstract class AppDatabase extends RoomDatabase {
               new ItemCategory("Health care")
           );
         }
-        Log.i(TAG, "onCreate: db created " + (System.currentTimeMillis() - start));
+        AppLogger.info(TAG, "onCreate: db created " + (System.currentTimeMillis() - start));
       });
     }
 
@@ -56,7 +56,7 @@ abstract class AppDatabase extends RoomDatabase {
     @Override
     public void onDestructiveMigration(@NonNull final SupportSQLiteDatabase db) {
       super.onDestructiveMigration(db);
-      Log.i(TAG, "onDestructiveMigration: db destroyed");
+      AppLogger.info(TAG, "onDestructiveMigration: db destroyed");
     }
   };
 

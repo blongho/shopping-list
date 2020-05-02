@@ -15,13 +15,13 @@ public class ShoppingListController {
   }
 
   public boolean isValid(final String shoppingListName) {
-    final ShoppingList list = listViewModel.selectByName(shoppingListName);
-    return list != null;
+    final ShoppingList list = listViewModel.selectByName(shoppingListName.toLowerCase());
+    return list == null;
   }
 
 
   public boolean isValid(final ShoppingList list) {
-    return listViewModel.selectByName(list.getName()) != null;
+    return listViewModel.selectByName(list.getName().toLowerCase()) == null;
   }
 
   public boolean isDuplicateItem(final String itemName, final long listId) {

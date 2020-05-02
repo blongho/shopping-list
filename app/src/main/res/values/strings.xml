@@ -126,4 +126,8 @@
   <string name="shopping_list_created_on">Created on %1$s</string>
   <string name="shopping_list_updated">Last updated on %1$s</string>
   <string name="shopping_list_items">Items %1$d</string>
+  <string name="error_duplicate_shopping_list">A shopping list with that name already exist!</string>
+  <string name="edit_list">Change name of \'%1$s\'</string>
+  <string name="edit">Edit</string>
+  <string name="editing">Editing</string>
 </resources>

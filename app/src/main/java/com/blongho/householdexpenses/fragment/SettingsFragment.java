@@ -1,13 +1,13 @@
 package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
-import android.util.Log;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.preference.PreferenceFragmentCompat;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.util.AppUtils;
+import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 
 public class SettingsFragment extends PreferenceFragmentCompat implements
     OnPreferenceChangeListener {
@@ -30,14 +30,14 @@ public class SettingsFragment extends PreferenceFragmentCompat implements
       final String language = (String)newValue.toString().toLowerCase();
       switch (language) {
         case "swedish":
-          Log.i(TAG, "onPreferenceChange: in swedish language " + language);
+          AppLogger.info(TAG, "onPreferenceChange: in swedish language " + language);
           AppUtils.setLocale(requireContext(), "sv");
           getActivity().runOnUiThread(() -> {
             requireActivity().recreate();
           });
           return true;
         case "english":
-          Log.i(TAG, "onPreferenceChange: in english language " + language);
+          AppLogger.info(TAG, "onPreferenceChange: in english language " + language);
           AppUtils.setLocale(requireContext(), "en");
           getActivity().runOnUiThread(() -> {
             requireActivity().recreate();

@@ -4,7 +4,6 @@ import static android.app.Activity.RESULT_OK;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,6 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
 import com.blongho.householdexpenses.R;
+import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.firebase.ui.auth.AuthUI;
 import com.firebase.ui.auth.AuthUI.IdpConfig;
 import com.firebase.ui.auth.ErrorCodes;
@@ -106,21 +106,22 @@ public class AuthFragment extends Fragment {
     if (requestCode == RC_SIGN_IN) {
       IdpResponse response = IdpResponse.fromResultIntent(data);
       if (response != null) {
-        Log.i(TAG, "onActivityResult: " + response.toString());
+        AppLogger.info(TAG, "onActivityResult: " + response.toString());
       }
 
       if (resultCode == RESULT_OK) {
         // Successfully signed in
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        Log.i(TAG, "onActivityResult: current user " + user.getEmail() + " " + user.getUid()
-            + " " + user.getDisplayName() + " " + user.getPhoneNumber());
+        AppLogger
+            .info(TAG, "onActivityResult: current user " + user.getEmail() + " " + user.getUid()
+                + " " + user.getDisplayName() + " " + user.getPhoneNumber());
         // ...
       } else {
         // Sign in failed. If response is null the user canceled the
         // sign-in flow using the back button. Otherwise check
         // response.getError().getErrorCode() and handle the error.
         // ...
-        Log.i(TAG, "onActivityResult: error occured");
+        AppLogger.info(TAG, "onActivityResult: error occured");
         // Sign in failed
         if (response == null) {
           // User pressed back button
@@ -134,7 +135,7 @@ public class AuthFragment extends Fragment {
         }
 
         showSnackbar(R.string.error_sign_in_unknown);
-        Log.e(TAG, "Sign-in error: ", response.getError());
+        AppLogger.error(TAG, "Sign-in error: " + response.getError());
 
 
       }

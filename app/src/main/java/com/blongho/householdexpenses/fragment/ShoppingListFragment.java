@@ -1,7 +1,6 @@
 package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -23,6 +22,7 @@ import com.blongho.householdexpenses.controller.ShoppingListController;
 import com.blongho.householdexpenses.databinding.LayoutFragmentShoppingListBinding;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
+import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
@@ -39,7 +39,7 @@ public class ShoppingListFragment extends Fragment {
   private List<String> expandableListTitle;
   private HashMap<String, List<Item>> expandableListDetail;
   private ShoppingListViewModel listViewModel;
-  private LayoutFragmentShoppingListBinding listBinding;
+  private LayoutFragmentShoppingListBinding binding;
   private UserViewModel userViewModel;
   private static final String TAG = "ShoppingListFragment";
   private ShoppingListController listController;
@@ -63,21 +63,44 @@ public class ShoppingListFragment extends Fragment {
       Bundle savedInstanceState) {
 
     // Inflate the layout for this fragment
-    listBinding = LayoutFragmentShoppingListBinding.inflate(inflater, container, false);
-    expandableListView = listBinding.expandableListView;
-    listBinding.setShoppingList(listViewModel.getCurrentShoppingList());
-    //expandableListDetail = itemViewModel.getData();
-
+    binding = LayoutFragmentShoppingListBinding.inflate(inflater, container, false);
+    expandableListView = binding.expandableListView;
     setHasOptionsMenu(true);
-    if (listBinding.getShoppingList() != null) {
-      Log.i(TAG, "onCreateView: shopping list " + listBinding.getShoppingList());
+
+    // listBinding.setShoppingList(listViewModel.getCurrentShoppingList());
+    //expandableListDetail = itemViewModel.getData();
+    listViewModel.getCurrentList().observe(getViewLifecycleOwner(), new Observer<ShoppingList>() {
+      @Override
+      public void onChanged(final ShoppingList shoppingList) {
+        if (shoppingList == null) {
+          Navigation.findNavController(requireView())
+              .navigate(R.id.action_global_navigation_create_shopping_list);
+          return;
+        }
+
+        binding.setShoppingList(shoppingList);
+        if (shoppingList.getItemCount() < 1) {
+          binding.shoppingListInfo
+              .setText(getString(R.string.shopping_list_empty, shoppingList.getName()));
+        } else {
+          binding.shoppingListInfo.setText(
+              getString(R.string.shopping_list_your_items, shoppingList.getName(),
+                  shoppingList.getItemCount()));
+        }
+        Navigation.findNavController(requireView())
+            .getCurrentDestination().setLabel(shoppingList.getName());
+
+        AppLogger.info(TAG, "onCreateView: shopping list " + binding.getShoppingList());
+      }
+
+    });
+    if (listViewModel.getCurrentList() != null) {
       expandableListDetail = listViewModel
-          .getData(listViewModel.getCurrentShoppingList().getName());
+          .getData(listViewModel.getCurrentShoppingList().getName().toLowerCase());
       expandableListTitle = new ArrayList<String>(expandableListDetail.keySet());
       expandableListAdapter = new ShoppingListAdapter(expandableListTitle,
           expandableListDetail);
       expandableListView.setAdapter(expandableListAdapter);
-
       expandableListView.setOnGroupExpandListener(groupPosition -> {
       /*Toast.makeText(requireContext(),
           expandableListTitle.get(groupPosition) + " List Expanded.",
@@ -91,16 +114,16 @@ public class ShoppingListFragment extends Fragment {
 
       });
 
-      expandableListView.setOnChildClickListener((parent, v, groupPosition, childPosition, id) -> {
-        final Item item = expandableListDetail
-            .get(expandableListTitle.get(groupPosition))
-            .get(childPosition);
-        itemViewModel.setSelectedItem(item);
-        Navigation.findNavController(requireView())
-            .navigate(R.id.action_navigation_shopping_list_to_navigation_edit_item);
-        return false;
-      });
-
+      expandableListView
+          .setOnChildClickListener((parent, v, groupPosition, childPosition, id) -> {
+            final Item item = expandableListDetail
+                .get(expandableListTitle.get(groupPosition))
+                .get(childPosition);
+            itemViewModel.setSelectedItem(item);
+            Navigation.findNavController(requireView())
+                .navigate(R.id.action_navigation_shopping_list_to_navigation_edit_item);
+            return false;
+          });
       expandableListView.setOnGroupClickListener(new OnGroupClickListener() {
         @Override
         public boolean onGroupClick(final ExpandableListView parent, final View v,
@@ -109,15 +132,15 @@ public class ShoppingListFragment extends Fragment {
         }
       });
     }
-    return listBinding.getRoot();
+    return binding.getRoot();
   }
 
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
     super.onActivityCreated(savedInstanceState);
 
-    listBinding.setFragment(this);
-    listBinding.setLifecycleOwner(getActivity());
+    binding.setFragment(this);
+    binding.setLifecycleOwner(getActivity());
     /*
     listBinding.addItemInput.setOnEditorActionListener(this);
     listBinding.addItemInput.setOnClickListener(this);
@@ -126,7 +149,7 @@ public class ShoppingListFragment extends Fragment {
   }
 
   public void addItemAction(View v) {
-    if (listBinding.getShoppingList() == null) {
+    if (binding.getShoppingList() == null) {
       Navigation.findNavController(v)
           .navigate(ShoppingListFragmentDirections.actionGlobalNavigationCreateShoppingList());
     } else {
@@ -139,28 +162,8 @@ public class ShoppingListFragment extends Fragment {
   @Override
   public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
     super.onViewCreated(view, savedInstanceState);
-    if (listBinding.getShoppingList() == null) {
-      Navigation.findNavController(requireView())
-          .navigate(R.id.action_global_navigation_create_shopping_list);
-      return;
-    }
-    listViewModel.getCurrentList().observe(getViewLifecycleOwner(), new Observer<ShoppingList>() {
-      @Override
-      public void onChanged(final ShoppingList shoppingList) {
-        listBinding.setShoppingList(shoppingList);
-        Navigation.findNavController(requireView())
-            .getCurrentDestination().setLabel(shoppingList.getName());
 
-        final List<Item> items = listViewModel.getItemsInShoppingList(shoppingList.getId());
-        if (items.isEmpty()) {
-          listBinding.shoppingListInfo
-              .setText(getString(R.string.shopping_list_empty, shoppingList.getName()));
-        } else {
-          listBinding.shoppingListInfo.setText(
-              getString(R.string.shopping_list_your_items, shoppingList.getName(), items.size()));
-        }
-      }
-    });
+
   }
   /*
  public void processItem() {
@@ -223,6 +226,15 @@ public class ShoppingListFragment extends Fragment {
   @Override
   public boolean onOptionsItemSelected(@NonNull final MenuItem item) {
     if (item.getItemId() == R.id.menu_shopping_list_edit_name) {
+      final Bundle edit_bundle = new Bundle();
+      edit_bundle.putString("command", "edit");
+      edit_bundle.putString("list", binding.getShoppingList().getName());
+      Navigation.findNavController(binding.getRoot())
+          .navigate(R.id.action_global_navigation_create_shopping_list, edit_bundle);
+      Toasty.info(binding.getRoot().getContext(),
+          getString(R.string.editing) + " " + binding.getShoppingList().getName())
+          .show();
+      AppLogger.info(TAG, "Editing " + binding.getShoppingList().getName());
       Toasty.info(requireContext(), TAG + " edit name").show();
       return true;
     }
