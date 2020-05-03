@@ -131,4 +131,11 @@
   <string name="edit">Edit</string>
   <string name="editing">Editing</string>
   <string name="no_shopping_lists">You have no shopping lists. Click here to create one</string>
+  <string name="estimated_cost">estimated cost</string>
+  <string name="quantity">quantity</string>
+  <string name="bought">bought</string>
+  <string name="not_bought">not bought</string>
+  <string name="note">note</string>
+  <string name="has">has</string>
+  <string name="items">items</string>
 </resources>

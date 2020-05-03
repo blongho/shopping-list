@@ -181,7 +181,7 @@
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
-          android:text="@{item.createdAt + ``}"
+          android:text="@{item.createdAt != null? AppUtils.dateTimeFormatter(item.createdAt) : @string/empty}"
           android:textAppearance="@style/TextAppearance.AppCompat.Small" />
       </LinearLayout>
       <LinearLayout
@@ -203,7 +203,7 @@
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
-          android:text="@{item.updated + ``}"
+          android:text="@{item.updatedAt != null? AppUtils.dateTimeFormatter(item.updatedAt): @string/empty}"
           android:textAppearance="?android:attr/textAppearanceSmall" />
       </LinearLayout>
       <LinearLayout

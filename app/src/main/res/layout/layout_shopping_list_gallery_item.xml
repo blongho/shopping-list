@@ -5,6 +5,7 @@
       name="shoppingList"
       type="com.blongho.householdexpenses.model.ShoppingList" />
     <import type="android.view.View" />
+    <import type="com.blongho.householdexpenses.util.AppUtils" />
   </data>
 
   <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
@@ -17,10 +18,10 @@
     app:cardElevation="5dp"
     app:cardUseCompatPadding="true">
     <LinearLayout
-      android:padding="@dimen/default_padding"
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:orientation="vertical">
+      android:orientation="vertical"
+      android:padding="@dimen/default_padding">
       <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -50,16 +51,16 @@
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/shopping_list_creation"
         style="@style/MyMaterialTextFull"
-        android:text="@{@string/shopping_list_created_on(shoppingList.createdAt), default=@string/empty}" />
+        android:text="@{shoppingList.createdAt != null? @string/shopping_list_created_on(AppUtils.dateTimeFormatter(shoppingList.createdAt)):@string/empty}" />
 
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/shopping_list_last_updated"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="1dp"
+        android:text="@{shoppingList.updatedAt != null? @string/shopping_list_updated(AppUtils.dateTimeFormatter(shoppingList.updatedAt)): @string/empty}"
         android:textAppearance="@android:style/TextAppearance.DeviceDefault"
-        android:text="@{@string/shopping_list_updated(shoppingList.updated), default=@string/empty}"
-        android:visibility="@{shoppingList.updated == null? View.GONE: View.VISIBLE}" />
+        android:visibility="@{shoppingList.updated?View.VISIBLE:View.GONE}" />
     </LinearLayout>
   </androidx.cardview.widget.CardView>
 </layout>

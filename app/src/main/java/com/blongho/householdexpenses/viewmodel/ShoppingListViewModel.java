@@ -81,6 +81,8 @@ public class ShoppingListViewModel extends AndroidViewModel {
 
   public void setCurrentList(@Nullable final ShoppingList list) {
     if (list != null) {
+      AppLogger
+          .info(TAG, "Printable list " + list.printable(getApplication().getApplicationContext()));
       repository.resetCurrentList();
       list.setCurrent(true);
       repository.update(list);

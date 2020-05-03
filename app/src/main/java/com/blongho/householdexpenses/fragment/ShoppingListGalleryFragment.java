@@ -114,7 +114,6 @@ public class ShoppingListGalleryFragment extends Fragment implements
         AppLogger.info(TAG, shoppingList.getName() + " deleted ");
         break;
       case R.id.menu_shopping_list_detail:
-        shoppingList.setCurrent(true);
         listViewModel.setCurrentList(shoppingList);
         Navigation.findNavController(binding.getRoot())
             .navigate(ShoppingListGalleryFragmentDirections.actionGlobalNavigationShoppingList());

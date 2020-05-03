@@ -86,6 +86,8 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
     super.onActivityCreated(savedInstanceState);
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
         shoppingList -> {
+          AppLogger.info(TAG, "OnActivityCreated Current list is " + shoppingList);
+
           if (shoppingList == null) {
             Navigation.findNavController(requireView())
                 .navigate(AddItemFragmentDirections
@@ -133,9 +135,10 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
       }
       final Item it = binding.getItem();
       final ShoppingList list = binding.getCurrentList();
+      AppLogger.info(TAG, "ProcessItem Current list is " + list);
       if (!listController.isDuplicateItem(it.getName(), list.getId())) {
         itemViewModel.insert(it);
-        list.setUpdated(new Date());
+        list.setUpdatedAt(new Date());
         listViewModel.update(list);
         Toasty.success(requireContext(), it.getName() + " " + getString(R.string.info_inserted))
             .show();

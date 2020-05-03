@@ -9,10 +9,12 @@ import android.os.LocaleList;
 import android.util.Log;
 import androidx.annotation.Nullable;
 import com.blongho.householdexpenses.BuildConfig;
+import java.text.DateFormat;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Currency;
+import java.util.Date;
 import java.util.Locale;
 import java.util.Random;
 import java.util.regex.Matcher;
@@ -86,6 +88,20 @@ public class AppUtils {
         .format(Calendar.getInstance().getTime());
   }
 
+  /*
+  public static String dateTime(final Date date) {
+    SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", new Locale(getCurrentLocaleLanguage()));
+    return formatter.format(date.getTime());
+  }
+   */
+  public static String dateTimeFormatter(final Date date) {
+    final DateFormat formatter =
+        DateFormat.getDateTimeInstance(DateFormat.SHORT,
+            DateFormat.MEDIUM,
+            new Locale(getCurrentLocaleLanguage()));
+    return formatter.format(date);
+  }
+
   public static String currentYear() {
     return Calendar.getInstance().get(Calendar.YEAR) + "";
   }
@@ -129,6 +145,7 @@ public class AppUtils {
     numberFormat.setMaximumFractionDigits(2);
     return numberFormat.format(number);
   }
+  
 
   public static void setLocale(Context context, @Nullable final String lang) {
     Locale locale = null;

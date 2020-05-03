@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "c821dfe58efe83b5052d39af12d3f1b1",
+    "identityHash": "c81d28e24f3cc8a29469f0c7fb28627a",
     "entities": [
       {
         "tableName": "users",
@@ -101,7 +101,7 @@
       },
       {
         "tableName": "items",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `category` TEXT, `bought` INTEGER NOT NULL, `cost` REAL NOT NULL, `description` TEXT, `created_at` INTEGER DEFAULT CURRENT_TIMESTAMP, `updated_at` INTEGER DEFAULT CURRENT_TIMESTAMP, `isUpdated` INTEGER NOT NULL, `quantity` INTEGER NOT NULL, `unitCost` REAL NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `category` TEXT, `bought` INTEGER NOT NULL, `cost` REAL NOT NULL, `description` TEXT, `quantity` INTEGER NOT NULL, `unitCost` REAL NOT NULL, `createdAt` INTEGER, `updatedAt` INTEGER, `isHidden` INTEGER NOT NULL, `isUpdated` INTEGER NOT NULL)",
         "fields": [
           {
             "fieldPath": "id",
@@ -140,26 +140,6 @@
             "notNull": false
           },
           {
-            "fieldPath": "createdAt",
-            "columnName": "created_at",
-            "affinity": "INTEGER",
-            "notNull": false,
-            "defaultValue": "CURRENT_TIMESTAMP"
-          },
-          {
-            "fieldPath": "updatedAt",
-            "columnName": "updated_at",
-            "affinity": "INTEGER",
-            "notNull": false,
-            "defaultValue": "CURRENT_TIMESTAMP"
-          },
-          {
-            "fieldPath": "isUpdated",
-            "columnName": "isUpdated",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
             "fieldPath": "quantity",
             "columnName": "quantity",
             "affinity": "INTEGER",
@@ -169,6 +149,30 @@
             "fieldPath": "unitCost",
             "columnName": "unitCost",
             "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "isHidden",
+            "columnName": "isHidden",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isUpdated",
+            "columnName": "isUpdated",
+            "affinity": "INTEGER",
             "notNull": true
           }
         ],
@@ -200,7 +204,7 @@
       },
       {
         "tableName": "shopping_list",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `userId` INTEGER NOT NULL, `name` TEXT, `isCompleted` INTEGER NOT NULL, `isCurrent` INTEGER NOT NULL, `createdAt` INTEGER, `completedAt` INTEGER, `cost` REAL NOT NULL, `updated` INTEGER, `itemCount` INTEGER NOT NULL, FOREIGN KEY(`userId`) REFERENCES `users`(`id`) ON UPDATE CASCADE ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `userId` INTEGER NOT NULL, `name` TEXT, `isCompleted` INTEGER NOT NULL, `isCurrent` INTEGER NOT NULL, `completedAt` INTEGER, `cost` REAL NOT NULL, `itemCount` INTEGER NOT NULL, `createdAt` INTEGER, `updatedAt` INTEGER, `isHidden` INTEGER NOT NULL, `isUpdated` INTEGER NOT NULL, FOREIGN KEY(`userId`) REFERENCES `users`(`id`) ON UPDATE CASCADE ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -233,12 +237,6 @@
             "notNull": true
           },
           {
-            "fieldPath": "createdAt",
-            "columnName": "createdAt",
-            "affinity": "INTEGER",
-            "notNull": false
-          },
-          {
             "fieldPath": "completedAt",
             "columnName": "completedAt",
             "affinity": "INTEGER",
@@ -251,14 +249,32 @@
             "notNull": true
           },
           {
-            "fieldPath": "updated",
-            "columnName": "updated",
+            "fieldPath": "itemCount",
+            "columnName": "itemCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
             "affinity": "INTEGER",
             "notNull": false
           },
           {
-            "fieldPath": "itemCount",
-            "columnName": "itemCount",
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "isHidden",
+            "columnName": "isHidden",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isUpdated",
+            "columnName": "isUpdated",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -450,7 +466,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c821dfe58efe83b5052d39af12d3f1b1')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c81d28e24f3cc8a29469f0c7fb28627a')"
     ]
   }
 }

@@ -29,6 +29,7 @@ import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import es.dmoral.toasty.Toasty;
+import java.util.Date;
 
 public class EditItemFragment extends Fragment implements OnItemSelectedListener {
 
@@ -117,6 +118,7 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
         Toasty.warning(requireContext(), getString(R.string.error_item_name_empty)).show();
         return;
       }
+      binding.getItem().setUpdatedAt(new Date());
       itemViewModel.update(binding.getItem());
       Navigation.findNavController(requireView()).navigateUp();
     });
@@ -127,7 +129,7 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
       final long id) {
     binding.getItem().setCategory((String) spinner.getSelectedItem());
     spinner.setSelection(position);
-   AppLogger.info(TAG, "onItemSelected: " + binding.getItem());
+    AppLogger.info(TAG, "onItemSelected: " + binding.getItem());
   }
 
   @Override

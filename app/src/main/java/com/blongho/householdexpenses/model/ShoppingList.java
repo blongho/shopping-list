@@ -1,6 +1,7 @@
 package com.blongho.householdexpenses.model;
 
-import androidx.databinding.BaseObservable;
+import android.content.Context;
+import android.content.res.Resources;
 import androidx.databinding.Bindable;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
@@ -8,6 +9,8 @@ import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 import com.blongho.householdexpenses.BR;
+import com.blongho.householdexpenses.R;
+import com.blongho.householdexpenses.util.AppUtils;
 import java.util.Date;
 import java.util.List;
 
@@ -31,7 +34,7 @@ import java.util.List;
         @Index(value = {"name"}, unique = true)
     }
 )
-public class ShoppingList extends BaseObservable {
+public class ShoppingList extends BaseModel {
 
   @PrimaryKey(autoGenerate = true)
   private long id;
@@ -39,10 +42,8 @@ public class ShoppingList extends BaseObservable {
   private String name;
   private boolean isCompleted; // Every item in the shopping list is satisfactory
   private boolean isCurrent; // this is the current shopping list
-  private Date createdAt;
   private Date completedAt;
   private double cost;
-  private Date updated;
   private int itemCount;
 
 
@@ -53,19 +54,16 @@ public class ShoppingList extends BaseObservable {
   public ShoppingList(final String name, final long userId) {
     this.name = name;
     this.userId = userId;
-    createdAt = new Date();
 
   }
 
   @Ignore
   public ShoppingList(final String name) {
     this.name = name;
-    createdAt = new Date();
   }
 
   public ShoppingList() {
     this("");
-    createdAt = new Date();
     itemCount = 0;
     cost = 0.0;
   }
@@ -94,13 +92,6 @@ public class ShoppingList extends BaseObservable {
     this.userId = uid;
   }
 
-  public Date getCreatedAt() {
-    return createdAt;
-  }
-
-  public void setCreatedAt(final Date createdAt) {
-    this.createdAt = createdAt;
-  }
 
   public boolean isCompleted() {
     return isCompleted;
@@ -136,55 +127,6 @@ public class ShoppingList extends BaseObservable {
     notifyPropertyChanged(BR.cost);
   }
 
-  @Override
-  public String toString() {
-    final StringBuffer sb = new StringBuffer("ShoppingList{");
-    sb.append("id=").append(id);
-    sb.append(", userId=").append(userId);
-    sb.append(", name='").append(name).append('\'');
-    sb.append(", isCompleted=").append(isCompleted);
-    sb.append(", isCurrent=").append(isCurrent);
-    sb.append(", createdAt=").append(createdAt);
-    sb.append(", completedAt=").append(completedAt);
-    sb.append(", cost=").append(cost);
-    sb.append(", updated=").append(updated);
-    sb.append('}');
-    return sb.toString();
-  }
-
-  @Override
-  public boolean equals(final Object o) {
-    if (this == o) {
-      return true;
-    }
-    if (o == null || getClass() != o.getClass()) {
-      return false;
-    }
-
-    final ShoppingList list = (ShoppingList) o;
-
-    if (userId != list.userId) {
-      return false;
-    }
-    if (!name.equals(list.name)) {
-      return false;
-    }
-    return createdAt.equals(list.createdAt);
-  }
-
-  @Override
-  public int hashCode() {
-    int result = (int) (userId ^ (userId >>> 32));
-    result = 31 * result + name.hashCode();
-    result = 31 * result + createdAt.hashCode();
-    return result;
-  }
-
-
-  @Bindable
-  public Date getUpdated() {
-    return updated;
-  }
 
   @Bindable
   public int getItemCount() {
@@ -196,12 +138,6 @@ public class ShoppingList extends BaseObservable {
     notifyPropertyChanged(BR.itemCount);
   }
 
-  public void setUpdated(final Date updated) {
-    this.updated = updated;
-    notifyPropertyChanged(BR.updated);
-
-  }
-
   public List<Item> getItems() {
     return items;
   }
@@ -210,4 +146,90 @@ public class ShoppingList extends BaseObservable {
     this.items = items;
   }
 
+  @Override
+  public boolean equals(final Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+
+    final ShoppingList that = (ShoppingList) o;
+
+    if (id != that.id) {
+      return false;
+    }
+    if (userId != that.userId) {
+      return false;
+    }
+    return name.equals(that.name);
+  }
+
+  @Override
+  public int hashCode() {
+    int result = (int) (id ^ (id >>> 32));
+    result = 31 * result + (int) (userId ^ (userId >>> 32));
+    result = 31 * result + name.hashCode();
+    return result;
+  }
+
+  @Override
+  public String toString() {
+    final StringBuffer sb = new StringBuffer("ShoppingList{");
+    sb.append("id=").append(id);
+    sb.append(", userId=").append(userId);
+    sb.append(", name='").append(name).append('\'');
+    sb.append(", isCompleted=").append(isCompleted);
+    sb.append(", isCurrent=").append(isCurrent);
+    sb.append(", completedAt=").append(completedAt);
+    sb.append(", cost=").append(cost);
+    sb.append(", itemCount=").append(itemCount);
+    sb.append(", items=[").append(items);
+    if (items != null) {
+      for (final Item item : items) {
+        sb.append(item);
+      }
+    }
+    sb.append(']');
+    sb.append(super.toString());
+    return sb.toString();
+  }
+
+  /**
+   * Implement the printable version of the model
+   *
+   * @return the print-friendly version of the model
+   */
+  @Ignore
+  @Override
+  public String printable(Context context) {
+    Resources resources = context.getResources();
+    StringBuilder builder = new StringBuilder();
+    builder.append(name);
+    builder.append(", ")
+        .append(resources.getString(R.string.estimated_cost))
+        .append(" = ")
+        .append(AppUtils.formatCurrency(context, cost));
+    if (items.isEmpty()) {
+      builder.append(", ").append(resources.getString(R.string.shopping_list_empty, ""));
+    } else {
+      int idx = 1;
+      builder.append(", ")
+          .append(resources.getString(R.string.has))
+          .append(" ")
+          .append(itemCount)
+          .append(" ")
+          .append(resources.getString(R.string.items))
+          .append("\n{\n");
+      for (final Item item : items) {
+        builder.append(idx).append(". ");
+        builder.append(item.printable(context));
+        builder.append("\n");
+        idx++;
+      }
+    }
+    builder.append("}");
+    return builder.toString();
+  }
 }

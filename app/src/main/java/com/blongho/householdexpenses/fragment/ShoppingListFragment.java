@@ -72,6 +72,8 @@ public class ShoppingListFragment extends Fragment {
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(), new Observer<ShoppingList>() {
       @Override
       public void onChanged(final ShoppingList shoppingList) {
+        AppLogger.info(TAG, "Current list is " + shoppingList);
+
         if (shoppingList == null) {
           Navigation.findNavController(requireView())
               .navigate(R.id.action_global_navigation_create_shopping_list);
