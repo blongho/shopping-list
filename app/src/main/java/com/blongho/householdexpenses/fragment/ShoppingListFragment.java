@@ -19,9 +19,11 @@ import androidx.navigation.Navigation;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ShoppingListAdapter;
 import com.blongho.householdexpenses.controller.ShoppingListController;
+import com.blongho.householdexpenses.database.local.ShoppingListItemRepository;
 import com.blongho.householdexpenses.databinding.LayoutFragmentShoppingListBinding;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
+import com.blongho.householdexpenses.model.ShoppingListItemJointTable;
 import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
@@ -36,13 +38,14 @@ public class ShoppingListFragment extends Fragment {
   private static final String TAG = "ShoppingListFragment";
   private ItemViewModel itemViewModel;
   private ExpandableListView expandableListView;
-  private ExpandableListAdapter expandableListAdapter;
+  private ShoppingListAdapter expandableListAdapter;
   private List<String> expandableListTitle;
   private HashMap<String, List<Item>> expandableListDetail;
   private ShoppingListViewModel listViewModel;
   private LayoutFragmentShoppingListBinding binding;
   private UserViewModel userViewModel;
   private ShoppingListController listController;
+  private ShoppingListItemRepository listItemRepository;
 
   public ShoppingListFragment() {
     // Required empty public constructor
@@ -56,6 +59,7 @@ public class ShoppingListFragment extends Fragment {
     listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
     userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
     listController = new ShoppingListController(listViewModel);
+    listItemRepository = new ShoppingListItemRepository(requireActivity().getApplication());
   }
 
   @Override
@@ -66,9 +70,46 @@ public class ShoppingListFragment extends Fragment {
     binding = LayoutFragmentShoppingListBinding.inflate(inflater, container, false);
     expandableListView = binding.expandableListView;
     setHasOptionsMenu(true);
+    binding.setFragment(this);
+    binding.setLifecycleOwner(getActivity());
+    showList();
+    updateList();
+    return binding.getRoot();
+  }
 
-    // listBinding.setShoppingList(listViewModel.getCurrentShoppingList());
-    //expandableListDetail = itemViewModel.getData();
+  @Override
+  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
+    super.onActivityCreated(savedInstanceState);
+  }
+
+  public void addItemAction(View v) {
+    if (binding.getShoppingList() == null) {
+      Navigation.findNavController(v)
+          .navigate(ShoppingListFragmentDirections.actionGlobalNavigationCreateShoppingList());
+    } else {
+      Navigation.findNavController(v)
+          .navigate(
+              ShoppingListFragmentDirections.actionNavigationShoppingListToNavigationAddItem());
+    }
+  }
+
+  @Override
+  public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
+    super.onViewCreated(view, savedInstanceState);
+
+  }
+
+  private void updateList(){
+    itemViewModel.getAllItems().observe(getViewLifecycleOwner(), new Observer<List<Item>>() {
+      @Override
+      public void onChanged(final List<Item> items) {
+        ShoppingList current = listViewModel.getCurrentList().getValue();
+        expandableListAdapter.submitMap(listViewModel.getData(current));
+      }
+    });
+  }
+
+  private void showList() {
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(), new Observer<ShoppingList>() {
       @Override
       public void onChanged(final ShoppingList shoppingList) {
@@ -118,37 +159,7 @@ public class ShoppingListFragment extends Fragment {
         });
 
       }
-
-
     });
-
-    binding.setFragment(this);
-    binding.setLifecycleOwner(getActivity());
-    return binding.getRoot();
-  }
-
-  @Override
-  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
-    super.onActivityCreated(savedInstanceState);
-
-  }
-
-  public void addItemAction(View v) {
-    if (binding.getShoppingList() == null) {
-      Navigation.findNavController(v)
-          .navigate(ShoppingListFragmentDirections.actionGlobalNavigationCreateShoppingList());
-    } else {
-      Navigation.findNavController(v)
-          .navigate(
-              ShoppingListFragmentDirections.actionNavigationShoppingListToNavigationAddItem());
-    }
-  }
-
-  @Override
-  public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
-    super.onViewCreated(view, savedInstanceState);
-
-
   }
   /*
  public void processItem() {

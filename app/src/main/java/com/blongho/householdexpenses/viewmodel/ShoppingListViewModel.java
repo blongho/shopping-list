@@ -35,9 +35,8 @@ public class ShoppingListViewModel extends AndroidViewModel {
     repository = new ShoppingListRepository(application);
     allShoppingLists = repository.getAll();
     itemRepository = new ItemRepository(application);
-    final ShoppingList current = repository.getCurrentShoppingList();
+    currentList.postValue(repository.getCurrentShoppingList().getValue());
     jointRepo = new ShoppingListItemRepository(application);
-    setCurrentList(current);
   }
 
   public void insert(final ShoppingList... shoppingLists) {
@@ -86,10 +85,10 @@ public class ShoppingListViewModel extends AndroidViewModel {
           .info(TAG, "Printable list " + list.printable(getApplication().getApplicationContext()));
       repository.resetCurrentList();
       list.setCurrent(true);
+      list.setItems(repository.getItemsInShoppingList(list.getId()));
       repository.update(list);
+      currentList.setValue(list);
     }
-    currentList.setValue(list);
-
   }
 
   public void setCurrentListFromName(@Nullable final String listName) {
@@ -128,10 +127,6 @@ public class ShoppingListViewModel extends AndroidViewModel {
       AppLogger.info(TAG, "getData current list is null");
     }
     return listHashMap;
-  }
-
-  public ShoppingList getCurrentShoppingList() {
-    return repository.getCurrentShoppingList();
   }
 
   /**

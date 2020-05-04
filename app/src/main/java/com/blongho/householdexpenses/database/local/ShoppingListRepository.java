@@ -131,19 +131,8 @@ public class ShoppingListRepository {
     return id;
   }
 
-  public ShoppingList getCurrentShoppingList() {
-    ShoppingList list = null;
-    try {
-      list = new CurrentShoppingListAsync(dao).execute().get();
-      getItemsAndCost(list);
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "getCurrentShoppingList:  not good");
-    } catch (InterruptedException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "getCurrentShoppingList:  not good");
-    }
-    return list;
+  public LiveData<ShoppingList> getCurrentShoppingList() {
+    return dao.currentShoppingList();
   }
 
   public List<ShoppingList> getUserShoppingLists(final long userId) {
@@ -309,7 +298,7 @@ public class ShoppingListRepository {
       return dao.getShoppingListId(strings[0].toLowerCase());
     }
   }
-
+/*
   private static class CurrentShoppingListAsync extends AsyncTask<Void, Void, ShoppingList> {
 
     private final ShoppingListDao dao;
@@ -324,7 +313,7 @@ public class ShoppingListRepository {
       return dao.currentShoppingList();
     }
   }
-
+*/
   private static class ShoppingListsByUser extends AsyncTask<Long, Void, List<ShoppingList>> {
 
     private final ShoppingListDao dao;

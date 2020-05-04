@@ -50,7 +50,7 @@ interface ShoppingListDao {
   long getShoppingListId(final String shoppingListName);
 
   @Query("SELECT * FROM shopping_list WHERE isCurrent = 1")
-  ShoppingList currentShoppingList();
+  LiveData<ShoppingList> currentShoppingList();
 
   @Query("SELECT * FROM shopping_list WHERE userId =:userId")
   List<ShoppingList> getUserShoppingLists(final long userId);

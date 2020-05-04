@@ -143,11 +143,12 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
         listViewModel.update(list);
         Toasty.success(requireContext(), it.getName() + " " + getString(R.string.info_inserted))
             .show();
+        listViewModel.setCurrentList(list);
+        Navigation.findNavController(requireView()).navigate(R.id.action_navigation_add_item_pop);
         DatabaseUpdateService
             .insert(requireActivity().getApplication(),
                 list.getName(),
                 it.getName());
-        Navigation.findNavController(requireView()).navigate(R.id.action_navigation_add_item_pop);
 
       } else {
         Toasty.warning(requireContext(), getString(R.string.error_item_name_duplicate)).show();
