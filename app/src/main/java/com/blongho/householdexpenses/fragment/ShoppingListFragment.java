@@ -24,6 +24,7 @@ import com.blongho.householdexpenses.databinding.LayoutFragmentShoppingListBindi
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.ShoppingListItemJointTable;
+import com.blongho.householdexpenses.util.AppUtils;
 import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
@@ -233,6 +234,8 @@ public class ShoppingListFragment extends Fragment {
       AppLogger.info(TAG, "Editing " + binding.getShoppingList().getName());
       Toasty.info(requireContext(), TAG + " edit name").show();
       return true;
+    }else if(item.getItemId() == R.id.menu_shopping_list_share){
+      AppUtils.shareTextToOtherApps(requireContext(),  binding.getShoppingList().printable(requireContext()));
     }
     return super.onOptionsItemSelected(item);
   }

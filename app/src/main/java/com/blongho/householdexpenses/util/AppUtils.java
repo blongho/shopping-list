@@ -2,6 +2,7 @@ package com.blongho.householdexpenses.util;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Build;
@@ -162,6 +163,15 @@ public class AppUtils {
     new AppPreferences(context).updateString(AppPreferences.CURRENT_LANGUAGE, lang);
   }
 
+  public static void shareTextToOtherApps(Context context, final String textToShare) {
+    Intent sendIntent = new Intent();
+    sendIntent.setAction(Intent.ACTION_SEND);
+    sendIntent.putExtra(Intent.EXTRA_TEXT, textToShare);
+    sendIntent.setType("text/plain");
+
+    Intent shareIntent = Intent.createChooser(sendIntent, null);
+    context.startActivity(shareIntent);
+  }
 
 /*
   public static void setLocale(Context context, @Nullable final String lang){

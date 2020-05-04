@@ -11,6 +11,8 @@ import androidx.room.PrimaryKey;
 import com.blongho.householdexpenses.BR;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.util.AppUtils;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 
@@ -204,35 +206,38 @@ public class ShoppingList extends BaseModel {
   @Ignore
   @Override
   public String printable(Context context) {
-    Resources resources = context.getResources();
+    final Resources resources = context.getResources();
     StringBuilder builder = new StringBuilder();
     builder.append(name);
-    builder.append(", ")
-        .append(resources.getString(R.string.estimated_cost))
-        .append(" = ")
-        .append(AppUtils.formatCurrency(context, cost));
+    builder.append(" ");
+
     if (items.isEmpty()) {
-      builder.append(", ").append(resources.getString(R.string.shopping_list_empty, ""));
+      builder.append(", ").append(resources.getString(R.string.shopping_list_empty, ""))
+          .append(".");
     } else {
-      int idx = 1;
       builder.append(", ")
           .append(resources.getString(R.string.has))
           .append(" ")
           .append(itemCount)
           .append(" ")
           .append(resources.getString(R.string.items))
-          .append("\n{\n");
+          .append(", ")
+          .append(resources.getString(R.string.estimated_cost))
+          .append(" = ")
+          .append(AppUtils.formatCurrency(context, cost))
+          .append("\n\n");
+      int idx = 0;
+      Collections.sort(items, (o1, o2) -> o1.getName().compareTo(o2.getName()));
       for (final Item item : items) {
         if (item != null) {
-          builder.append(idx).append(". ");
+          builder.append(++idx).append(". ");
           builder.append(item.printable(context));
+          builder.append("\n");
         }
         builder.append("\n");
-        idx++;
-
       }
     }
-    builder.append("}");
+    builder.append("");
     return builder.toString();
   }
 }

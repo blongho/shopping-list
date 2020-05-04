@@ -15,8 +15,10 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ShoppingListGalleryAdapter;
+import com.blongho.householdexpenses.adapter.ShoppingListGalleryAdapter.ShoppingListItemListener;
 import com.blongho.householdexpenses.databinding.LayoutFragmentShoppingListGalleryBinding;
 import com.blongho.householdexpenses.model.ShoppingList;
+import com.blongho.householdexpenses.util.AppUtils;
 import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
@@ -25,7 +27,7 @@ import java.util.List;
 
 
 public class ShoppingListGalleryFragment extends Fragment implements
-    ShoppingListGalleryAdapter.OnShoppingListMenuItemClicked {
+    ShoppingListItemListener {
 
   private static final String TAG = "ShoppingListGalleryFrag";
   private ShoppingListViewModel listViewModel;
@@ -91,36 +93,35 @@ public class ShoppingListGalleryFragment extends Fragment implements
     AppLogger.info(TAG, "onMenuSelected: shopping list is " + shoppingList);
     switch (item.getItemId()) {
       case R.id.menu_shopping_list_edit_name:
-        final Bundle edit_bundle = new Bundle();
-        edit_bundle.putString("command", "edit");
-        edit_bundle.putString("list", shoppingList.getName());
-        Navigation.findNavController(binding.getRoot())
-            .navigate(R.id.action_global_navigation_create_shopping_list, edit_bundle);
-        Toasty.info(binding.getRoot().getContext(),
-            getString(R.string.editing) + " " + shoppingList.getName())
-            .show();
-        AppLogger.info(TAG, "Editing " + shoppingList.getName());
+        editShoppingListName(shoppingList);
         break;
       case R.id.menu_shopping_list_delete:
-        listViewModel.delete(shoppingList);
-        if (shoppingList.isCurrent()) {
-          listViewModel.setCurrentList(null);
-        }
-        Navigation.findNavController(binding.getRoot()).navigate(
-            ShoppingListGalleryFragmentDirections.actionGlobalShoppingListGalleryFragment());
-        Toasty.info(binding.getRoot().getContext(),
-            shoppingList.getName() + " " + R.string.item_deleted).show();
-        AppLogger.info(TAG, shoppingList.getName() + " deleted ");
+        deleteList(shoppingList);
         break;
       case R.id.menu_shopping_list_detail:
-        listViewModel.setCurrentList(shoppingList);
-        Navigation.findNavController(binding.getRoot())
-            .navigate(ShoppingListGalleryFragmentDirections.actionGlobalNavigationShoppingList());
-        AppLogger.info(TAG, "Going for details of " + shoppingList.getName());
+        showDetails(shoppingList);
         break;
-
-
+      case R.id.menu_shopping_list_share:
+        AppUtils.shareTextToOtherApps(requireContext(), shoppingList.printable(requireContext()));
+        break;
     }
+  }
+
+  /**
+   * A Card has been clicked. Pass on the ShoppingList and do something with it
+   *
+   * @param shoppingList the ShoppingList card clicked
+   */
+  @Override
+  public void onCardClicked(final ShoppingList shoppingList) {
+    showDetails(shoppingList);
+  }
+
+  private void showDetails(final ShoppingList shoppingList) {
+    listViewModel.setCurrentList(shoppingList);
+    Navigation.findNavController(binding.getRoot())
+        .navigate(ShoppingListGalleryFragmentDirections.actionGlobalNavigationShoppingList());
+    AppLogger.info(TAG, "Going for details of " + shoppingList.getName());
   }
 
   public void addList() {
@@ -129,5 +130,30 @@ public class ShoppingListGalleryFragment extends Fragment implements
     Navigation.findNavController(binding.getRoot())
         .navigate(R.id.action_global_navigation_create_shopping_list, createBundle);
     AppLogger.info(TAG, "Adding a new list item");
+  }
+
+  private void editShoppingListName(final ShoppingList shoppingList) {
+    final Bundle edit_bundle = new Bundle();
+    edit_bundle.putString("command", "edit");
+    edit_bundle.putString("list", shoppingList.getName());
+    Navigation.findNavController(binding.getRoot())
+        .navigate(R.id.action_global_navigation_create_shopping_list, edit_bundle);
+    Toasty.info(binding.getRoot().getContext(),
+        getString(R.string.editing) + " " + shoppingList.getName())
+        .show();
+    AppLogger.info(TAG, "Editing " + shoppingList.getName());
+  }
+
+  private void deleteList(final ShoppingList shoppingList) {
+    shoppingList.setHidden(true);
+    listViewModel.update(shoppingList);
+    if (shoppingList.isCurrent()) {
+      listViewModel.setCurrentList(null);
+    }
+    Navigation.findNavController(binding.getRoot()).navigate(
+        ShoppingListGalleryFragmentDirections.actionGlobalShoppingListGalleryFragment());
+    Toasty.info(binding.getRoot().getContext(),
+        shoppingList.getName() + " " + R.string.item_deleted).show();
+    AppLogger.info(TAG, shoppingList.getName() + " deleted ");
   }
 }

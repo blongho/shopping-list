@@ -30,7 +30,7 @@ public class ShoppingListGalleryAdapter extends ListAdapter<ShoppingList, Shoppi
       return newItem.equals(oldItem);
     }
   };
-  private OnShoppingListMenuItemClicked listener;
+  private ShoppingListItemListener listener;
 
   public ShoppingListGalleryAdapter() {
     super(diffCallback);
@@ -58,17 +58,32 @@ public class ShoppingListGalleryAdapter extends ListAdapter<ShoppingList, Shoppi
       });
       popupMenu.show();
     });
+    holder.itemView.setOnClickListener(v -> listener.onCardClicked(list));
   }
 
   public void setListener(
-      final OnShoppingListMenuItemClicked listener) {
+      final ShoppingListItemListener listener) {
     this.listener = listener;
   }
 
-  public interface OnShoppingListMenuItemClicked {
+  public interface ShoppingListItemListener {
 
+    /**
+     * A menu item has been selected, pass on the menu id and shopping list
+     *
+     * @param shoppingList the ShoppingList with this menu item
+     * @param item The menu item selected
+     */
     void onMenuSelected(final ShoppingList shoppingList, final MenuItem item);
+
+    /**
+     * A Card has been clicked. Pass on the ShoppingList and do something with it
+     *
+     * @param shoppingList the ShoppingList card clicked
+     */
+    void onCardClicked(final ShoppingList shoppingList);
   }
+
 
   static class ShoppingListViewHolder extends RecyclerView.ViewHolder {
 

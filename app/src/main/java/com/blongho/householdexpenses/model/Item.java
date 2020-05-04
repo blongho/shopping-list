@@ -150,13 +150,11 @@ public class Item extends BaseModel implements Serializable {
   @Ignore
   @Override
   public String printable(Context context) {
-    Resources res = context.getResources();
-    return name + "," + res.getString(R.string.note) + "=" + description
-        + ", " + res.getString(R.string.quantity) + "=" + quantity
+    final Resources res = context.getResources();
+    return name + " (" + description
+        + "), " + res.getString(R.string.quantity) + "=" + quantity
         + ", " + res.getString(R.string.estimated_cost) + "= "
         + (cost == 0 ? res.getString(R.string.unknown) : AppUtils.formatCurrency(context, cost))
-        + (isBought ? ", " + res.getString(R.string.bought)
-        : ", " + res.getString(R.string.not_bought))
         + ".";
   }
 }
