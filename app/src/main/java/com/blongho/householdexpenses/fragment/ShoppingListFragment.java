@@ -33,6 +33,7 @@ import java.util.List;
 
 public class ShoppingListFragment extends Fragment {
 
+  private static final String TAG = "ShoppingListFragment";
   private ItemViewModel itemViewModel;
   private ExpandableListView expandableListView;
   private ExpandableListAdapter expandableListAdapter;
@@ -41,7 +42,6 @@ public class ShoppingListFragment extends Fragment {
   private ShoppingListViewModel listViewModel;
   private LayoutFragmentShoppingListBinding binding;
   private UserViewModel userViewModel;
-  private static final String TAG = "ShoppingListFragment";
   private ShoppingListController listController;
 
   public ShoppingListFragment() {
@@ -89,64 +89,47 @@ public class ShoppingListFragment extends Fragment {
               getString(R.string.shopping_list_your_items, shoppingList.getName(),
                   shoppingList.getItemCount()));
         }
-        Navigation.findNavController(requireView())
-            .getCurrentDestination().setLabel(shoppingList.getName());
 
-        AppLogger.info(TAG, "onCreateView: shopping list " + binding.getShoppingList());
+        AppLogger.info(TAG, "binding shopping list is " + binding.getShoppingList());
+
+        expandableListDetail = listViewModel
+            .getData(shoppingList);
+        expandableListTitle = new ArrayList<String>(expandableListDetail.keySet());
+        expandableListAdapter = new ShoppingListAdapter(expandableListTitle,
+            expandableListDetail);
+        expandableListView.setAdapter(expandableListAdapter);
+
+        expandableListView
+            .setOnChildClickListener((parent, v, groupPosition, childPosition, id) -> {
+              final Item item = expandableListDetail
+                  .get(expandableListTitle.get(groupPosition))
+                  .get(childPosition);
+              itemViewModel.setSelectedItem(item);
+              Navigation.findNavController(requireView())
+                  .navigate(R.id.action_navigation_shopping_list_to_navigation_edit_item);
+              return false;
+            });
+        expandableListView.setOnGroupClickListener(new OnGroupClickListener() {
+          @Override
+          public boolean onGroupClick(final ExpandableListView parent, final View v,
+              final int groupPosition, final long id) {
+            return false;
+          }
+        });
+
       }
 
+
     });
-    if (listViewModel.getCurrentList() != null) {
-      expandableListDetail = listViewModel
-          .getData();
-      expandableListTitle = new ArrayList<String>(expandableListDetail.keySet());
-      expandableListAdapter = new ShoppingListAdapter(expandableListTitle,
-          expandableListDetail);
-      expandableListView.setAdapter(expandableListAdapter);
-      expandableListView.setOnGroupExpandListener(groupPosition -> {
-      /*Toast.makeText(requireContext(),
-          expandableListTitle.get(groupPosition) + " List Expanded.",
-          Toast.LENGTH_SHORT).show();*/
-      });
 
-      expandableListView.setOnGroupCollapseListener(groupPosition -> {
-      /*Toast.makeText(requireContext(),
-          expandableListTitle.get(groupPosition) + " List Collapsed.",
-          Toast.LENGTH_SHORT).show();*/
-
-      });
-
-      expandableListView
-          .setOnChildClickListener((parent, v, groupPosition, childPosition, id) -> {
-            final Item item = expandableListDetail
-                .get(expandableListTitle.get(groupPosition))
-                .get(childPosition);
-            itemViewModel.setSelectedItem(item);
-            Navigation.findNavController(requireView())
-                .navigate(R.id.action_navigation_shopping_list_to_navigation_edit_item);
-            return false;
-          });
-      expandableListView.setOnGroupClickListener(new OnGroupClickListener() {
-        @Override
-        public boolean onGroupClick(final ExpandableListView parent, final View v,
-            final int groupPosition, final long id) {
-          return false;
-        }
-      });
-    }
+    binding.setFragment(this);
+    binding.setLifecycleOwner(getActivity());
     return binding.getRoot();
   }
 
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
     super.onActivityCreated(savedInstanceState);
-
-    binding.setFragment(this);
-    binding.setLifecycleOwner(getActivity());
-    /*
-    listBinding.addItemInput.setOnEditorActionListener(this);
-    listBinding.addItemInput.setOnClickListener(this);
-    */
 
   }
 

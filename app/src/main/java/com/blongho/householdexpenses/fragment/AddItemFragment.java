@@ -94,7 +94,8 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
                     .actionNavigationAddItemToNavigationCreateShoppingList());
           }
           binding.setCurrentList(shoppingList);
-          AppLogger.info(TAG, "onActivityCreated: current shopping list " + binding.getCurrentList());
+          AppLogger
+              .info(TAG, "onActivityCreated: current shopping list " + binding.getCurrentList());
         });
 
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), new Observer<User>() {

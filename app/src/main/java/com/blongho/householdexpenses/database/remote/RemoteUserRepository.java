@@ -19,12 +19,12 @@ import java.util.concurrent.ExecutionException;
 
 public class RemoteUserRepository {
 
-  private RemoteUserRepositoryListener listener;
-  private final FirebaseAuth firebaseAuth;
   private static final String TAG = "UserRepository";
   private static volatile RemoteUserRepository instance;
-  private DatabaseReference databaseReference;
+  private final FirebaseAuth firebaseAuth;
   private final MutableLiveData<User> mutableLiveData = new MutableLiveData<>();
+  private RemoteUserRepositoryListener listener;
+  private DatabaseReference databaseReference;
 
   private RemoteUserRepository() {
     firebaseAuth = FirebaseAuth.getInstance();
@@ -51,10 +51,23 @@ public class RemoteUserRepository {
     return instance;
   }
 
+  private static User getUserFromFirebaseUser(final FirebaseUser firebaseUser) {
+    if (firebaseUser != null) {
+      User user = new User(firebaseUser.getDisplayName(), firebaseUser.getEmail());
+      if (firebaseUser.getPhoneNumber() != null) {
+        user.setPhoneNumber(firebaseUser.getPhoneNumber());
+      }
+      if (firebaseUser.getPhotoUrl() != null) {
+        user.setImageUrl(firebaseUser.getPhotoUrl().toString());
+      }
+      return user;
+    }
+    return null;
+  }
+
   public void insert(final User user) {
     new AddUserAsyncTask(databaseReference, listener).execute(user);
   }
-
 
   public void setListener(
       final RemoteUserRepositoryListener listener) {
@@ -77,11 +90,6 @@ public class RemoteUserRepository {
       e.printStackTrace();
     }
     return mutableLiveData;
-  }
-
-
-  public void logout() {
-    firebaseAuth.signOut();
   }
 
 /*
@@ -157,84 +165,8 @@ public class RemoteUserRepository {
 
   }*/
 
-  // Async task for the User dao
-  private static class AddUserAsyncTask extends AsyncTask<User, Void, Void> {
-
-    private final DatabaseReference databaseReference;
-    private final RemoteUserRepositoryListener listener;
-
-    private AddUserAsyncTask(final DatabaseReference databaseReference,
-        RemoteUserRepositoryListener listener) {
-      this.databaseReference = databaseReference;
-      this.listener = listener;
-    }
-
-    @Override
-    protected Void doInBackground(final User... users) {
-      databaseReference.child(users[0].getUsername()).setValue(users[0])
-          .addOnCompleteListener(
-              new OnCompleteListener<Void>() {
-                @Override
-                public void onComplete(@NonNull final Task<Void> task) {
-                  if (task.isSuccessful() || task.isComplete()) {
-                    listener.onSuccess("Hello there");
-                  }
-                }
-              })
-          .addOnFailureListener(new OnFailureListener() {
-            @Override
-            public void onFailure(@NonNull final Exception e) {
-              listener.onFailure(e.getMessage());
-            }
-          });
-      return null;
-    }
-  }
-
-  private static class DeleteUserAsyncTask extends AsyncTask<User, Void, Void> {
-
-    private final DatabaseReference databaseReference;
-
-    private DeleteUserAsyncTask(final DatabaseReference databaseReference) {
-      this.databaseReference = databaseReference;
-    }
-
-    @Override
-    protected Void doInBackground(final User... users) {
-
-      return null;
-    }
-  }
-
-  private static class UpdateUserAsyncTask extends AsyncTask<User, Void, Void> {
-
-    private final FirebaseAuth reference;
-
-    private UpdateUserAsyncTask(final FirebaseAuth reference) {
-      this.reference = reference;
-    }
-
-    @Override
-    protected Void doInBackground(final User... users) {
-      FirebaseUser user = reference.getCurrentUser();
-      reference.updateCurrentUser(user);
-      return null;
-    }
-  }
-
-  private static class GetCurrentUser extends AsyncTask<Void, Void, User> {
-
-    private final FirebaseAuth auth;
-
-    private GetCurrentUser(final FirebaseAuth auth) {
-      this.auth = auth;
-    }
-
-
-    @Override
-    protected User doInBackground(final Void... voids) {
-      return getUserFromFirebaseUser(auth.getCurrentUser());
-    }
+  public void logout() {
+    firebaseAuth.signOut();
   }
 
   /*
@@ -319,17 +251,83 @@ public class RemoteUserRepository {
     void onFailure(final String failure);
   }
 
-  private static User getUserFromFirebaseUser(final FirebaseUser firebaseUser) {
-    if (firebaseUser != null) {
-      User user = new User(firebaseUser.getDisplayName(), firebaseUser.getEmail());
-      if (firebaseUser.getPhoneNumber() != null) {
-        user.setPhoneNumber(firebaseUser.getPhoneNumber());
-      }
-      if (firebaseUser.getPhotoUrl() != null) {
-        user.setImageUrl(firebaseUser.getPhotoUrl().toString());
-      }
-      return user;
+  // Async task for the User dao
+  private static class AddUserAsyncTask extends AsyncTask<User, Void, Void> {
+
+    private final DatabaseReference databaseReference;
+    private final RemoteUserRepositoryListener listener;
+
+    private AddUserAsyncTask(final DatabaseReference databaseReference,
+        RemoteUserRepositoryListener listener) {
+      this.databaseReference = databaseReference;
+      this.listener = listener;
     }
-    return null;
+
+    @Override
+    protected Void doInBackground(final User... users) {
+      databaseReference.child(users[0].getUsername()).setValue(users[0])
+          .addOnCompleteListener(
+              new OnCompleteListener<Void>() {
+                @Override
+                public void onComplete(@NonNull final Task<Void> task) {
+                  if (task.isSuccessful() || task.isComplete()) {
+                    listener.onSuccess("Hello there");
+                  }
+                }
+              })
+          .addOnFailureListener(new OnFailureListener() {
+            @Override
+            public void onFailure(@NonNull final Exception e) {
+              listener.onFailure(e.getMessage());
+            }
+          });
+      return null;
+    }
+  }
+
+  private static class DeleteUserAsyncTask extends AsyncTask<User, Void, Void> {
+
+    private final DatabaseReference databaseReference;
+
+    private DeleteUserAsyncTask(final DatabaseReference databaseReference) {
+      this.databaseReference = databaseReference;
+    }
+
+    @Override
+    protected Void doInBackground(final User... users) {
+
+      return null;
+    }
+  }
+
+  private static class UpdateUserAsyncTask extends AsyncTask<User, Void, Void> {
+
+    private final FirebaseAuth reference;
+
+    private UpdateUserAsyncTask(final FirebaseAuth reference) {
+      this.reference = reference;
+    }
+
+    @Override
+    protected Void doInBackground(final User... users) {
+      FirebaseUser user = reference.getCurrentUser();
+      reference.updateCurrentUser(user);
+      return null;
+    }
+  }
+
+  private static class GetCurrentUser extends AsyncTask<Void, Void, User> {
+
+    private final FirebaseAuth auth;
+
+    private GetCurrentUser(final FirebaseAuth auth) {
+      this.auth = auth;
+    }
+
+
+    @Override
+    protected User doInBackground(final Void... voids) {
+      return getUserFromFirebaseUser(auth.getCurrentUser());
+    }
   }
 }

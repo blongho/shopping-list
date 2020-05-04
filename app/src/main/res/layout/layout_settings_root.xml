@@ -29,8 +29,8 @@
         android:layout_marginRight="@dimen/card_view_horizontal_margin"
         android:layout_marginBottom="@dimen/card_view_vertical_margin"
         android:columnCount="2"
-        android:onClick="@{(v)->fragment.toToUserProfile(v)}"
         android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{(v)->fragment.toToUserProfile(v)}"
         android:rowCount="2">
 
         <de.hdodenhof.circleimageview.CircleImageView
@@ -79,47 +79,47 @@
       <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/settings_action_settings"
         style="@style/MyButtonFullWidth"
-        android:onClick="@{(v)->fragment.goToSettings(v)}"
         android:drawableEnd="@drawable/ic_settings"
         android:drawableRight="@drawable/ic_settings"
+        android:onClick="@{(v)->fragment.goToSettings(v)}"
         android:text="@string/title_application_settings" />
 
       <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/settings_action_share_app"
         style="@style/MyButtonFullWidth"
-        android:onClick="@{()->fragment.shareApp()}"
         android:drawableEnd="@drawable/ic_menu_share"
         android:drawableRight="@drawable/ic_menu_share"
+        android:onClick="@{()->fragment.shareApp()}"
         android:text="@string/menu_share_app" />
 
       <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/settings_action_rate_app"
         style="@style/MyButtonFullWidth"
-        android:onClick="@{()->fragment.rateApp()}"
         android:drawableEnd="@drawable/ic_rate_app"
         android:drawableRight="@drawable/ic_rate_app"
+        android:onClick="@{()->fragment.rateApp()}"
         android:text="@string/menu_rate_app" />
 
       <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/settings_action_contact"
         style="@style/MyButtonFullWidth"
-        android:onClick="@{()->fragment.contactUs()}"
         android:drawableEnd="@drawable/ic_contact_us"
         android:drawableRight="@drawable/ic_contact_us"
+        android:onClick="@{()->fragment.contactUs()}"
         android:text="@string/menu_contact_us" />
       <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/settings_action_about_us"
         style="@style/MyButtonFullWidth"
-        android:onClick="@{()->fragment.aboutUs()}"
         android:drawableEnd="@drawable/ic_info"
         android:drawableRight="@drawable/ic_info"
+        android:onClick="@{()->fragment.aboutUs()}"
         android:text="@string/menu_about_us" />
       <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/settings_action_privacy_policy"
         style="@style/MyButtonFullWidth"
-        android:onClick="@{()->fragment.privacyPolicy()}"
         android:drawableEnd="@drawable/ic_privacy"
         android:drawableRight="@drawable/ic_privacy"
+        android:onClick="@{()->fragment.privacyPolicy()}"
         android:text="@string/menu_privacy_policy" />
     </LinearLayout>
   </androidx.core.widget.NestedScrollView>

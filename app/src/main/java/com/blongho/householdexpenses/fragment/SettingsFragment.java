@@ -27,7 +27,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements
   @Override
   public boolean onPreferenceChange(final Preference preference, final Object newValue) {
     if (preference instanceof ListPreference) {
-      final String language = (String)newValue.toString().toLowerCase();
+      final String language = (String) newValue.toString().toLowerCase();
       switch (language) {
         case "swedish":
           AppLogger.info(TAG, "onPreferenceChange: in swedish language " + language);

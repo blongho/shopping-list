@@ -21,9 +21,9 @@ import com.blongho.householdexpenses.viewmodel.UserViewModel;
  */
 public class UserProfileFragment extends Fragment {
 
+  private static final String TAG = "UserProfileFragment";
   private LayoutFragmentUserProfileBinding binding;
   private UserViewModel userViewModel;
-  private static final String TAG = "UserProfileFragment";
 
   public UserProfileFragment() {
     // Required empty public constructor

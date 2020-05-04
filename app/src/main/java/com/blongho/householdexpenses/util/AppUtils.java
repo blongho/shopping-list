@@ -145,7 +145,7 @@ public class AppUtils {
     numberFormat.setMaximumFractionDigits(2);
     return numberFormat.format(number);
   }
-  
+
 
   public static void setLocale(Context context, @Nullable final String lang) {
     Locale locale = null;

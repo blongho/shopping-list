@@ -30,12 +30,11 @@ public class ShoppingListGalleryAdapter extends ListAdapter<ShoppingList, Shoppi
       return newItem.equals(oldItem);
     }
   };
+  private OnShoppingListMenuItemClicked listener;
 
   public ShoppingListGalleryAdapter() {
     super(diffCallback);
   }
-
-  private OnShoppingListMenuItemClicked listener;
 
   @NonNull
   @Override
@@ -66,6 +65,11 @@ public class ShoppingListGalleryAdapter extends ListAdapter<ShoppingList, Shoppi
     this.listener = listener;
   }
 
+  public interface OnShoppingListMenuItemClicked {
+
+    void onMenuSelected(final ShoppingList shoppingList, final MenuItem item);
+  }
+
   static class ShoppingListViewHolder extends RecyclerView.ViewHolder {
 
     private final LayoutShoppingListGalleryItemBinding itemBinding;
@@ -81,10 +85,5 @@ public class ShoppingListGalleryAdapter extends ListAdapter<ShoppingList, Shoppi
     }
 
 
-  }
-
-  public interface OnShoppingListMenuItemClicked {
-
-    void onMenuSelected(final ShoppingList shoppingList, final MenuItem item);
   }
 }

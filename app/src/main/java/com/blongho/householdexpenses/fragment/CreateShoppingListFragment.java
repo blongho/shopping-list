@@ -87,7 +87,8 @@ public class CreateShoppingListFragment extends Fragment {
   }
 
   public void cancelAction() {
-    Navigation.findNavController(requireView()).navigate(CreateShoppingListFragmentDirections.actionNavigationCreateShoppingListPop());
+    Navigation.findNavController(requireView())
+        .navigate(CreateShoppingListFragmentDirections.actionNavigationCreateShoppingListPop());
   }
 
 

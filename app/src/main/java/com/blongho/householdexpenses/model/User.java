@@ -1,11 +1,7 @@
 package com.blongho.householdexpenses.model;
 
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.widget.ImageView;
 import androidx.annotation.DrawableRes;
 import androidx.databinding.BaseObservable;
-import androidx.databinding.BindingAdapter;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.Index;

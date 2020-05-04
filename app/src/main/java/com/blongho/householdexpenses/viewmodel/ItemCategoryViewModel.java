@@ -12,9 +12,9 @@ import java.util.concurrent.Executors;
 
 public class ItemCategoryViewModel extends AndroidViewModel {
 
+  private final MutableLiveData<ItemCategory> category = new MutableLiveData<>();
   private ItemCategoryRepository repository;
   private LiveData<List<ItemCategory>> allCategories;
-  private final MutableLiveData<ItemCategory> category = new MutableLiveData<>();
   private List<String> categoryNames;
 
   public ItemCategoryViewModel(Application application) {

@@ -223,10 +223,13 @@ public class ShoppingList extends BaseModel {
           .append(resources.getString(R.string.items))
           .append("\n{\n");
       for (final Item item : items) {
-        builder.append(idx).append(". ");
-        builder.append(item.printable(context));
+        if (item != null) {
+          builder.append(idx).append(". ");
+          builder.append(item.printable(context));
+        }
         builder.append("\n");
         idx++;
+
       }
     }
     builder.append("}");

@@ -72,7 +72,8 @@ public class SettingsRootFragment extends Fragment {
 
   public void privacyPolicy() {
     Toasty.info(requireContext(), getString(R.string.menu_privacy_policy)).show();
-  Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_shoppingListGalleryFragment);
+    Navigation.findNavController(binding.getRoot())
+        .navigate(R.id.action_global_shoppingListGalleryFragment);
   }
 
   public void aboutUs() {

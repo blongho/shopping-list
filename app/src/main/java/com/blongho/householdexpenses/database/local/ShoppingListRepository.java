@@ -14,8 +14,8 @@ import java.util.concurrent.ExecutionException;
 
 public class ShoppingListRepository {
 
-  private final ItemRepository itemRepository;
   private static final String TAG = "ShoppingListRepository";
+  private final ItemRepository itemRepository;
   private final ShoppingListDao dao;
 
   public ShoppingListRepository(Application application) {

@@ -120,8 +120,8 @@
       app:destination="@id/navigation_shopping_list_gallery" />
     <argument
       android:name="list"
-      app:argType="string"
-      android:defaultValue="Shopping List" />
+      android:defaultValue="Shopping List"
+      app:argType="string" />
     <action
       android:id="@+id/action_navigation_create_shopping_list_pop"
       app:popUpTo="@id/navigation_create_shopping_list"

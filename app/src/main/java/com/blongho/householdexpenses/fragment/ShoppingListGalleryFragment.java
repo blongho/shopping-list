@@ -27,13 +27,12 @@ import java.util.List;
 public class ShoppingListGalleryFragment extends Fragment implements
     ShoppingListGalleryAdapter.OnShoppingListMenuItemClicked {
 
+  private static final String TAG = "ShoppingListGalleryFrag";
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
   private LayoutFragmentShoppingListGalleryBinding binding;
   private RecyclerView recyclerView;
   private ShoppingListGalleryAdapter adapter;
-
-  private static final String TAG = "ShoppingListGalleryFrag";
 
   public ShoppingListGalleryFragment() {
     // Required empty public constructor

@@ -13,8 +13,8 @@ public class ItemRepository {
 
   private static final String TAG = "ItemRepository";
   private final ItemDao itemDao;
-  private LiveData<List<Item>> allItems;
   private final Application app;
+  private LiveData<List<Item>> allItems;
 
   public ItemRepository(Application application) {
     itemDao = AppDatabase.getInstance(application).itemDao();

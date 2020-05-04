@@ -67,7 +67,8 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
         items -> {
           adapterItem.submitList(items);
           if (!items.isEmpty()) {
-            AppLogger.info(TAG, "onCreateView: " + AppUtils.formattedDouble(items.get(0).getCost()));
+            AppLogger
+                .info(TAG, "onCreateView: " + AppUtils.formattedDouble(items.get(0).getCost()));
           }
           adapterItem.notifyDataSetChanged();
         });
@@ -91,7 +92,7 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
         // todo send user to authentication
-       AppLogger.error(TAG, "onChanged: Current user is null");
+        AppLogger.error(TAG, "onChanged: Current user is null");
         Toasty.info(requireContext(), "Exiting because of authentication").show();
       }
       homeBinding.setUser(user);
