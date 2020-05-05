@@ -51,9 +51,9 @@
           android:layout_height="wrap_content"
           android:layout_row="0"
           android:layout_column="1"
-          android:layout_marginStart="@dimen/default_padding"
-          android:layout_marginLeft="@dimen/default_padding"
-          android:layout_marginTop="@dimen/default_padding"
+          android:layout_marginStart="@dimen/spacing_8dp"
+          android:layout_marginLeft="@dimen/spacing_8dp"
+          android:layout_marginTop="@dimen/spacing_8dp"
           android:text="@{user.username, default=@string/profile_user_name}"
           android:textAppearance="?android:attr/textAppearanceMedium" />
 
@@ -63,9 +63,9 @@
           android:layout_height="wrap_content"
           android:layout_row="1"
           android:layout_column="1"
-          android:layout_marginStart="@dimen/default_padding"
-          android:layout_marginLeft="@dimen/default_padding"
-          android:layout_marginTop="@dimen/default_padding"
+          android:layout_marginStart="@dimen/spacing_8dp"
+          android:layout_marginLeft="@dimen/spacing_8dp"
+          android:layout_marginTop="@dimen/spacing_8dp"
           android:text="@{user.email, default=@string/profile_user_email}"
           android:textAppearance="?android:attr/textAppearanceMedium" />
       </GridLayout>
@@ -73,7 +73,7 @@
       <View
         android:layout_width="match_parent"
         android:layout_height="2dp"
-        android:layout_margin="@dimen/default_padding"
+        android:layout_margin="@dimen/spacing_8dp"
         android:background="?android:attr/colorBackground" />
 
       <androidx.appcompat.widget.AppCompatButton

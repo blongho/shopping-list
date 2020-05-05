@@ -6,7 +6,7 @@
   <dimen name="nav_header_vertical_spacing">8dp</dimen>
   <dimen name="fab_margin">16dp</dimen>
   <dimen name="margin_horizontal_view">32dp</dimen>
-  <dimen name="default_padding">8dp</dimen>
+  <dimen name="spacing_8dp">8dp</dimen>
   <dimen name="margin_horizontal">64dp</dimen>
   <dimen name="activity_horizontal_margin">8dp</dimen>
   <!-- Default screen margins, per the Android Design guidelines. -->
@@ -18,7 +18,7 @@
 
   <dimen name="app_bar_height">200dp</dimen>
   <dimen name="text_margin">16dp</dimen>
-
+  <dimen name="spacing_24dp">24dp</dimen>
   <dimen name="divider_width">0.6dp</dimen>
   <dimen name="detail_backdrop_height">250dp</dimen>
 
@@ -43,4 +43,5 @@
   <dimen name="card_view_corner_radius">2dp</dimen>
   <dimen name="user_profile_image_ht">72dp</dimen>
   <dimen name="user_profile_image_wt">72dp</dimen>
+  <dimen name="spacing_96dp">96dp</dimen>
 </resources>

@@ -96,6 +96,7 @@ public class AuthFragment extends Fragment {
             .setLogo(R.mipmap.ic_sign_in_logo)
             .setTheme(R.style.AppTheme)
             .enableAnonymousUsersAutoUpgrade()
+            .setTosAndPrivacyPolicyUrls("http://www.example.com", "http://www.example.com")
             .build(),
         RC_SIGN_IN);
   }

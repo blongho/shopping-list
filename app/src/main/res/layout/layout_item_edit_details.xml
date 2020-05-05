@@ -19,22 +19,22 @@
     <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:layout_margin="@dimen/default_padding"
+      android:layout_margin="@dimen/spacing_8dp"
       android:orientation="vertical">
       <LinearLayout
         android:id="@+id/item_edit_name_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/default_padding"
-        android:layout_marginBottom="@dimen/default_padding"
+        android:layout_marginTop="@dimen/spacing_8dp"
+        android:layout_marginBottom="@dimen/spacing_8dp"
         android:baselineAligned="false"
         android:orientation="horizontal">
         <com.google.android.material.textfield.TextInputLayout
           android:id="@+id/item_edit_name_field"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
-          android:layout_marginTop="@dimen/default_padding"
-          android:layout_marginBottom="@dimen/default_padding"
+          android:layout_marginTop="@dimen/spacing_8dp"
+          android:layout_marginBottom="@dimen/spacing_8dp"
           android:hint="@string/hint_item_name">
           <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/item_edit_name"
@@ -49,8 +49,8 @@
         android:id="@+id/item_edit_category_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/default_padding"
-        android:layout_marginBottom="@dimen/default_padding"
+        android:layout_marginTop="@dimen/spacing_8dp"
+        android:layout_marginBottom="@dimen/spacing_8dp"
         android:orientation="horizontal">
         <com.google.android.material.textview.MaterialTextView
           android:layout_width="0dp"
@@ -72,8 +72,8 @@
         android:id="@+id/item_edit_description_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/default_padding"
-        android:layout_marginBottom="@dimen/default_padding"
+        android:layout_marginTop="@dimen/spacing_8dp"
+        android:layout_marginBottom="@dimen/spacing_8dp"
         android:hint="@string/hint_item_description">
         <com.google.android.material.textfield.TextInputEditText
           android:id="@+id/item_edit_description"
@@ -85,7 +85,7 @@
         android:id="@+id/item_edit_bought_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/default_padding"
+        android:layout_marginTop="@dimen/spacing_8dp"
         android:layout_marginBottom="@dimen/activity_default_margin">
         <com.google.android.material.checkbox.MaterialCheckBox
           android:id="@+id/item_edit_bought"
@@ -99,16 +99,16 @@
         android:id="@+id/item_edit_cost_calculation_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/default_padding"
-        android:layout_marginBottom="@dimen/default_padding"
+        android:layout_marginTop="@dimen/spacing_8dp"
+        android:layout_marginBottom="@dimen/spacing_8dp"
         android:baselineAligned="false"
         android:orientation="horizontal">
         <com.google.android.material.textfield.TextInputLayout
           android:id="@+id/item_edit_quantity_hint"
           android:layout_width="0dp"
           android:layout_height="wrap_content"
-          android:layout_marginTop="@dimen/default_padding"
-          android:layout_marginBottom="@dimen/default_padding"
+          android:layout_marginTop="@dimen/spacing_8dp"
+          android:layout_marginBottom="@dimen/spacing_8dp"
           android:layout_weight="1"
           android:hint="@string/hint_item_quantity">
           <com.google.android.material.textfield.TextInputEditText
@@ -125,8 +125,8 @@
           android:id="@+id/item_edit_unit_cost_hint"
           android:layout_width="0dp"
           android:layout_height="wrap_content"
-          android:layout_marginTop="@dimen/default_padding"
-          android:layout_marginBottom="@dimen/default_padding"
+          android:layout_marginTop="@dimen/spacing_8dp"
+          android:layout_marginBottom="@dimen/spacing_8dp"
           android:layout_weight="1"
           android:hint="@string/hint_item_unit_cost">
           <com.google.android.material.textfield.TextInputEditText
@@ -144,8 +144,8 @@
         android:id="@+id/item_edit_cost_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/default_padding"
-        android:layout_marginBottom="@dimen/default_padding"
+        android:layout_marginTop="@dimen/spacing_8dp"
+        android:layout_marginBottom="@dimen/spacing_8dp"
         android:orientation="horizontal">
         <com.google.android.material.textview.MaterialTextView
           android:id="@+id/item_edit_cost_text"
@@ -167,8 +167,8 @@
         android:id="@+id/item_edit_created_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/default_padding"
-        android:layout_marginBottom="@dimen/default_padding"
+        android:layout_marginTop="@dimen/spacing_8dp"
+        android:layout_marginBottom="@dimen/spacing_8dp"
         android:orientation="horizontal">
 
         <com.google.android.material.textview.MaterialTextView
@@ -188,8 +188,8 @@
         android:id="@+id/item_edit_updated_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/default_padding"
-        android:layout_marginBottom="@dimen/default_padding"
+        android:layout_marginTop="@dimen/spacing_8dp"
+        android:layout_marginBottom="@dimen/spacing_8dp"
         android:orientation="horizontal"
         android:visibility="@{item.updated?View.VISIBLE: View.GONE}">
 
@@ -210,13 +210,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/margin_horizontal_view"
-        android:layout_marginBottom="@dimen/default_padding"
+        android:layout_marginBottom="@dimen/spacing_8dp"
         android:orientation="horizontal">
         <com.google.android.material.textview.MaterialTextView
           android:id="@+id/item_edit_error"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
-          android:layout_marginTop="@dimen/default_padding"
+          android:layout_marginTop="@dimen/spacing_8dp"
           android:text="@string/empty"
           android:textAppearance="@style/TextAppearance.AppCompat.Medium"
           android:textColor="@color/colorError" />

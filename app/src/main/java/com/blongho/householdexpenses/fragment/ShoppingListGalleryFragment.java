@@ -66,6 +66,12 @@ public class ShoppingListGalleryFragment extends Fragment implements
     recyclerView.setAdapter(adapter);
     adapter.setListener(this);
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
+      if(user != null){
+        Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_login_fragment);
+
+       // Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_auth);
+        return;
+      }
       final List<ShoppingList> shoppingLists = listViewModel
           .getShoppingListsByUserId(user.getId());
       if (shoppingLists.isEmpty()) {

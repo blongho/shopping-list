@@ -1,6 +1,9 @@
 package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
+import android.text.Html;
+import android.text.Spanned;
+import android.text.method.LinkMovementMethod;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -20,6 +23,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.model.User;
 import com.blongho.householdexpenses.viewmodel.LoginViewModel;
+import com.google.android.material.textview.MaterialTextView;
 import es.dmoral.toasty.Toasty;
 
 public class LoginFragment extends Fragment {
@@ -38,7 +42,7 @@ public class LoginFragment extends Fragment {
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    loginViewModel = new ViewModelProvider(requireActivity()).get(LoginViewModel.class);
+    //loginViewModel = new ViewModelProvider(requireActivity()).get(LoginViewModel.class);
 
   }
 
@@ -46,11 +50,15 @@ public class LoginFragment extends Fragment {
   public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
     super.onViewCreated(view, savedInstanceState);
 
-    final EditText usernameEditText = view.findViewById(R.id.username);
+    final EditText usernameEditText = view.findViewById(R.id.email);
     final EditText passwordEditText = view.findViewById(R.id.password);
-    final Button loginButton = view.findViewById(R.id.login);
-    final ProgressBar loadingProgressBar = view.findViewById(R.id.loading);
-
+    final Button loginButton = view.findViewById(R.id.auth_button_login);
+    final ProgressBar loadingProgressBar = view.findViewById(R.id.auth_loading);
+    Spanned policy = Html.fromHtml(getString(R.string.tos_and_pp));
+    MaterialTextView termsOfUse = (MaterialTextView) view.findViewById(R.id.auth_tos_and_pp);
+    termsOfUse.setText(policy);
+    termsOfUse.setMovementMethod(LinkMovementMethod.getInstance());
+/*
     loginViewModel.getCurrentUser().observe(getViewLifecycleOwner(), new Observer<User>() {
       @Override
       public void onChanged(final User user) {
@@ -78,6 +86,8 @@ public class LoginFragment extends Fragment {
             passwordEditText.getText().toString());
       }
     });
+     */
+
   }
 
 
@@ -89,5 +99,7 @@ public class LoginFragment extends Fragment {
           Toast.LENGTH_LONG).show();
     }
   }
+
+
 
 }

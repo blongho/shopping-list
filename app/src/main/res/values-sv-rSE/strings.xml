@@ -60,7 +60,7 @@
   <string name="prompt_password">Lösenord</string>
   <string name="action_sign_in">Logga in eller skapa ett konto</string>
   <string name="action_sign_in_short">Logga in</string>
-  <string name="welcome">Välkomen!</string>
+  <string name="welcome">Välkomen %1$s!</string>
   <string name="invalid_username">Ogiltigt användarnamn</string>
   <string name="invalid_password">Lösenord kan inte vara mindre än fem bokstäver</string>
   <string name="login_failed">Inloggning mislykades</string>

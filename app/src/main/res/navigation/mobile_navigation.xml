@@ -126,6 +126,9 @@
       android:id="@+id/action_navigation_create_shopping_list_pop"
       app:popUpTo="@id/navigation_create_shopping_list"
       app:popUpToInclusive="true" />
+    <action
+      android:id="@+id/action_navigation_create_shopping_list_to_navigation_login_fragment"
+      app:destination="@id/navigation_login_fragment" />
   </fragment>
   <fragment
     android:id="@+id/navigation_settings"
@@ -165,7 +168,14 @@
     android:id="@+id/navigation_login_fragment"
     android:name="com.blongho.householdexpenses.fragment.LoginFragment"
     android:label="Login"
-    tools:layout="@layout/layout_fragment_login" />
+    tools:layout="@layout/layout_fragment_login" >
+    <action
+      android:id="@+id/action_navigation_login_fragment_to_navigation_shopping_list_gallery"
+      app:destination="@id/navigation_shopping_list_gallery" />
+    <action
+      android:id="@+id/action_navigation_login_fragment_to_navigation_create_shopping_list"
+      app:destination="@id/navigation_create_shopping_list" />
+  </fragment>
   <fragment
     android:id="@+id/navigation_settings_root"
     android:name="com.blongho.householdexpenses.fragment.SettingsRootFragment"
@@ -210,6 +220,9 @@
       android:id="@+id/action_navigation_shopping_list_gallery_pop"
       app:popUpTo="@id/navigation_shopping_list_gallery"
       app:popUpToInclusive="true" />
+    <action
+      android:id="@+id/action_navigation_shopping_list_gallery_to_navigation_login_fragment"
+      app:destination="@id/navigation_login_fragment" />
   </fragment>
   <action
     android:id="@+id/action_global_shoppingListGalleryFragment"
@@ -217,4 +230,5 @@
   <action
     android:id="@+id/action_global_navigation_shopping_list"
     app:destination="@id/navigation_shopping_list" />
+  <action android:id="@+id/action_global_navigation_login_fragment" app:destination="@id/navigation_login_fragment" />
 </navigation>
