@@ -2,6 +2,8 @@ package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
@@ -77,19 +79,33 @@ public class ShoppingListGalleryFragment extends Fragment implements
     });
 
     binding.setFragment(this);
+    binding.setLifecycleOwner(requireActivity());
+    setHasOptionsMenu(true);
     return binding.getRoot();
   }
 
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
     super.onActivityCreated(savedInstanceState);
+  }
 
-    binding.setLifecycleOwner(requireActivity());
+  @Override
+  public void onCreateOptionsMenu(@NonNull final Menu menu, @NonNull final MenuInflater inflater) {
+    inflater.inflate(R.menu.menu_settings, menu);
+    super.onCreateOptionsMenu(menu, inflater);
+  }
+
+  @Override
+  public boolean onOptionsItemSelected(@NonNull final MenuItem item) {
+    if(item.getItemId() == R.id.navigation_settings_root){
+      Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_settings_root);
+      return true;
+    }
+    return super.onOptionsItemSelected(item);
   }
 
   @Override
   public void onMenuSelected(@NonNull final ShoppingList shoppingList, final MenuItem item) {
-    // todo implement actions when menu item in shopping list item is clicked
     AppLogger.info(TAG, "onMenuSelected: shopping list is " + shoppingList);
     switch (item.getItemId()) {
       case R.id.menu_shopping_list_edit_name:
@@ -131,6 +147,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
         .navigate(R.id.action_global_navigation_create_shopping_list, createBundle);
     AppLogger.info(TAG, "Adding a new list item");
   }
+
 
   private void editShoppingListName(final ShoppingList shoppingList) {
     final Bundle edit_bundle = new Bundle();

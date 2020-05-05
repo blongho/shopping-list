@@ -14,5 +14,4 @@
     android:id="@+id/navigation_settings_root"
     android:icon="@drawable/ic_settings"
     android:title="@string/title_app_settings" />
-
 </menu>

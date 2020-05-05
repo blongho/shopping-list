@@ -34,10 +34,14 @@ public class MainActivity extends AppCompatActivity {
     BottomNavigationView bottomNavigationView = findViewById(R.id.nav_view);
     // Passing each menu ID as a set of Ids because each
     // menu should be considered as top level destinations.
-    appBarConfiguration = new AppBarConfiguration.Builder(
+    /*appBarConfiguration = new AppBarConfiguration.Builder(
         R.id.navigation_home, R.id.navigation_settings_root, R.id.navigation_shopping_list_gallery)
         .build();
 
+     */
+    appBarConfiguration = new AppBarConfiguration.Builder(
+       R.id.navigation_shopping_list_gallery)
+        .build();
     NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
     NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
     NavigationUI.setupWithNavController(bottomNavigationView, navController);
@@ -53,7 +57,8 @@ public class MainActivity extends AppCompatActivity {
     });
 
     remoteUserRepository.insert(new User("tasse", "tasse.tufoin@gmail.com"));
-
+    bottomNavigationView.setVisibility(View.GONE);
+/*
     navController.addOnDestinationChangedListener(new OnDestinationChangedListener() {
       @Override
       public void onDestinationChanged(@NonNull final NavController controller,
@@ -70,6 +75,8 @@ public class MainActivity extends AppCompatActivity {
 
       }
     });
+
+ */
   }
 
   @Override
