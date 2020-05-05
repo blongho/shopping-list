@@ -40,6 +40,8 @@ public class SettingsRootFragment extends Fragment {
       Bundle savedInstanceState) {
     // Inflate the layout for this fragment
     binding = LayoutFragmentSettingsRootBinding.inflate(inflater, container, false);
+    binding.setFragment(SettingsRootFragment.this);
+    binding.setLifecycleOwner(requireActivity());
     return binding.getRoot();
   }
 
@@ -52,8 +54,7 @@ public class SettingsRootFragment extends Fragment {
         binding.setUser(user);
       }
     });
-    binding.setFragment(SettingsRootFragment.this);
-    binding.setLifecycleOwner(requireActivity());
+
   }
 
   public void shareApp() {
@@ -62,19 +63,15 @@ public class SettingsRootFragment extends Fragment {
 
   public void rateApp() {
     Toasty.info(requireContext(), getString(R.string.menu_rate_app)).show();
-
   }
 
   public void contactUs() {
     Toasty.info(requireContext(), getString(R.string.menu_contact_us)).show();
-
   }
 
   public void privacyPolicy() {
     Toasty.info(requireContext(), getString(R.string.menu_privacy_policy)).show();
-    Navigation.findNavController(binding.getRoot())
-        .navigate(R.id.action_global_shoppingListGalleryFragment);
-  }
+    }
 
   public void aboutUs() {
     Toasty.info(requireContext(), getString(R.string.menu_about_us)).show();

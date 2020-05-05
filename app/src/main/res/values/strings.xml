@@ -88,11 +88,6 @@
   <string name="profile_user_email" translatable="false">email@example.com</string>
   <string name="profile_user_name">anonymous</string>
   <string name="btn_google_login">Continue with Google</string>
-  <string name="btn_facebook_login">Continue with Facebook</string>
-  <!-- facebook auth -->
-  <string name="facebook_app_id" translatable="false">520071582233768</string>
-  <string name="fb_login_protocol_scheme" translatable="false">fb520071582233768</string>
-  <!-- end of facebook auth -->
   <string name="hint_user_profile_username">Display name</string>
   <string name="hint_user_profile_email">Email address </string>
   <string name="hint_user_profile_phone">Phone number</string>
@@ -124,7 +119,7 @@
   <string name="edit_list">Change name of \'%1$s\'</string>
   <string name="edit">Edit</string>
   <string name="editing">Editing</string>
-  <string name="no_shopping_lists">You have no shopping lists. Click here to create one</string>
+  <string name="no_shopping_lists">You have no shopping list. Create one to get started</string>
   <string name="estimated_cost">estimated cost</string>
   <string name="quantity">quantity</string>
   <string name="bought">bought</string>

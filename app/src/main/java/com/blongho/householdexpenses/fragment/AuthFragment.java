@@ -75,6 +75,7 @@ public class AuthFragment extends Fragment {
       Bundle savedInstanceState) {
     // Inflate the layout for this fragment
     return inflater.inflate(R.layout.layout_fragment_auth, container, false);
+    //return null;
   }
 
   @Override
@@ -83,15 +84,16 @@ public class AuthFragment extends Fragment {
     // Choose authentication providers
     List<IdpConfig> providers = Arrays.asList(
         new AuthUI.IdpConfig.EmailBuilder().build(),
-        new AuthUI.IdpConfig.PhoneBuilder().build(),
-        new AuthUI.IdpConfig.GoogleBuilder().build());
+        new AuthUI.IdpConfig.GoogleBuilder().build(),
+        new AuthUI.IdpConfig.AnonymousBuilder().build()
+    );
 
 // Create and launch sign-in intent
     startActivityForResult(
         AuthUI.getInstance()
             .createSignInIntentBuilder()
             .setAvailableProviders(providers)
-            .setLogo(R.mipmap.ic_launcher)
+            .setLogo(R.mipmap.ic_sign_in_logo)
             .setTheme(R.style.AppTheme)
             .enableAnonymousUsersAutoUpgrade()
             .build(),

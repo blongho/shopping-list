@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">House Hold Expenses</string>
   <string name="menu_home">Hem</string>
   <string name="action_settings">Inställningar</string>
   <string name="item_name">Namn</string>
@@ -48,7 +47,6 @@
   <string name="hint_user_profile_phone">Mobil</string>
   <string name="hint_user_profile_email">E-post</string>
   <string name="hint_user_profile_username">Smycknamn</string>
-  <string name="btn_facebook_login">Förtsätt med Facebook</string>
   <string name="btn_google_login">Förtsätt med Google</string>
   <string name="profile_user_name">Anonym</string>
   <string name="title_app_settings">Inställningar</string>
@@ -86,4 +84,31 @@
   <string name="settings_title_language">Välj språk</string>
   <string name="title_notifications">Notiser</string>
   <string name="hello_blank_fragment">Hej blank fragment</string>
+  <string name="bought">köpt</string>
+  <string name="note">notering</string>
+  <string name="has">innehåller</string>
+  <string name="items">vara</string>
+  <string name="unknown">okänd</string>
+  <string name="title_share_shopping_list">Dela lista</string>
+  <string name="not_bought">inte köpt</string>
+  <string name="quantity">antal</string>
+  <string name="estimated_cost">beräknad kostnad</string>
+  <string name="no_shopping_lists">Du har ingen inköpslista. Skapa en.</string>
+  <string name="editing">Redigering</string>
+  <string name="edit">Redigera</string>
+  <string name="edit_list">Bytt namn av \'%1$s\'</string>
+  <string name="error_duplicate_shopping_list">Det finns en inköpslista med samma namn</string>
+  <string name="shopping_list_items">Saker %1$d</string>
+  <string name="shopping_list_updated">Senaste updaterade %1$s</string>
+  <string name="shopping_list_created_on">Skapades  %1$s</string>
+  <string name="title_delete_shopping_list">Radera</string>
+  <string name="title_view_shopping_list">Öpnna</string>
+  <string name="menu_rename_shopping_list">Döpa om</string>
+  <string name="error_sign_in_cancelled">Inloggning avbrött</string>
+  <string name="error_no_internet_connection">Ingen internet anslutning</string>
+  <string name="error_sign_in_unknown">En ökänd fell inträffad</string>
+  <string name="item_edit_exit_button">Avsluta</string>
+  <string name="shopping_list_your_items">Saker i %1$s (%2$d)</string>
+  <string name="shopping_list_empty">%1$s är tom</string>
+  <string name="app_name">Inköpslista</string>
 </resources>
