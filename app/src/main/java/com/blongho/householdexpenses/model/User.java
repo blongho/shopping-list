@@ -72,16 +72,16 @@ public class User extends BaseObservable {
    */
   @Ignore
   public User(final String username, final String email, final String password) {
-    this(username, email, password, "+123456789", "anonymous", "");
+    this(username, email, password, "", "anonymous", "");
   }
 
   @Ignore
   public User(final String username, final String email) {
-    this(username, email, "password", "+123456789", "anonymous", "");
+    this(username, email, "", "", "anonymous", "");
   }
 
   public User() {
-    this("username", "email@example.com", "anonymous", "+123456789", "password", "");
+    this("username", "email@example.com", "anonymous", "", "password", "");
   }
 
   public long getId() {
