@@ -30,7 +30,7 @@
       android:layout_marginEnd="@dimen/activity_vertical_margin"
       android:layout_marginRight="@dimen/activity_vertical_margin"
       android:layout_marginBottom="64dp"
-      android:elevation="@dimen/margin_horizontal_view"
+      android:elevation="@dimen/spacing_32dp"
       app:backgroundTint="@color/colorAccent"
       app:layout_constraintBottom_toBottomOf="parent"
       app:layout_constraintEnd_toEndOf="parent"

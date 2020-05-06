@@ -1,6 +1,4 @@
-<layout xmlns:android="http://schemas.android.com/apk/res/android"
-  xmlns:app="http://schemas.android.com/apk/res-auto"
-  xmlns:tools="http://schemas.android.com/tools">
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
 
   <data>
     <variable
@@ -15,11 +13,14 @@
   <androidx.core.widget.NestedScrollView
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_margin="@dimen/activity_default_margin">
+    android:layout_marginStart="@dimen/spacing_16dp"
+    android:layout_marginTop="@dimen/spacing_24dp"
+    android:layout_marginEnd="@dimen/spacing_16dp">
     <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:orientation="vertical">
+      <!--
       <GridLayout
         android:id="@+id/settings_action_edit_user_details"
         android:layout_width="match_parent"
@@ -69,7 +70,7 @@
           android:text="@{user.email, default=@string/profile_user_email}"
           android:textAppearance="?android:attr/textAppearanceMedium" />
       </GridLayout>
-
+-->
       <View
         android:layout_width="match_parent"
         android:layout_height="2dp"
@@ -78,47 +79,41 @@
 
       <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/settings_action_settings"
+        android:drawableEnd="@drawable/ic_chevron_right"
         style="@style/MyButtonFullWidth"
-        android:drawableEnd="@drawable/ic_settings"
-        android:drawableRight="@drawable/ic_settings"
         android:onClick="@{(v)->fragment.goToSettings(v)}"
         android:text="@string/title_application_settings" />
 
       <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/settings_action_share_app"
         style="@style/MyButtonFullWidth"
-        android:drawableEnd="@drawable/ic_menu_share"
-        android:drawableRight="@drawable/ic_menu_share"
+        android:drawableEnd="@drawable/ic_chevron_right"
         android:onClick="@{()->fragment.shareApp()}"
         android:text="@string/menu_share_app" />
 
       <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/settings_action_rate_app"
         style="@style/MyButtonFullWidth"
-        android:drawableEnd="@drawable/ic_rate_app"
-        android:drawableRight="@drawable/ic_rate_app"
+        android:drawableEnd="@drawable/ic_chevron_right"
         android:onClick="@{()->fragment.rateApp()}"
         android:text="@string/menu_rate_app" />
 
       <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/settings_action_contact"
         style="@style/MyButtonFullWidth"
-        android:drawableEnd="@drawable/ic_contact_us"
-        android:drawableRight="@drawable/ic_contact_us"
+        android:drawableEnd="@drawable/ic_chevron_right"
         android:onClick="@{()->fragment.contactUs()}"
         android:text="@string/menu_contact_us" />
       <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/settings_action_about_us"
         style="@style/MyButtonFullWidth"
-        android:drawableEnd="@drawable/ic_info"
-        android:drawableRight="@drawable/ic_info"
+        android:drawableEnd="@drawable/ic_chevron_right"
         android:onClick="@{()->fragment.aboutUs()}"
         android:text="@string/menu_about_us" />
       <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/settings_action_privacy_policy"
         style="@style/MyButtonFullWidth"
-        android:drawableEnd="@drawable/ic_privacy"
-        android:drawableRight="@drawable/ic_privacy"
+        android:drawableEnd="@drawable/ic_chevron_right"
         android:onClick="@{()->fragment.privacyPolicy()}"
         android:text="@string/menu_privacy_policy" />
     </LinearLayout>

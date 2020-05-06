@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "c81d28e24f3cc8a29469f0c7fb28627a",
+    "identityHash": "cc4c674e47707f5d2ed98584158f8f7c",
     "entities": [
       {
         "tableName": "users",
@@ -407,7 +407,7 @@
       },
       {
         "tableName": "item_category",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `item` TEXT)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `description` TEXT)",
         "fields": [
           {
             "fieldPath": "id",
@@ -422,8 +422,8 @@
             "notNull": false
           },
           {
-            "fieldPath": "item",
-            "columnName": "item",
+            "fieldPath": "description",
+            "columnName": "description",
             "affinity": "TEXT",
             "notNull": false
           }
@@ -450,14 +450,6 @@
               "name"
             ],
             "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_item_category_name` ON `${TABLE_NAME}` (`name`)"
-          },
-          {
-            "name": "index_item_category_item",
-            "unique": false,
-            "columnNames": [
-              "item"
-            ],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_item_category_item` ON `${TABLE_NAME}` (`item`)"
           }
         ],
         "foreignKeys": []
@@ -466,7 +458,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c81d28e24f3cc8a29469f0c7fb28627a')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'cc4c674e47707f5d2ed98584158f8f7c')"
     ]
   }
 }

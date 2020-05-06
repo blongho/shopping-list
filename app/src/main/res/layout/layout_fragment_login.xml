@@ -47,7 +47,7 @@
       android:layout_width="match_parent"
       android:id="@+id/auth_tos_and_pp"
       android:layout_height="wrap_content"
-      android:layout_marginTop="@dimen/activity_default_margin"
+      android:layout_marginTop="@dimen/spacing_16dp"
       android:text="@string/tos_and_pp"
       android:textAlignment="center"
       android:textAppearance="@android:style/TextAppearance.Small" />

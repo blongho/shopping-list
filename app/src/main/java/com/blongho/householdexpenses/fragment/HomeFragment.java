@@ -100,6 +100,7 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
         shoppingList -> homeBinding.setShoppingList(shoppingList));
     homeBinding.setLifecycleOwner(requireActivity());
+
   }
 
 

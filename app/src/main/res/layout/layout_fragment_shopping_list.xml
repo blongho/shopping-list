@@ -25,14 +25,14 @@
     <androidx.coordinatorlayout.widget.CoordinatorLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:layout_margin="@dimen/activity_default_margin"
+      android:layout_margin="@dimen/spacing_16dp"
       android:orientation="vertical">
 
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/shopping_list_info"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="@dimen/margin_horizontal_view"
+        android:paddingBottom="@dimen/spacing_32dp"
         android:text="@string/empty"
         android:textAppearance="@android:style/TextAppearance.Large" />
 
@@ -81,8 +81,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_margin="@dimen/activity_default_margin"
-        android:elevation="@dimen/margin_horizontal_view"
+        android:layout_margin="@dimen/spacing_16dp"
+        android:elevation="@dimen/spacing_32dp"
         android:onClick="@{(v)->fragment.addItemAction(v)}"
         app:backgroundTint="@color/colorAccent"
         app:srcCompat="@drawable/ic_add_to_list"
