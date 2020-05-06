@@ -21,9 +21,6 @@ public class ItemCategoryViewModel extends AndroidViewModel {
     super(application);
     repository = new ItemCategoryRepository(application);
     allCategories = repository.getAll();
-    Executors.newCachedThreadPool().submit(
-        () -> categoryNames = Stream.of(allCategories.getValue()).map(ItemCategory::getName)
-            .toList());
   }
 
   public LiveData<List<ItemCategory>> getAllCategories() {

@@ -13,6 +13,7 @@ import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.ShoppingListItemJointTable;
 import com.blongho.householdexpenses.model.User;
 import com.blongho.householdexpenses.util.AppUtils.AppLogger;
+import java.util.UUID;
 import java.util.concurrent.Executors;
 
 @Database(entities = {User.class, Item.class, ShoppingList.class,
@@ -30,18 +31,18 @@ abstract class AppDatabase extends RoomDatabase {
       long start = System.currentTimeMillis();
       Executors.newCachedThreadPool().submit(() -> {
         if (instance != null) {
-          instance.userDao().insert(new User());
+          final String username = UUID.randomUUID().toString();
+          instance.userDao().insert(new User(username, username + "@anonymous.com"));
           instance.itemCategoryDao().insert(
-              new ItemCategory("Food"),
-              new ItemCategory("Pet"),
-              new ItemCategory("Education"),
-              new ItemCategory("Housing"),
-              new ItemCategory("Insurance"),
-              new ItemCategory("Loans"),
-              new ItemCategory("Entertainment"),
-              new ItemCategory("Personal Care"),
-              new ItemCategory("Transportation"),
-              new ItemCategory("Health care")
+              new ItemCategory("Food", "An edible item"),
+              new ItemCategory("Pet", "Any thing related to pet"),
+              new ItemCategory("Education", "Education"),
+              new ItemCategory("Housing", "Rents, renovation"),
+              new ItemCategory("Insurance", "E.g. Car insurance, house insurance, life insurance"),
+              new ItemCategory("Loans", "E.g. Mortgage, school loans"),
+              new ItemCategory("Entertainment", "E.g. TV subscription, movie etc"),
+              new ItemCategory("Personal Care", "E.g. Hair cuts, body lotion, etc"),
+              new ItemCategory("Transportation", "E.g. Car fuel, communal train/bus ticket etc")
           );
         }
         AppLogger.info(TAG, "onCreate: db created " + (System.currentTimeMillis() - start));

@@ -31,7 +31,7 @@ interface ItemCategoryDao {
   @Query("SELECT * FROM ITEM_CATEGORY WHERE LOWER(name)=:category")
   ItemCategory selectByName(final String category);
 
-  @Query("SELECT * FROM ITEM_CATEGORY")
+  @Query("SELECT * FROM ITEM_CATEGORY ORDER BY name ASC")
   LiveData<List<ItemCategory>> getAll();
 
   @Query("SELECT name FROM ITEM_CATEGORY")
