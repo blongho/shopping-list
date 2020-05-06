@@ -1,20 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
   <!-- Default screen margins, per the Android Design guidelines. -->
-  <dimen name="activity_default_margin">16dp</dimen>
+  <dimen name="spacing_16dp">16dp</dimen>
   <dimen name="activity_vertical_margin">16dp</dimen>
-  <dimen name="nav_header_vertical_spacing">8dp</dimen>
-  <dimen name="fab_margin">16dp</dimen>
-  <dimen name="margin_horizontal_view">32dp</dimen>
   <dimen name="spacing_8dp">8dp</dimen>
-  <dimen name="margin_horizontal">64dp</dimen>
+  <dimen name="fab_margin">16dp</dimen>
+  <dimen name="spacing_32dp">32dp</dimen>
+  <dimen name="spacing_64dp">64dp</dimen>
   <dimen name="activity_horizontal_margin">8dp</dimen>
   <!-- Default screen margins, per the Android Design guidelines. -->
   <dimen name="fragment_horizontal_margin">16dp</dimen>
   <dimen name="fragment_vertical_margin">16dp</dimen>
   <dimen name="activity_margin">16dp</dimen>
 
-  <dimen name="nav_header_height">160dp</dimen>
+  <dimen name="spacing_160dp">160dp</dimen>
 
   <dimen name="app_bar_height">200dp</dimen>
   <dimen name="text_margin">16dp</dimen>
@@ -22,10 +21,10 @@
   <dimen name="divider_width">0.6dp</dimen>
   <dimen name="detail_backdrop_height">250dp</dimen>
 
-  <dimen name="spacing_micro">2dp</dimen>
-  <dimen name="spacing_mini">4dp</dimen>
+  <dimen name="spacing_2dp">2dp</dimen>
+  <dimen name="spacing_4dp">4dp</dimen>
   <dimen name="spacing_small">8dp</dimen>
-  <dimen name="spacing_normal">12dp</dimen>
+  <dimen name="spacing_12dp">12dp</dimen>
   <dimen name="spacing_large">16dp</dimen>
   <dimen name="spacing_x_large">24dp</dimen>
   <dimen name="spacing_xx_large">32dp</dimen>

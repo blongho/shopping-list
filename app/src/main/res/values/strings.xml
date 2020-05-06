@@ -96,7 +96,7 @@
   <string name="save">Save</string>
   <string name="title_login_fragment">Login</string>
   <string name="title_settings_root">Your custom settings</string>
-  <string name="title_application_settings">Application settings</string>
+  <string name="title_application_settings">  Application settings</string>
   <string name="menu_share_app">Share app with friends</string>
   <string name="menu_rate_app">Rate the app</string>
   <string name="menu_contact_us">Contact us</string>
@@ -138,4 +138,11 @@
   <string name="action_sign_in_anonymous">Sign in as an anonymous user</string>
   <string name="and">and</string>
   <string name="deleted">deleted</string>
+  <string name="error_no_email_client_installed">No email clients installed</string>
+  <string name="developer_email">benorine.info@gmail.com</string>
+  <string name="contact_from_shopping_list">Contact from Shopping List app</string>
+  <string name="prompt_subject">Enter your subject here. Please be as detailed as possible</string>
+  <string name="title_send_us_feed_back">We value your feedback</string>
+  <string name="prompt_leave_device_info">Enter your message here. Please leave the device info
+    below as we use it to better understand our users. \n\n\n___\n %1$s\n___</string>
 </resources>

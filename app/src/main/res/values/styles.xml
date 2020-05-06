@@ -43,20 +43,20 @@
   <style name="MyTextInputLayout" parent="Widget.Design.TextInputLayout">
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
-    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault</item>
+    <item name="android:textAppearance">?android:attr/textAppearanceLarge</item>
     <item name="android:layout_marginTop">@dimen/spacing_8dp</item>
     <item name="android:layout_marginBottom">@dimen/spacing_8dp</item>
   </style>
 
   <style name="MyTextInputEditText" parent="Widget.AppCompat.EditText">
-    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault.Medium</item>
+    <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:hint">@string/empty</item>
     <item name="android:imeOptions">actionNext</item>
   </style>
 
-  <style name="MyButtonFullWidth" parent="Widget.MaterialComponents.Button.TextButton">
+  <style name="MyButtonFullWidth" parent="Widget.AppCompat.ActionButton">
     <item name="android:textAppearance">?android:attr/textAppearanceLarge</item>
     <item name="android:padding">@dimen/spacing_8dp</item>
     <item name="android:layout_width">match_parent</item>
@@ -64,7 +64,7 @@
     <item name="android:hint">@string/empty</item>
     <item name="android:clickable">true</item>
     <item name="android:gravity">start</item>
-    <item name="android:layout_marginRight">@dimen/activity_default_margin</item>
+    <item name="android:layout_marginRight">@dimen/spacing_16dp</item>
   </style>
 
   <style name="MyMaterialTextFull" parent="Widget.MaterialComponents.TextView">
