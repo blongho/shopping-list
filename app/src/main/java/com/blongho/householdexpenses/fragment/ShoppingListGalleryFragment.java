@@ -15,6 +15,7 @@ import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.annimon.stream.Stream;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ShoppingListGalleryAdapter;
 import com.blongho.householdexpenses.adapter.ShoppingListGalleryAdapter.ShoppingListItemListener;
@@ -66,10 +67,11 @@ public class ShoppingListGalleryFragment extends Fragment implements
     recyclerView.setAdapter(adapter);
     adapter.setListener(this);
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
-      if(user != null){
-        Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_login_fragment);
+      if (user == null) {
+        Navigation.findNavController(requireView())
+            .navigate(R.id.action_global_navigation_login_fragment);
 
-       // Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_auth);
+        // Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_auth);
         return;
       }
       final List<ShoppingList> shoppingLists = listViewModel
@@ -80,8 +82,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
       } else {
         binding.galleryNoShoppingList.setVisibility(View.GONE);
       }
-      adapter.submitList(shoppingLists);
-
+      adapter.submitList(Stream.of(shoppingLists).filter(list -> !list.isHidden()).toList());
     });
 
     binding.setFragment(this);
@@ -103,8 +104,9 @@ public class ShoppingListGalleryFragment extends Fragment implements
 
   @Override
   public boolean onOptionsItemSelected(@NonNull final MenuItem item) {
-    if(item.getItemId() == R.id.navigation_settings_root){
-      Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_settings_root);
+    if (item.getItemId() == R.id.navigation_settings_root) {
+      Navigation.findNavController(requireView())
+          .navigate(R.id.action_global_navigation_settings_root);
       return true;
     }
     return super.onOptionsItemSelected(item);
@@ -161,9 +163,6 @@ public class ShoppingListGalleryFragment extends Fragment implements
     edit_bundle.putString("list", shoppingList.getName());
     Navigation.findNavController(binding.getRoot())
         .navigate(R.id.action_global_navigation_create_shopping_list, edit_bundle);
-    Toasty.info(binding.getRoot().getContext(),
-        getString(R.string.editing) + " " + shoppingList.getName())
-        .show();
     AppLogger.info(TAG, "Editing " + shoppingList.getName());
   }
 
@@ -176,7 +175,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
     Navigation.findNavController(binding.getRoot()).navigate(
         ShoppingListGalleryFragmentDirections.actionGlobalShoppingListGalleryFragment());
     Toasty.info(binding.getRoot().getContext(),
-        shoppingList.getName() + " " + R.string.item_deleted).show();
+        shoppingList.getName() + " " + R.string.deleted).show();
     AppLogger.info(TAG, shoppingList.getName() + " deleted ");
   }
 }

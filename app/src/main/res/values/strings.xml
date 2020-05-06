@@ -137,4 +137,5 @@
   <string name="or">OR</string>
   <string name="action_sign_in_anonymous">Sign in as an anonymous user</string>
   <string name="and">and</string>
+  <string name="deleted">deleted</string>
 </resources>
