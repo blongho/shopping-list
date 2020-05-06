@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Build;
+import android.os.Build.VERSION;
 import android.os.LocaleList;
 import android.util.Log;
 import androidx.annotation.Nullable;
@@ -198,6 +199,17 @@ public class AppUtils {
   }
 
  */
+
+  public static String getDeviceInfo() {
+    final String manufacturer = Build.MANUFACTURER;
+    final String brand = Build.BRAND;
+    final String model = Build.MODEL;
+    final String os = VERSION.SDK_INT + "";
+    return "Manufacturer " + manufacturer
+        + "\nBrand    " + brand
+        + "\nModel    " + model
+        + "\nAPI       " + os;
+  }
 
   public static final class AppLogger {
 
