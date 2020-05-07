@@ -124,13 +124,18 @@ public class SettingsRootFragment extends Fragment {
 
   public void contactUs() {
     new Handler(Looper.getMainLooper()).post(() -> {
-      Intent intent = new Intent(Intent.ACTION_SENDTO);
+      final Intent intent = new Intent(Intent.ACTION_SENDTO);
       intent.setData(Uri.parse("mailto:")); // only email apps should handle this
       intent.putExtra(Intent.EXTRA_EMAIL, new String[]{getString(R.string.developer_email)});
       intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.contact_from_shopping_list));
       intent.putExtra(Intent.EXTRA_TEXT,
           getString(R.string.prompt_leave_device_info, AppUtils.getDeviceInfo()));
-      startActivity(Intent.createChooser(intent, getString(R.string.title_send_us_feed_back)));
+      if (intent.resolveActivity(requireContext().getPackageManager()) != null) {
+        startActivity(intent);
+      }else{
+        Toasty.error(requireContext(), getString(R.string.error_sending_email)).show();
+        AppLogger.error(TAG, getString(R.string.error_sending_email));
+      }
     });
   }
 

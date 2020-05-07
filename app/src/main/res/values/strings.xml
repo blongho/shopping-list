@@ -145,4 +145,5 @@
   <string name="title_send_us_feed_back">We value your feedback</string>
   <string name="prompt_leave_device_info">Enter your message here. Please leave the device info
     below as we use it to better understand our users. \n\n\n___\n %1$s\n___</string>
+  <string name="error_sending_email">An unexpected error occured while trying to open email app</string>
 </resources>
