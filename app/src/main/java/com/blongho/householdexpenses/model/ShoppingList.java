@@ -140,12 +140,14 @@ public class ShoppingList extends BaseModel {
     notifyPropertyChanged(BR.itemCount);
   }
 
+  @Bindable
   public List<Item> getItems() {
     return items;
   }
 
   public void setItems(final List<Item> items) {
     this.items = items;
+    notifyPropertyChanged(BR.items);
   }
 
   @Override

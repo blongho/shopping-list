@@ -41,7 +41,7 @@ interface ShoppingListDao {
 
   @Transaction
   @Query("SELECT * FROM items item " +
-      " WHERE item.bought=0 AND item.id " +
+      "WHERE item.id " +
       "IN (SELECT li.itemId FROM shopping_list_item li " +
       "WHERE li.listId=:shoppingList)")
   List<Item> getItemsInShoppingList(final long shoppingList);

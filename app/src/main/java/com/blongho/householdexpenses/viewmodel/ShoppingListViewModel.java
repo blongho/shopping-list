@@ -81,8 +81,9 @@ public class ShoppingListViewModel extends AndroidViewModel {
 
   public void setCurrentList(@Nullable final ShoppingList list) {
     if (list != null) {
-      AppLogger
-          .info(TAG, "Printable list " + list.printable(getApplication().getApplicationContext()));
+      /*AppLogger
+          .info(TAG, "Printable list " + list.printable(getApplication().getApplicationContext())
+          );*/
       repository.resetCurrentList();
       list.setCurrent(true);
       list.setItems(repository.getItemsInShoppingList(list.getId()));
@@ -104,10 +105,6 @@ public class ShoppingListViewModel extends AndroidViewModel {
 
     if (currentList != null) {
       final List<Item> items = currentList.getItems();
-      for (final Item item : items) {
-        AppLogger.info(TAG,
-            "getData: item in " + currentList.getName() + " " + item.getName());
-      }
       if (items.isEmpty()) {
         return new HashMap<>();
       }

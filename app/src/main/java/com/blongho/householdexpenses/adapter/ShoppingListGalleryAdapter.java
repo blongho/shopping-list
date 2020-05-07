@@ -51,7 +51,7 @@ public class ShoppingListGalleryAdapter extends ListAdapter<ShoppingList, Shoppi
     holder.bind(list);
     holder.itemBinding.shoppingListActions.setOnClickListener(v -> {
       final PopupMenu popupMenu = new PopupMenu(holder.itemView.getContext(), v);
-      popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_list, popupMenu.getMenu());
+      popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_list_card, popupMenu.getMenu());
       popupMenu.setOnMenuItemClickListener(item -> {
         listener.onMenuSelected(list, item);
         return true;

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+  <data>
+    <variable
+      name="item"
+      type="com.blongho.householdexpenses.model.Item" />
+  </data>
+
+  <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/spacing_16dp"
+    android:orientation="horizontal">
+    <com.google.android.material.textview.MaterialTextView
+      android:id="@+id/shop_item_name"
+      style="@style/MyTextViewHalf"
+      android:layout_weight="0.7"
+      android:text="@{item.name, default=@string/item_name}" />
+    <com.google.android.material.checkbox.MaterialCheckBox
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="0.3"
+      android:checked="false"
+      android:text="@string/bought"
+      android:textAlignment="viewStart" />
+  </LinearLayout>
+</layout>

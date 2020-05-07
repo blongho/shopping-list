@@ -57,12 +57,10 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
     homeBinding = LayoutFragmentHomeBinding.inflate(inflater, container, false);
     recyclerView = homeBinding.navigationHome.recyclerView;
     recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-    recyclerView.setHasFixedSize(true);
-    recyclerView.setItemAnimator(new DefaultItemAnimator());
     adapterItem = new AdapterItem();
     adapterItem.setListener(this);
     recyclerView.setAdapter(adapterItem);
-
+  recyclerView.setPreserveFocusAfterLayout(true);
     itemViewModel.getAllItems().observe(getViewLifecycleOwner(),
         items -> {
           adapterItem.submitList(items);
@@ -70,7 +68,6 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
             AppLogger
                 .info(TAG, "onCreateView: " + AppUtils.formattedDouble(items.get(0).getCost()));
           }
-          adapterItem.notifyDataSetChanged();
         });
 
     enableLeftSwap();

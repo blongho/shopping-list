@@ -128,6 +128,9 @@ public class ShoppingListGalleryFragment extends Fragment implements
       case R.id.menu_shopping_list_share:
         AppUtils.shareTextToOtherApps(requireContext(), shoppingList.printable(requireContext()));
         break;
+      case R.id.menu_shopping_list_shop_mode:
+        shopMode();
+        break;
     }
   }
 
@@ -178,4 +181,9 @@ public class ShoppingListGalleryFragment extends Fragment implements
         shoppingList.getName() + " " + R.string.deleted).show();
     AppLogger.info(TAG, shoppingList.getName() + " deleted ");
   }
+
+  private void shopMode() {
+    Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_home);
+  }
+
 }

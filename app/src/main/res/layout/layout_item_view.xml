@@ -39,9 +39,9 @@
           android:layout_height="wrap_content"
           android:layout_weight="0.3"
           android:gravity="end"
-          android:text="@{AppUtils.formattedDouble(item.cost), default=@string/item_cost}"
+          android:text="@{AppUtils.formatCurrency(context,item.cost), default=@string/item_cost}"
           android:textAlignment="viewEnd"
-          android:textAppearance="@style/TextAppearance.AppCompat.Large"
+          android:textAppearance="@style/TextAppearance.AppCompat.Small"
           android:visibility="@{item.cost == 0 ? View.GONE : View.VISIBLE}" />
       </LinearLayout>
       <LinearLayout

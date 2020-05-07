@@ -231,4 +231,21 @@
     android:id="@+id/action_global_navigation_shopping_list"
     app:destination="@id/navigation_shopping_list" />
   <action android:id="@+id/action_global_navigation_login_fragment" app:destination="@id/navigation_login_fragment" />
+  <fragment
+    android:id="@+id/navigation_fragment_shopping_list_details"
+    android:name="com.blongho.householdexpenses.fragment.ShoppingListShopMode"
+    android:label="fragment_shopping_list_details"
+    tools:layout="@layout/fragment_shopping_list_details" />
+  <action
+    android:id="@+id/action_global_navigation_fragment_shopping_list_details"
+    app:destination="@id/navigation_fragment_shopping_list_details" />
+  <action android:id="@+id/action_global_navigation_edit_item" app:destination="@id/navigation_edit_item" />
+  <action android:id="@+id/action_global_navigation_add_item" app:destination="@id/navigation_add_item" />
+  <action android:id="@+id/action_global_navigation_home" app:destination="@id/navigation_home" />
+  <action android:id="@+id/action_global_navigation_shopping_list2" app:destination="@id/navigation_shopping_list" />
+  <action android:id="@+id/action_global_navigation_edit_item2" app:destination="@id/navigation_edit_item" />
+  <action
+    android:id="@+id/action_global_navigation_edit_item3"
+    app:destination="@id/navigation_edit_item"
+    app:enterAnim="@anim/nav_default_enter_anim" />
 </navigation>

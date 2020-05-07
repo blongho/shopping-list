@@ -31,7 +31,7 @@ public class AdapterItem extends ListAdapter<Item, ItemHolder> {
      */
     @Override
     public boolean areItemsTheSame(@NonNull final Item oldItem, @NonNull final Item newItem) {
-      return oldItem.getId() == newItem.getId();
+      return oldItem.equals(newItem);
     }
 
     /*
@@ -58,7 +58,7 @@ public class AdapterItem extends ListAdapter<Item, ItemHolder> {
      */
     @Override
     public boolean areContentsTheSame(@NonNull final Item oldItem, @NonNull final Item newItem) {
-      return oldItem.equals(newItem);
+      return oldItem.getId() == newItem.getId();
     }
   };
 

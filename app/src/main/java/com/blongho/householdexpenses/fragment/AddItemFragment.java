@@ -86,7 +86,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
     super.onActivityCreated(savedInstanceState);
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
         shoppingList -> {
-          AppLogger.info(TAG, "OnActivityCreated Current list is " + shoppingList);
+          //AppLogger.info(TAG, "OnActivityCreated Current list is " + shoppingList);
 
           if (shoppingList == null) {
             Navigation.findNavController(requireView())
@@ -94,8 +94,10 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
                     .actionNavigationAddItemToNavigationCreateShoppingList());
           }
           binding.setCurrentList(shoppingList);
-          AppLogger
+         /* AppLogger
               .info(TAG, "onActivityCreated: current shopping list " + binding.getCurrentList());
+
+          */
         });
 
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), new Observer<User>() {
@@ -136,7 +138,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
       }
       final Item it = binding.getItem();
       final ShoppingList list = binding.getCurrentList();
-      AppLogger.info(TAG, "ProcessItem Current list is " + list);
+    //  AppLogger.info(TAG, "ProcessItem Current list is " + list);
       if (!listController.isDuplicateItem(it.getName(), list.getId())) {
         itemViewModel.insert(it);
         list.setUpdatedAt(new Date());
@@ -144,7 +146,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
         Toasty.success(requireContext(), it.getName() + " " + getString(R.string.info_inserted))
             .show();
         listViewModel.setCurrentList(list);
-        Navigation.findNavController(requireView()).navigate(R.id.action_navigation_add_item_pop);
+        Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_shopping_list);
         DatabaseUpdateService
             .insert(requireActivity().getApplication(),
                 list.getName(),
@@ -217,10 +219,8 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
         binding.getItem().setQuantity((int) quantity);
         binding.getItem().setCost(unitCost * quantity);
       }
-
       @Override
       public void afterTextChanged(final Editable s) {
-
       }
     });
   }

@@ -1,13 +1,14 @@
 package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ExpandableListAdapter;
 import android.widget.ExpandableListView;
 import android.widget.ExpandableListView.OnGroupClickListener;
 import androidx.annotation.NonNull;
@@ -23,7 +24,6 @@ import com.blongho.householdexpenses.database.local.ShoppingListItemRepository;
 import com.blongho.householdexpenses.databinding.LayoutFragmentShoppingListBinding;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
-import com.blongho.householdexpenses.model.ShoppingListItemJointTable;
 import com.blongho.householdexpenses.util.AppUtils;
 import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
@@ -69,6 +69,32 @@ public class ShoppingListFragment extends Fragment {
     // Inflate the layout for this fragment
     binding = LayoutFragmentShoppingListBinding.inflate(inflater, container, false);
     expandableListView = binding.expandableListView;
+    listViewModel.getCurrentList().observe(getViewLifecycleOwner(), new Observer<ShoppingList>() {
+      @Override
+      public void onChanged(final ShoppingList shoppingList) {
+        AppLogger
+            .info(TAG, "showList::onChanged: Current list has  " + shoppingList.getItemCount());
+
+        if (shoppingList == null) {
+          Navigation.findNavController(requireView())
+              .navigate(R.id.action_global_navigation_create_shopping_list);
+          return;
+        }
+
+        binding.setShoppingList(shoppingList);
+        if (shoppingList.getItemCount() < 1) {
+          binding.shoppingListInfo
+              .setText(getString(R.string.shopping_list_empty, shoppingList.getName()));
+        } else {
+          binding.shoppingListInfo.setText(
+              getString(R.string.shopping_list_your_items, shoppingList.getName(),
+                  shoppingList.getItemCount()));
+        }
+
+        //AppLogger.info(TAG, "binding shopping list is " + binding.getShoppingList());
+
+      }
+    });
     setHasOptionsMenu(true);
     binding.setFragment(this);
     binding.setLifecycleOwner(getActivity());
@@ -99,65 +125,40 @@ public class ShoppingListFragment extends Fragment {
 
   }
 
-  private void updateList(){
+  private void updateList() {
     itemViewModel.getAllItems().observe(getViewLifecycleOwner(), new Observer<List<Item>>() {
       @Override
       public void onChanged(final List<Item> items) {
-        ShoppingList current = listViewModel.getCurrentList().getValue();
-        expandableListAdapter.submitMap(listViewModel.getData(current));
+        listViewModel.getItemsInShoppingList(binding.getShoppingList().getId());
+        showList();
+        AppLogger.info(TAG, "Items have changed " + items.size());
       }
     });
   }
 
   private void showList() {
-    listViewModel.getCurrentList().observe(getViewLifecycleOwner(), new Observer<ShoppingList>() {
-      @Override
-      public void onChanged(final ShoppingList shoppingList) {
-        AppLogger.info(TAG, "Current list is " + shoppingList);
+    expandableListDetail = listViewModel
+        .getData(binding.getShoppingList());
+    expandableListTitle = new ArrayList<String>(expandableListDetail.keySet());
+    expandableListAdapter = new ShoppingListAdapter(expandableListTitle,
+        expandableListDetail);
+    expandableListView.setAdapter(expandableListAdapter);
 
-        if (shoppingList == null) {
+    expandableListView
+        .setOnChildClickListener((parent, v, groupPosition, childPosition, id) -> {
+          final Item item = expandableListDetail
+              .get(expandableListTitle.get(groupPosition))
+              .get(childPosition);
+          itemViewModel.setSelectedItem(item);
           Navigation.findNavController(requireView())
-              .navigate(R.id.action_global_navigation_create_shopping_list);
-          return;
-        }
-
-        binding.setShoppingList(shoppingList);
-        if (shoppingList.getItemCount() < 1) {
-          binding.shoppingListInfo
-              .setText(getString(R.string.shopping_list_empty, shoppingList.getName()));
-        } else {
-          binding.shoppingListInfo.setText(
-              getString(R.string.shopping_list_your_items, shoppingList.getName(),
-                  shoppingList.getItemCount()));
-        }
-
-        AppLogger.info(TAG, "binding shopping list is " + binding.getShoppingList());
-
-        expandableListDetail = listViewModel
-            .getData(shoppingList);
-        expandableListTitle = new ArrayList<String>(expandableListDetail.keySet());
-        expandableListAdapter = new ShoppingListAdapter(expandableListTitle,
-            expandableListDetail);
-        expandableListView.setAdapter(expandableListAdapter);
-
-        expandableListView
-            .setOnChildClickListener((parent, v, groupPosition, childPosition, id) -> {
-              final Item item = expandableListDetail
-                  .get(expandableListTitle.get(groupPosition))
-                  .get(childPosition);
-              itemViewModel.setSelectedItem(item);
-              Navigation.findNavController(requireView())
-                  .navigate(R.id.action_navigation_shopping_list_to_navigation_edit_item);
-              return false;
-            });
-        expandableListView.setOnGroupClickListener(new OnGroupClickListener() {
-          @Override
-          public boolean onGroupClick(final ExpandableListView parent, final View v,
-              final int groupPosition, final long id) {
-            return false;
-          }
+              .navigate(R.id.action_navigation_shopping_list_to_navigation_edit_item);
+          return false;
         });
-
+    expandableListView.setOnGroupClickListener(new OnGroupClickListener() {
+      @Override
+      public boolean onGroupClick(final ExpandableListView parent, final View v,
+          final int groupPosition, final long id) {
+        return false;
       }
     });
   }
@@ -214,28 +215,48 @@ public class ShoppingListFragment extends Fragment {
   public void onCreateOptionsMenu(@NonNull final Menu menu,
       @NonNull final MenuInflater inflater) {
     inflater.inflate(R.menu.menu_shopping_list, menu);
-    menu.removeItem(R.id.menu_shopping_list_delete);
-    menu.removeItem(R.id.menu_shopping_list_detail);
     super.onCreateOptionsMenu(menu, inflater);
   }
 
   @Override
   public boolean onOptionsItemSelected(@NonNull final MenuItem item) {
-    if (item.getItemId() == R.id.menu_shopping_list_edit_name) {
-      final Bundle edit_bundle = new Bundle();
-      edit_bundle.putString("command", "edit");
-      edit_bundle.putString("list", binding.getShoppingList().getName());
-      Navigation.findNavController(binding.getRoot())
-          .navigate(R.id.action_global_navigation_create_shopping_list, edit_bundle);
-      Toasty.info(binding.getRoot().getContext(),
-          getString(R.string.editing) + " " + binding.getShoppingList().getName())
-          .show();
-      AppLogger.info(TAG, "Editing " + binding.getShoppingList().getName());
-      Toasty.info(requireContext(), TAG + " edit name").show();
-      return true;
-    }else if(item.getItemId() == R.id.menu_shopping_list_share){
-      AppUtils.shareTextToOtherApps(requireContext(),  binding.getShoppingList().printable(requireContext()));
+    switch (item.getItemId()) {
+      case R.id.menu_shopping_list_edit_name:
+        editName();
+        return true;
+      case R.id.menu_shopping_list_shop_mode:
+        shopMode();
+        return true;
+      case R.id.menu_shopping_list_share:
+        shareList();
+        return true;
+      default:
+        return super.onOptionsItemSelected(item);
+
     }
-    return super.onOptionsItemSelected(item);
+  }
+
+  private void shopMode() {
+    Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_home);
+  }
+
+  private void shareList() {
+    new Handler(Looper.getMainLooper()).post(() -> {
+      AppUtils.shareTextToOtherApps(requireContext(),
+          binding.getShoppingList().printable(requireContext()));
+    });
+  }
+
+
+  private void editName() {
+    final Bundle edit_bundle = new Bundle();
+    edit_bundle.putString("command", "edit");
+    edit_bundle.putString("list", binding.getShoppingList().getName());
+    Navigation.findNavController(binding.getRoot())
+        .navigate(R.id.action_global_navigation_create_shopping_list, edit_bundle);
+    Toasty.info(binding.getRoot().getContext(),
+        getString(R.string.editing) + " " + binding.getShoppingList().getName())
+        .show();
+    AppLogger.info(TAG, "Editing " + binding.getShoppingList().getName());
   }
 }

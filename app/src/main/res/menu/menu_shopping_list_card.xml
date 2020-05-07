@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:title="@string/title_view_shopping_list">
+    <menu>
+      <item
+        android:id="@+id/menu_shopping_list_shop_mode"
+        android:icon="@drawable/ic_shopping_cart"
+        android:orderInCategory="105"
+        android:title="@string/title_shop_mode" />
+      <item
+        android:id="@+id/menu_shopping_list_detail"
+        android:icon="@android:drawable/ic_menu_more"
+        android:orderInCategory="100"
+        android:title="@string/title_shopping_list_details" />
+    </menu>
+  </item>
+  <item
+    android:id="@+id/menu_shopping_list_share"
+    android:icon="@android:drawable/ic_menu_share"
+    android:orderInCategory="101"
+    android:title="@string/title_share_shopping_list" />
+  <item
+    android:id="@+id/menu_shopping_list_edit_name"
+    android:icon="@android:drawable/edit_text"
+    android:orderInCategory="102"
+    android:title="@string/menu_rename_shopping_list" />
+
+  <item
+    android:id="@+id/menu_shopping_list_delete"
+    android:icon="@android:drawable/ic_delete"
+    android:orderInCategory="103"
+    android:title="@string/title_delete_shopping_list" />
+</menu>

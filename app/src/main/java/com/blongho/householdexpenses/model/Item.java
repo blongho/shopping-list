@@ -142,6 +142,30 @@ public class Item extends BaseModel implements Serializable {
     return sb.toString();
   }
 
+  @Override
+  public boolean equals(final Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+
+    final Item item = (Item) o;
+
+    if (id != item.id) {
+      return false;
+    }
+    return name.equals(item.name);
+  }
+
+  @Override
+  public int hashCode() {
+    int result = (int) (id ^ (id >>> 32));
+    result = 31 * result + name.hashCode();
+    return result;
+  }
+
   /**
    * Implement the printable version of the model
    *
