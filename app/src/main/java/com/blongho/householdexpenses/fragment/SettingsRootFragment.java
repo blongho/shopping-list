@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build.VERSION_CODES;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -24,7 +26,6 @@ import com.blongho.householdexpenses.util.AppUtils;
 import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.blongho.householdexpenses.viewmodel.ItemCategoryViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
-import com.google.android.material.snackbar.Snackbar;
 import es.dmoral.toasty.Toasty;
 import java.util.List;
 
@@ -82,48 +83,55 @@ public class SettingsRootFragment extends Fragment {
   }
 
   public void shareApp() {
-    //Toasty.info(requireContext(), getString(R.string.menu_share_app)).show();
-    try {
-      Intent shareIntent = new Intent(Intent.ACTION_SEND);
-      shareIntent.setType("text/plain");
-      shareIntent.putExtra(Intent.EXTRA_SUBJECT,
-          requireContext().getResources().getString(R.string.app_name));
-      String shareMessage = "\nI think you might find this useful\n\n";
-      shareMessage = shareMessage + "https://play.google.com/store/apps/details?id="
-          + BuildConfig.APPLICATION_ID + "\n\n";
-      shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
-      startActivity(Intent.createChooser(shareIntent, "Choose one"));
-    } catch (Exception e) {
-      AppLogger.error(TAG, e.getMessage());
-    }
+    new Handler(Looper.getMainLooper()).post(() -> {
+      //Toasty.info(requireContext(), getString(R.string.menu_share_app)).show();
+      try {
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+        shareIntent.setType("text/plain");
+        shareIntent.putExtra(Intent.EXTRA_SUBJECT,
+            requireContext().getResources().getString(R.string.app_name));
+        String shareMessage = "\nI think you might find this useful\n\n";
+        shareMessage = shareMessage + "https://play.google.com/store/apps/details?id="
+            + BuildConfig.APPLICATION_ID + "\n\n";
+        shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
+        startActivity(Intent.createChooser(shareIntent, "Choose one"));
+      } catch (Exception e) {
+        AppLogger.error(TAG, e.getMessage());
+      }
+    });
+
   }
 
   @RequiresApi(api = VERSION_CODES.LOLLIPOP)
   public void rateApp() {
-    Uri uri = Uri.parse("market://details?id=" + requireContext().getPackageName());
-    Intent intent = new Intent(Intent.ACTION_VIEW, uri);
-    intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY
-        | Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET
-        | Intent.FLAG_ACTIVITY_NEW_DOCUMENT // requires android 5+
-        | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
-    try {
-      startActivity(intent);
-    } catch (ActivityNotFoundException e) {
-      startActivity(new Intent(Intent.ACTION_VIEW,
-          Uri.parse("http://play.google.com/store/apps/details?id=" + requireContext()
-              .getPackageName())));
-    }
+    new Handler(Looper.getMainLooper()).post(() -> {
+      Uri uri = Uri.parse("market://details?id=" + requireContext().getPackageName());
+      Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+      intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY
+          | Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET
+          | Intent.FLAG_ACTIVITY_NEW_DOCUMENT // requires android 5+
+          | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
+      try {
+        startActivity(intent);
+      } catch (ActivityNotFoundException e) {
+        startActivity(new Intent(Intent.ACTION_VIEW,
+            Uri.parse("http://play.google.com/store/apps/details?id=" + requireContext()
+                .getPackageName())));
+      }
+    });
+
   }
 
   public void contactUs() {
-
-    Intent intent = new Intent(Intent.ACTION_SENDTO);
-    intent.setData(Uri.parse("mailto:")); // only email apps should handle this
-    intent.putExtra(Intent.EXTRA_EMAIL,new String[]{getString(R.string.developer_email)});
-    intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.contact_from_shopping_list));
-    intent.putExtra(Intent.EXTRA_TEXT,
-        getString(R.string.prompt_leave_device_info, AppUtils.getDeviceInfo()));
-    startActivity(Intent.createChooser(intent, getString(R.string.title_send_us_feed_back)));
+    new Handler(Looper.getMainLooper()).post(() -> {
+      Intent intent = new Intent(Intent.ACTION_SENDTO);
+      intent.setData(Uri.parse("mailto:")); // only email apps should handle this
+      intent.putExtra(Intent.EXTRA_EMAIL, new String[]{getString(R.string.developer_email)});
+      intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.contact_from_shopping_list));
+      intent.putExtra(Intent.EXTRA_TEXT,
+          getString(R.string.prompt_leave_device_info, AppUtils.getDeviceInfo()));
+      startActivity(Intent.createChooser(intent, getString(R.string.title_send_us_feed_back)));
+    });
   }
 
   public void privacyPolicy() {
@@ -140,9 +148,11 @@ public class SettingsRootFragment extends Fragment {
   }
 
   public void toToUserProfile(View v) {
-    AppLogger.info(TAG, "toToUserProfile: before");
-    Navigation.findNavController(v)
-        .navigate(SettingsRootFragmentDirections.actionGlobalNavigationUserProfile());
-    AppLogger.info(TAG, "toToUserProfile: after");
+    new Handler(Looper.getMainLooper()).post(() -> {
+      AppLogger.info(TAG, "toToUserProfile: before");
+      Navigation.findNavController(v)
+          .navigate(SettingsRootFragmentDirections.actionGlobalNavigationUserProfile());
+      AppLogger.info(TAG, "toToUserProfile: after");
+    });
   }
 }
