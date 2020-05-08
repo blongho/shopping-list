@@ -22,7 +22,7 @@ import java.io.Serializable;
         @Index(value = "id", unique = true),
         @Index(value = "name", unique = true)
     })
-public class Item extends BaseModel implements Serializable {
+public class Item extends BaseModel {
 
   @PrimaryKey(autoGenerate = true)
   private long id;

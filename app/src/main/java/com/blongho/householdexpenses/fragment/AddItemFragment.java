@@ -146,7 +146,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
         Toasty.success(requireContext(), it.getName() + " " + getString(R.string.info_inserted))
             .show();
         listViewModel.setCurrentList(list);
-        Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_shopping_list);
+        Navigation.findNavController(requireView()).navigateUp();
         DatabaseUpdateService
             .insert(requireActivity().getApplication(),
                 list.getName(),

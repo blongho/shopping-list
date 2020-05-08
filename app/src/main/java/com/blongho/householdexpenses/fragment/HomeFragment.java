@@ -74,10 +74,10 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
     homeBinding.fabHome.setOnClickListener((View v) -> {
       if (homeBinding.getShoppingList() == null) {
         Navigation.findNavController(v)
-            .navigate(R.id.action_navigation_home_to_createShoppingListFragment);
+            .navigate(R.id.action_global_navigation_create_shopping_list);
       } else {
         Navigation.findNavController(v)
-            .navigate(R.id.action_navigation_home_to_navigation_add_item);
+            .navigate(R.id.action_global_navigation_add_item);
       }
     });
     return homeBinding.getRoot();
@@ -105,7 +105,7 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
   public void onItemClick(final Item item) {
     itemViewModel.setSelectedItem(item);
     Navigation.findNavController(requireView())
-        .navigate(HomeFragmentDirections.actionNavigationHomeToNavigationEditItem());
+        .navigate(R.id.action_global_navigation_edit_item);
   }
 
   private void enableLeftSwap() {

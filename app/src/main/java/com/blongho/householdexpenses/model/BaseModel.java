@@ -2,6 +2,7 @@ package com.blongho.householdexpenses.model;
 
 import android.content.Context;
 import androidx.databinding.BaseObservable;
+import java.io.Serializable;
 import java.util.Date;
 
 /**
@@ -11,7 +12,7 @@ import java.util.Date;
  * like creation/updated date and whether or not they should be hidden
  * </p>
  */
-abstract class BaseModel extends BaseObservable {
+abstract class BaseModel extends BaseObservable implements Serializable {
 
   /**
    * When the Item or ShoppingList was created

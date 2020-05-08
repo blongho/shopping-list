@@ -111,11 +111,11 @@ public class ShoppingListFragment extends Fragment {
   public void addItemAction(View v) {
     if (binding.getShoppingList() == null) {
       Navigation.findNavController(v)
-          .navigate(ShoppingListFragmentDirections.actionGlobalNavigationCreateShoppingList());
+          .navigate(R.id.action_global_navigation_create_shopping_list);
     } else {
       Navigation.findNavController(v)
           .navigate(
-              ShoppingListFragmentDirections.actionNavigationShoppingListToNavigationAddItem());
+              R.id.action_global_navigation_add_item);
     }
   }
 
@@ -237,7 +237,8 @@ public class ShoppingListFragment extends Fragment {
   }
 
   private void shopMode() {
-    Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_home);
+    Navigation.findNavController(requireView())
+        .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
   }
 
   private void shareList() {
