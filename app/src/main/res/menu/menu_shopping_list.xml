@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-
-  <item
-    android:id="@+id/menu_shopping_list_shop_mode"
-    android:icon="@drawable/ic_shopping_cart"
-    android:orderInCategory="100"
-    android:title="@string/title_shop_mode" />
   <item
     android:id="@+id/menu_shopping_list_share"
     android:icon="@android:drawable/ic_menu_share"

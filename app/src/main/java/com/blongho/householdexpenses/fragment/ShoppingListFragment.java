@@ -73,7 +73,7 @@ public class ShoppingListFragment extends Fragment {
       @Override
       public void onChanged(final ShoppingList shoppingList) {
         AppLogger
-            .info(TAG, "showList::onChanged: Current list has  " + shoppingList.getItemCount());
+            .info(TAG, "showList::onChanged: Current list is  " + shoppingList);
 
         if (shoppingList == null) {
           Navigation.findNavController(requireView())
@@ -224,9 +224,6 @@ public class ShoppingListFragment extends Fragment {
       case R.id.menu_shopping_list_edit_name:
         editName();
         return true;
-      case R.id.menu_shopping_list_shop_mode:
-        shopMode();
-        return true;
       case R.id.menu_shopping_list_share:
         shareList();
         return true;
@@ -234,11 +231,6 @@ public class ShoppingListFragment extends Fragment {
         return super.onOptionsItemSelected(item);
 
     }
-  }
-
-  private void shopMode() {
-    Navigation.findNavController(requireView())
-        .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
   }
 
   private void shareList() {

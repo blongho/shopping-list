@@ -12,12 +12,11 @@ import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapter;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager.widget.ViewPager;
 import com.blongho.householdexpenses.R;
+import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.google.android.material.tabs.TabLayout;
-import com.google.android.material.tabs.TabLayout.Tab;
-import com.google.android.material.tabs.TabLayoutMediator;
-import com.google.android.material.tabs.TabLayoutMediator.TabConfigurationStrategy;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,19 +26,32 @@ import java.util.List;
  */
 public class ShoppingListDetails extends Fragment {
 
+  private static final String TAG = "ShoppingListDetails";
+  private ShoppingListViewModel viewModel;
+
   public ShoppingListDetails() {
     // Required empty public constructor
   }
 
   @Override
+  public void onCreate(@Nullable final Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    viewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
+
+  }
+
+  @Override
   public View onCreateView(LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState) {
-    return inflater.inflate(R.layout.fragment_shopping_list_details, container, false);
+    ViewGroup root = (ViewGroup) inflater
+        .inflate(R.layout.fragment_shopping_list_details, container, false);
+    return root;
   }
 
   @Override
   public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
     super.onViewCreated(view, savedInstanceState);
+
     // find views by id
     ViewPager viewPager = (ViewPager) view.findViewById(R.id.viewpager);
     TabLayout tabLayout = (TabLayout) view.findViewById(R.id.tablayout);
@@ -52,7 +64,7 @@ public class ShoppingListDetails extends Fragment {
     adapter.addFrag(new HomeFragment(), getString(R.string.title_home));
     adapter.addFrag(new ShoppingListFragment(), getString(R.string.title_shopping_list));
     adapter.addFrag(new ShoppingListGalleryFragment(),
-        getString(R.string.title_shopping_list_details));
+        getString(R.string.title_shopping_list_gallery));
 
     // set adapter on viewpager
     viewPager.setAdapter(adapter);
@@ -61,6 +73,11 @@ public class ShoppingListDetails extends Fragment {
     } else {
       viewPager.setPageTransformer(true, new ZoomOutPageTransformer());
     }
+
+    /*String title = ShoppingListDetailsArgs.fromBundle(getArguments()).getLabel();
+    Navigation.findNavController(requireView())
+        .getCurrentDestination()
+        .setLabel(getString(R.string.title_shopping_list_details, title));*/
   }
 
 

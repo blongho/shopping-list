@@ -38,6 +38,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
   private LayoutFragmentShoppingListGalleryBinding binding;
   private RecyclerView recyclerView;
   private ShoppingListGalleryAdapter adapter;
+  private ShoppingList currentList;
 
   public ShoppingListGalleryFragment() {
     // Required empty public constructor
@@ -115,6 +116,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
   @Override
   public void onMenuSelected(@NonNull final ShoppingList shoppingList, final MenuItem item) {
     AppLogger.info(TAG, "onMenuSelected: shopping list is " + shoppingList);
+    listViewModel.setCurrentList(shoppingList);
     switch (item.getItemId()) {
       case R.id.menu_shopping_list_edit_name:
         editShoppingListName(shoppingList);
@@ -122,14 +124,11 @@ public class ShoppingListGalleryFragment extends Fragment implements
       case R.id.menu_shopping_list_delete:
         deleteList(shoppingList);
         break;
-      case R.id.menu_shopping_list_detail:
-        showDetails(shoppingList);
-        break;
       case R.id.menu_shopping_list_share:
         AppUtils.shareTextToOtherApps(requireContext(), shoppingList.printable(requireContext()));
         break;
-      case R.id.menu_shopping_list_shop_mode:
-        shopMode();
+      case R.id.menu_shopping_list_details:
+        detailsMode(shoppingList);
         break;
     }
   }
@@ -146,8 +145,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
 
   private void showDetails(final ShoppingList shoppingList) {
     listViewModel.setCurrentList(shoppingList);
-    Navigation.findNavController(binding.getRoot())
-        .navigate(ShoppingListGalleryFragmentDirections.actionGlobalNavigationShoppingList());
+    detailsMode(shoppingList);
     AppLogger.info(TAG, "Going for details of " + shoppingList.getName());
   }
 
@@ -182,8 +180,11 @@ public class ShoppingListGalleryFragment extends Fragment implements
     AppLogger.info(TAG, shoppingList.getName() + " deleted ");
   }
 
-  private void shopMode() {
-    Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_home);
+  private void detailsMode(final ShoppingList shoppingList) {
+    Bundle bundle = new Bundle();
+    bundle.putString("label", shoppingList.getName());
+    Navigation.findNavController(requireView())
+        .navigate(R.id.action_global_navigation_fragment_shopping_list_details, bundle);
   }
 
 }

@@ -3,8 +3,8 @@
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools"
   android:id="@+id/mobile_navigation"
-  tools:ignore="PrivateResource"
-  app:startDestination="@id/navigation_shopping_list_gallery">
+  app:startDestination="@id/navigation_shopping_list_gallery"
+  tools:ignore="PrivateResource">
 
   <fragment
     android:id="@+id/navigation_home"
@@ -34,9 +34,9 @@
       app:destination="@id/navigation_shopping_list_gallery" />
     <argument
       android:name="shoppingList"
+      android:defaultValue="@null"
       app:argType="com.blongho.householdexpenses.model.ShoppingList"
-      app:nullable="true"
-      android:defaultValue="@null" />
+      app:nullable="true" />
   </fragment>
 
   <fragment
@@ -56,9 +56,9 @@
       app:popUpTo="@id/navigation_shopping_list" />
     <argument
       android:name="shoppingList"
+      android:defaultValue="@null"
       app:argType="com.blongho.householdexpenses.model.ShoppingList"
-      app:nullable="true"
-      android:defaultValue="@null" />
+      app:nullable="true" />
   </fragment>
 
   <fragment
@@ -85,8 +85,7 @@
       app:enterAnim="@anim/fragment_open_enter"
       app:exitAnim="@anim/fragment_fade_exit"
       app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-      app:popExitAnim="@anim/nav_default_pop_exit_anim"
-     />
+      app:popExitAnim="@anim/nav_default_pop_exit_anim" />
     <action
       android:id="@+id/action_navigation_add_item_pop"
       app:popUpTo="@id/navigation_add_item"
@@ -180,7 +179,7 @@
     android:id="@+id/navigation_login_fragment"
     android:name="com.blongho.householdexpenses.fragment.LoginFragment"
     android:label="Login"
-    tools:layout="@layout/layout_fragment_login" >
+    tools:layout="@layout/layout_fragment_login">
     <action
       android:id="@+id/action_navigation_login_fragment_to_navigation_shopping_list_gallery"
       app:destination="@id/navigation_shopping_list_gallery" />
@@ -242,19 +241,33 @@
   <action
     android:id="@+id/action_global_navigation_shopping_list"
     app:destination="@id/navigation_shopping_list" />
-  <action android:id="@+id/action_global_navigation_login_fragment" app:destination="@id/navigation_login_fragment" />
+  <action
+    android:id="@+id/action_global_navigation_login_fragment"
+    app:destination="@id/navigation_login_fragment" />
   <fragment
     android:id="@+id/navigation_fragment_shopping_list_details"
     android:name="com.blongho.householdexpenses.fragment.ShoppingListDetails"
-    android:label="@string/title_shopping_list_details"
-    tools:layout="@layout/fragment_shopping_list_details" />
+    android:label="@string/current_list"
+    tools:layout="@layout/fragment_shopping_list_details">
+    <argument
+      android:name="label"
+      app:argType="string" />
+  </fragment>
   <action
     android:id="@+id/action_global_navigation_fragment_shopping_list_details"
     app:destination="@id/navigation_fragment_shopping_list_details" />
-  <action android:id="@+id/action_global_navigation_edit_item" app:destination="@id/navigation_edit_item" />
-  <action android:id="@+id/action_global_navigation_add_item" app:destination="@id/navigation_add_item" />
-  <action android:id="@+id/action_global_navigation_home" app:destination="@id/navigation_home" />
-  <action android:id="@+id/action_global_navigation_shopping_list2" app:destination="@id/navigation_shopping_list" />
+  <action
+    android:id="@+id/action_global_navigation_edit_item"
+    app:destination="@id/navigation_edit_item" />
+  <action
+    android:id="@+id/action_global_navigation_add_item"
+    app:destination="@id/navigation_add_item" />
+  <action
+    android:id="@+id/action_global_navigation_home"
+    app:destination="@id/navigation_home" />
+  <action
+    android:id="@+id/action_global_navigation_shopping_list2"
+    app:destination="@id/navigation_shopping_list" />
 
   <fragment
     android:id="@+id/navigation_slide_fragment"

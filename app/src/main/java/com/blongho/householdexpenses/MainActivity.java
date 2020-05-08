@@ -40,7 +40,7 @@ public class MainActivity extends AppCompatActivity {
 
      */
     appBarConfiguration = new AppBarConfiguration.Builder(
-       R.id.navigation_shopping_list_gallery)
+       R.id.navigation_shopping_list_gallery, R.id.navigation_fragment_shopping_list_details)
         .build();
     NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
     NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);

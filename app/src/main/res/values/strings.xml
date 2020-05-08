@@ -129,7 +129,7 @@
   <string name="has">has</string>
   <string name="items">items</string>
   <string name="unknown">unknown</string>
-  <string name="title_share_shopping_list">Share List</string>
+  <string name="title_share_shopping_list">Share</string>
   <string name="tos_and_pp"><string name="agree_terms_privacy">By continuing, you agree to our
     &lt;a href=http://www.example.com>Terms of Use&lt;/a> and read the &lt;a
     href=http://www.example.com>Privacy Policy&lt;/a></string> </string>
@@ -145,8 +145,10 @@
   <string name="title_send_us_feed_back">We value your feedback</string>
   <string name="prompt_leave_device_info">Enter your message here. Please leave the device info
     below as we use it to better understand our users. \n\n\n___\n %1$s\n___</string>
-  <string name="error_sending_email">An unexpected error occured while trying to open email app</string>
+  <string name="error_sending_email">An unexpected error occurred while trying to open email app</string>
   <string name="refresh">Refresh</string>
   <string name="title_shop_mode">Shop mode</string>
-  <string name="title_shopping_list_details">Detailed view</string>
+  <string name="title_shopping_list_details">%1$s details</string>
+  <string name="current_list">List details</string>
+  <string name="title_shopping_list_gallery">Shopping List gallery</string>
 </resources>
