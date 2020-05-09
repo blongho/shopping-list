@@ -14,13 +14,28 @@ public class AppPreferences {
   public final static String APP_LANGUAGE_SET = "com.blongho.householdexpenses.app_language_set";
   private final SharedPreferences.Editor editor;
   private final SharedPreferences preferences;
+  private static volatile AppPreferences instance = null;
+
+  public static AppPreferences getInstance(Context context) {
+    if (instance != null) {
+      return instance;
+    }
+    synchronized (AppPreferences.class) {
+      if (instance == null) {
+        instance = new AppPreferences(context);
+      }
+    }
+    return instance;
+  }
 
   @SuppressLint("CommitPrefEdits")
-  public AppPreferences(Context context) {
-    editor = context.getSharedPreferences(context.getPackageName() + ".pref",
-        Context.MODE_PRIVATE).edit();
-    preferences = context.getSharedPreferences(context.getPackageName() + ".pref",
-        Context.MODE_PRIVATE);
+  private AppPreferences(Context context) {
+    editor = context.getApplicationContext()
+        .getSharedPreferences(context.getApplicationContext().getPackageName() + ".pref",
+            Context.MODE_PRIVATE).edit();
+    preferences = context.getApplicationContext()
+        .getSharedPreferences(context.getApplicationContext().getPackageName() + ".pref",
+            Context.MODE_PRIVATE);
   }
 
   /**
