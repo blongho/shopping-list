@@ -4,23 +4,22 @@ import android.app.Application;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import com.annimon.stream.Stream;
 import com.blongho.householdexpenses.database.local.ItemCategoryRepository;
 import com.blongho.householdexpenses.model.ItemCategory;
 import java.util.List;
-import java.util.concurrent.Executors;
 
 public class ItemCategoryViewModel extends AndroidViewModel {
 
   private final MutableLiveData<ItemCategory> category = new MutableLiveData<>();
   private ItemCategoryRepository repository;
   private LiveData<List<ItemCategory>> allCategories;
-  private List<String> categoryNames;
+  private LiveData<List<String>> categoryNames;
 
   public ItemCategoryViewModel(Application application) {
     super(application);
     repository = new ItemCategoryRepository(application);
     allCategories = repository.getAll();
+    categoryNames = repository.categories();
   }
 
   public LiveData<List<ItemCategory>> getAllCategories() {
@@ -60,7 +59,8 @@ public class ItemCategoryViewModel extends AndroidViewModel {
     repository.update(category);
   }
 
-  public List<String> getCategoryNames() {
+
+  public LiveData<List<String>> getCategoryNames() {
     return categoryNames;
   }
 }

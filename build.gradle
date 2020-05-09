@@ -26,7 +26,10 @@ allprojects {
         maven { url "https://jitpack.io" }
     }
 }
-
+configurations.all() {
+    resolutionStrategy.force "org.antlr:antlr4-runtime:4.5.3"
+    resolutionStrategy.force "org.antlr:antlr4-tool:4.5.3"
+}
 task clean(type: Delete) {
     delete rootProject.buildDir
 }

@@ -10,6 +10,7 @@ import androidx.room.Transaction;
 import androidx.room.Update;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
+import java.util.HashMap;
 import java.util.List;
 
 @Dao
@@ -45,6 +46,13 @@ interface ShoppingListDao {
       "IN (SELECT li.itemId FROM shopping_list_item li " +
       "WHERE li.listId=:shoppingList)")
   List<Item> getItemsInShoppingList(final long shoppingList);
+
+  @Transaction
+  @Query("SELECT * FROM items item " +
+      "WHERE item.id " +
+      "IN (SELECT li.itemId FROM shopping_list_item li " +
+      "WHERE li.listId=:listId)")
+  LiveData<List<Item>> itemsInCurrentList(final long listId);
 
   @Query("SELECT id FROM shopping_list WHERE LOWER(name)=:shoppingListName")
   long getShoppingListId(final String shoppingListName);

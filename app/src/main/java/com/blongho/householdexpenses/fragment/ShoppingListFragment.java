@@ -68,7 +68,32 @@ public class ShoppingListFragment extends Fragment {
 
     // Inflate the layout for this fragment
     binding = LayoutFragmentShoppingListBinding.inflate(inflater, container, false);
+
+    //updateList();
+    return binding.getRoot();
+  }
+
+  @Override
+  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
+    super.onActivityCreated(savedInstanceState);
+  }
+
+  public void addItemAction(View v) {
+    if (binding.getShoppingList() == null) {
+      Navigation.findNavController(v)
+          .navigate(R.id.action_global_navigation_create_shopping_list);
+    } else {
+      Navigation.findNavController(v)
+          .navigate(
+              R.id.action_global_navigation_add_item);
+    }
+  }
+
+  @Override
+  public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
+    super.onViewCreated(view, savedInstanceState);
     expandableListView = binding.expandableListView;
+
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(), new Observer<ShoppingList>() {
       @Override
       public void onChanged(final ShoppingList shoppingList) {
@@ -92,48 +117,48 @@ public class ShoppingListFragment extends Fragment {
         }
 
         //AppLogger.info(TAG, "binding shopping list is " + binding.getShoppingList());
+        //showList();
+        expandableListDetail = listViewModel
+              .getData(binding.getShoppingList());
+          expandableListTitle = new ArrayList<String>(expandableListDetail.keySet());
+          expandableListAdapter = new ShoppingListAdapter(expandableListTitle,
+              expandableListDetail);
+        expandableListView.setAdapter(expandableListAdapter);
 
+        expandableListView
+            .setOnChildClickListener((parent, v, groupPosition, childPosition, id) -> {
+            final Item item = expandableListDetail
+                .get(expandableListTitle.get(groupPosition))
+                .get(childPosition);
+            itemViewModel.setSelectedItem(item);
+            Navigation.findNavController(requireView())
+                .navigate(R.id.action_navigation_shopping_list_to_navigation_edit_item);
+            return false;
+          });
+        expandableListView.setOnGroupClickListener(new OnGroupClickListener() {
+            @Override
+            public boolean onGroupClick(final ExpandableListView parent, final View v,
+            final int groupPosition, final long id) {
+              return false;
+            }
+        });
       }
     });
     setHasOptionsMenu(true);
     binding.setFragment(this);
     binding.setLifecycleOwner(getActivity());
-    showList();
-    updateList();
-    return binding.getRoot();
-  }
-
-  @Override
-  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
-    super.onActivityCreated(savedInstanceState);
-  }
-
-  public void addItemAction(View v) {
-    if (binding.getShoppingList() == null) {
-      Navigation.findNavController(v)
-          .navigate(R.id.action_global_navigation_create_shopping_list);
-    } else {
-      Navigation.findNavController(v)
-          .navigate(
-              R.id.action_global_navigation_add_item);
-    }
-  }
-
-  @Override
-  public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
-    super.onViewCreated(view, savedInstanceState);
-
   }
 
   private void updateList() {
-    itemViewModel.getAllItems().observe(getViewLifecycleOwner(), new Observer<List<Item>>() {
-      @Override
-      public void onChanged(final List<Item> items) {
-        listViewModel.getItemsInShoppingList(binding.getShoppingList().getId());
-        showList();
-        AppLogger.info(TAG, "Items have changed " + items.size());
-      }
-    });
+    listViewModel.getItemsWithShoppingListId(binding.getShoppingList().getId()).observe(
+        getViewLifecycleOwner(), new Observer<List<Item>>() {
+          @Override
+          public void onChanged(final List<Item> items) {
+            AppLogger.info(TAG, "Berns->Items have changed " + items.size());
+
+          }
+        }
+    );
   }
 
   private void showList() {

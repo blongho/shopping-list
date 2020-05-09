@@ -2,6 +2,7 @@ package com.blongho.householdexpenses.viewmodel;
 
 import android.app.Application;
 import android.content.Context;
+import androidx.annotation.ArrayRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.AndroidViewModel;
@@ -10,10 +11,12 @@ import androidx.lifecycle.MutableLiveData;
 import com.annimon.stream.Collectors;
 import com.annimon.stream.Stream;
 import com.blongho.householdexpenses.R;
+import com.blongho.householdexpenses.database.local.ItemCategoryRepository;
 import com.blongho.householdexpenses.database.local.ItemRepository;
 import com.blongho.householdexpenses.database.local.ShoppingListItemRepository;
 import com.blongho.householdexpenses.database.local.ShoppingListRepository;
 import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.model.ItemCategory;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import java.util.HashMap;
@@ -28,6 +31,8 @@ public class ShoppingListViewModel extends AndroidViewModel {
   private final Context context;
   private LiveData<List<ShoppingList>> allShoppingLists;
   private MutableLiveData<ShoppingList> currentList = new MutableLiveData<>();
+  private final ItemCategoryRepository itemCategoryRepository;
+  private MutableLiveData<List<String>> itemCategories = new MutableLiveData<>();
 
   public ShoppingListViewModel(@NonNull final Application application) {
     super(application);
@@ -37,6 +42,8 @@ public class ShoppingListViewModel extends AndroidViewModel {
     itemRepository = new ItemRepository(application);
     currentList.postValue(repository.getCurrentShoppingList().getValue());
     jointRepo = new ShoppingListItemRepository(application);
+    itemCategoryRepository = new ItemCategoryRepository(application);
+    itemCategories.setValue(itemCategoryRepository.categories().getValue());
   }
 
   public void insert(final ShoppingList... shoppingLists) {
@@ -109,7 +116,6 @@ public class ShoppingListViewModel extends AndroidViewModel {
         return new HashMap<>();
       }
       // this.currentList.setValue(currentList);
-
       final String[] categories = context.getResources().getStringArray(R.array.categories);
 
       for (final String category : categories) {
@@ -134,5 +140,14 @@ public class ShoppingListViewModel extends AndroidViewModel {
    */
   public List<ShoppingList> getShoppingListsByUserId(final long userId) {
     return repository.getUserShoppingLists(userId);
+  }
+
+  public LiveData<List<Item>> getItemsWithShoppingListId(final long listId) {
+    return repository.itemsInCurrentList(listId);
+  }
+
+  public LiveData<List<Item>> getItemsWithShoppingListName(final String listName) {
+    final long id = repository.getShoppingListId(listName);
+    return getItemsWithShoppingListId(id);
   }
 }

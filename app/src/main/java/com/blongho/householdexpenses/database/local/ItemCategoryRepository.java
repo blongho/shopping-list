@@ -13,6 +13,8 @@ public class ItemCategoryRepository {
 
   public ItemCategoryRepository(Application application) {
     dao = AppDatabase.getInstance(application).itemCategoryDao();
+    getAll();
+    categories();
   }
 
   public void insert(final ItemCategory... categories) {

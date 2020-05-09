@@ -6,8 +6,10 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import com.blongho.householdexpenses.R;
+import com.blongho.householdexpenses.database.local.ItemCategoryRepository;
 import com.blongho.householdexpenses.database.local.ItemRepository;
 import com.blongho.householdexpenses.model.Item;
+import com.blongho.householdexpenses.model.ItemCategory;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
@@ -21,12 +23,14 @@ public class ItemViewModel extends AndroidViewModel {
   private ItemRepository repository;
   private MutableLiveData<Item> editableItem = new MutableLiveData<>();
   private LiveData<List<Item>> allItems;
+  private final ItemCategoryRepository itemCategoryRepository;
 
   public ItemViewModel(Application application) {
     super(application);
     repository = new ItemRepository(application);
     context = application.getApplicationContext();
     allItems = repository.getAll();
+    itemCategoryRepository = new ItemCategoryRepository(application);
   }
 
 
@@ -50,6 +54,9 @@ public class ItemViewModel extends AndroidViewModel {
 
   public void insert(final Item item) {
     repository.insert(item);
+    if (item.getCategory() != null) {
+      itemCategoryRepository.insert(new ItemCategory(item.getCategory()));
+    }
   }
 
   public Item getItemById(final int itemId) {

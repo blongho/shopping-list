@@ -78,7 +78,7 @@ public class CreateShoppingListFragment extends Fragment {
         binding.setUser(user);
         AppLogger.info(TAG, "onCreate: Current user " + user);
         if (user != null) {
-          new AppPreferences(requireContext())
+          AppPreferences.getInstance(requireContext())
               .updateString(AppPreferences.CURRENT_USER_NAME, user.getUsername());
         }
       }
@@ -110,7 +110,7 @@ public class CreateShoppingListFragment extends Fragment {
         case "create":
           AppLogger.info(TAG, "Creating a shopping list");
           listViewModel.insert(list);
-          new AppPreferences(requireContext()).updateString(AppPreferences.CURRENT_SHOPPING_LIST,
+          AppPreferences.getInstance(requireContext()).updateString(AppPreferences.CURRENT_SHOPPING_LIST,
               list.getName());
           //listViewModel.setCurrentList(listViewModel.getCurrentShoppingList());
           Toasty

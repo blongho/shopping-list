@@ -44,6 +44,10 @@ public class ShoppingListRepository {
     new ResetCurrentAsync(dao).execute();
   }
 
+  public LiveData<List<Item>> itemsInCurrentList(final long listId){
+    return dao.itemsInCurrentList(listId);
+  }
+
   public LiveData<List<ShoppingList>> getAll() {
     MutableLiveData<List<ShoppingList>> mutableLiveData = new MutableLiveData<>();
     LiveData<List<ShoppingList>> listLiveData = dao.getAll();
