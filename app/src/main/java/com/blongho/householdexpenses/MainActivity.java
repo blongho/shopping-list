@@ -25,12 +25,12 @@ public class MainActivity extends AppCompatActivity {
   private static final String TAG = "MainActivity";
   AppBarConfiguration appBarConfiguration;
   private RemoteUserRepositoryListener listener;
-
+ public static AppPreferences APP_PREFERENCES;
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     setContentView(R.layout.layout_activity_main);
-    final AppPreferences appPreferences = new AppPreferences(getApplicationContext());
+    APP_PREFERENCES = AppPreferences.getInstance(getApplicationContext());
     BottomNavigationView bottomNavigationView = findViewById(R.id.nav_view);
     // Passing each menu ID as a set of Ids because each
     // menu should be considered as top level destinations.
