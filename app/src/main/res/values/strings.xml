@@ -151,4 +151,7 @@
   <string name="title_shopping_list_details">%1$s details</string>
   <string name="current_list">List details</string>
   <string name="title_shopping_list_gallery">Shopping List gallery</string>
+  <string name="delete">Delete</string>
+  <string name="complete">Complete</string>
+  <string name="undo">Undo</string>
 </resources>

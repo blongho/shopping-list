@@ -8,19 +8,20 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
-import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.ItemTouchHelper.SimpleCallback;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerView.ViewHolder;
+import com.annimon.stream.Stream;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.AdapterItem;
 import com.blongho.householdexpenses.databinding.LayoutFragmentHomeBinding;
 import com.blongho.householdexpenses.model.Item;
-import com.blongho.householdexpenses.util.AppUtils;
+import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.blongho.householdexpenses.util.SwipeItemHelper;
 import com.blongho.householdexpenses.util.SwipeItemHelper.Direction;
@@ -28,7 +29,6 @@ import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
 import com.google.android.material.snackbar.Snackbar;
-import es.dmoral.toasty.Toasty;
 import java.util.Collections;
 import java.util.List;
 
@@ -52,24 +52,32 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
     userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
   }
 
+  public static HomeFragment newInstance(final ShoppingList shoppingList) {
+    HomeFragment homeFragment = new HomeFragment();
+    Bundle bundle = new Bundle();
+    bundle.putSerializable("list", shoppingList);
+    homeFragment.setArguments(bundle);
+    return new HomeFragment();
+  }
+
   public View onCreateView(@NonNull LayoutInflater inflater,
       ViewGroup container, Bundle savedInstanceState) {
     homeBinding = LayoutFragmentHomeBinding.inflate(inflater, container, false);
     recyclerView = homeBinding.navigationHome.recyclerView;
-    recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+    recyclerView
+        .setLayoutManager(new LinearLayoutManager(requireContext().getApplicationContext()));
     adapterItem = new AdapterItem();
     adapterItem.setListener(this);
     recyclerView.setAdapter(adapterItem);
-  recyclerView.setPreserveFocusAfterLayout(true);
-    itemViewModel.getAllItems().observe(getViewLifecycleOwner(),
-        items -> {
-          adapterItem.submitList(items);
-          if (!items.isEmpty()) {
-            AppLogger
-                .info(TAG, "onCreateView: " + AppUtils.formattedDouble(items.get(0).getCost()));
+    recyclerView.setPreserveFocusAfterLayout(true);
+    listViewModel.getItemsWithShoppingListId(listViewModel.getCurrentList().getValue().getId())
+        .observe(getViewLifecycleOwner(), new Observer<List<Item>>() {
+          @Override
+          public void onChanged(final List<Item> items) {
+            adapterItem.submitList(
+                Stream.of(items).filter(item -> !item.isBought() || !item.isHidden()).toList());
           }
         });
-
     enableLeftSwap();
     homeBinding.fabHome.setOnClickListener((View v) -> {
       if (homeBinding.getShoppingList() == null) {
@@ -90,7 +98,7 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
       if (user == null) {
         // todo send user to authentication
         AppLogger.error(TAG, "onChanged: Current user is null");
-        Toasty.info(requireContext(), "Exiting because of authentication").show();
+        //Toasty.info(requireContext(), "Exiting because of authentication").show();
       }
       homeBinding.setUser(user);
     });

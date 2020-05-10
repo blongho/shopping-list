@@ -65,6 +65,7 @@ public class ShoppingListFragment extends Fragment {
   @Override
   public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState) {
+    AppLogger.info("Listo", TAG + " called");
 
     // Inflate the layout for this fragment
     binding = LayoutFragmentShoppingListBinding.inflate(inflater, container, false);
@@ -119,28 +120,28 @@ public class ShoppingListFragment extends Fragment {
         //AppLogger.info(TAG, "binding shopping list is " + binding.getShoppingList());
         //showList();
         expandableListDetail = listViewModel
-              .getData(binding.getShoppingList());
-          expandableListTitle = new ArrayList<String>(expandableListDetail.keySet());
-          expandableListAdapter = new ShoppingListAdapter(expandableListTitle,
-              expandableListDetail);
+            .getData(binding.getShoppingList()).getValue();
+        expandableListTitle = new ArrayList<String>(expandableListDetail.keySet());
+        expandableListAdapter = new ShoppingListAdapter(expandableListTitle,
+            expandableListDetail);
         expandableListView.setAdapter(expandableListAdapter);
 
         expandableListView
             .setOnChildClickListener((parent, v, groupPosition, childPosition, id) -> {
-            final Item item = expandableListDetail
-                .get(expandableListTitle.get(groupPosition))
-                .get(childPosition);
-            itemViewModel.setSelectedItem(item);
-            Navigation.findNavController(requireView())
-                .navigate(R.id.action_navigation_shopping_list_to_navigation_edit_item);
-            return false;
-          });
-        expandableListView.setOnGroupClickListener(new OnGroupClickListener() {
-            @Override
-            public boolean onGroupClick(final ExpandableListView parent, final View v,
-            final int groupPosition, final long id) {
+              final Item item = expandableListDetail
+                  .get(expandableListTitle.get(groupPosition))
+                  .get(childPosition);
+              itemViewModel.setSelectedItem(item);
+              Navigation.findNavController(requireView())
+                  .navigate(R.id.action_global_navigation_edit_item);
               return false;
-            }
+            });
+        expandableListView.setOnGroupClickListener(new OnGroupClickListener() {
+          @Override
+          public boolean onGroupClick(final ExpandableListView parent, final View v,
+              final int groupPosition, final long id) {
+            return false;
+          }
         });
       }
     });
@@ -161,32 +162,7 @@ public class ShoppingListFragment extends Fragment {
     );
   }
 
-  private void showList() {
-    expandableListDetail = listViewModel
-        .getData(binding.getShoppingList());
-    expandableListTitle = new ArrayList<String>(expandableListDetail.keySet());
-    expandableListAdapter = new ShoppingListAdapter(expandableListTitle,
-        expandableListDetail);
-    expandableListView.setAdapter(expandableListAdapter);
 
-    expandableListView
-        .setOnChildClickListener((parent, v, groupPosition, childPosition, id) -> {
-          final Item item = expandableListDetail
-              .get(expandableListTitle.get(groupPosition))
-              .get(childPosition);
-          itemViewModel.setSelectedItem(item);
-          Navigation.findNavController(requireView())
-              .navigate(R.id.action_navigation_shopping_list_to_navigation_edit_item);
-          return false;
-        });
-    expandableListView.setOnGroupClickListener(new OnGroupClickListener() {
-      @Override
-      public boolean onGroupClick(final ExpandableListView parent, final View v,
-          final int groupPosition, final long id) {
-        return false;
-      }
-    });
-  }
   /*
  public void processItem() {
     new Handler(Looper.getMainLooper()).post(() -> {

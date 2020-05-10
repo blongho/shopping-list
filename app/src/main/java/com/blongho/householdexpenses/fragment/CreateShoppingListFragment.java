@@ -46,7 +46,6 @@ public class CreateShoppingListFragment extends Fragment {
   public View onCreateView(@NonNull final LayoutInflater inflater,
       @Nullable final ViewGroup container,
       @Nullable final Bundle savedInstanceState) {
-
     binding = LayoutFragmentCreateShoppingListBinding
         .inflate(inflater, container, false);
     binding.setFragment(this);
@@ -110,8 +109,9 @@ public class CreateShoppingListFragment extends Fragment {
         case "create":
           AppLogger.info(TAG, "Creating a shopping list");
           listViewModel.insert(list);
-          AppPreferences.getInstance(requireContext()).updateString(AppPreferences.CURRENT_SHOPPING_LIST,
-              list.getName());
+          AppPreferences.getInstance(requireContext())
+              .updateString(AppPreferences.CURRENT_SHOPPING_LIST,
+                  list.getName());
           //listViewModel.setCurrentList(listViewModel.getCurrentShoppingList());
           Toasty
               .success(requireContext(),

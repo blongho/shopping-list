@@ -2,7 +2,6 @@ package com.blongho.householdexpenses.viewmodel;
 
 import android.app.Application;
 import android.content.Context;
-import androidx.annotation.ArrayRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.AndroidViewModel;
@@ -10,13 +9,11 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import com.annimon.stream.Collectors;
 import com.annimon.stream.Stream;
-import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.database.local.ItemCategoryRepository;
 import com.blongho.householdexpenses.database.local.ItemRepository;
 import com.blongho.householdexpenses.database.local.ShoppingListItemRepository;
 import com.blongho.householdexpenses.database.local.ShoppingListRepository;
 import com.blongho.householdexpenses.model.Item;
-import com.blongho.householdexpenses.model.ItemCategory;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import java.util.HashMap;
@@ -33,6 +30,8 @@ public class ShoppingListViewModel extends AndroidViewModel {
   private MutableLiveData<ShoppingList> currentList = new MutableLiveData<>();
   private final ItemCategoryRepository itemCategoryRepository;
   private MutableLiveData<List<String>> itemCategories = new MutableLiveData<>();
+  private final MutableLiveData<HashMap<String, List<Item>>> mutableLiveData =
+      new MutableLiveData<>();
 
   public ShoppingListViewModel(@NonNull final Application application) {
     super(application);
@@ -106,17 +105,17 @@ public class ShoppingListViewModel extends AndroidViewModel {
     }
   }
 
-  public HashMap<String, List<Item>> getData(final ShoppingList currentList) {
+  public LiveData<HashMap<String, List<Item>>> getData(final ShoppingList currentList) {
     //final ShoppingList currentList = getCurrentShoppingList();
     HashMap<String, List<Item>> listHashMap = new HashMap<String, List<Item>>();
-
     if (currentList != null) {
       final List<Item> items = currentList.getItems();
       if (items.isEmpty()) {
-        return new HashMap<>();
+        return new MutableLiveData<>();
       }
       // this.currentList.setValue(currentList);
-      final String[] categories = context.getResources().getStringArray(R.array.categories);
+      final List<String> categories =
+          Stream.of(items).map(Item::getCategory).collect(Collectors.toList());
 
       for (final String category : categories) {
         final List<Item> itemsInCategory =
@@ -129,7 +128,8 @@ public class ShoppingListViewModel extends AndroidViewModel {
     } else {
       AppLogger.info(TAG, "getData current list is null");
     }
-    return listHashMap;
+    mutableLiveData.setValue(listHashMap);
+    return mutableLiveData;
   }
 
   /**

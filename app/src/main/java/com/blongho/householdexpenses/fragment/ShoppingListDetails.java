@@ -11,10 +11,11 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentStatePagerAdapter;
+import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager.widget.ViewPager;
 import com.blongho.householdexpenses.R;
+import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.google.android.material.tabs.TabLayout;
 import java.util.ArrayList;
@@ -27,7 +28,8 @@ import java.util.List;
 public class ShoppingListDetails extends Fragment {
 
   private static final String TAG = "ShoppingListDetails";
-  private ShoppingListViewModel viewModel;
+  private ShoppingListViewModel listViewModel;
+  private ShoppingList currentList;
 
   public ShoppingListDetails() {
     // Required empty public constructor
@@ -36,8 +38,7 @@ public class ShoppingListDetails extends Fragment {
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    viewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
-
+    listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
   }
 
   @Override
@@ -51,7 +52,9 @@ public class ShoppingListDetails extends Fragment {
   @Override
   public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
     super.onViewCreated(view, savedInstanceState);
-
+    final String listname = ShoppingListDetailsArgs.fromBundle(requireArguments()).getList();
+    currentList = listViewModel.selectByName(listname);
+    listViewModel.setCurrentList(currentList);
     // find views by id
     ViewPager viewPager = (ViewPager) view.findViewById(R.id.viewpager);
     TabLayout tabLayout = (TabLayout) view.findViewById(R.id.tablayout);
@@ -60,11 +63,13 @@ public class ShoppingListDetails extends Fragment {
     tabLayout.setupWithViewPager(viewPager);
 
     ViewPagerAdapter adapter = new ViewPagerAdapter(getChildFragmentManager());
+
     // add your fragments
-    adapter.addFrag(new HomeFragment(), getString(R.string.title_home));
-    adapter.addFrag(new ShoppingListFragment(), getString(R.string.title_shopping_list));
-    adapter.addFrag(new ShoppingListGalleryFragment(),
-        getString(R.string.title_shopping_list_gallery));
+    adapter.addFrag(HomeFragment.newInstance(currentList),
+        getString(R.string.title_item_list));
+    adapter.addFrag(new ShoppingListShopMode(),
+        getString(R.string.title_shop_mode));
+    adapter.addFrag(new ShoppingListFragment(), "In categories");
 
     // set adapter on viewpager
     viewPager.setAdapter(adapter);
@@ -81,7 +86,7 @@ public class ShoppingListDetails extends Fragment {
   }
 
 
-  public static class ViewPagerAdapter extends FragmentStatePagerAdapter {
+  public static class ViewPagerAdapter extends FragmentPagerAdapter {
 
     private final List<Fragment> mFragmentList = new ArrayList<>();
     private final List<String> mFragmentTitleList = new ArrayList<>();
@@ -108,11 +113,13 @@ public class ShoppingListDetails extends Fragment {
     public void addFrag(Fragment fragment) {
       mFragmentList.add(fragment);
       mFragmentTitleList.add("");
+      notifyDataSetChanged();
     }
 
     void addFrag(Fragment fragment, String title) {
       mFragmentList.add(fragment);
       mFragmentTitleList.add(title);
+      notifyDataSetChanged();
     }
   }
 

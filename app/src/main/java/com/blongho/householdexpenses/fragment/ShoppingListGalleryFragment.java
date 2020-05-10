@@ -59,6 +59,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
     // Inflate the layout for this fragment
     binding = LayoutFragmentShoppingListGalleryBinding.inflate(inflater, container, false);
     recyclerView = binding.galleryRecycler;
+    AppLogger.info("Listo", TAG + " called");
 
     recyclerView.setHasFixedSize(true);
     recyclerView.setItemAnimator(new DefaultItemAnimator());
@@ -182,7 +183,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
 
   private void detailsMode(final ShoppingList shoppingList) {
     Bundle bundle = new Bundle();
-    bundle.putString("label", shoppingList.getName());
+    bundle.putString("list", shoppingList.getName());
     Navigation.findNavController(requireView())
         .navigate(R.id.action_global_navigation_fragment_shopping_list_details, bundle);
   }

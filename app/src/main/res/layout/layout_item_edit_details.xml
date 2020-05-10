@@ -159,8 +159,9 @@
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="1"
+          android:focusable="false"
           android:inputType="numberDecimal"
-          android:text="@={item.cost +`` , default=0.0}"
+          android:text="@{AppUtils.formatCurrency(context, item.cost) , default=0.0}"
           android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
       </LinearLayout>
       <LinearLayout

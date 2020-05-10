@@ -124,6 +124,7 @@
       app:destination="@id/navigation_shopping_list_gallery" />
     <argument
       android:name="command"
+      app:nullable="true"
       android:defaultValue="create"
       app:argType="string" />
     <action
@@ -131,6 +132,7 @@
       app:destination="@id/navigation_shopping_list_gallery" />
     <argument
       android:name="list"
+      app:nullable="true"
       android:defaultValue="Shopping List"
       app:argType="string" />
     <action
@@ -251,7 +253,14 @@
     tools:layout="@layout/fragment_shopping_list_details">
     <argument
       android:name="label"
+      app:nullable="true"
+      android:defaultValue="@null"
       app:argType="string" />
+    <argument
+      android:name="list"
+      app:argType="string"
+      app:nullable="true"
+      android:defaultValue="@null" />
   </fragment>
   <action
     android:id="@+id/action_global_navigation_fragment_shopping_list_details"
@@ -270,8 +279,14 @@
     app:destination="@id/navigation_shopping_list" />
 
   <fragment
-    android:id="@+id/navigation_slide_fragment"
-    android:name="com.blongho.householdexpenses.fragment.ScreenSlideFragment"
-    android:label="layout_fragment_screen_slide"
-    tools:layout="@layout/layout_fragment_screen_slide" />
+    android:id="@+id/navigation_shop_mode"
+    android:name="com.blongho.householdexpenses.fragment.ShoppingListShopMode"
+    android:label="layout_fragment_screen_slide" >
+    <argument
+      android:name="list"
+      app:argType="string"
+      app:nullable="true"
+      android:defaultValue="@null" />
+  </fragment>
+  <action android:id="@+id/action_global_navigation_shop_mode" app:destination="@id/navigation_shop_mode" />
 </navigation>
