@@ -237,7 +237,9 @@ public class ShoppingListFragment extends Fragment {
   private void shareList() {
     new Handler(Looper.getMainLooper()).post(() -> {
       AppUtils.shareTextToOtherApps(requireContext(),
-          binding.getShoppingList().printable(requireContext()));
+          binding.getShoppingList().printable(requireContext()),
+          getString(R.string.title_share_shopping_list_with_friends,
+              binding.getShoppingList().getName()));
     });
   }
 

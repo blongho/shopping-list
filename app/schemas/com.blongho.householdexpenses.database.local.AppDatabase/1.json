@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "ff5a6507b27a147d16b100a29ed0f6af",
+    "identityHash": "a82628dfe3a9eb257c0e65e6056cafee",
     "entities": [
       {
         "tableName": "users",
@@ -204,7 +204,7 @@
       },
       {
         "tableName": "shopping_list",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `userId` INTEGER NOT NULL, `name` TEXT, `completedAt` INTEGER, `cost` REAL NOT NULL, `itemCount` INTEGER NOT NULL, `createdAt` INTEGER, `updatedAt` INTEGER, `isDeleted` INTEGER NOT NULL, `isUpdated` INTEGER NOT NULL, FOREIGN KEY(`userId`) REFERENCES `users`(`id`) ON UPDATE CASCADE ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `userId` INTEGER NOT NULL, `name` TEXT, `completedAt` INTEGER, `cost` REAL NOT NULL, `itemCount` INTEGER NOT NULL, `completedItems` INTEGER NOT NULL, `createdAt` INTEGER, `updatedAt` INTEGER, `isDeleted` INTEGER NOT NULL, `isUpdated` INTEGER NOT NULL, FOREIGN KEY(`userId`) REFERENCES `users`(`id`) ON UPDATE CASCADE ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -239,6 +239,12 @@
           {
             "fieldPath": "itemCount",
             "columnName": "itemCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "completedItems",
+            "columnName": "completedItems",
             "affinity": "INTEGER",
             "notNull": true
           },
@@ -446,7 +452,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ff5a6507b27a147d16b100a29ed0f6af')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'a82628dfe3a9eb257c0e65e6056cafee')"
     ]
   }
 }

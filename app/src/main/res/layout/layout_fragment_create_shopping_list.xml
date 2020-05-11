@@ -46,35 +46,22 @@
           android:id="@+id/edit_text_dialog_input_value"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
+          android:imeActionLabel="@string/fui_error_email_does_not_exist"
+          android:imeOptions="actionDone|actionGo"
           android:inputType="textAutoComplete"
           android:text="@={shoppingList.name}"
           android:textAppearance="?android:attr/textAppearanceMedium" />
       </com.google.android.material.textfield.TextInputLayout>
 
-      <androidx.appcompat.widget.LinearLayoutCompat
-        android:layout_width="match_parent"
+      <Button
+        android:id="@+id/button_create_list"
+        style="?android:attr/borderlessButtonStyle"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
-        <Button
-          android:id="@+id/button_cancel_create_list"
-          style="?android:attr/borderlessButtonStyle"
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_weight="1"
-          android:onClick="@{()->fragment.cancelAction()}"
-          android:text="@string/cancel"
-          android:visibility="gone" />
-        <Button
-          android:id="@+id/button_create_list"
-          style="?android:attr/borderlessButtonStyle"
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_gravity="end"
-          android:layout_weight="1"
-          android:gravity="end"
-          android:onClick="@{()->fragment.proceedFurther()}"
-          android:text="@string/create" />
-      </androidx.appcompat.widget.LinearLayoutCompat>
+        android:layout_gravity="end"
+        android:gravity="end"
+        android:onClick="@{()->fragment.proceedFurther()}"
+        android:text="@string/create" />
     </androidx.appcompat.widget.LinearLayoutCompat>
   </FrameLayout>
 </layout>

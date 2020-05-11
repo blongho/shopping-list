@@ -45,22 +45,21 @@
       </LinearLayout>
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/shopping_list_item_count"
-
         style="@style/MyMaterialTextFull"
-        android:text="@{@string/shopping_list_items(shoppingList.itemCount)}" />
+        android:text="@{@string/shopping_list_items(shoppingList.completedItems, shoppingList.itemCount)}" />
       <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/shopping_list_creation"
+        android:id="@+id/shopping_list_estimated_cost"
         style="@style/MyMaterialTextFull"
-        android:text="@{shoppingList.createdAt != null? @string/shopping_list_created_on(AppUtils.dateTimeFormatter(shoppingList.createdAt)):@string/empty}" />
-
-      <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/shopping_list_last_updated"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="1dp"
-        android:text="@{shoppingList.updatedAt != null? @string/shopping_list_updated(AppUtils.dateTimeFormatter(shoppingList.updatedAt)): @string/empty}"
-        android:textAppearance="@android:style/TextAppearance.DeviceDefault"
-        android:visibility="@{shoppingList.updated?View.VISIBLE:View.GONE}" />
+        android:text="@{@string/shopping_list_estimated_cost(AppUtils.formatCurrency(context, shoppingList.cost))}" />
+      <!--
+            <com.google.android.material.textview.MaterialTextView
+              android:id="@+id/shopping_list_last_updated"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:padding="1dp"
+              android:text="@{shoppingList.updatedAt != null? @string/shopping_list_updated(AppUtils.dateTimeFormatter(shoppingList.updatedAt)): @string/empty}"
+              android:textAppearance="@android:style/TextAppearance.DeviceDefault"
+              android:visibility="@{shoppingList.updated?View.VISIBLE:View.GONE}" />-->
     </LinearLayout>
   </androidx.cardview.widget.CardView>
 </layout>

@@ -20,14 +20,11 @@ import androidx.navigation.Navigation;
 import com.blongho.householdexpenses.BuildConfig;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.databinding.LayoutFragmentSettingsRootBinding;
-import com.blongho.householdexpenses.model.ItemCategory;
 import com.blongho.householdexpenses.model.User;
 import com.blongho.householdexpenses.util.AppLogger;
 import com.blongho.householdexpenses.util.AppUtils;
-import com.blongho.householdexpenses.viewmodel.ItemCategoryViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
-import java.util.List;
 
 
 public class SettingsRootFragment extends Fragment {
@@ -35,7 +32,6 @@ public class SettingsRootFragment extends Fragment {
   private static final String TAG = "SettingsRootFragment";
   private LayoutFragmentSettingsRootBinding binding;
   private UserViewModel userViewModel;
-  private ItemCategoryViewModel itemCategoryViewModel;
 
   public SettingsRootFragment() {
     // Required empty public constructor
@@ -44,8 +40,7 @@ public class SettingsRootFragment extends Fragment {
   @Override
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    itemCategoryViewModel =
-        new ViewModelProvider(requireActivity()).get(ItemCategoryViewModel.class);
+
     userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
   }
 
@@ -56,15 +51,6 @@ public class SettingsRootFragment extends Fragment {
     binding = LayoutFragmentSettingsRootBinding.inflate(inflater, container, false);
     binding.setFragment(SettingsRootFragment.this);
     binding.setLifecycleOwner(requireActivity());
-    itemCategoryViewModel.getAllCategories().observe(getViewLifecycleOwner(),
-        new Observer<List<ItemCategory>>() {
-          @Override
-          public void onChanged(final List<ItemCategory> itemCategories) {
-            for (final ItemCategory itemCategory : itemCategories) {
-              AppLogger.info(TAG, "category " + itemCategory);
-            }
-          }
-        });
     AppLogger.info(TAG, "Device info: \n" + AppUtils.getDeviceInfo());
 
     return binding.getRoot();
@@ -84,7 +70,6 @@ public class SettingsRootFragment extends Fragment {
 
   public void shareApp() {
     new Handler(Looper.getMainLooper()).post(() -> {
-      //Toasty.info(requireContext(), getString(R.string.menu_share_app)).show();
       try {
         Intent shareIntent = new Intent(Intent.ACTION_SEND);
         shareIntent.setType("text/plain");
@@ -94,7 +79,9 @@ public class SettingsRootFragment extends Fragment {
         shareMessage = shareMessage + "https://play.google.com/store/apps/details?id="
             + BuildConfig.APPLICATION_ID + "\n\n";
         shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
-        startActivity(Intent.createChooser(shareIntent, "Choose one"));
+        startActivity(Intent.createChooser(shareIntent,
+            getString(R.string.menu_share_app_extended,
+                getString(R.string.app_name))));
       } catch (Exception e) {
         AppLogger.error(TAG, e.getMessage());
       }
@@ -112,7 +99,7 @@ public class SettingsRootFragment extends Fragment {
           | Intent.FLAG_ACTIVITY_NEW_DOCUMENT // requires android 5+
           | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
       try {
-        startActivity(intent);
+        startActivity(Intent.createChooser(intent, getString(R.string.menu_rate_app)));
       } catch (ActivityNotFoundException e) {
         startActivity(new Intent(Intent.ACTION_VIEW,
             Uri.parse("http://play.google.com/store/apps/details?id=" + requireContext()
@@ -132,7 +119,7 @@ public class SettingsRootFragment extends Fragment {
           getString(R.string.prompt_leave_device_info, AppUtils.getDeviceInfo()));
       if (intent.resolveActivity(requireContext().getPackageManager()) != null) {
         startActivity(intent);
-      }else{
+      } else {
         Toasty.error(requireContext(), getString(R.string.error_sending_email)).show();
         AppLogger.error(TAG, getString(R.string.error_sending_email));
       }

@@ -106,7 +106,6 @@ public class ShoppingListShopMode extends Fragment implements
   @Override
   public void onItemClick(final Item item) {
     handleDone(item);
-    AppLogger.warn(TAG, "Unexpected menu choice");
   }
 
   private void handleDone(final Item item) {
@@ -114,7 +113,7 @@ public class ShoppingListShopMode extends Fragment implements
       item.setBought(true);
       itemViewModel.update(item);
       AppLogger.info(TAG, "Item marked as completed");
-      Snackbar.make(requireView(), item.getName() + getString(R.string.deleted),
+      Snackbar.make(requireView(), item.getName() + getString(R.string.bought),
           Snackbar.LENGTH_LONG).setAction(getString(R.string.undo), v -> {
         item.setBought(false);
         itemViewModel.update(item);

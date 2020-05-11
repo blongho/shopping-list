@@ -143,8 +143,9 @@ public class ShoppingListRepository {
       list.setItems(items);
       list.setItemCount(items.size());
       list.setCost(Stream.of(items)
-          .filterNot(Item::isBought)
           .mapToDouble(Item::getCost).sum());
+      final int completedItems = (int) Stream.of(items).filter(Item::isBought).count();
+      list.setCompletedItems(completedItems);
     }
   }
 

@@ -1,6 +1,8 @@
 package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -27,7 +29,7 @@ import com.blongho.householdexpenses.util.AppPreferences;
 import com.blongho.householdexpenses.util.AppUtils;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
-import es.dmoral.toasty.Toasty;
+import com.google.android.material.snackbar.Snackbar;
 import java.util.List;
 
 
@@ -71,20 +73,17 @@ public class ShoppingListGalleryFragment extends Fragment implements
     adapter.setListener(this);
     final long userId =
         MainActivity.PREFERENCE.getLong(AppPreferences.CURRENT_USER_ID, -1L);
-    if(userId == -1){
-      binding.progressBar.setVisibility(View.VISIBLE);
-    }else{
-      binding.progressBar.setVisibility(View.GONE);
-      final List<ShoppingList> shoppingLists = listViewModel
-          .getShoppingListsByUserId(userId);
-      if (shoppingLists.isEmpty()) {
-        binding.galleryNoShoppingList.setVisibility(View.VISIBLE);
-        binding.galleryNoShoppingList.setOnClickListener(v -> addList());
-      } else {
-        binding.galleryNoShoppingList.setVisibility(View.GONE);
-      }
-      adapter.submitList(Stream.of(shoppingLists).filter(list -> !list.isDeleted()).toList());
+
+    final List<ShoppingList> shoppingLists = listViewModel
+        .getShoppingListsByUserId(userId);
+    if (shoppingLists.isEmpty()) {
+      binding.galleryNoShoppingList.setVisibility(View.VISIBLE);
+      binding.galleryNoShoppingList.setOnClickListener(v -> addList());
+    } else {
+      binding.galleryNoShoppingList.setVisibility(View.GONE);
     }
+    adapter.submitList(Stream.of(shoppingLists).filter(list -> !list.isDeleted()).toList());
+
     binding.setFragment(this);
     binding.setLifecycleOwner(requireActivity());
     setHasOptionsMenu(true);
@@ -124,7 +123,8 @@ public class ShoppingListGalleryFragment extends Fragment implements
         deleteList(shoppingList);
         break;
       case R.id.menu_shopping_list_share:
-        AppUtils.shareTextToOtherApps(requireContext(), shoppingList.printable(requireContext()));
+        AppUtils.shareTextToOtherApps(requireContext(), shoppingList.printable(requireContext()),
+            getString(R.string.title_share_shopping_list_with_friends, shoppingList.getName()));
         break;
       case R.id.menu_shopping_list_details:
         detailsMode(shoppingList);
@@ -161,24 +161,36 @@ public class ShoppingListGalleryFragment extends Fragment implements
     final Bundle edit_bundle = new Bundle();
     edit_bundle.putString("command", "edit");
     edit_bundle.putString("list", shoppingList.getName());
+    listViewModel.setCurrentList(shoppingList);
     Navigation.findNavController(binding.getRoot())
         .navigate(R.id.action_global_navigation_create_shopping_list, edit_bundle);
     AppLogger.info(TAG, "Editing " + shoppingList.getName());
   }
 
   private void deleteList(final ShoppingList shoppingList) {
-    shoppingList.setDeleted(true);
-    listViewModel.update(shoppingList);
-    Navigation.findNavController(binding.getRoot()).navigate(
-        ShoppingListGalleryFragmentDirections.actionGlobalShoppingListGalleryFragment());
-    Toasty.info(binding.getRoot().getContext(),
-        shoppingList.getName() + " " + R.string.deleted).show();
-    AppLogger.info(TAG, shoppingList.getName() + " deleted ");
+    new Handler(Looper.getMainLooper()).post(() -> {
+      shoppingList.setDeleted(true);
+      listViewModel.update(shoppingList);
+      Navigation.findNavController(binding.getRoot()).navigate(
+          ShoppingListGalleryFragmentDirections.actionGlobalShoppingListGalleryFragment());
+      AppLogger.info(TAG, shoppingList.getName() + " deleted ");
+      final Snackbar snackbar = Snackbar.make(requireView(),
+          shoppingList.getName() + " " + getString(R.string.deleted),
+          Snackbar.LENGTH_LONG).setAction(
+          R.string.undo, v -> {
+            shoppingList.setDeleted(false);
+            listViewModel.update(shoppingList);
+            adapter.notifyDataSetChanged();
+          });
+      snackbar.show();
+    });
+
   }
 
   private void detailsMode(final ShoppingList shoppingList) {
     Bundle bundle = new Bundle();
     bundle.putString("label", shoppingList.getName());
+    listViewModel.setCurrentList(shoppingList);
     Navigation.findNavController(requireView())
         .navigate(R.id.action_global_navigation_fragment_shopping_list_details, bundle);
   }

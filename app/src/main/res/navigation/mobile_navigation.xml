@@ -222,7 +222,7 @@
   <fragment
     android:id="@+id/navigation_shopping_list_gallery"
     android:name="com.blongho.householdexpenses.fragment.ShoppingListGalleryFragment"
-    android:label="@string/title_shopping_list">
+    android:label="@string/title_shopping_list_gallery">
     <action
       android:id="@+id/action_shoppingListGalleryFragment_to_navigation_home"
       app:destination="@id/navigation_home" />

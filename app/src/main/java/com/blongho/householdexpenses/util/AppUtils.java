@@ -10,9 +10,8 @@ import android.net.NetworkInfo;
 import android.os.Build;
 import android.os.Build.VERSION;
 import android.os.LocaleList;
-import android.util.Log;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.blongho.householdexpenses.BuildConfig;
 import com.blongho.householdexpenses.MainActivity;
 import java.text.DateFormat;
 import java.text.NumberFormat;
@@ -167,14 +166,14 @@ public class AppUtils {
     MainActivity.PREFERENCE.updateString(AppPreferences.CURRENT_LANGUAGE, lang);
   }
 
-  public static void shareTextToOtherApps(Context context, final String textToShare) {
+  public static void shareTextToOtherApps(@NonNull Context context, final String textToShare,
+      final String title) {
     Intent sendIntent = new Intent();
     sendIntent.setAction(Intent.ACTION_SEND);
     sendIntent.putExtra(Intent.EXTRA_TEXT, textToShare);
     sendIntent.setType("text/plain");
 
-    Intent shareIntent = Intent.createChooser(sendIntent, null);
-    context.startActivity(shareIntent);
+    context.startActivity(Intent.createChooser(sendIntent, title));
   }
 
   public static boolean isNetworkAvailable(Context context) {
@@ -220,7 +219,35 @@ public class AppUtils {
         + "\nAPI       " + os;
   }
 
+  public static String timeAgo(final Date date) {
+    final int SECOND_MILLIS = 1000;
+    final int MINUTE_MILLIS = 60 * SECOND_MILLIS;
+    final int HOUR_MILLIS = 60 * MINUTE_MILLIS;
+    final int DAY_MILLIS = 24 * HOUR_MILLIS;
 
+    final long time = date.getTime();
 
+    long now = System.currentTimeMillis();
+    if (time > now || time <= 0) {
+      return null;
+    }
 
+    final long diff = now - time;
+
+    if (diff < MINUTE_MILLIS) {
+      return "just now";
+    } else if (diff < 2 * MINUTE_MILLIS) {
+      return "a minute ago";
+    } else if (diff < 50 * MINUTE_MILLIS) {
+      return diff / MINUTE_MILLIS + " minutes ago";
+    } else if (diff < 90 * MINUTE_MILLIS) {
+      return "an hour ago";
+    } else if (diff < 24 * HOUR_MILLIS) {
+      return diff / HOUR_MILLIS + " hours ago";
+    } else if (diff < 48 * HOUR_MILLIS) {
+      return "yesterday";
+    } else {
+      return diff / DAY_MILLIS + " days ago";
+    }
+  }
 }

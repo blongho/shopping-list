@@ -38,8 +38,8 @@
   <string name="Update">Update</string>
   <string name="empty" translatable="false"> </string>
   <string name="error_item_name_duplicate">An Item with that name is already in the list</string>
-  <string name="created_at">Created at :</string>
-  <string name="item_updated_at">"Last updated at: "</string>
+  <string name="created_at">Created at</string>
+  <string name="item_updated_at">Last updated </string>
   <string name="item_number" translatable="false">1</string>
   <string name="hint_shopping_list_name">Name of shopping list</string>
   <string name="hint_shopping_list_title">New shopping list</string>
@@ -54,12 +54,7 @@
   <string name="invalid_username">Not a valid username</string>
   <string name="invalid_password">Password must be >5 characters</string>
   <string name="login_failed">Login failed</string>
-  <!-- Preference Titles -->
-  <string name="messages_header">Messages</string>
-  <string name="sync_header">Sync</string>
 
-  <!-- Messages Preferences -->
-  <string name="signature_title">Your signature</string>
 
   <!-- Sync Preferences -->
   <string name="create_fragment_title">New Shopping List</string>
@@ -74,7 +69,7 @@
   <string name="info_list_created">created</string>
   <string name="error_empty_shopping_list">Shopping list must have a name</string>
   <string name="action_choose_shopping_list">Shopping List choice</string>
-  <string name="info_select_shopping_list">Select one of the your lists</string>
+  <string name="info_select_shopping_list">Select one of your lists</string>
   <string name="confirm">Confirm</string>
   <string name="error_item_name_empty">Item name cannot be empty</string>
   <string name="item_edit_unit_cost_text">Unit Cost</string>
@@ -95,8 +90,8 @@
   <string name="hint_user_profile_password">Password</string>
   <string name="save">Save</string>
   <string name="title_login_fragment">Login</string>
-  <string name="title_settings_root">Your custom settings</string>
-  <string name="title_application_settings">  Application settings</string>
+  <string name="title_settings_root">Settings</string>
+  <string name="title_application_settings">Application settings</string>
   <string name="menu_share_app">Share app with friends</string>
   <string name="menu_rate_app">Rate the app</string>
   <string name="menu_contact_us">Contact us</string>
@@ -115,9 +110,10 @@
   <string name="title_delete_shopping_list">Delete</string>
   <string name="shopping_list_created_on">Created on %1$s</string>
   <string name="shopping_list_updated">Last updated on %1$s</string>
-  <string name="shopping_list_items">Items %1$d</string>
+  <string name="shopping_list_items">Items (%1$d \/ %2$d)</string>
+  <string name="shopping_list_estimated_cost">Estimated cost %1$s</string>
   <string name="error_duplicate_shopping_list">A shopping list with that name already exist!</string>
-  <string name="edit_list">Change name of <b>\'%1$s\'</b></string>
+  <string name="edit_list">Change name of \'%1$s\'</string>
   <string name="edit">Edit</string>
   <string name="editing">Editing</string>
   <string name="no_shopping_lists">You have no shopping list. Create one to get started</string>
@@ -148,7 +144,7 @@
   <string name="error_sending_email">An unexpected error occurred while trying to open email app</string>
   <string name="refresh">Refresh</string>
   <string name="title_shop_mode">Shop mode</string>
-  <string name="title_shopping_list_details"><b>%1$s</b> details</string>
+  <string name="title_shopping_list_details">%1$s details</string>
   <string name="current_list">List details</string>
   <string name="title_shopping_list_gallery">Shopping List gallery</string>
   <string name="delete">Delete</string>
@@ -157,4 +153,6 @@
   <string name="title_completed_items">Completed</string>
   <string name="no_completed_items">%1$s has no completed items!</string>
   <string name="all_items_bought">%1$s completed!</string>
+  <string name="menu_share_app_extended">Share %1$s with friends and family</string>
+  <string name="title_share_shopping_list_with_friends">Share %1$s with your friend or family</string>
 </resources>

@@ -1,15 +1,20 @@
 package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.widget.TextView;
+import android.widget.TextView.OnEditorActionListener;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
+import com.blongho.householdexpenses.MainActivity;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.controller.ShoppingListController;
 import com.blongho.householdexpenses.databinding.LayoutFragmentCreateShoppingListBinding;
@@ -21,7 +26,7 @@ import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
 
-public class CreateShoppingListFragment extends Fragment {
+public class CreateShoppingListFragment extends Fragment implements OnEditorActionListener {
 
   private static final String TAG = "CreateShoppingListFragm";
   private LayoutFragmentCreateShoppingListBinding binding;
@@ -50,11 +55,13 @@ public class CreateShoppingListFragment extends Fragment {
         .inflate(inflater, container, false);
     binding.setFragment(this);
     binding.setShoppingList(new ShoppingList());
-    final String action = CreateShoppingListFragmentArgs.fromBundle(getArguments()).getCommand();
+    final String action = CreateShoppingListFragmentArgs.fromBundle(requireArguments())
+        .getCommand();
     AppLogger.info(TAG, "onCreateView: action here is = " + action);
+    binding.editTextDialogInputValue.setOnEditorActionListener(this);
     setAction(action);
     if (action.equalsIgnoreCase("edit")) {
-      final String shoppingList = CreateShoppingListFragmentArgs.fromBundle(getArguments())
+      final String shoppingList = CreateShoppingListFragmentArgs.fromBundle(requireArguments())
           .getList();
       final ShoppingList list = listViewModel.selectByName(shoppingList.toLowerCase());
       binding.setShoppingList(list);
@@ -77,7 +84,7 @@ public class CreateShoppingListFragment extends Fragment {
         binding.setUser(user);
         AppLogger.info(TAG, "onCreate: Current user " + user);
         if (user != null) {
-          AppPreferences.getInstance(requireContext())
+          MainActivity.PREFERENCE
               .updateString(AppPreferences.CURRENT_USER_NAME, user.getUsername());
         }
       }
@@ -100,8 +107,6 @@ public class CreateShoppingListFragment extends Fragment {
       return;
     }
     AppLogger.info(TAG, "proceedFurther: current user from binder " + binding.getUser());
-    AppLogger.info(TAG,
-        "proceedFurther: current user from viewmodel " + userViewModel.getCurrentUser().getValue());
 
     final ShoppingList list = new ShoppingList(value, binding.getUser().getId());
     if (listController.isValid(value)) {
@@ -109,7 +114,7 @@ public class CreateShoppingListFragment extends Fragment {
         case "create":
           AppLogger.info(TAG, "Creating a shopping list");
           listViewModel.insert(list);
-          AppPreferences.getInstance(requireContext())
+          MainActivity.PREFERENCE
               .updateString(AppPreferences.CURRENT_SHOPPING_LIST,
                   list.getName());
           //listViewModel.setCurrentList(listViewModel.getCurrentShoppingList());
@@ -148,4 +153,23 @@ public class CreateShoppingListFragment extends Fragment {
   }
 
 
+  /**
+   * Called when an action is being performed.
+   *
+   * @param v The view that was clicked.
+   * @param actionId Identifier of the action.  This will be either the identifier you supplied, or
+   * {@link EditorInfo#IME_NULL EditorInfo.IME_NULL} if being called due to the enter key being
+   * pressed.
+   * @param event If triggered by an enter key, this is the event; otherwise, this is null.
+   * @return Return true if you have consumed the action, else false.
+   */
+  @Override
+  public boolean onEditorAction(final TextView v, final int actionId, final KeyEvent event) {
+    if (actionId == EditorInfo.IME_ACTION_DONE
+        || actionId == EditorInfo.IME_ACTION_GO) {
+      proceedFurther();
+      return true;
+    }
+    return false;
+  }
 }

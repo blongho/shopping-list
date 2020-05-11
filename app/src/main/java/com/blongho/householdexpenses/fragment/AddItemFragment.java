@@ -5,6 +5,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -13,8 +14,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemSelectedListener;
-import android.widget.ArrayAdapter;
 import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.TextView.OnEditorActionListener;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -34,7 +36,8 @@ import com.blongho.householdexpenses.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
 import java.util.Date;
 
-public class AddItemFragment extends Fragment implements OnItemSelectedListener {
+public class AddItemFragment extends Fragment implements OnItemSelectedListener,
+    OnEditorActionListener {
 
   private static final String TAG = "AddItemFragment";
   private ItemViewModel itemViewModel;
@@ -65,13 +68,16 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
     // Inflate the layout for this fragment
     binding = LayoutFragmentAddItemBinding.inflate(inflater, container, false);
     setHasOptionsMenu(true);
-
+    /*
     spinner = (Spinner) binding.navigationAddItem.itemEditCategory;
     ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(requireContext(),
         R.array.categories, android.R.layout.simple_spinner_item);
     adapter.setDropDownViewResource(android.R.layout.select_dialog_item);
     spinner.setAdapter(adapter);
     spinner.setOnItemSelectedListener(this);
+     */
+    binding.navigationAddItem.itemEditQuantity.setOnEditorActionListener(this::onEditorAction );
+    binding.navigationAddItem.itemEditUnitCost.setOnEditorActionListener(this::onEditorAction);
     itemViewModel.getEditableItem().observe(getViewLifecycleOwner(), binding::setItem);
     binding.navigationAddItem.itemEditCreatedBlock.setVisibility(View.GONE);
     binding.navigationAddItem.itemEditUpdatedBlock.setVisibility(View.GONE);
@@ -137,7 +143,7 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
       }
       final Item it = binding.getItem();
       final ShoppingList list = binding.getCurrentList();
-    //  AppLogger.info(TAG, "ProcessItem Current list is " + list);
+      //  AppLogger.info(TAG, "ProcessItem Current list is " + list);
       if (!listController.isDuplicateItem(it.getName(), list.getId())) {
         itemViewModel.insert(it);
         list.setUpdatedAt(new Date());
@@ -218,10 +224,25 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener 
         binding.getItem().setQuantity((int) quantity);
         binding.getItem().setCost(unitCost * quantity);
       }
+
       @Override
       public void afterTextChanged(final Editable s) {
       }
     });
   }
 
+  /**
+   * Called when an action is being performed.
+   *
+   * @param v The view that was clicked.
+   * @param actionId Identifier of the action.  This will be either the identifier you supplied, or
+   * {@link EditorInfo#IME_NULL EditorInfo.IME_NULL} if being called due to the enter key being
+   * pressed.
+   * @param event If triggered by an enter key, this is the event; otherwise, this is null.
+   * @return Return true if you have consumed the action, else false.
+   */
+  @Override
+  public boolean onEditorAction(final TextView v, final int actionId, final KeyEvent event) {
+    return false;
+  }
 }

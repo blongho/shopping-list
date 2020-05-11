@@ -45,7 +45,7 @@ public class ShoppingList extends BaseModel {
   private Date completedAt;
   private double cost;
   private int itemCount;
-
+  private int completedItems;
 
   @Ignore
   private List<Item> items;
@@ -114,6 +114,15 @@ public class ShoppingList extends BaseModel {
     notifyPropertyChanged(BR.cost);
   }
 
+  @Bindable
+  public int getCompletedItems() {
+    return completedItems;
+  }
+
+  public void setCompletedItems(final int completedItems) {
+    this.completedItems = completedItems;
+    notifyPropertyChanged(BR.completedItems);
+  }
 
   @Bindable
   public int getItemCount() {
