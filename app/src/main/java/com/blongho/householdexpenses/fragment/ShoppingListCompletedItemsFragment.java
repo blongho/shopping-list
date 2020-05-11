@@ -46,7 +46,8 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
   public View onCreateView(@NonNull LayoutInflater inflater,
       ViewGroup container, Bundle savedInstanceState) {
     binding = LayoutFragmentHomeBinding.inflate(inflater, container, false);
-    recyclerView = binding.navigationHome.recyclerView;
+    recyclerView = binding.recyclerInclude.recyclerView;
+
     recyclerView
         .setLayoutManager(new LinearLayoutManager(requireContext().getApplicationContext()));
     adapterItem = new AdapterItem();
@@ -57,16 +58,16 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
         .observe(getViewLifecycleOwner(), new Observer<List<Item>>() {
           @Override
           public void onChanged(final List<Item> items) {
-              final List<Item> notBought = Stream.of(items).filter(Item::isBought).toList();
-              if (notBought.isEmpty()) {
-                binding.recyclerEmptyNote.setText(getString(R.string.no_completed_items,
-                    binding.getShoppingList().getName()));
-                binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
+            final List<Item> notBought = Stream.of(items).filter(Item::isBought).toList();
+            if (notBought.isEmpty()) {
+              binding.recyclerEmptyNote.setText(getString(R.string.no_completed_items,
+                  binding.getShoppingList().getName()));
+              binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
 
-              } else {
-                binding.recyclerEmptyNote.setVisibility(View.GONE);
-                adapterItem.submitList(notBought);
-              }
+            } else {
+              binding.recyclerEmptyNote.setVisibility(View.GONE);
+              adapterItem.submitList(notBought);
+            }
 
           }
 

@@ -11,37 +11,40 @@
       type="com.blongho.householdexpenses.model.User" />
   </data>
   <FrameLayout
+    android:id="@+id/navigation_home"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".fragment.ShoppingListItemsFragment">
     <com.google.android.material.textview.MaterialTextView
       android:id="@+id/recycler_empty_note"
       android:layout_width="match_parent"
-      android:gravity="center"
-      android:layout_gravity="center"
-      android:textAppearance="@android:style/TextAppearance.Large"
       android:layout_height="wrap_content"
-      android:text="@{@string/shopping_list_empty(shoppingList.name)}" />
+      android:layout_gravity="center"
+      android:gravity="center"
+      android:text="@{@string/shopping_list_empty(shoppingList.name)}"
+      android:textAppearance="@android:style/TextAppearance.Large" />
     <include
-      android:id="@+id/navigation_home"
+      android:id="@+id/recycler_include"
       layout="@layout/layout_item_recycler_view"
       app:layout_constraintBottom_toBottomOf="parent"
       app:layout_constraintEnd_toEndOf="parent"
       app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toTopOf="parent" />
     <com.google.android.material.floatingactionbutton.FloatingActionButton
+
       android:id="@+id/fab_home"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:layout_gravity="bottom|end"
       android:layout_marginEnd="@dimen/activity_vertical_margin"
       android:layout_marginRight="@dimen/activity_vertical_margin"
-      android:layout_marginBottom="64dp"
+      android:layout_marginBottom="@dimen/spacing_16dp"
       android:elevation="@dimen/spacing_32dp"
       app:backgroundTint="@color/colorAccent"
       app:layout_constraintBottom_toBottomOf="parent"
       app:layout_constraintEnd_toEndOf="parent"
       app:srcCompat="@drawable/ic_add_to_list"
       tools:targetApi="lollipop" />
+
   </FrameLayout>
 </layout>

@@ -65,7 +65,7 @@
   <string name="create_fragment_title">New Shopping List</string>
   <string name="title_settings">Settings</string>
   <string name="item_description">Item description</string>
-  <string name="item_set_as_bought">Set item as done</string>
+  <string name="item_set_as_bought">Done</string>
   <string name="current_shopping_list">Unnamed list</string>
   <string name="shopping_list_name">List name</string>
   <string name="shopping_list_cost" translatable="false">0.0</string>

@@ -43,4 +43,5 @@
   <dimen name="user_profile_image_ht">72dp</dimen>
   <dimen name="user_profile_image_wt">72dp</dimen>
   <dimen name="spacing_96dp">96dp</dimen>
+  <dimen name="zero">0dp</dimen>
 </resources>

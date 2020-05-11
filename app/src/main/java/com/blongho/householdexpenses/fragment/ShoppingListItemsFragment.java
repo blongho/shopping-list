@@ -54,7 +54,7 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
   public View onCreateView(@NonNull LayoutInflater inflater,
       ViewGroup container, Bundle savedInstanceState) {
     homeBinding = LayoutFragmentHomeBinding.inflate(inflater, container, false);
-    recyclerView = homeBinding.navigationHome.recyclerView;
+    recyclerView = homeBinding.recyclerInclude.recyclerView;
     recyclerView
         .setLayoutManager(new LinearLayoutManager(requireContext().getApplicationContext()));
     adapterItem = new AdapterItem();
@@ -65,9 +65,9 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
         .observe(getViewLifecycleOwner(), new Observer<List<Item>>() {
           @Override
           public void onChanged(final List<Item> items) {
-            if(items.isEmpty()){
+            if (items.isEmpty()) {
               homeBinding.recyclerEmptyNote.setVisibility(View.VISIBLE);
-            }else{
+            } else {
               homeBinding.recyclerEmptyNote.setVisibility(View.GONE);
             }
             adapterItem.submitList(

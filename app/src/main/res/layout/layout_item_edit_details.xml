@@ -45,13 +45,15 @@
         </com.google.android.material.textfield.TextInputLayout>
 
       </LinearLayout>
+
       <LinearLayout
         android:id="@+id/item_edit_category_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/spacing_8dp"
         android:layout_marginBottom="@dimen/spacing_8dp"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:visibility="gone">
         <com.google.android.material.textview.MaterialTextView
           android:layout_width="0dp"
           android:layout_height="wrap_content"
@@ -208,11 +210,12 @@
           android:textAppearance="?android:attr/textAppearanceSmall" />
       </LinearLayout>
       <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
         android:layout_marginTop="@dimen/spacing_32dp"
         android:layout_marginBottom="@dimen/spacing_8dp"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:visibility="gone">
         <com.google.android.material.textview.MaterialTextView
           android:id="@+id/item_edit_error"
           android:layout_width="match_parent"
