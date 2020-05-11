@@ -5,7 +5,7 @@ import android.os.AsyncTask;
 import androidx.lifecycle.LiveData;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.User;
-import com.blongho.householdexpenses.util.AppUtils.AppLogger;
+import com.blongho.householdexpenses.util.AppLogger;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
@@ -17,6 +17,7 @@ public class UserRepository {
   public UserRepository(Application application) {
     this.dao = AppDatabase.getInstance(application).userDao();
     getAll();
+    getCurrentUser();
   }
 
   public void insert(final User... users) {
@@ -96,17 +97,8 @@ public class UserRepository {
     return shoppingLists;
   }
 
-  public User getCurrentUser() {
-    User user = null;
-    try {
-      user = new GetCurrentUser(dao).execute().get();
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "getCurrentUser: not good");
-    } catch (InterruptedException e) {
-      AppLogger.error(TAG, "getCurrentUser: not good");
-    }
-    return user;
+  public LiveData<User> getCurrentUser() {
+    return dao.currentUser();
   }
 
   // Async task for the User dao
@@ -224,20 +216,6 @@ public class UserRepository {
     @Override
     protected Long doInBackground(final String... strings) {
       return dao.getUserId(strings[0].toLowerCase());
-    }
-  }
-
-  private static class GetCurrentUser extends AsyncTask<Void, Void, User> {
-
-    private final UserDao dao;
-
-    public GetCurrentUser(final UserDao dao) {
-      this.dao = dao;
-    }
-
-    @Override
-    protected User doInBackground(final Void... voids) {
-      return dao.currentUser();
     }
   }
 }

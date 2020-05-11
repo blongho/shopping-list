@@ -6,8 +6,8 @@ import androidx.preference.Preference;
 import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.preference.PreferenceFragmentCompat;
 import com.blongho.householdexpenses.R;
+import com.blongho.householdexpenses.util.AppLogger;
 import com.blongho.householdexpenses.util.AppUtils;
-import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 
 public class SettingsFragment extends PreferenceFragmentCompat implements
     OnPreferenceChangeListener {

@@ -5,7 +5,7 @@ import android.os.AsyncTask;
 import androidx.lifecycle.LiveData;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.service.DatabaseUpdateService;
-import com.blongho.householdexpenses.util.AppUtils.AppLogger;
+import com.blongho.householdexpenses.util.AppLogger;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 

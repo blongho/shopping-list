@@ -11,7 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
 import com.blongho.householdexpenses.R;
-import com.blongho.householdexpenses.util.AppUtils.AppLogger;
+import com.blongho.householdexpenses.util.AppLogger;
 import com.firebase.ui.auth.AuthUI;
 import com.firebase.ui.auth.AuthUI.IdpConfig;
 import com.firebase.ui.auth.ErrorCodes;

@@ -47,5 +47,5 @@ interface UserDao {
   long getUserId(final String usernameOrEmail);
 
   @Query("SELECT * FROM users ORDER BY ID DESC LIMIT 1")
-  User currentUser();
+  LiveData<User> currentUser();
 }

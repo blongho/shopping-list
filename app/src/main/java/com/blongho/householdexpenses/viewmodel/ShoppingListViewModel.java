@@ -1,7 +1,6 @@
 package com.blongho.householdexpenses.viewmodel;
 
 import android.app.Application;
-import android.content.Context;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.AndroidViewModel;
@@ -15,7 +14,7 @@ import com.blongho.householdexpenses.database.local.ShoppingListItemRepository;
 import com.blongho.householdexpenses.database.local.ShoppingListRepository;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
-import com.blongho.householdexpenses.util.AppUtils.AppLogger;
+import com.blongho.householdexpenses.util.AppLogger;
 import java.util.HashMap;
 import java.util.List;
 
@@ -25,9 +24,8 @@ public class ShoppingListViewModel extends AndroidViewModel {
   private final ShoppingListRepository repository;
   private final ItemRepository itemRepository;
   private final ShoppingListItemRepository jointRepo;
-  private final Context context;
   private LiveData<List<ShoppingList>> allShoppingLists;
-  private MutableLiveData<ShoppingList> currentList = new MutableLiveData<>();
+  private final MutableLiveData<ShoppingList> currentList = new MutableLiveData<>();
   private final ItemCategoryRepository itemCategoryRepository;
   private MutableLiveData<List<String>> itemCategories = new MutableLiveData<>();
   private final MutableLiveData<HashMap<String, List<Item>>> mutableLiveData =
@@ -35,16 +33,19 @@ public class ShoppingListViewModel extends AndroidViewModel {
 
   public ShoppingListViewModel(@NonNull final Application application) {
     super(application);
-    context = application.getApplicationContext();
     repository = new ShoppingListRepository(application);
-    allShoppingLists = repository.getAll();
     itemRepository = new ItemRepository(application);
-    currentList.postValue(repository.getCurrentShoppingList().getValue());
     jointRepo = new ShoppingListItemRepository(application);
+    allShoppingLists = repository.getAll();
     itemCategoryRepository = new ItemCategoryRepository(application);
     itemCategories.setValue(itemCategoryRepository.categories().getValue());
   }
 
+  /**
+   * Insert a Shopping List or many shopping lists into the database
+   *
+   * @param shoppingLists Shopping lists
+   */
   public void insert(final ShoppingList... shoppingLists) {
     repository.insert(shoppingLists);
   }
@@ -61,11 +62,11 @@ public class ShoppingListViewModel extends AndroidViewModel {
     repository.deleteAll();
   }
 
-  public LiveData<List<ShoppingList>> getAllShoppingLists() {
+  public LiveData<List<ShoppingList>> getAll() {
     return allShoppingLists;
   }
 
-  public long count() {
+  public LiveData<Long> count() {
     return repository.count();
   }
 
@@ -77,8 +78,8 @@ public class ShoppingListViewModel extends AndroidViewModel {
     return repository.selectByName(name);
   }
 
-  public List<Item> getItemsInShoppingList(final long listId) {
-    return repository.getItemsInShoppingList(listId);
+  public LiveData<List<Item>> getItemsInShoppingList(final long listId) {
+    return repository.itemsInCurrentList(listId);
   }
 
   public LiveData<ShoppingList> getCurrentList() {
@@ -87,31 +88,32 @@ public class ShoppingListViewModel extends AndroidViewModel {
 
   public void setCurrentList(@Nullable final ShoppingList list) {
     if (list != null) {
-      /*AppLogger
-          .info(TAG, "Printable list " + list.printable(getApplication().getApplicationContext())
-          );*/
-      repository.resetCurrentList();
-      list.setCurrent(true);
-      list.setItems(repository.getItemsInShoppingList(list.getId()));
-      repository.update(list);
       currentList.setValue(list);
     }
   }
 
   public void setCurrentListFromName(@Nullable final String listName) {
-    if (listName != null) {
-      final ShoppingList list = repository.selectByName(listName.toLowerCase());
-      setCurrentList(list);
+    if (listName == null || listName.isEmpty()) {
+      throw new IllegalArgumentException(getApplication().getApplicationContext().toString() +
+          " cannot set current list from an empty string");
     }
+
+    final ShoppingList list = repository.selectByName(listName.toLowerCase());
+    if (list == null) {
+      throw new IllegalStateException(getApplication().getApplicationContext().toString()
+          + String.format(" there is no shopping list in the database with the name %s", listName));
+    }
+    setCurrentList(list);
+
   }
 
-  public LiveData<HashMap<String, List<Item>>> getData(final ShoppingList currentList) {
+  public HashMap<String, List<Item>> getData(final ShoppingList currentList) {
     //final ShoppingList currentList = getCurrentShoppingList();
     HashMap<String, List<Item>> listHashMap = new HashMap<String, List<Item>>();
     if (currentList != null) {
       final List<Item> items = currentList.getItems();
       if (items.isEmpty()) {
-        return new MutableLiveData<>();
+        return new HashMap<>();
       }
       // this.currentList.setValue(currentList);
       final List<String> categories =
@@ -128,8 +130,7 @@ public class ShoppingListViewModel extends AndroidViewModel {
     } else {
       AppLogger.info(TAG, "getData current list is null");
     }
-    mutableLiveData.setValue(listHashMap);
-    return mutableLiveData;
+    return listHashMap;
   }
 
   /**
@@ -139,7 +140,7 @@ public class ShoppingListViewModel extends AndroidViewModel {
    * @return an ArrayList of shopping lists or an empty ArrayList
    */
   public List<ShoppingList> getShoppingListsByUserId(final long userId) {
-    return repository.getUserShoppingLists(userId);
+    return repository.getShoppingListsByUserId(userId);
   }
 
   public LiveData<List<Item>> getItemsWithShoppingListId(final long listId) {
@@ -147,6 +148,10 @@ public class ShoppingListViewModel extends AndroidViewModel {
   }
 
   public LiveData<List<Item>> getItemsWithShoppingListName(final String listName) {
+    if (listName == null || listName.isEmpty()) {
+      throw new IllegalArgumentException(getApplication().getApplicationContext().toString() +
+          " cannot set current list from an empty string");
+    }
     final long id = repository.getShoppingListId(listName);
     return getItemsWithShoppingListId(id);
   }

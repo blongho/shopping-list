@@ -14,7 +14,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".fragment.HomeFragment">
-
+    <com.google.android.material.textview.MaterialTextView
+      android:id="@+id/recycler_empty_note"
+      android:layout_width="match_parent"
+      android:gravity="center"
+      android:layout_gravity="center"
+      android:textAppearance="@android:style/TextAppearance.Large"
+      android:layout_height="wrap_content"
+      android:text="@{@string/shopping_list_empty(shoppingList.name)}" />
     <include
       android:id="@+id/navigation_home"
       layout="@layout/layout_item_recycler_view"

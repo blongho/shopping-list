@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "cc4c674e47707f5d2ed98584158f8f7c",
+    "identityHash": "ff5a6507b27a147d16b100a29ed0f6af",
     "entities": [
       {
         "tableName": "users",
@@ -101,7 +101,7 @@
       },
       {
         "tableName": "items",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `category` TEXT, `bought` INTEGER NOT NULL, `cost` REAL NOT NULL, `description` TEXT, `quantity` INTEGER NOT NULL, `unitCost` REAL NOT NULL, `createdAt` INTEGER, `updatedAt` INTEGER, `isHidden` INTEGER NOT NULL, `isUpdated` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `category` TEXT, `bought` INTEGER NOT NULL, `cost` REAL NOT NULL, `description` TEXT, `quantity` INTEGER NOT NULL, `unitCost` REAL NOT NULL, `createdAt` INTEGER, `updatedAt` INTEGER, `isDeleted` INTEGER NOT NULL, `isUpdated` INTEGER NOT NULL)",
         "fields": [
           {
             "fieldPath": "id",
@@ -164,8 +164,8 @@
             "notNull": false
           },
           {
-            "fieldPath": "isHidden",
-            "columnName": "isHidden",
+            "fieldPath": "isDeleted",
+            "columnName": "isDeleted",
             "affinity": "INTEGER",
             "notNull": true
           },
@@ -204,7 +204,7 @@
       },
       {
         "tableName": "shopping_list",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `userId` INTEGER NOT NULL, `name` TEXT, `isCompleted` INTEGER NOT NULL, `isCurrent` INTEGER NOT NULL, `completedAt` INTEGER, `cost` REAL NOT NULL, `itemCount` INTEGER NOT NULL, `createdAt` INTEGER, `updatedAt` INTEGER, `isHidden` INTEGER NOT NULL, `isUpdated` INTEGER NOT NULL, FOREIGN KEY(`userId`) REFERENCES `users`(`id`) ON UPDATE CASCADE ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `userId` INTEGER NOT NULL, `name` TEXT, `completedAt` INTEGER, `cost` REAL NOT NULL, `itemCount` INTEGER NOT NULL, `createdAt` INTEGER, `updatedAt` INTEGER, `isDeleted` INTEGER NOT NULL, `isUpdated` INTEGER NOT NULL, FOREIGN KEY(`userId`) REFERENCES `users`(`id`) ON UPDATE CASCADE ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -223,18 +223,6 @@
             "columnName": "name",
             "affinity": "TEXT",
             "notNull": false
-          },
-          {
-            "fieldPath": "isCompleted",
-            "columnName": "isCompleted",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "isCurrent",
-            "columnName": "isCurrent",
-            "affinity": "INTEGER",
-            "notNull": true
           },
           {
             "fieldPath": "completedAt",
@@ -267,8 +255,8 @@
             "notNull": false
           },
           {
-            "fieldPath": "isHidden",
-            "columnName": "isHidden",
+            "fieldPath": "isDeleted",
+            "columnName": "isDeleted",
             "affinity": "INTEGER",
             "notNull": true
           },
@@ -458,7 +446,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'cc4c674e47707f5d2ed98584158f8f7c')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ff5a6507b27a147d16b100a29ed0f6af')"
     ]
   }
 }

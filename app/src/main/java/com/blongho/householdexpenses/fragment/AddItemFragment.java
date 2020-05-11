@@ -28,7 +28,6 @@ import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.User;
 import com.blongho.householdexpenses.service.DatabaseUpdateService;
-import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;

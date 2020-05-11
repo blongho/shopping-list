@@ -13,14 +13,16 @@ import java.util.List;
 public class UserViewModel extends AndroidViewModel {
 
   private final UserRepository repository;
-  private final MutableLiveData<User> user = new MutableLiveData<>();
+  private LiveData<User> user ;
   private LiveData<List<User>> allUsers;
+  private final MutableLiveData<User> currentUser = new MutableLiveData<>();
 
   public UserViewModel(@NonNull Application application) {
     super(application);
     repository = new UserRepository(application);
     allUsers = repository.getAll();
-    user.setValue(repository.getCurrentUser());
+    user = repository.getCurrentUser();
+    currentUser.setValue(user.getValue());
   }
 
   public void insert(User... users) {
@@ -60,6 +62,6 @@ public class UserViewModel extends AndroidViewModel {
   }
 
   public void setCurrentUser(final User currentUser) {
-    this.user.setValue(currentUser);
+    this.currentUser.setValue(currentUser);
   }
 }

@@ -164,7 +164,7 @@ public class AppUtils {
     configuration.setLocale(locale);
     resources.updateConfiguration(configuration, null);
     AppLogger.info(TAG, "setLocale: current language is " + lang);
-    MainActivity.APP_PREFERENCES.updateString(AppPreferences.CURRENT_LANGUAGE, lang);
+    MainActivity.PREFERENCE.updateString(AppPreferences.CURRENT_LANGUAGE, lang);
   }
 
   public static void shareTextToOtherApps(Context context, final String textToShare) {
@@ -220,31 +220,7 @@ public class AppUtils {
         + "\nAPI       " + os;
   }
 
-  public static final class AppLogger {
 
-    public static void error(final String TAG, final String message) {
-      if (BuildConfig.DEBUG) {
-        Log.e(TAG, "SHL_BLONGHO " + message);
-      }
-    }
 
-    public static void info(final String TAG, final String message) {
-      if (BuildConfig.DEBUG) {
-        Log.i(TAG, "SHL_BLONGHO " + message);
-      }
-    }
-
-    public static void debug(final String TAG, final String message) {
-      if (BuildConfig.DEBUG) {
-        Log.d(TAG, "SHL_BLONGHO " + message);
-      }
-    }
-
-    public static void warn(final String TAG, final String message) {
-      if (BuildConfig.DEBUG) {
-        Log.w(TAG, "SHL_BLONGHO " + message);
-      }
-    }
-  }
 
 }

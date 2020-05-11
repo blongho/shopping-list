@@ -16,13 +16,15 @@ import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.annimon.stream.Stream;
+import com.blongho.householdexpenses.MainActivity;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.ShoppingListGalleryAdapter;
 import com.blongho.householdexpenses.adapter.ShoppingListGalleryAdapter.ShoppingListItemListener;
 import com.blongho.householdexpenses.databinding.LayoutFragmentShoppingListGalleryBinding;
 import com.blongho.householdexpenses.model.ShoppingList;
+import com.blongho.householdexpenses.util.AppLogger;
+import com.blongho.householdexpenses.util.AppPreferences;
 import com.blongho.householdexpenses.util.AppUtils;
-import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
@@ -59,7 +61,6 @@ public class ShoppingListGalleryFragment extends Fragment implements
     // Inflate the layout for this fragment
     binding = LayoutFragmentShoppingListGalleryBinding.inflate(inflater, container, false);
     recyclerView = binding.galleryRecycler;
-    AppLogger.info("Listo", TAG + " called");
 
     recyclerView.setHasFixedSize(true);
     recyclerView.setItemAnimator(new DefaultItemAnimator());
@@ -68,25 +69,22 @@ public class ShoppingListGalleryFragment extends Fragment implements
     adapter = new ShoppingListGalleryAdapter();
     recyclerView.setAdapter(adapter);
     adapter.setListener(this);
-    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
-      if (user == null) {
-        Navigation.findNavController(requireView())
-            .navigate(R.id.action_global_navigation_login_fragment);
-
-        // Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_auth);
-        return;
-      }
+    final long userId =
+        MainActivity.PREFERENCE.getLong(AppPreferences.CURRENT_USER_ID, -1L);
+    if(userId == -1){
+      binding.progressBar.setVisibility(View.VISIBLE);
+    }else{
+      binding.progressBar.setVisibility(View.GONE);
       final List<ShoppingList> shoppingLists = listViewModel
-          .getShoppingListsByUserId(user.getId());
+          .getShoppingListsByUserId(userId);
       if (shoppingLists.isEmpty()) {
         binding.galleryNoShoppingList.setVisibility(View.VISIBLE);
         binding.galleryNoShoppingList.setOnClickListener(v -> addList());
       } else {
         binding.galleryNoShoppingList.setVisibility(View.GONE);
       }
-      adapter.submitList(Stream.of(shoppingLists).filter(list -> !list.isHidden()).toList());
-    });
-
+      adapter.submitList(Stream.of(shoppingLists).filter(list -> !list.isDeleted()).toList());
+    }
     binding.setFragment(this);
     binding.setLifecycleOwner(requireActivity());
     setHasOptionsMenu(true);
@@ -169,11 +167,8 @@ public class ShoppingListGalleryFragment extends Fragment implements
   }
 
   private void deleteList(final ShoppingList shoppingList) {
-    shoppingList.setHidden(true);
+    shoppingList.setDeleted(true);
     listViewModel.update(shoppingList);
-    if (shoppingList.isCurrent()) {
-      listViewModel.setCurrentList(null);
-    }
     Navigation.findNavController(binding.getRoot()).navigate(
         ShoppingListGalleryFragmentDirections.actionGlobalShoppingListGalleryFragment());
     Toasty.info(binding.getRoot().getContext(),
@@ -183,7 +178,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
 
   private void detailsMode(final ShoppingList shoppingList) {
     Bundle bundle = new Bundle();
-    bundle.putString("list", shoppingList.getName());
+    bundle.putString("label", shoppingList.getName());
     Navigation.findNavController(requireView())
         .navigate(R.id.action_global_navigation_fragment_shopping_list_details, bundle);
   }

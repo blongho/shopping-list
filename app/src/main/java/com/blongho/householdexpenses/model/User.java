@@ -6,6 +6,7 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
+import java.io.Serializable;
 
 /*
  * A user creates a Shopping List.
@@ -22,7 +23,7 @@ import androidx.room.PrimaryKey;
         @Index(value = "email", unique = true),
         @Index(value = "phoneNumber", unique = true)
     })
-public class User extends BaseObservable {
+public class User extends BaseObservable implements Serializable {
 
   @PrimaryKey(autoGenerate = true)
   private long id;
@@ -81,7 +82,7 @@ public class User extends BaseObservable {
   }
 
   public User() {
-    this("username", "email@example.com", "anonymous", "", "password", "");
+    this("username", "email@example.com", "", "", "anonymous", "");
   }
 
   public long getId() {

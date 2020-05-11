@@ -25,7 +25,7 @@ import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.controller.ShoppingListController;
 import com.blongho.householdexpenses.databinding.LayoutFragmentEditItemBinding;
 import com.blongho.householdexpenses.model.ShoppingList;
-import com.blongho.householdexpenses.util.AppUtils.AppLogger;
+import com.blongho.householdexpenses.util.AppLogger;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import es.dmoral.toasty.Toasty;

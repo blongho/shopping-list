@@ -13,7 +13,7 @@ import androidx.navigation.Navigation;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.databinding.LayoutFragmentUserProfileBinding;
 import com.blongho.householdexpenses.model.User;
-import com.blongho.householdexpenses.util.AppUtils.AppLogger;
+import com.blongho.householdexpenses.util.AppLogger;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
 
 
@@ -56,8 +56,9 @@ public class UserProfileFragment extends Fragment {
         AppLogger.info(TAG, "onChanged: Current user before null check " + user);
 
         if (user != null) {
-          if(user.getUsername().equalsIgnoreCase("username")){
-            Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_auth);
+          if (user.getUsername().equalsIgnoreCase("username")) {
+            Navigation.findNavController(requireView())
+                .navigate(R.id.action_global_navigation_auth);
           }
           AppLogger.info(TAG, "onChanged: Current user " + user);
           binding.setUser(user);

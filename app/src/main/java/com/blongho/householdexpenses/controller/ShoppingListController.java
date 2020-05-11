@@ -1,5 +1,6 @@
 package com.blongho.householdexpenses.controller;
 
+import androidx.lifecycle.LiveData;
 import com.annimon.stream.Stream;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
@@ -25,8 +26,15 @@ public class ShoppingListController {
   }
 
   public boolean isDuplicateItem(final String itemName, final long listId) {
-    final List<Item> itemList = listViewModel.getItemsInShoppingList(listId);
-    return Stream.of(itemList)
-        .anyMatch(item -> item.getName().trim().equalsIgnoreCase(itemName.trim()));
+    LiveData<List<Item>> itemsInList = listViewModel.getItemsInShoppingList(listId);
+    boolean duplicate = false;
+    if (itemsInList != null) {
+      final List<Item> itemList = itemsInList.getValue();
+      if (itemList != null) {
+        duplicate = Stream.of(itemList)
+            .anyMatch(item -> item.getName().trim().equalsIgnoreCase(itemName.trim()));
+      }
+    }
+    return duplicate;
   }
 }

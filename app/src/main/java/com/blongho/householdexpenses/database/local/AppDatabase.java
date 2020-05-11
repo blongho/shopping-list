@@ -12,7 +12,7 @@ import com.blongho.householdexpenses.model.ItemCategory;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.ShoppingListItemJointTable;
 import com.blongho.householdexpenses.model.User;
-import com.blongho.householdexpenses.util.AppUtils.AppLogger;
+import com.blongho.householdexpenses.util.AppLogger;
 import java.util.UUID;
 import java.util.concurrent.Executors;
 
@@ -46,7 +46,7 @@ abstract class AppDatabase extends RoomDatabase {
           );
         }
         AppLogger.info(TAG, "onCreate: db created " + (System.currentTimeMillis() - start));
-      });
+      }, null);
     }
 
     /**

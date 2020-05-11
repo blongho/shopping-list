@@ -7,7 +7,7 @@ import androidx.lifecycle.MutableLiveData;
 import com.annimon.stream.Stream;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
-import com.blongho.householdexpenses.util.AppUtils.AppLogger;
+import com.blongho.householdexpenses.util.AppLogger;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
@@ -15,12 +15,10 @@ import java.util.concurrent.ExecutionException;
 public class ShoppingListRepository {
 
   private static final String TAG = "ShoppingListRepository";
-  private final ItemRepository itemRepository;
   private final ShoppingListDao dao;
 
   public ShoppingListRepository(Application application) {
     this.dao = AppDatabase.getInstance(application).shoppingListDao();
-    itemRepository = new ItemRepository(application);
     getAll();
   }
 
@@ -40,11 +38,7 @@ public class ShoppingListRepository {
     new DeleteAllShoppingListAsync(dao).execute();
   }
 
-  public void resetCurrentList() {
-    new ResetCurrentAsync(dao).execute();
-  }
-
-  public LiveData<List<Item>> itemsInCurrentList(final long listId){
+  public LiveData<List<Item>> itemsInCurrentList(final long listId) {
     return dao.itemsInCurrentList(listId);
   }
 
@@ -63,18 +57,8 @@ public class ShoppingListRepository {
     return mutableLiveData;
   }
 
-  public long count() {
-    long count = 0;
-    try {
-      count = new CountShoppingListAsync(dao).execute().get();
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "count: not good");
-    } catch (InterruptedException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "count: not good");
-    }
-    return count;
+  public LiveData<Long> count() {
+    return dao.count();
   }
 
   public ShoppingList selectById(final long id) {
@@ -107,7 +91,7 @@ public class ShoppingListRepository {
     return shoppingList;
   }
 
-  public List<Item> getItemsInShoppingList(final long id) {
+  private List<Item> getItemsInShoppingList(final long id) {
     List<Item> items = null;
     try {
       items = new ItemsInShoppingListAsync(dao).execute(id).get();
@@ -135,25 +119,22 @@ public class ShoppingListRepository {
     return id;
   }
 
-  public LiveData<ShoppingList> getCurrentShoppingList() {
-    return dao.currentShoppingList();
-  }
 
-  public List<ShoppingList> getUserShoppingLists(final long userId) {
-    List<ShoppingList> shoppingLists = null;
+  public List<ShoppingList> getShoppingListsByUserId(final long userId) {
+    List<ShoppingList> list = null;
     try {
-      shoppingLists = new ShoppingListsByUser(dao).execute(userId).get();
-      for (final ShoppingList shoppingList : shoppingLists) {
-        getItemsAndCost(shoppingList);
-      }
+      list = new ShoppingListByUserId(dao).execute(userId).get();
     } catch (ExecutionException e) {
       e.printStackTrace();
-      AppLogger.error(TAG, "getUserShoppingLists: not good");
+      AppLogger.error(TAG, "getShoppingListsByUserId: not good");
     } catch (InterruptedException e) {
       e.printStackTrace();
-      AppLogger.error(TAG, "getUserShoppingLists: not good");
+      AppLogger.error(TAG, "getShoppingListsByUserId: not good");
     }
-    return shoppingLists;
+    if (list != null) {
+      Stream.of(list).forEach(this::getItemsAndCost);
+    }
+    return list;
   }
 
   private void getItemsAndCost(final ShoppingList list) {
@@ -230,20 +211,6 @@ public class ShoppingListRepository {
     }
   }
 
-  private static class CountShoppingListAsync extends AsyncTask<Void, Void, Long> {
-
-    private final ShoppingListDao dao;
-
-    private CountShoppingListAsync(final ShoppingListDao dao) {
-      this.dao = dao;
-    }
-
-    @Override
-    protected Long doInBackground(final Void... voids) {
-      return dao.count();
-    }
-  }
-
   private static class SelectShoppingListByIdAsync extends AsyncTask<Long, Void, ShoppingList> {
 
     private final ShoppingListDao dao;
@@ -302,49 +269,18 @@ public class ShoppingListRepository {
       return dao.getShoppingListId(strings[0].toLowerCase());
     }
   }
-/*
-  private static class CurrentShoppingListAsync extends AsyncTask<Void, Void, ShoppingList> {
+
+  private static class ShoppingListByUserId extends AsyncTask<Long, Void, List<ShoppingList>> {
 
     private final ShoppingListDao dao;
 
-    private CurrentShoppingListAsync(
-        final ShoppingListDao dao) {
-      this.dao = dao;
-    }
-
-    @Override
-    protected ShoppingList doInBackground(final Void... voids) {
-      return dao.currentShoppingList();
-    }
-  }
-*/
-  private static class ShoppingListsByUser extends AsyncTask<Long, Void, List<ShoppingList>> {
-
-    private final ShoppingListDao dao;
-
-    private ShoppingListsByUser(final ShoppingListDao dao) {
+    private ShoppingListByUserId(final ShoppingListDao dao) {
       this.dao = dao;
     }
 
     @Override
     protected List<ShoppingList> doInBackground(final Long... longs) {
       return dao.getUserShoppingLists(longs[0]);
-    }
-  }
-
-  private static class ResetCurrentAsync extends AsyncTask<Void, Void, Void> {
-
-    private final ShoppingListDao dao;
-
-    private ResetCurrentAsync(
-        final ShoppingListDao dao) {
-      this.dao = dao;
-    }
-
-    @Override
-    protected Void doInBackground(final Void... voids) {
-      dao.resetPreviousCurrent();
-      return null;
     }
   }
 }

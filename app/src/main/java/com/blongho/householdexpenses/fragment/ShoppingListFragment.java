@@ -24,8 +24,8 @@ import com.blongho.householdexpenses.database.local.ShoppingListItemRepository;
 import com.blongho.householdexpenses.databinding.LayoutFragmentShoppingListBinding;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
+import com.blongho.householdexpenses.util.AppLogger;
 import com.blongho.householdexpenses.util.AppUtils;
-import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
@@ -120,7 +120,7 @@ public class ShoppingListFragment extends Fragment {
         //AppLogger.info(TAG, "binding shopping list is " + binding.getShoppingList());
         //showList();
         expandableListDetail = listViewModel
-            .getData(binding.getShoppingList()).getValue();
+            .getData(listViewModel.getCurrentList().getValue());
         expandableListTitle = new ArrayList<String>(expandableListDetail.keySet());
         expandableListAdapter = new ShoppingListAdapter(expandableListTitle,
             expandableListDetail);

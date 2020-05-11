@@ -15,8 +15,8 @@ import com.blongho.householdexpenses.controller.ShoppingListController;
 import com.blongho.householdexpenses.databinding.LayoutFragmentCreateShoppingListBinding;
 import com.blongho.householdexpenses.model.ShoppingList;
 import com.blongho.householdexpenses.model.User;
+import com.blongho.householdexpenses.util.AppLogger;
 import com.blongho.householdexpenses.util.AppPreferences;
-import com.blongho.householdexpenses.util.AppUtils.AppLogger;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
@@ -126,9 +126,6 @@ public class CreateShoppingListFragment extends Fragment {
           final ShoppingList shoppingList = binding.getShoppingList();
           AppLogger.info(TAG, "Current shopping list is " + shoppingList);
           listViewModel.update(binding.getShoppingList());
-          if (shoppingList.isCurrent()) {
-            listViewModel.setCurrentList(shoppingList);
-          }
           setAction(null);
           Navigation.findNavController(binding.getRoot())
               .navigate(R.id.action_global_shoppingListGalleryFragment);

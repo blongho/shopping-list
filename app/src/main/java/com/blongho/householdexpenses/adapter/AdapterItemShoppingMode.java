@@ -1,16 +1,12 @@
 package com.blongho.householdexpenses.adapter;
 
 import android.view.LayoutInflater;
-import android.view.MenuItem;
 import android.view.ViewGroup;
-import android.widget.PopupMenu;
-import android.widget.PopupMenu.OnMenuItemClickListener;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil.ItemCallback;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 import com.blongho.householdexpenses.BR;
-import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.databinding.LayoutItemShopModeBinding;
 import com.blongho.householdexpenses.model.Item;
 
@@ -83,14 +79,8 @@ public class AdapterItemShoppingMode extends ListAdapter<Item, AdapterItemShoppi
   public void onBindViewHolder(@NonNull final ItemHolder holder, final int position) {
     final Item item = getItem(position);
     holder.bind(item);
-    holder.itemView.setOnClickListener(v -> {
-      PopupMenu popupMenu = new PopupMenu(holder.itemView.getContext(), v);
-      popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_item, popupMenu.getMenu());
-      popupMenu.setOnMenuItemClickListener(menuItem -> {
-        listener.onItemClick(item, menuItem);
-        return true;
-      });
-    });
+    holder.itemViewBinding.shopItemBought.setOnClickListener(v -> listener.onItemClick(item));
+
   }
 
   /**
@@ -120,7 +110,7 @@ public class AdapterItemShoppingMode extends ListAdapter<Item, AdapterItemShoppi
 
   public interface OnShoppingItemClicked {
 
-    void onItemClick(final Item item, final MenuItem menuItem);
+    void onItemClick(final Item item);
   }
 
   /**

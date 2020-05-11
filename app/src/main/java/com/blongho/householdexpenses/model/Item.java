@@ -3,15 +3,14 @@ package com.blongho.householdexpenses.model;
 import android.content.Context;
 import android.content.res.Resources;
 import androidx.databinding.Bindable;
-import androidx.databinding.library.baseAdapters.BR;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
+import com.blongho.householdexpenses.BR;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.util.AppUtils;
-import java.io.Serializable;
 
 /**
  * An Item can be in one or more Shopping List An Item has a unique name An Item has properties

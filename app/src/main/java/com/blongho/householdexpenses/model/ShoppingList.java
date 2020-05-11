@@ -8,11 +8,11 @@ import androidx.room.ForeignKey;
 import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
+import com.annimon.stream.Stream;
 import com.blongho.householdexpenses.BR;
 import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.util.AppUtils;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 
@@ -42,8 +42,6 @@ public class ShoppingList extends BaseModel {
   private long id;
   private long userId; // User id
   private String name;
-  private boolean isCompleted; // Every item in the shopping list is satisfactory
-  private boolean isCurrent; // this is the current shopping list
   private Date completedAt;
   private double cost;
   private int itemCount;
@@ -94,21 +92,8 @@ public class ShoppingList extends BaseModel {
     this.userId = uid;
   }
 
-
   public boolean isCompleted() {
-    return isCompleted;
-  }
-
-  public void setCompleted(final boolean completed) {
-    isCompleted = completed;
-  }
-
-  public boolean isCurrent() {
-    return isCurrent;
-  }
-
-  public void setCurrent(final boolean current) {
-    isCurrent = current;
+    return Stream.of(items).allMatch(Item::isBought);
   }
 
   public Date getCompletedAt() {
@@ -184,8 +169,6 @@ public class ShoppingList extends BaseModel {
     sb.append("id=").append(id);
     sb.append(", userId=").append(userId);
     sb.append(", name='").append(name).append('\'');
-    sb.append(", isCompleted=").append(isCompleted);
-    sb.append(", isCurrent=").append(isCurrent);
     sb.append(", completedAt=").append(completedAt);
     sb.append(", cost=").append(cost);
     sb.append(", itemCount=").append(itemCount);

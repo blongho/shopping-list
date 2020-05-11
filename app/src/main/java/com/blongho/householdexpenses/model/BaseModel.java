@@ -26,7 +26,7 @@ abstract class BaseModel extends BaseObservable implements Serializable {
    * By design, an Item and ShoppingList are never deleted. They are just hidden to be re-used as
    * history
    */
-  private boolean isHidden;
+  private boolean isDeleted;
   /**
    * Whether or not an Item or ShoppingList has been updated. An Item is updated when any of its
    * properties changes. A Shopping list is updated when its name is changed or an item is added or
@@ -35,18 +35,18 @@ abstract class BaseModel extends BaseObservable implements Serializable {
   private boolean isUpdated;
 
   BaseModel() {
-    isHidden = false;
+    isDeleted = false;
     isUpdated = false;
     createdAt = new Date();
     updatedAt = new Date();
   }
 
-  public boolean isHidden() {
-    return isHidden;
+  public boolean isDeleted() {
+    return isDeleted;
   }
 
-  public void setHidden(final boolean hidden) {
-    isHidden = hidden;
+  public void setDeleted(final boolean deleted) {
+    isDeleted = deleted;
   }
 
 
@@ -80,7 +80,7 @@ abstract class BaseModel extends BaseObservable implements Serializable {
     final StringBuffer sb = new StringBuffer("MetaData{");
     sb.append("createdAt=").append(createdAt);
     sb.append(", updatedAt=").append(updatedAt);
-    sb.append(", isHidden=").append(isHidden);
+    sb.append(", isHidden=").append(isDeleted);
     sb.append(", isUpdated=").append(isUpdated);
     sb.append('}');
     return sb.toString();

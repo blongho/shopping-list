@@ -1,13 +1,17 @@
 package com.blongho.householdexpenses;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import com.blongho.householdexpenses.util.AppPreferences;
+import com.blongho.householdexpenses.viewmodel.UserViewModel;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.bottomnavigation.LabelVisibilityMode;
 
@@ -15,13 +19,13 @@ public class MainActivity extends AppCompatActivity {
 
   private static final String TAG = "MainActivity";
   AppBarConfiguration appBarConfiguration;
-  public static AppPreferences APP_PREFERENCES;
+  public static AppPreferences PREFERENCE;
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     setContentView(R.layout.layout_activity_main);
-    APP_PREFERENCES = AppPreferences.getInstance(getApplicationContext());
+    PREFERENCE = AppPreferences.getInstance(getApplicationContext());
     BottomNavigationView bottomNavigationView = findViewById(R.id.nav_view);
     // Passing each menu ID as a set of Ids because each
     // menu should be considered as top level destinations.
@@ -33,6 +37,15 @@ public class MainActivity extends AppCompatActivity {
     NavigationUI.setupWithNavController(bottomNavigationView, navController);
     bottomNavigationView.setLabelVisibilityMode(LabelVisibilityMode.LABEL_VISIBILITY_LABELED);
     bottomNavigationView.setVisibility(View.GONE);
+    final UserViewModel viewModel =
+        new ViewModelProvider(MainActivity.this).get(UserViewModel.class);
+
+    new Handler(Looper.getMainLooper()).post(()->{
+      viewModel.getCurrentUser().observe(this, user -> {
+        PREFERENCE.updateString(AppPreferences.CURRENT_USER_NAME, user.getUsername());
+        PREFERENCE.updateLong(AppPreferences.CURRENT_USER_ID, user.getId());
+      });
+    });
 
   }
 

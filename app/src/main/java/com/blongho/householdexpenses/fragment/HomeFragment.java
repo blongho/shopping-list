@@ -21,8 +21,7 @@ import com.blongho.householdexpenses.R;
 import com.blongho.householdexpenses.adapter.AdapterItem;
 import com.blongho.householdexpenses.databinding.LayoutFragmentHomeBinding;
 import com.blongho.householdexpenses.model.Item;
-import com.blongho.householdexpenses.model.ShoppingList;
-import com.blongho.householdexpenses.util.AppUtils.AppLogger;
+import com.blongho.householdexpenses.util.AppLogger;
 import com.blongho.householdexpenses.util.SwipeItemHelper;
 import com.blongho.householdexpenses.util.SwipeItemHelper.Direction;
 import com.blongho.householdexpenses.viewmodel.ItemViewModel;
@@ -52,14 +51,6 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
     userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
   }
 
-  public static HomeFragment newInstance(final ShoppingList shoppingList) {
-    HomeFragment homeFragment = new HomeFragment();
-    Bundle bundle = new Bundle();
-    bundle.putSerializable("list", shoppingList);
-    homeFragment.setArguments(bundle);
-    return new HomeFragment();
-  }
-
   public View onCreateView(@NonNull LayoutInflater inflater,
       ViewGroup container, Bundle savedInstanceState) {
     homeBinding = LayoutFragmentHomeBinding.inflate(inflater, container, false);
@@ -74,8 +65,13 @@ public class HomeFragment extends Fragment implements AdapterItem.OnItemClickLis
         .observe(getViewLifecycleOwner(), new Observer<List<Item>>() {
           @Override
           public void onChanged(final List<Item> items) {
+            if(items.isEmpty()){
+              homeBinding.recyclerEmptyNote.setVisibility(View.VISIBLE);
+            }else{
+              homeBinding.recyclerEmptyNote.setVisibility(View.GONE);
+            }
             adapterItem.submitList(
-                Stream.of(items).filter(item -> !item.isBought() || !item.isHidden()).toList());
+                Stream.of(items).filter(item -> !item.isBought() || !item.isDeleted()).toList());
           }
         });
     enableLeftSwap();

@@ -10,7 +10,6 @@ import androidx.room.Transaction;
 import androidx.room.Update;
 import com.blongho.householdexpenses.model.Item;
 import com.blongho.householdexpenses.model.ShoppingList;
-import java.util.HashMap;
 import java.util.List;
 
 @Dao
@@ -32,7 +31,7 @@ interface ShoppingListDao {
   LiveData<List<ShoppingList>> getAll();
 
   @Query("SELECT COUNT (*)  FROM shopping_list")
-  long count();
+  LiveData<Long> count();
 
   @Query("SELECT * FROM shopping_list WHERE id=:id")
   ShoppingList selectById(final long id);
@@ -57,13 +56,8 @@ interface ShoppingListDao {
   @Query("SELECT id FROM shopping_list WHERE LOWER(name)=:shoppingListName")
   long getShoppingListId(final String shoppingListName);
 
-  @Query("SELECT * FROM shopping_list WHERE isCurrent = 1")
-  LiveData<ShoppingList> currentShoppingList();
 
   @Query("SELECT * FROM shopping_list WHERE userId =:userId")
   List<ShoppingList> getUserShoppingLists(final long userId);
 
-  @Transaction
-  @Query("UPDATE shopping_list SET isCurrent=0")
-  void resetPreviousCurrent();
 }

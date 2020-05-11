@@ -9,6 +9,8 @@ import androidx.annotation.Nullable;
 public class AppPreferences {
 
   public final static String CURRENT_USER_NAME = "com.blongho.householdexpenses.current_user";
+  public final static String CURRENT_USER_ID = "com.blongho.householdexpenses.current_user_id";
+
   public final static String CURRENT_SHOPPING_LIST = "com.blongho.householdexpenses.current_shopping_list";
   public final static String CURRENT_LANGUAGE = "com.blongho.householdexpenses.app_language";
   public final static String APP_LANGUAGE_SET = "com.blongho.householdexpenses.app_language_set";
@@ -45,7 +47,7 @@ public class AppPreferences {
    * @param value the value to be updated
    */
   public void updateString(@NonNull final String key, @Nullable final String value) {
-    editor.putString(key, value).apply();
+    editor.putString(key, value).commit();
   }
 
   /**
@@ -55,15 +57,15 @@ public class AppPreferences {
    * @param value the value
    */
   public void updateLong(final String key, @NonNull final Long value) {
-    editor.putLong(key, value).apply();
+    editor.putLong(key, value).commit();
   }
 
   public void updateBoolean(final String key, @NonNull final Boolean value) {
-    editor.putBoolean(key, value).apply();
+    editor.putBoolean(key, value).commit();
   }
 
   public void updateInteger(final String key, @NonNull final Integer value) {
-    editor.putInt(key, value).apply();
+    editor.putInt(key, value).commit();
   }
 
   public final String getString(final String key, @Nullable final String defaultValue) {
