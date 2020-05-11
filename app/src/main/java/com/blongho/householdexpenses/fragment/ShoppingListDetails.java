@@ -1,5 +1,6 @@
 package com.blongho.householdexpenses.fragment;
 
+import android.graphics.Color;
 import android.os.Build.VERSION;
 import android.os.Build.VERSION_CODES;
 import android.os.Bundle;
@@ -62,11 +63,10 @@ public class ShoppingListDetails extends Fragment {
     ViewPagerAdapter adapter = new ViewPagerAdapter(getChildFragmentManager());
 
     // add your fragments
-    adapter.addFrag(new HomeFragment(),
-        getString(R.string.title_item_list));
-    adapter.addFrag(new ShoppingListShopMode(),
-        getString(R.string.title_shop_mode));
-    adapter.addFrag(new ShoppingListFragment(), "In categories");
+    adapter.addFrag(new ShoppingListItemsFragment(), getString(R.string.title_item_list));
+    adapter.addFrag(new ShoppingListShopMode(), getString(R.string.title_shop_mode));
+    adapter.addFrag(new ShoppingListCompletedItemsFragment(),
+        getString(R.string.title_completed_items));
 
     // set adapter on viewpager
     viewPager.setAdapter(adapter);
@@ -114,6 +114,7 @@ public class ShoppingListDetails extends Fragment {
     }
 
     void addFrag(Fragment fragment, String title) {
+
       mFragmentList.add(fragment);
       mFragmentTitleList.add(title);
       notifyDataSetChanged();

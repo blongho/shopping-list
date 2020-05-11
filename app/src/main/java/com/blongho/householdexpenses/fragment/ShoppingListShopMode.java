@@ -24,6 +24,7 @@ import com.blongho.householdexpenses.viewmodel.ItemViewModel;
 import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import com.blongho.householdexpenses.viewmodel.UserViewModel;
 import com.google.android.material.snackbar.Snackbar;
+import java.util.List;
 
 
 public class ShoppingListShopMode extends Fragment implements
@@ -59,6 +60,7 @@ public class ShoppingListShopMode extends Fragment implements
       Bundle savedInstanceState) {
     // Inflate the layout for this fragment
     binding = LayoutFragmentShoppingListStoreModeBinding.inflate(inflater, container, false);
+
     return binding.getRoot();
   }
 
@@ -84,10 +86,17 @@ public class ShoppingListShopMode extends Fragment implements
                 binding.shopRecyclerEmptyNote.setVisibility(View.VISIBLE);
               } else {
                 binding.shopRecyclerEmptyNote.setVisibility(View.GONE);
+                AppLogger.info(TAG, "Items in the list are " + items.size());
+                final List<Item> notBought = Stream.of(items).filterNot(Item::isBought).toList();
+                if (notBought.isEmpty()) {
+                  binding.shopRecyclerEmptyNote.setText(getString(R.string.all_items_bought,
+                      binding.getShoppingList().getName()));
+                  binding.shopRecyclerEmptyNote.setVisibility(View.VISIBLE);
+                }
+                adapterItemShoppingMode
+                    .submitList(notBought);
               }
-              AppLogger.info(TAG, "Items in the list are " + items.size());
-              adapterItemShoppingMode
-                  .submitList(Stream.of(items).filterNot(Item::isBought).toList());
+
             });
     recyclerView.setAdapter(adapterItemShoppingMode);
 

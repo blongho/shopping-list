@@ -31,7 +31,7 @@ import com.google.android.material.snackbar.Snackbar;
 import java.util.Collections;
 import java.util.List;
 
-public class HomeFragment extends Fragment implements AdapterItem.OnItemClickListener {
+public class ShoppingListItemsFragment extends Fragment implements AdapterItem.OnItemClickListener {
 
   private static final String TAG = "FragmentHome";
   private ItemViewModel itemViewModel;

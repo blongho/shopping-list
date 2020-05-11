@@ -148,10 +148,13 @@
   <string name="error_sending_email">An unexpected error occurred while trying to open email app</string>
   <string name="refresh">Refresh</string>
   <string name="title_shop_mode">Shop mode</string>
-  <string name="title_shopping_list_details">%1$s details</string>
+  <string name="title_shopping_list_details"><b>%1$s</b> details</string>
   <string name="current_list">List details</string>
   <string name="title_shopping_list_gallery">Shopping List gallery</string>
   <string name="delete">Delete</string>
   <string name="complete">Complete</string>
   <string name="undo">Undo</string>
+  <string name="title_completed_items">Completed</string>
+  <string name="no_completed_items">%1$s has no completed items!</string>
+  <string name="all_items_bought">%1$s completed!</string>
 </resources>

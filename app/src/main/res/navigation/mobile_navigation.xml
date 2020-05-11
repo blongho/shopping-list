@@ -8,7 +8,7 @@
 
   <fragment
     android:id="@+id/navigation_home"
-    android:name="com.blongho.householdexpenses.fragment.HomeFragment"
+    android:name="com.blongho.householdexpenses.fragment.ShoppingListItemsFragment"
     android:label="@string/title_item_list"
     tools:layout="@layout/layout_fragment_home">
     <action
