@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+  <data>
+    <variable
+      name="item"
+      type="com.blongho.householdexpenses.model.Item" />
+  </data>
+
+  <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+      android:id="@+id/item_edit_cost_calculation_block"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="@dimen/spacing_8dp"
+      android:layout_marginBottom="@dimen/spacing_8dp"
+      android:baselineAligned="false"
+      android:orientation="horizontal">
+      <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/item_edit_quantity_hint"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_8dp"
+        android:layout_marginBottom="@dimen/spacing_8dp"
+        android:layout_weight="1"
+        android:hint="@string/hint_item_quantity">
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/item_edit_quantity"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:gravity="center_horizontal"
+          android:inputType="numberDecimal"
+          android:text="@{item.quantity + ``, default=@string/item_default_quantity}"
+          android:textAlignment="center" />
+      </com.google.android.material.textfield.TextInputLayout>
+      <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/item_edit_unit_cost_hint"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_8dp"
+        android:layout_marginBottom="@dimen/spacing_8dp"
+        android:layout_weight="1"
+        android:hint="@string/hint_item_unit_cost">
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/item_edit_unit_cost"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:gravity="center_horizontal"
+          android:inputType="numberDecimal"
+          android:text="@{item.unitCost + ``, default=@string/item_default_unit_cost}"
+          android:textAlignment="center" />
+      </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+
+  </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>

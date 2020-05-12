@@ -1,6 +1,8 @@
 package com.blongho.householdexpenses.fragment;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -109,39 +111,14 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     AppLogger.info(TAG, "proceedFurther: current user from binder " + binding.getUser());
 
     final ShoppingList list = new ShoppingList(value, binding.getUser().getId());
-    if (listController.isValid(value)) {
-      switch (getAction().toLowerCase()) {
-        case "create":
-          AppLogger.info(TAG, "Creating a shopping list");
-          listViewModel.insert(list);
-          MainActivity.PREFERENCE
-              .updateString(AppPreferences.CURRENT_SHOPPING_LIST,
-                  list.getName());
-          //listViewModel.setCurrentList(listViewModel.getCurrentShoppingList());
-          Toasty
-              .success(requireContext(),
-                  list.getName() + " " + getString(R.string.info_list_created))
-              .show();
-          Navigation.findNavController(binding.getRoot()).navigateUp();
-          setAction(null);
-          break;
-        case "edit":
-          AppLogger.info(TAG, "proceedFurther: Editing a shopping list");
-          //final String arg = binding.getShoppingList().getName();
-          final ShoppingList shoppingList = binding.getShoppingList();
-          AppLogger.info(TAG, "Current shopping list is " + shoppingList);
-          listViewModel.update(binding.getShoppingList());
-          setAction(null);
-          Navigation.findNavController(binding.getRoot())
-              .navigate(R.id.action_global_shoppingListGalleryFragment);
-      }
-
-    } else {
-      binding.editTextDialogInputValue
-          .setError(getString(R.string.error_duplicate_shopping_list));
-      Toasty.warning(binding.getRoot().getContext(), R.string.error_duplicate_shopping_list).show();
+    switch (getAction().toLowerCase()) {
+      case "create":
+        performCreate(value, list);
+        break;
+      case "edit":
+        performEdit();
+        break;
     }
-
   }
 
   private String getAction() {
@@ -152,6 +129,44 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     this.action = action;
   }
 
+
+  private void performCreate(final String value, final ShoppingList list) {
+    new Handler(Looper.getMainLooper()).post(() -> {
+      if (listController.isValid(value)) {
+        AppLogger.info(TAG, "Creating a shopping list");
+        listViewModel.insert(list);
+        MainActivity.PREFERENCE
+            .updateString(AppPreferences.CURRENT_SHOPPING_LIST,
+                list.getName());
+        //listViewModel.setCurrentList(listViewModel.getCurrentShoppingList());
+        Toasty
+            .success(requireContext(),
+                list.getName() + " " + getString(R.string.info_list_created))
+            .show();
+        Navigation.findNavController(binding.getRoot()).navigateUp();
+        setAction(null);
+      } else {
+        binding.editTextDialogInputValue
+            .setError(getString(R.string.error_duplicate_shopping_list));
+        Toasty.warning(binding.getRoot().getContext(), R.string.error_duplicate_shopping_list)
+            .show();
+      }
+    });
+
+  }
+
+  private void performEdit() {
+    new Handler(Looper.getMainLooper()).post(() -> {
+      AppLogger.info(TAG, "proceedFurther: Editing a shopping list");
+      //final String arg = binding.getShoppingList().getName();
+      final ShoppingList shoppingList = binding.getShoppingList();
+      AppLogger.info(TAG, "Current shopping list is " + shoppingList);
+      listViewModel.update(binding.getShoppingList());
+      setAction(null);
+      Navigation.findNavController(binding.getRoot())
+          .navigate(R.id.action_global_shoppingListGalleryFragment);
+    });
+  }
 
   /**
    * Called when an action is being performed.

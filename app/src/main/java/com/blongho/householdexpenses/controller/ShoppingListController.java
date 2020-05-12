@@ -16,13 +16,13 @@ public class ShoppingListController {
   }
 
   public boolean isValid(final String shoppingListName) {
-    final ShoppingList list = listViewModel.selectByName(shoppingListName.toLowerCase());
+    final ShoppingList list = listViewModel.selectByName(shoppingListName);
     return list == null;
   }
 
 
   public boolean isValid(final ShoppingList list) {
-    return listViewModel.selectByName(list.getName().toLowerCase()) == null;
+    return listViewModel.selectByName(list.getName()) == null;
   }
 
   public boolean isDuplicateItem(final String itemName, final long listId) {
@@ -31,8 +31,8 @@ public class ShoppingListController {
     if (itemsInList != null) {
       final List<Item> itemList = itemsInList.getValue();
       if (itemList != null) {
-        duplicate = Stream.of(itemList)
-            .anyMatch(item -> item.getName().trim().equalsIgnoreCase(itemName.trim()));
+        duplicate =
+            Stream.of(itemList).anyMatch(item -> item.getName().equalsIgnoreCase(itemName));
       }
     }
     return duplicate;

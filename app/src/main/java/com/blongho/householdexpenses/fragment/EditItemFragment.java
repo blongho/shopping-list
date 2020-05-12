@@ -5,16 +5,20 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemSelectedListener;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.TextView.OnEditorActionListener;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -31,7 +35,8 @@ import com.blongho.householdexpenses.viewmodel.ShoppingListViewModel;
 import es.dmoral.toasty.Toasty;
 import java.util.Date;
 
-public class EditItemFragment extends Fragment implements OnItemSelectedListener {
+public class EditItemFragment extends Fragment implements OnItemSelectedListener,
+    OnEditorActionListener {
 
   private static final String TAG = "EditItemFragment";
   private LayoutFragmentEditItemBinding binding;
@@ -86,6 +91,8 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
       }
     });
     binding.setLifecycleOwner(getActivity());
+    binding.navigationEditItem.itemEditUnitCost.setOnEditorActionListener(this);
+    binding.navigationEditItem.itemEditQuantity.setOnEditorActionListener(this);
     costUpdater();
   }
 
@@ -188,4 +195,13 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
   }
 
 
+  @Override
+  public boolean onEditorAction(final TextView v, final int actionId, final KeyEvent event) {
+    if (actionId == EditorInfo.IME_ACTION_DONE
+        || actionId == EditorInfo.IME_ACTION_GO) {
+      processItem();
+      return true;
+    }
+    return false;
+  }
 }

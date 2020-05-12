@@ -12,6 +12,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemSelectedListener;
 import android.widget.Spinner;
@@ -76,8 +77,8 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
     spinner.setAdapter(adapter);
     spinner.setOnItemSelectedListener(this);
      */
-    binding.navigationAddItem.itemEditQuantity.setOnEditorActionListener(this::onEditorAction );
-    binding.navigationAddItem.itemEditUnitCost.setOnEditorActionListener(this::onEditorAction);
+    binding.navigationAddItem.itemEditQuantity.setOnEditorActionListener(this );
+    binding.navigationAddItem.itemEditUnitCost.setOnEditorActionListener(this);
     itemViewModel.getEditableItem().observe(getViewLifecycleOwner(), binding::setItem);
     binding.navigationAddItem.itemEditCreatedBlock.setVisibility(View.GONE);
     binding.navigationAddItem.itemEditUpdatedBlock.setVisibility(View.GONE);
@@ -243,6 +244,11 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
    */
   @Override
   public boolean onEditorAction(final TextView v, final int actionId, final KeyEvent event) {
+    if (actionId == EditorInfo.IME_ACTION_DONE
+        || actionId == EditorInfo.IME_ACTION_GO) {
+      processItem();
+      return true;
+    }
     return false;
   }
 }

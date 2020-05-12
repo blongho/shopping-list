@@ -94,7 +94,7 @@
           android:layout_width="match_parent"
           android:layout_height="match_parent"
           android:checked="@={item.bought}"
-          android:text="@string/item_set_as_bought"
+          android:text="@string/complete"
           android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
       </LinearLayout>
       <LinearLayout
@@ -117,6 +117,7 @@
             android:id="@+id/item_edit_quantity"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:imeOptions="actionGo|actionDone"
             android:layout_weight="1"
             android:gravity="center_horizontal"
             android:inputType="numberDecimal"
@@ -136,6 +137,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:imeOptions="actionGo|actionDone"
             android:gravity="center_horizontal"
             android:inputType="numberDecimal"
             android:text="@{item.unitCost + ``, default=@string/item_default_unit_cost}"
