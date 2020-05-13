@@ -3,7 +3,10 @@ package com.blongho.shoppinglist;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.View;
+import android.widget.Toast;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
@@ -12,8 +15,12 @@ import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import com.blongho.shoppinglist.util.AppPreferences;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.bottomnavigation.LabelVisibilityMode;
+import com.google.firebase.iid.FirebaseInstanceId;
+import com.google.firebase.iid.InstanceIdResult;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -46,7 +53,23 @@ public class MainActivity extends AppCompatActivity {
         PREFERENCE.updateLong(AppPreferences.CURRENT_USER_ID, user.getId());
       });
     });
+    FirebaseInstanceId.getInstance().getInstanceId()
+        .addOnCompleteListener(new OnCompleteListener<InstanceIdResult>() {
+          @Override
+          public void onComplete(@NonNull Task<InstanceIdResult> task) {
+            if (!task.isSuccessful()) {
+              Log.w(TAG, "getInstanceId failed", task.getException());
+              return;
+            }
 
+            // Get new Instance ID token
+            String token = task.getResult().getToken();
+
+            // Log
+            String msg = getString(R.string.msg_token_fmt, token);
+            Log.d(TAG, msg);
+          }
+        });
   }
 
   @Override
