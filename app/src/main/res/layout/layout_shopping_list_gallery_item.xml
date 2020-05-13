@@ -3,9 +3,9 @@
   <data>
     <variable
       name="shoppingList"
-      type="com.blongho.householdexpenses.model.ShoppingList" />
+      type="com.blongho.shoppinglist.model.ShoppingList" />
     <import type="android.view.View" />
-    <import type="com.blongho.householdexpenses.util.AppUtils" />
+    <import type="com.blongho.shoppinglist.util.AppUtils" />
   </data>
 
   <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"

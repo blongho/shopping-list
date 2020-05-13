@@ -5,10 +5,10 @@
   <data>
     <variable
       name="shoppingList"
-      type="com.blongho.householdexpenses.model.ShoppingList" />
+      type="com.blongho.shoppinglist.model.ShoppingList" />
     <variable
       name="user"
-      type="com.blongho.householdexpenses.model.User" />
+      type="com.blongho.shoppinglist.model.User" />
   </data>
   <FrameLayout
     android:id="@+id/navigation_home"

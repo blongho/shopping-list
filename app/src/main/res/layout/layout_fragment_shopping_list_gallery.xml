@@ -5,7 +5,7 @@
   <data>
     <variable
       name="fragment"
-      type="com.blongho.householdexpenses.fragment.ShoppingListGalleryFragment" />
+      type="com.blongho.shoppinglist.fragment.ShoppingListGalleryFragment" />
   </data>
   <FrameLayout
     android:id="@+id/navigation_shopping_list_gallery"

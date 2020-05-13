@@ -28,7 +28,7 @@
     <item name="colorError">@color/colorError</item>
   </style>
   <!-- Authentication method picker styles -->
-  <style name="GreenTheme" parent="FirebaseUI">
+  <style name="GreenTheme" parent="Theme.AppCompat">
     <!-- Required for sign-in flow styling -->
     <item name="colorPrimary">@color/material_green_500</item>
     <item name="colorPrimaryDark">@color/material_green_700</item>

@@ -1,0 +1,98 @@
+package com.blongho.shoppinglist.fragment;
+
+import android.os.Bundle;
+import android.text.Html;
+import android.text.Spanned;
+import android.text.method.LinkMovementMethod;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ProgressBar;
+import android.widget.Toast;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
+import androidx.fragment.app.Fragment;
+import com.blongho.shoppinglist.R;
+import com.blongho.shoppinglist.viewmodel.LoginViewModel;
+import com.google.android.material.textview.MaterialTextView;
+
+public class LoginFragment extends Fragment {
+
+  private static final String TAG = "LoginFragment";
+  private LoginViewModel loginViewModel;
+
+  @Nullable
+  @Override
+  public View onCreateView(@NonNull LayoutInflater inflater,
+      @Nullable ViewGroup container,
+      @Nullable Bundle savedInstanceState) {
+    return inflater.inflate(R.layout.layout_fragment_login, container, false);
+  }
+
+  @Override
+  public void onCreate(@Nullable final Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    //loginViewModel = new ViewModelProvider(requireActivity()).get(LoginViewModel.class);
+
+  }
+
+  @Override
+  public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+    super.onViewCreated(view, savedInstanceState);
+
+    final EditText usernameEditText = view.findViewById(R.id.auth_email);
+    final EditText passwordEditText = view.findViewById(R.id.auth_password);
+    final Button loginButton = view.findViewById(R.id.auth_button_login);
+    final ProgressBar loadingProgressBar = view.findViewById(R.id.auth_loading);
+    Spanned policy = Html.fromHtml(getString(R.string.tos_and_pp));
+    MaterialTextView termsOfUse = (MaterialTextView) view.findViewById(R.id.auth_tos_and_pp);
+    termsOfUse.setText(policy);
+    termsOfUse.setMovementMethod(LinkMovementMethod.getInstance());
+/*
+    loginViewModel.getCurrentUser().observe(getViewLifecycleOwner(), new Observer<User>() {
+      @Override
+      public void onChanged(final User user) {
+        Toasty.info(requireContext(), "Current user is " + user).show();
+      }
+    });
+
+    passwordEditText.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+
+      @Override
+      public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
+        if (actionId == EditorInfo.IME_ACTION_DONE) {
+          loginViewModel.login(requireActivity(), usernameEditText.getText().toString(),
+              passwordEditText.getText().toString());
+        }
+        return false;
+      }
+    });
+
+    loginButton.setOnClickListener(new View.OnClickListener() {
+      @Override
+      public void onClick(View v) {
+        loadingProgressBar.setVisibility(View.VISIBLE);
+        loginViewModel.login(requireActivity(), usernameEditText.getText().toString(),
+            passwordEditText.getText().toString());
+      }
+    });
+     */
+
+  }
+
+
+  private void showLoginFailed(@StringRes Integer errorString) {
+    if (getContext() != null && getContext().getApplicationContext() != null) {
+      Toast.makeText(
+          getContext().getApplicationContext(),
+          errorString,
+          Toast.LENGTH_LONG).show();
+    }
+  }
+
+
+
+}

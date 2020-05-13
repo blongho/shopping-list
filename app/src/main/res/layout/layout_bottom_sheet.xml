@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout>
   <data>
-    <import type="com.blongho.householdexpenses.util.AppUtils" />
+    <import type="com.blongho.shoppinglist.util.AppUtils" />
     <variable
       name="shoppingList"
-      type="com.blongho.householdexpenses.model.ShoppingList" />
+      type="com.blongho.shoppinglist.model.ShoppingList" />
   </data>
   <androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

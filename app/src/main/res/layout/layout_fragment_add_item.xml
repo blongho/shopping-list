@@ -6,13 +6,13 @@
   <data>
     <variable
       name="currentList"
-      type="com.blongho.householdexpenses.model.ShoppingList" />
+      type="com.blongho.shoppinglist.model.ShoppingList" />
     <variable
       name="item"
-      type="com.blongho.householdexpenses.model.Item" />
+      type="com.blongho.shoppinglist.model.Item" />
     <variable
       name="user"
-      type="com.blongho.householdexpenses.model.User" />
+      type="com.blongho.shoppinglist.model.User" />
   </data>
 
   <FrameLayout

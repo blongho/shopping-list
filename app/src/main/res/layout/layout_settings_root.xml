@@ -3,10 +3,10 @@
   <data>
     <variable
       name="user"
-      type="com.blongho.householdexpenses.model.User" />
+      type="com.blongho.shoppinglist.model.User" />
     <variable
       name="fragment"
-      type="com.blongho.householdexpenses.fragment.SettingsRootFragment" />
+      type="com.blongho.shoppinglist.fragment.SettingsRootFragment" />
   </data>
 
 

@@ -2,10 +2,10 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android">
   <data>
     <import type="android.view.View" />
-    <import type="com.blongho.householdexpenses.util.AppUtils" />
+    <import type="com.blongho.shoppinglist.util.AppUtils" />
     <variable
       name="item"
-      type="com.blongho.householdexpenses.model.Item" />
+      type="com.blongho.shoppinglist.model.Item" />
   </data>
 
   <LinearLayout

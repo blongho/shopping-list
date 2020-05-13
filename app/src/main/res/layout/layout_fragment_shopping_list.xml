@@ -5,15 +5,15 @@
 
   <data>
 
-    <import type="com.blongho.householdexpenses.util.AppUtils" />
+    <import type="com.blongho.shoppinglist.util.AppUtils" />
 
     <variable
       name="shoppingList"
-      type="com.blongho.householdexpenses.model.ShoppingList" />
+      type="com.blongho.shoppinglist.model.ShoppingList" />
 
     <variable
       name="fragment"
-      type="com.blongho.householdexpenses.fragment.ShoppingListFragment" />
+      type="com.blongho.shoppinglist.fragment.ShoppingListFragment" />
   </data>
 
   <FrameLayout

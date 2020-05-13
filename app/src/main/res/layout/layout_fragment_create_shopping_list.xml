@@ -5,13 +5,13 @@
   <data>
     <variable
       name="user"
-      type="com.blongho.householdexpenses.model.User" />
+      type="com.blongho.shoppinglist.model.User" />
     <variable
       name="fragment"
-      type="com.blongho.householdexpenses.fragment.CreateShoppingListFragment" />
+      type="com.blongho.shoppinglist.fragment.CreateShoppingListFragment" />
     <variable
       name="shoppingList"
-      type="com.blongho.householdexpenses.model.ShoppingList" />
+      type="com.blongho.shoppinglist.model.ShoppingList" />
   </data>
 
   <FrameLayout
@@ -46,7 +46,6 @@
           android:id="@+id/edit_text_dialog_input_value"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
-          android:imeActionLabel="@string/fui_error_email_does_not_exist"
           android:imeOptions="actionDone|actionGo"
           android:inputType="textAutoComplete"
           android:text="@={shoppingList.name}"

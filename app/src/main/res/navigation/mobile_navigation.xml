@@ -8,7 +8,7 @@
 
   <fragment
     android:id="@+id/navigation_home"
-    android:name="com.blongho.householdexpenses.fragment.ShoppingListItemsFragment"
+    android:name="com.blongho.shoppinglist.fragment.ShoppingListItemsFragment"
     android:label="@string/title_item_list"
     tools:layout="@layout/layout_fragment_home">
     <action
@@ -35,13 +35,13 @@
     <argument
       android:name="shoppingList"
       android:defaultValue="@null"
-      app:argType="com.blongho.householdexpenses.model.ShoppingList"
+      app:argType="com.blongho.shoppinglist.model.ShoppingList"
       app:nullable="true" />
   </fragment>
 
   <fragment
     android:id="@+id/navigation_shopping_list"
-    android:name="com.blongho.householdexpenses.fragment.ShoppingListFragment"
+    android:name="com.blongho.shoppinglist.fragment.ShoppingListFragment"
     android:label="@string/title_shopping_list"
     tools:layout="@layout/layout_fragment_shopping_list">
     <action
@@ -57,13 +57,13 @@
     <argument
       android:name="shoppingList"
       android:defaultValue="@null"
-      app:argType="com.blongho.householdexpenses.model.ShoppingList"
+      app:argType="com.blongho.shoppinglist.model.ShoppingList"
       app:nullable="true" />
   </fragment>
 
   <fragment
     android:id="@+id/navigation_add_item"
-    android:name="com.blongho.householdexpenses.fragment.AddItemFragment"
+    android:name="com.blongho.shoppinglist.fragment.AddItemFragment"
     android:label="@string/title_add_item"
     tools:layout="@layout/layout_fragment_add_item">
 
@@ -93,7 +93,7 @@
   </fragment>
   <fragment
     android:id="@+id/navigation_edit_item"
-    android:name="com.blongho.householdexpenses.fragment.EditItemFragment"
+    android:name="com.blongho.shoppinglist.fragment.EditItemFragment"
     android:label="@string/title_edit_item"
     tools:layout="@layout/layout_fragment_edit_item">
     <action
@@ -110,7 +110,7 @@
   </fragment>
   <fragment
     android:id="@+id/navigation_create_shopping_list"
-    android:name="com.blongho.householdexpenses.fragment.CreateShoppingListFragment"
+    android:name="com.blongho.shoppinglist.fragment.CreateShoppingListFragment"
     android:label="@string/create_fragment_title"
     tools:layout="@layout/layout_fragment_create_shopping_list">
     <action
@@ -145,7 +145,7 @@
   </fragment>
   <fragment
     android:id="@+id/navigation_settings"
-    android:name="com.blongho.householdexpenses.fragment.SettingsFragment"
+    android:name="com.blongho.shoppinglist.fragment.SettingsFragment"
     android:label="@string/title_settings">
     <action
       android:id="@+id/action_settingsFragment_to_navigation_home"
@@ -163,7 +163,7 @@
     app:destination="@id/navigation_create_shopping_list" />
   <fragment
     android:id="@+id/navigation_user_profile"
-    android:name="com.blongho.householdexpenses.fragment.UserProfileFragment"
+    android:name="com.blongho.shoppinglist.fragment.UserProfileFragment"
     android:label="@string/pref_title_user_profile"
     tools:layout="@layout/layout_fragment_user_profile">
     <action
@@ -179,7 +179,7 @@
   </fragment>
   <fragment
     android:id="@+id/navigation_login_fragment"
-    android:name="com.blongho.householdexpenses.fragment.LoginFragment"
+    android:name="com.blongho.shoppinglist.fragment.LoginFragment"
     android:label="Login"
     tools:layout="@layout/layout_fragment_login">
     <action
@@ -191,7 +191,7 @@
   </fragment>
   <fragment
     android:id="@+id/navigation_settings_root"
-    android:name="com.blongho.householdexpenses.fragment.SettingsRootFragment"
+    android:name="com.blongho.shoppinglist.fragment.SettingsRootFragment"
     android:label="@string/title_settings_root"
     tools:layout="@layout/layout_fragment_settings_root">
     <action
@@ -209,7 +209,7 @@
     app:destination="@id/navigation_settings" />
   <fragment
     android:id="@+id/navigation_auth"
-    android:name="com.blongho.householdexpenses.fragment.AuthFragment"
+    android:name="com.blongho.shoppinglist.fragment.AuthFragment"
     android:label="layout_fragment_auth"
     tools:layout="@layout/layout_fragment_auth">
     <action
@@ -221,7 +221,7 @@
     app:destination="@id/navigation_auth" />
   <fragment
     android:id="@+id/navigation_shopping_list_gallery"
-    android:name="com.blongho.householdexpenses.fragment.ShoppingListGalleryFragment"
+    android:name="com.blongho.shoppinglist.fragment.ShoppingListGalleryFragment"
     android:label="@string/title_shopping_list_gallery">
     <action
       android:id="@+id/action_shoppingListGalleryFragment_to_navigation_home"
@@ -248,7 +248,7 @@
     app:destination="@id/navigation_login_fragment" />
   <fragment
     android:id="@+id/navigation_fragment_shopping_list_details"
-    android:name="com.blongho.householdexpenses.fragment.ShoppingListDetails"
+    android:name="com.blongho.shoppinglist.fragment.ShoppingListDetails"
     android:label="@string/current_list"
     tools:layout="@layout/fragment_shopping_list_details">
     <argument
@@ -280,7 +280,7 @@
 
   <fragment
     android:id="@+id/navigation_shop_mode"
-    android:name="com.blongho.householdexpenses.fragment.ShoppingListShopMode"
+    android:name="com.blongho.shoppinglist.fragment.ShoppingListShopMode"
     android:label="layout_fragment_screen_slide" >
     <argument
       android:name="list"
