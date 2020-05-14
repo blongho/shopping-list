@@ -179,7 +179,7 @@
   </fragment>
   <fragment
     android:id="@+id/navigation_login_fragment"
-    android:name="com.blongho.shoppinglist.fragment.LoginFragment"
+    android:name="com.blongho.shoppinglist.fragment.LoginAuthBaseFragment"
     android:label="Login"
     tools:layout="@layout/layout_fragment_login">
     <action
