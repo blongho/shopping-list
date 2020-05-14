@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
+import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
@@ -36,6 +37,7 @@ import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
 import java.util.Date;
+import java.util.List;
 
 public class AddItemFragment extends Fragment implements OnItemSelectedListener,
     OnEditorActionListener {
@@ -77,13 +79,14 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
     spinner.setAdapter(adapter);
     spinner.setOnItemSelectedListener(this);
      */
-    binding.navigationAddItem.itemEditQuantity.setOnEditorActionListener(this );
+    binding.navigationAddItem.itemEditQuantity.setOnEditorActionListener(this);
     binding.navigationAddItem.itemEditUnitCost.setOnEditorActionListener(this);
     itemViewModel.getEditableItem().observe(getViewLifecycleOwner(), binding::setItem);
     binding.navigationAddItem.itemEditCreatedBlock.setVisibility(View.GONE);
     binding.navigationAddItem.itemEditUpdatedBlock.setVisibility(View.GONE);
     binding.navigationAddItem.itemEditBoughtBlock.setVisibility(View.GONE);
     binding.setLifecycleOwner(getActivity());
+    itemNameWatcher();
     return binding.getRoot();
   }
 
@@ -113,7 +116,8 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
       }
     });
 
-    costUpdater();
+    binding.navigationAddItem.itemEditUnitCost.addTextChangedListener(costWatcher);
+    binding.navigationAddItem.itemEditQuantity.addTextChangedListener(costWatcher);
   }
 
   @Override
@@ -138,8 +142,10 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
     new Handler(Looper.getMainLooper()).post(() -> {
       final String value = binding.navigationAddItem.itemEditName.getText().toString();
       if (value.isEmpty()) {
-        binding.navigationAddItem.itemEditName.setError(getString(R.string.error_item_name_empty));
-        Toasty.warning(requireContext(), getString(R.string.error_item_name_empty)).show();
+        //binding.navigationAddItem.itemEditName.setError(getString(R.string
+        // .error_item_name_empty));
+        binding.navigationAddItem.itemEditNameField.setError(getString(R.string.error_item_name_empty));
+        //Toasty.warning(requireContext(), getString(R.string.error_item_name_empty)).show();
         return;
       }
       final Item it = binding.getItem();
@@ -183,56 +189,33 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
   }
 
 
-  private void costUpdater() {
-    binding.navigationAddItem.itemEditUnitCost.addTextChangedListener(new TextWatcher() {
-      @Override
-      public void beforeTextChanged(final CharSequence s, final int start, final int count,
-          final int after) {
+  private final TextWatcher costWatcher = new TextWatcher() {
+    @Override
+    public void beforeTextChanged(final CharSequence s, final int start, final int count,
+        final int after) {
 
-      }
+    }
 
-      @Override
-      public void onTextChanged(final CharSequence s, final int start, final int before,
-          final int count) {
-        final String quantity = binding.navigationAddItem.itemEditQuantity.getText().toString();
-        final double items = quantity.isEmpty() ? 0 : Double.parseDouble(quantity);
-        final double unitCost = s.toString().isEmpty() ? 0 : Double.parseDouble(s.toString());
-        binding.getItem().setUnitCost(unitCost);
-        binding.getItem().setQuantity((int) items);
-        binding.getItem().setCost(unitCost * items);
-      }
+    @Override
+    public void onTextChanged(final CharSequence s, final int start, final int before,
+        final int count) {
+      final String quantity = binding.navigationAddItem.itemEditQuantity.getText().toString();
+      final String unit_cost = binding.navigationAddItem.itemEditUnitCost.getText().toString();
+      final double items = quantity.trim().isEmpty() ? 0 : Double.parseDouble(quantity);
+      final double unitCost = unit_cost.trim().isEmpty() ? 0 : Double.parseDouble(unit_cost);
+      binding.getItem().setUnitCost(unitCost);
+      binding.getItem().setQuantity((int) items);
+      binding.getItem().setCost(unitCost * items);
+    }
 
-      @Override
-      public void afterTextChanged(final Editable s) {
+    @Override
+    public void afterTextChanged(final Editable s) {
 
-      }
-    });
+    }
+  };
 
-    binding.navigationAddItem.itemEditQuantity.addTextChangedListener(new TextWatcher() {
-      @Override
-      public void beforeTextChanged(final CharSequence s, final int start, final int count,
-          final int after) {
 
-      }
-
-      @Override
-      public void onTextChanged(final CharSequence s, final int start, final int before,
-          final int count) {
-        final String unit = binding.navigationAddItem.itemEditUnitCost.getText().toString();
-        final double unitCost = unit.isEmpty() ? 0 : Double.parseDouble(unit);
-        final double quantity = s.toString().isEmpty() ? 0 : Double.parseDouble(s.toString());
-        binding.getItem().setUnitCost(unitCost);
-        binding.getItem().setQuantity((int) quantity);
-        binding.getItem().setCost(unitCost * quantity);
-      }
-
-      @Override
-      public void afterTextChanged(final Editable s) {
-      }
-    });
-  }
-
-  /**
+  /*
    * Called when an action is being performed.
    *
    * @param v The view that was clicked.
@@ -250,5 +233,39 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
       return true;
     }
     return false;
+  }
+
+
+  private void itemNameWatcher() {
+    binding.navigationAddItem.itemEditName.addTextChangedListener(new TextWatcher() {
+      @Override
+      public void beforeTextChanged(final CharSequence s, final int start, final int count,
+          final int after) {
+
+      }
+
+      @Override
+      public void onTextChanged(final CharSequence s, final int start, final int before,
+          final int count) {
+        if (s.length() > getResources().getInteger(R.integer.max_item_name_length)) {
+          binding.navigationAddItem.itemEditNameField
+              .setError(getString(R.string.error_item_name_long));
+        }
+        if (s.length() == 0) {
+          binding.navigationAddItem.itemEditNameField
+              .setError(getString(R.string.error_item_name_empty));
+        }
+      }
+
+      @Override
+      public void afterTextChanged(final Editable s) {
+        if (!TextUtils.isEmpty(s.toString())) {
+          if (s.length() > 0 && s.length() < getResources()
+              .getInteger(R.integer.max_item_name_length)) {
+            binding.navigationAddItem.itemEditNameField.setError(null);
+          }
+        }
+      }
+    });
   }
 }

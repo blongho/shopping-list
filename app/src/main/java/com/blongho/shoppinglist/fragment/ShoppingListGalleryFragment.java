@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.annimon.stream.Stream;
+import com.blongho.shoppinglist.App;
 import com.blongho.shoppinglist.MainActivity;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter;
@@ -72,7 +73,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
     recyclerView.setAdapter(adapter);
     adapter.setListener(this);
     final long userId =
-        MainActivity.PREFERENCE.getLong(AppPreferences.CURRENT_USER_ID, -1L);
+        App.PREFERENCE.getLong(AppPreferences.CURRENT_USER_ID, -1L);
 
     final List<ShoppingList> shoppingLists = listViewModel
         .getShoppingListsByUserId(userId);

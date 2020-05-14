@@ -1,6 +1,5 @@
 package com.blongho.shoppinglist.controller;
 
-import androidx.lifecycle.LiveData;
 import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
@@ -26,15 +25,8 @@ public class ShoppingListController {
   }
 
   public boolean isDuplicateItem(final String itemName, final long listId) {
-    LiveData<List<Item>> itemsInList = listViewModel.getItemsInShoppingList(listId);
-    boolean duplicate = false;
-    if (itemsInList != null) {
-      final List<Item> itemList = itemsInList.getValue();
-      if (itemList != null) {
-        duplicate =
-            Stream.of(itemList).anyMatch(item -> item.getName().equalsIgnoreCase(itemName));
-      }
-    }
-    return duplicate;
+    final ShoppingList list = listViewModel.selectById(listId);
+    final List<Item> items = list.getItems();
+    return Stream.of(items).anyMatch(item -> item.getName().equalsIgnoreCase(itemName));
   }
 }

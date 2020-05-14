@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <integer name="send">0x00000004</integer>
+  <integer name="max_user_name">15</integer>
+  <integer name="max_item_name_length">20</integer>
 </resources>

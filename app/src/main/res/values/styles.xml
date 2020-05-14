@@ -86,6 +86,12 @@
   <style name="SmallText" parent="TextAppearance.AppCompat.Small">
     <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault.Small</item>
   </style>
+
+  <style name="ErrorText" parent="TextAppearance.AppCompat.Small">
+    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault.Small</item>
+    <item name="android:color">@color/errorColor</item>
+    <item name="errorTextColor">@color/errorColor</item>
+  </style>
   <!-- New MaterialComponents attributes.
   <item name="colorPrimaryVariant">@color/colorAccent</item>
   <item name="colorSecondaryVariant">@color/my_app_secondary_variant_color</item>

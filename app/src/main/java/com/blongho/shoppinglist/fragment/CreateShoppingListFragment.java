@@ -16,6 +16,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
+import com.blongho.shoppinglist.App;
 import com.blongho.shoppinglist.MainActivity;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.controller.ShoppingListController;
@@ -86,7 +87,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
         binding.setUser(user);
         AppLogger.info(TAG, "onCreate: Current user " + user);
         if (user != null) {
-          MainActivity.PREFERENCE
+          App.PREFERENCE
               .updateString(AppPreferences.CURRENT_USER_NAME, user.getUsername());
         }
       }
@@ -135,7 +136,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
       if (listController.isValid(value)) {
         AppLogger.info(TAG, "Creating a shopping list");
         listViewModel.insert(list);
-        MainActivity.PREFERENCE
+        App.PREFERENCE
             .updateString(AppPreferences.CURRENT_SHOPPING_LIST,
                 list.getName());
         //listViewModel.setCurrentList(listViewModel.getCurrentShoppingList());

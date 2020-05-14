@@ -12,6 +12,7 @@ import android.os.Build.VERSION;
 import android.os.LocaleList;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import com.blongho.shoppinglist.App;
 import com.blongho.shoppinglist.MainActivity;
 import java.text.DateFormat;
 import java.text.NumberFormat;
@@ -163,7 +164,7 @@ public class AppUtils {
     configuration.setLocale(locale);
     resources.updateConfiguration(configuration, null);
     AppLogger.info(TAG, "setLocale: current language is " + lang);
-    MainActivity.PREFERENCE.updateString(AppPreferences.CURRENT_LANGUAGE, lang);
+    App.PREFERENCE.updateString(AppPreferences.CURRENT_LANGUAGE, lang);
   }
 
   public static void shareTextToOtherApps(@NonNull Context context, final String textToShare,

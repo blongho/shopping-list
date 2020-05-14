@@ -1,86 +1,120 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
-  xmlns:tools="http://schemas.android.com/tools"
-  android:id="@+id/navigation_login_fragment"
-  android:layout_width="match_parent"
-  android:layout_height="match_parent"
-  android:orientation="vertical"
-  android:paddingLeft="@dimen/fragment_horizontal_margin"
-  android:paddingTop="@dimen/fragment_vertical_margin"
-  android:paddingRight="@dimen/fragment_horizontal_margin"
-  android:paddingBottom="@dimen/fragment_vertical_margin"
-  tools:context=".fragment.LoginFragment">
-  <LinearLayout
+<layout xmlns:app="http://schemas.android.com/apk/res-auto">
+  <data>
+    <variable
+      name="user"
+      type="com.blongho.shoppinglist.model.User" />
+  </data>
+
+  <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation_login_fragment"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginStart="@dimen/spacing_24dp"
-    android:layout_marginTop="@dimen/spacing_96dp"
-    android:layout_marginEnd="@dimen/spacing_24dp"
-    android:orientation="vertical">
-    <com.google.android.material.textfield.TextInputLayout
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingLeft="@dimen/fragment_horizontal_margin"
+    android:paddingTop="@dimen/fragment_vertical_margin"
+    android:paddingRight="@dimen/fragment_horizontal_margin"
+    android:paddingBottom="@dimen/fragment_vertical_margin"
+    tools:context=".fragment.LoginFragment">
+    <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:hint="@string/prompt_email">
-      <com.google.android.material.textfield.TextInputEditText
-        android:id="@+id/auth_email"
-        style="@style/MyTextInputEditText"
-        android:imeOptions="actionDone"
-        android:inputType="textEmailAddress"
-        android:selectAllOnFocus="true" />
-    </com.google.android.material.textfield.TextInputLayout>
+      android:layout_marginStart="@dimen/spacing_24dp"
+      android:layout_marginTop="@dimen/spacing_96dp"
+      android:layout_marginEnd="@dimen/spacing_24dp"
+      android:orientation="vertical">
+      <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/prompt_email"
+        app:errorEnabled="true"
+        app:errorTextAppearance="@style/ErrorText"
+        app:errorTextColor="@color/colorError">
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/auth_email"
+          style="@style/MyTextInputEditText"
+          android:hapticFeedbackEnabled="true"
+          android:imeOptions="actionDone"
+          android:inputType="textEmailAddress"
+          android:selectAllOnFocus="true"
+          android:text="@={user.email, default=@string/empty}" />
+      </com.google.android.material.textfield.TextInputLayout>
 
-    <com.google.android.material.textfield.TextInputLayout
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
+      <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/prompt_password"
+        app:errorEnabled="true"
+        app:errorTextAppearance="@style/ErrorText"
+        app:errorTextColor="@color/colorError"
+        app:passwordToggleEnabled="true">
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/auth_password"
+          style="@style/MyTextInputEditText"
+          android:imeActionLabel="@string/action_sign_in_short"
+          android:imeOptions="actionDone"
+          android:inputType="textPassword"
+          android:selectAllOnFocus="true"
+          android:text="@={user.password, default=@string/empty}" />
+      </com.google.android.material.textfield.TextInputLayout>
+      <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/prompt_username"
+        app:counterEnabled="true"
+        app:counterMaxLength="@integer/max_user_name"
+        app:errorEnabled="true"
+        app:errorTextAppearance="@style/ErrorText"
+        app:errorTextColor="@color/colorError">
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/auth_username"
+          style="@style/MyTextInputEditText"
+          android:imeActionLabel="@string/action_sign_in_short"
+          android:imeOptions="actionDone"
+          android:inputType="textPersonName"
+          android:selectAllOnFocus="true"
+          android:text="@={user.username, default=@string/empty}" />
+      </com.google.android.material.textfield.TextInputLayout>
 
-      android:hint="@string/prompt_password">
-      <com.google.android.material.textfield.TextInputEditText
-        android:id="@+id/auth_password"
-        style="@style/MyTextInputEditText"
-        android:imeActionLabel="@string/action_sign_in_short"
-        android:imeOptions="actionDone"
-        android:inputType="textPassword"
-        android:selectAllOnFocus="true" />
-    </com.google.android.material.textfield.TextInputLayout>
+      <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/auth_tos_and_pp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_16dp"
+        android:text="@string/tos_and_pp"
+        android:textAlignment="center"
+        android:textAppearance="@android:style/TextAppearance.Small" />
 
-    <com.google.android.material.textview.MaterialTextView
-      android:layout_width="match_parent"
-      android:id="@+id/auth_tos_and_pp"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="@dimen/spacing_16dp"
-      android:text="@string/tos_and_pp"
-      android:textAlignment="center"
-      android:textAppearance="@android:style/TextAppearance.Small" />
-
-    <Button
-      android:id="@+id/auth_button_login"
-      style="@style/MyButtonFullWidth"
-      android:layout_marginTop="@dimen/spacing_8dp"
-      android:enabled="false"
-      android:text="@string/action_sign_in"
-      android:textAlignment="center" />
-
-    <Space
-      android:layout_width="match_parent"
-      android:layout_height="20dp" />
-    <com.google.android.material.textview.MaterialTextView
-      style="@style/MyMaterialTextFull"
-      android:layout_gravity="center"
-      android:gravity="center"
-      android:text="@string/or"
-      android:textStyle="bold" />
-    <Button
-      android:id="@+id/auth_button_login_anonymous"
-      style="@style/MyButtonFullWidth"
-      android:layout_marginTop="@dimen/spacing_24dp"
-      android:enabled="false"
-      android:text="@string/action_sign_in_anonymous"
-      android:textAlignment="center" />
-    <ProgressBar
-      android:id="@+id/auth_loading"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_gravity="center"
-      android:visibility="gone" />
-  </LinearLayout>
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+      <Button
+        android:id="@+id/auth_button_login"
+        style="@style/MyButtonFullWidth"
+        android:layout_marginTop="@dimen/spacing_8dp"
+        android:enabled="false"
+        android:text="@string/action_sign_in"
+        android:textAlignment="center" />
+      <Space
+        android:layout_width="match_parent"
+        android:layout_height="20dp" />
+      <com.google.android.material.textview.MaterialTextView
+        style="@style/MyMaterialTextFull"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:text="@string/or"
+        android:textStyle="bold" />
+      <Button
+        android:id="@+id/auth_button_login_anonymous"
+        style="@style/MyButtonFullWidth"
+        android:layout_marginTop="@dimen/spacing_24dp"
+        android:enabled="false"
+        android:text="@string/action_sign_in_anonymous"
+        android:textAlignment="center" />
+      <ProgressBar
+        android:id="@+id/auth_loading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+    </LinearLayout>
+  </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>

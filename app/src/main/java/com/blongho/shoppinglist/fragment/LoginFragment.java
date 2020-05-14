@@ -16,6 +16,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
 import com.blongho.shoppinglist.R;
+import com.blongho.shoppinglist.databinding.LayoutFragmentLoginBinding;
 import com.blongho.shoppinglist.viewmodel.LoginViewModel;
 import com.google.android.material.textview.MaterialTextView;
 
@@ -23,13 +24,15 @@ public class LoginFragment extends Fragment {
 
   private static final String TAG = "LoginFragment";
   private LoginViewModel loginViewModel;
+  private LayoutFragmentLoginBinding binding;
 
   @Nullable
   @Override
   public View onCreateView(@NonNull LayoutInflater inflater,
       @Nullable ViewGroup container,
       @Nullable Bundle savedInstanceState) {
-    return inflater.inflate(R.layout.layout_fragment_login, container, false);
+    binding = LayoutFragmentLoginBinding.inflate(inflater, container, false);
+    return binding.getRoot();
   }
 
   @Override
@@ -92,7 +95,6 @@ public class LoginFragment extends Fragment {
           Toast.LENGTH_LONG).show();
     }
   }
-
 
 
 }

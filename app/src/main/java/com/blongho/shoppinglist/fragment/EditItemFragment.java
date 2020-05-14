@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
+import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
@@ -13,10 +14,6 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
-import android.widget.AdapterView;
-import android.widget.AdapterView.OnItemSelectedListener;
-import android.widget.ArrayAdapter;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.TextView.OnEditorActionListener;
 import androidx.annotation.NonNull;
@@ -25,26 +22,24 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
+import com.blongho.shoppinglist.App;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.LayoutFragmentEditItemBinding;
 import com.blongho.shoppinglist.model.ShoppingList;
-import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
-import es.dmoral.toasty.Toasty;
 import java.util.Date;
 
-public class EditItemFragment extends Fragment implements OnItemSelectedListener,
+public class EditItemFragment extends Fragment implements
     OnEditorActionListener {
 
+  public static final String CURRENT_ITEM = "current_item";
   private static final String TAG = "EditItemFragment";
   private LayoutFragmentEditItemBinding binding;
   private ItemViewModel itemViewModel;
   private ShoppingListController listController;
   private ShoppingListViewModel listViewModel;
-  private ArrayAdapter<CharSequence> adapter;
-  private Spinner spinner;
 
   public EditItemFragment() {
     // Required empty public constructor
@@ -72,16 +67,10 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
     super.onActivityCreated(savedInstanceState);
-    spinner = binding.navigationEditItem.itemEditCategory;
-    adapter = ArrayAdapter.createFromResource(requireContext(),
-        R.array.categories, android.R.layout.simple_spinner_item);
-    adapter.setDropDownViewResource(android.R.layout.select_dialog_item);
-    spinner.setAdapter(adapter);
-    spinner.setOnItemSelectedListener(this);
     itemViewModel.getSelectedItem().observe(getViewLifecycleOwner(), item -> {
       binding.setItem(item);
-      AppLogger.info(TAG, "onChanged: " + item);
-      spinner.setSelection(adapter.getPosition(item.getCategory()));
+      App.PREFERENCE.updateString(CURRENT_ITEM, item.getName());
+      //AppLogger.info(TAG, "onChanged: " + item);
     });
 
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(), new Observer<ShoppingList>() {
@@ -93,7 +82,41 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
     binding.setLifecycleOwner(getActivity());
     binding.navigationEditItem.itemEditUnitCost.setOnEditorActionListener(this);
     binding.navigationEditItem.itemEditQuantity.setOnEditorActionListener(this);
-    costUpdater();
+    binding.navigationEditItem.itemEditUnitCost.addTextChangedListener(costWatcher);
+    binding.navigationEditItem.itemEditQuantity.addTextChangedListener(costWatcher);
+    itemNameWatcher();
+  }
+
+  private void itemNameWatcher() {
+    binding.navigationEditItem.itemEditName.addTextChangedListener(new TextWatcher() {
+      @Override
+      public void beforeTextChanged(final CharSequence s, final int start, final int count,
+          final int after) {
+      }
+
+      @Override
+      public void onTextChanged(final CharSequence s, final int start, final int before,
+          final int count) {
+        if (s.length() > getResources().getInteger(R.integer.max_item_name_length)) {
+          binding.navigationEditItem.itemEditNameField
+              .setError(getString(R.string.error_item_name_long));
+        }
+        if (s.length() == 0) {
+          binding.navigationEditItem.itemEditNameField
+              .setError(getString(R.string.error_item_name_empty));
+        }
+      }
+
+      @Override
+      public void afterTextChanged(final Editable s) {
+        if (!TextUtils.isEmpty(s.toString())) {
+          if (s.length() > 0 && s.length() < getResources()
+              .getInteger(R.integer.max_item_name_length)) {
+            binding.navigationEditItem.itemEditNameField.setError(null);
+          }
+        }
+      }
+    });
   }
 
 
@@ -121,79 +144,58 @@ public class EditItemFragment extends Fragment implements OnItemSelectedListener
     new Handler(Looper.getMainLooper()).post(() -> {
       final String value = binding.navigationEditItem.itemEditName.getText().toString();
       if (value.isEmpty()) {
-        binding.navigationEditItem.itemEditName.setError(getString(R.string.error_item_name_empty));
-        Toasty.warning(requireContext(), getString(R.string.error_item_name_empty)).show();
+        //binding.navigationEditItem.itemEditName.setError(getString(R.string
+        // .error_item_name_empty));
+        binding.navigationEditItem.itemEditNameField
+            .setError(getString(R.string.error_item_name_empty));
+        // Toasty.warning(requireContext(), getString(R.string.error_item_name_empty)).show();
         return;
       }
-      binding.getItem().setUpdatedAt(new Date());
-      itemViewModel.update(binding.getItem());
-      Navigation.findNavController(requireView()).navigateUp();
-    });
-  }
-
-  @Override
-  public void onItemSelected(final AdapterView<?> parent, final View view, final int position,
-      final long id) {
-    binding.getItem().setCategory((String) spinner.getSelectedItem());
-    spinner.setSelection(position);
-    AppLogger.info(TAG, "onItemSelected: " + binding.getItem());
-  }
-
-  @Override
-  public void onNothingSelected(final AdapterView<?> parent) {
-
-  }
-
-  private void costUpdater() {
-    binding.navigationEditItem.itemEditUnitCost.addTextChangedListener(new TextWatcher() {
-      @Override
-      public void beforeTextChanged(final CharSequence s, final int start, final int count,
-          final int after) {
-
-      }
-
-      @Override
-      public void onTextChanged(final CharSequence s, final int start, final int before,
-          final int count) {
-        final String quantity = binding.navigationEditItem.itemEditQuantity.getText().toString();
-        final double items = quantity.isEmpty() ? 0 : Double.parseDouble(quantity);
-        final double unitCost = s.toString().isEmpty() ? 0 : Double.parseDouble(s.toString());
-        binding.getItem().setUnitCost(unitCost);
-        binding.getItem().setQuantity((int) items);
-        binding.getItem().setCost(unitCost * items);
-      }
-
-      @Override
-      public void afterTextChanged(final Editable s) {
-
-      }
-    });
-
-    binding.navigationEditItem.itemEditQuantity.addTextChangedListener(new TextWatcher() {
-      @Override
-      public void beforeTextChanged(final CharSequence s, final int start, final int count,
-          final int after) {
-
-      }
-
-      @Override
-      public void onTextChanged(final CharSequence s, final int start, final int before,
-          final int count) {
-        final String unit = binding.navigationEditItem.itemEditUnitCost.getText().toString();
-        final double unitCost = unit.isEmpty() ? 0 : Double.parseDouble(unit);
-        final double quantity = s.toString().isEmpty() ? 0 : Double.parseDouble(s.toString());
-        binding.getItem().setUnitCost(unitCost);
-        binding.getItem().setQuantity((int) quantity);
-        binding.getItem().setCost(unitCost * quantity);
-      }
-
-      @Override
-      public void afterTextChanged(final Editable s) {
-
+      // itemViewModel.update(binding.getItem());
+      final String received = App.PREFERENCE.getString(CURRENT_ITEM, "");
+      //Navigation.findNavController(requireView()).navigateUp();
+      //AppLogger.info(TAG,  "Received: " + received);
+      //AppLogger.info(TAG, "binding name " + binding.getItem().getName());
+      if (!binding.getItem().getName().trim().contentEquals(received.trim())) {
+        //AppLogger.info(TAG, "Content equals false");
+        if (listController
+            .isDuplicateItem(binding.getItem().getName(), binding.getCurrentList().getId())) {
+          binding.navigationEditItem.itemEditNameField
+              .setError(getString(R.string.error_item_name_duplicate));
+          //AppLogger.info(TAG, "Is duplicate");
+        }
+      } else {
+        binding.getItem().setUpdatedAt(new Date());
+        itemViewModel.update(binding.getItem());
+        Navigation.findNavController(requireView()).navigateUp();
       }
     });
   }
 
+  private final TextWatcher costWatcher = new TextWatcher() {
+    @Override
+    public void beforeTextChanged(final CharSequence s, final int start, final int count,
+        final int after) {
+
+    }
+
+    @Override
+    public void onTextChanged(final CharSequence s, final int start, final int before,
+        final int count) {
+      final String quantity = binding.navigationEditItem.itemEditQuantity.getText().toString();
+      final String unit_cost = binding.navigationEditItem.itemEditUnitCost.getText().toString();
+      final double items = quantity.trim().isEmpty() ? 0 : Double.parseDouble(quantity);
+      final double unitCost = unit_cost.trim().isEmpty() ? 0 : Double.parseDouble(unit_cost);
+      binding.getItem().setUnitCost(unitCost);
+      binding.getItem().setQuantity((int) items);
+      binding.getItem().setCost(unitCost * items);
+    }
+
+    @Override
+    public void afterTextChanged(final Editable s) {
+
+    }
+  };
 
   @Override
   public boolean onEditorAction(final TextView v, final int actionId, final KeyEvent event) {
