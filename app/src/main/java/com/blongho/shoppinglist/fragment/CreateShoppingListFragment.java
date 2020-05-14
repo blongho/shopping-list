@@ -19,7 +19,6 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
-import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.App;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.controller.ShoppingListController;
@@ -32,7 +31,6 @@ import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
 import java.util.Date;
-import java.util.List;
 
 public class CreateShoppingListFragment extends Fragment implements OnEditorActionListener {
 
@@ -178,29 +176,11 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
         if (binding.listNameContainer.getError() != null) {
           return;
         }
-        final String receivedName = App.PREFERENCE.getString(EDITABLE_LIST, "");
-        List<ShoppingList> lists = userViewModel.getShoppingLists((int) binding.getUser().getId());
-
-        if (receivedName.equalsIgnoreCase(shoppingList.getName())) {
-          setAction(null);
-          Navigation.findNavController(binding.getRoot())
-              .navigateUp();
-          Toasty.info(binding.getRoot().getContext(), getString(R.string.info_no_changes_made_on,
-              binding.getShoppingList().getName())).show();
-        } else {
-          final boolean wantToCheat =
-              Stream.of(lists).anyMatch(sh -> sh.getName().equalsIgnoreCase(editedName));
-          if (wantToCheat) {
-            binding.listNameContainer.setError(getString(R.string.error_duplicate_shopping_list));
-          } else { // name is actually changed to something else
-            binding.getShoppingList().setUpdatedAt(new Date());
-            listViewModel.update(binding.getShoppingList());
-            setAction(null);
-            Navigation.findNavController(binding.getRoot())
-                .navigateUp();
-          }
-        }
-
+        binding.getShoppingList().setUpdatedAt(new Date());
+        listViewModel.update(binding.getShoppingList());
+        setAction(null);
+        Navigation.findNavController(binding.getRoot())
+            .navigateUp();
       }
 
     });
@@ -226,7 +206,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     return false;
   }
 
-  private  TextWatcher listNameWatcher = new TextWatcher() {
+  private TextWatcher listNameWatcher = new TextWatcher() {
     @Override
     public void beforeTextChanged(final CharSequence s, final int start, final int count,
         final int after) {

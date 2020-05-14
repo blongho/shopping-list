@@ -73,7 +73,8 @@ dependencies {
     implementation 'com.google.firebase:firebase-database:19.3.0' // real-time db
     implementation 'com.google.firebase:firebase-messaging:20.1.7' // cloud messaging
     implementation 'com.firebaseui:firebase-ui-auth:6.2.0' // firebase ui
-
+    implementation 'com.google.firebase:firebase-perf:19.0.7'// Performance Monitoring library
 }
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.google.firebase.crashlytics'
+apply plugin: 'com.google.firebase.firebase-perf' // performance plugin

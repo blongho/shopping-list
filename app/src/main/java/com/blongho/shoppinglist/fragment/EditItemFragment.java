@@ -157,21 +157,10 @@ public class EditItemFragment extends Fragment implements
       if (binding.navigationEditItem.itemEditNameField.getError() != null) {
         return;
       }
-      final String received = App.PREFERENCE.getString(CURRENT_ITEM, "");
 
-      if (!binding.getItem().getName().trim().contentEquals(received.trim())) {
-        //AppLogger.info(TAG, "Content equals false");
-        if (listController
-            .isDuplicateItem(binding.getItem().getName(), binding.getCurrentList().getId())) {
-          binding.navigationEditItem.itemEditNameField
-              .setError(getString(R.string.error_item_name_duplicate));
-          //AppLogger.info(TAG, "Is duplicate");
-        }
-      } else {
-        binding.getItem().setUpdatedAt(new Date());
-        itemViewModel.update(binding.getItem());
-        Navigation.findNavController(requireView()).navigateUp();
-      }
+      binding.getItem().setUpdatedAt(new Date());
+      itemViewModel.update(binding.getItem());
+      Navigation.findNavController(requireView()).navigateUp();
     });
   }
 

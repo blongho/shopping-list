@@ -3,6 +3,9 @@ package com.blongho.shoppinglist.database.remote;
 import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
+import android.os.AsyncTask;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.ProgressBar;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -16,7 +19,7 @@ import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
-/**
+/*
  * @see https://github.com/firebase/snippets-android/blob/7dcc5793545bc0db4bc518341a0a6b28b52698d4/auth/app/src/main/java/com/google/firebase/quickstart/auth/MainActivity.java#L500-L500
  */
 public class RemoteUserRepository {
@@ -32,9 +35,6 @@ public class RemoteUserRepository {
 
   public RemoteUserRepository(Application application) {
     context = application.getApplicationContext();
-    firebaseAuth = FirebaseAuth.getInstance();
-    firebaseUser = firebaseAuth.getCurrentUser();
-    mutableLiveData.setValue(getUserFromFirebaseUser(firebaseUser));
 
   }
 
@@ -67,9 +67,12 @@ public class RemoteUserRepository {
   }
 
   public void logOut() {
-    firebaseAuth.signOut();
-    firebaseUser = null;
-    setCurrentUserFromFirebase(firebaseUser);
+    new Handler(Looper.getMainLooper()).post(() -> {
+      FirebaseAuth.getInstance().signOut();
+      firebaseUser = null;
+      setCurrentUserFromFirebase(firebaseUser);
+    });
+
   }
 
   /**
@@ -78,23 +81,24 @@ public class RemoteUserRepository {
    */
   public void signInWithEmailAndPassWord(final String email, final String password,
       @Nullable final ProgressBar progressBar) {
-    firebaseAuth.signInWithEmailAndPassword(email, password)
-        .addOnCompleteListener((Activity) context, new OnCompleteListener<AuthResult>() {
-          @Override
-          public void onComplete(@NonNull final Task<AuthResult> task) {
-            if (task.isSuccessful()) {
-              // sign in success -> where to
-              firebaseUser = firebaseAuth.getCurrentUser();
-              setCurrentUserFromFirebase(firebaseUser);
-              loginSuccessListener.setValue(true);
-            } else {
-              // sign in failed
-              setCurrentUserFromFirebase(null);
-              loginSuccessListener.setValue(false);
+      FirebaseAuth.getInstance().signInWithEmailAndPassword(email, password)
+          .addOnCompleteListener( new OnCompleteListener<AuthResult>() {
+            @Override
+            public void onComplete(@NonNull final Task<AuthResult> task) {
+              if (task.isSuccessful()) {
+                // sign in success -> where to
+                FirebaseUser firebaseUser =  FirebaseAuth.getInstance().getCurrentUser();
+                setCurrentUserFromFirebase(firebaseUser);
+                loginSuccessListener.setValue(true);
+              } else {
+                // sign in failed
+                setCurrentUserFromFirebase(null);
+                loginSuccessListener.setValue(false);
+              }
             }
-          }
 
-        });
+          });
+
   }
 
   /**
@@ -104,21 +108,24 @@ public class RemoteUserRepository {
    * @param email The new email
    */
   public void updateEmail(final String email) {
-    firebaseUser = firebaseAuth.getCurrentUser();
-    if (firebaseUser != null) {
-      firebaseUser.updateEmail(email)
-          .addOnCompleteListener(new OnCompleteListener<Void>() {
-            @Override
-            public void onComplete(@NonNull Task<Void> task) {
-              if (task.isSuccessful()) {
-                AppLogger.debug(TAG, "User email address updated.");
-                emailUpdateSuccessListener.setValue(true);
-              } else {
-                emailUpdateSuccessListener.setValue(false);
+    new Handler(Looper.getMainLooper()).post(() -> {
+      FirebaseUser firebaseUser =  FirebaseAuth.getInstance().getCurrentUser();
+      if (firebaseUser != null) {
+        firebaseUser.updateEmail(email)
+            .addOnCompleteListener(new OnCompleteListener<Void>() {
+              @Override
+              public void onComplete(@NonNull Task<Void> task) {
+                if (task.isSuccessful()) {
+                  AppLogger.debug(TAG, "User email address updated.");
+                  emailUpdateSuccessListener.setValue(true);
+                } else {
+                  emailUpdateSuccessListener.setValue(false);
+                }
               }
-            }
-          });
-    }
+            });
+      }
+    });
+
   }
 
   public LiveData<Boolean> getEmailUpdateListener() {
@@ -126,21 +133,24 @@ public class RemoteUserRepository {
   }
 
   public void updatePassword(final String newPassword) {
-    firebaseUser = firebaseAuth.getCurrentUser();
-    if (firebaseUser != null) {
-      firebaseUser.updatePassword(newPassword)
-          .addOnCompleteListener(new OnCompleteListener<Void>() {
-            @Override
-            public void onComplete(@NonNull Task<Void> task) {
-              if (task.isSuccessful()) {
-                AppLogger.debug(TAG, "User password updated.");
-                passwordUpdateListener.setValue(true);
-              } else {
-                passwordUpdateListener.setValue(false);
+    new Handler(Looper.getMainLooper()).post(() -> {
+      FirebaseUser firebaseUser =  FirebaseAuth.getInstance().getCurrentUser();
+      if (firebaseUser != null) {
+        firebaseUser.updatePassword(newPassword)
+            .addOnCompleteListener(new OnCompleteListener<Void>() {
+              @Override
+              public void onComplete(@NonNull Task<Void> task) {
+                if (task.isSuccessful()) {
+                  AppLogger.debug(TAG, "User password updated.");
+                  passwordUpdateListener.setValue(true);
+                } else {
+                  passwordUpdateListener.setValue(false);
+                }
               }
-            }
-          });
-    }
+            });
+      }
+    });
+
   }
 
   public LiveData<Boolean> getPassWordUpdateListener() {

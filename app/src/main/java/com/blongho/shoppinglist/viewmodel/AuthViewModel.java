@@ -14,7 +14,7 @@ public class AuthViewModel extends AndroidViewModel {
   private static final String TAG = "AuthViewModel";
   private MutableLiveData<User> loggedInUser = new MutableLiveData<>();
 
-  private RemoteUserRepository repository;
+  private final RemoteUserRepository repository;
 
   AuthViewModel(Application application) {
     super(application);
@@ -22,6 +22,7 @@ public class AuthViewModel extends AndroidViewModel {
   }
 
   public void login(String email, String password) {
+    repository.signInWithEmailAndPassWord(email, password, null);
   }
 
   public LiveData<User> getCurrentUser() {
@@ -40,7 +41,7 @@ public class AuthViewModel extends AndroidViewModel {
   }
 
   private void signInWithEmailAndPassWord(final String email, final String password) {
-
+    repository.signInWithEmailAndPassWord(email, password, null);
   }
 
   public LiveData<Boolean> loginSuccessListener() {

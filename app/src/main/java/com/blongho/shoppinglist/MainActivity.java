@@ -7,11 +7,14 @@ import android.util.Log;
 import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
+import com.blongho.shoppinglist.database.remote.RemoteUserRepository;
+import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppPreferences;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -41,6 +44,18 @@ public class MainActivity extends AppCompatActivity {
     NavigationUI.setupWithNavController(bottomNavigationView, navController);
     bottomNavigationView.setLabelVisibilityMode(LabelVisibilityMode.LABEL_VISIBILITY_LABELED);
     bottomNavigationView.setVisibility(View.GONE);
+
+    RemoteUserRepository remoteUserRepository = new RemoteUserRepository(getApplication());
+    remoteUserRepository.signInWithEmailAndPassWord("tasse.tufoin@gmail.com", "Faker134", null);
+
+    remoteUserRepository.getLoginSuccess().observe(this, new Observer<Boolean>() {
+      @Override
+      public void onChanged(final Boolean aBoolean) {
+        if (aBoolean) {
+          AppLogger.info(TAG, "login successful");
+        }
+      }
+    });
     final UserViewModel viewModel =
         new ViewModelProvider(this).get(UserViewModel.class);
 
@@ -80,5 +95,6 @@ public class MainActivity extends AppCompatActivity {
   protected void onResume() {
     super.onResume();
   }
+
 
 }
