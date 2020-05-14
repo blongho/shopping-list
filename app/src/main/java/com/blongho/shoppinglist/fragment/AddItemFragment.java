@@ -37,7 +37,6 @@ import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
 import java.util.Date;
-import java.util.List;
 
 public class AddItemFragment extends Fragment implements OnItemSelectedListener,
     OnEditorActionListener {
@@ -144,8 +143,15 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
       if (value.isEmpty()) {
         //binding.navigationAddItem.itemEditName.setError(getString(R.string
         // .error_item_name_empty));
-        binding.navigationAddItem.itemEditNameField.setError(getString(R.string.error_item_name_empty));
+        binding.navigationAddItem.itemEditNameField
+            .setError(getString(R.string.error_item_name_empty));
         //Toasty.warning(requireContext(), getString(R.string.error_item_name_empty)).show();
+        return;
+      }
+      if (value.length() <= getResources().getInteger(R.integer.max_item_name_length)) {
+        binding.navigationAddItem.itemEditNameField.setError(null);
+      }
+      if (binding.navigationAddItem.itemEditNameField.getError() != null) {
         return;
       }
       final Item it = binding.getItem();

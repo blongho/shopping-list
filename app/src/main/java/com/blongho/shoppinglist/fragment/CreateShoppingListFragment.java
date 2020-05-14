@@ -170,6 +170,14 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
       if (TextUtils.isEmpty(editedName)) {
         binding.listNameContainer.setError(getString(R.string.error_empty_shopping_list));
       } else {
+
+        if (editedName.length() <= getResources()
+            .getInteger(R.integer.max_item_name_length)) {
+          binding.listNameContainer.setError(null);
+        }
+        if (binding.listNameContainer.getError() != null) {
+          return;
+        }
         final String receivedName = App.PREFERENCE.getString(EDITABLE_LIST, "");
         List<ShoppingList> lists = userViewModel.getShoppingLists((int) binding.getUser().getId());
 

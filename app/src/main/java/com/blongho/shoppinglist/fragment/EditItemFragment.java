@@ -151,11 +151,14 @@ public class EditItemFragment extends Fragment implements
         // Toasty.warning(requireContext(), getString(R.string.error_item_name_empty)).show();
         return;
       }
-      // itemViewModel.update(binding.getItem());
+      if (value.length() <= getResources().getInteger(R.integer.max_item_name_length)) {
+        binding.navigationEditItem.itemEditNameField.setError(null);
+      }
+      if (binding.navigationEditItem.itemEditNameField.getError() != null) {
+        return;
+      }
       final String received = App.PREFERENCE.getString(CURRENT_ITEM, "");
-      //Navigation.findNavController(requireView()).navigateUp();
-      //AppLogger.info(TAG,  "Received: " + received);
-      //AppLogger.info(TAG, "binding name " + binding.getItem().getName());
+
       if (!binding.getItem().getName().trim().contentEquals(received.trim())) {
         //AppLogger.info(TAG, "Content equals false");
         if (listController
