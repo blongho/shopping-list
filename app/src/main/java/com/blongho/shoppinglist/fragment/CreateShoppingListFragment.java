@@ -3,6 +3,9 @@ package com.blongho.shoppinglist.fragment;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -16,8 +19,8 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
+import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.App;
-import com.blongho.shoppinglist.MainActivity;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.LayoutFragmentCreateShoppingListBinding;
@@ -28,6 +31,8 @@ import com.blongho.shoppinglist.util.AppPreferences;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
+import java.util.Date;
+import java.util.List;
 
 public class CreateShoppingListFragment extends Fragment implements OnEditorActionListener {
 
@@ -37,6 +42,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
   private UserViewModel userViewModel;
   private ShoppingListController listController;
   private String action;
+  public static final String EDITABLE_LIST = "list_to_edit";
 
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
@@ -68,10 +74,14 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
           .getList();
       final ShoppingList list = listViewModel.selectByName(shoppingList.toLowerCase());
       binding.setShoppingList(list);
+
+      App.PREFERENCE.updateString(EDITABLE_LIST, shoppingList);
+
       binding.editTextDialogInputTitle
           .setText(getString(R.string.edit_list, binding.getShoppingList().getName()));
       binding.buttonCreateList.setText(getString(R.string.edit));
       binding.editTextDialogInputValue.setText(binding.getShoppingList().getName());
+      binding.editTextDialogInputValue.addTextChangedListener(listNameWatcher);
     }
     return binding.getRoot();
   }
@@ -95,17 +105,11 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     binding.setLifecycleOwner(requireActivity());
   }
 
-  public void cancelAction() {
-    Navigation.findNavController(requireView())
-        .navigate(CreateShoppingListFragmentDirections.actionNavigationCreateShoppingListPop());
-  }
-
-
   public void proceedFurther() {
     final String value =
         binding.editTextDialogInputValue.getText().toString();
     if (value.trim().isEmpty()) {
-      binding.editTextDialogInputValue
+      binding.listNameContainer
           .setError(getString(R.string.error_empty_shopping_list));
       return;
     }
@@ -147,25 +151,50 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
         Navigation.findNavController(binding.getRoot()).navigateUp();
         setAction(null);
       } else {
-        binding.editTextDialogInputValue
+        binding.listNameContainer
             .setError(getString(R.string.error_duplicate_shopping_list));
-        Toasty.warning(binding.getRoot().getContext(), R.string.error_duplicate_shopping_list)
-            .show();
       }
     });
 
   }
 
+  /**
+   * Warn if the name is empty
+   * <p>If the name changed, check if there is any other list that has that name</p>
+   * <p>If the name does not change, just go back</p>
+   */
   private void performEdit() {
     new Handler(Looper.getMainLooper()).post(() -> {
-      AppLogger.info(TAG, "proceedFurther: Editing a shopping list");
-      //final String arg = binding.getShoppingList().getName();
       final ShoppingList shoppingList = binding.getShoppingList();
-      AppLogger.info(TAG, "Current shopping list is " + shoppingList);
-      listViewModel.update(binding.getShoppingList());
-      setAction(null);
-      Navigation.findNavController(binding.getRoot())
-          .navigate(R.id.action_global_shoppingListGalleryFragment);
+      final String editedName = binding.editTextDialogInputValue.getText().toString();
+      if (TextUtils.isEmpty(editedName)) {
+        binding.listNameContainer.setError(getString(R.string.error_empty_shopping_list));
+      } else {
+        final String receivedName = App.PREFERENCE.getString(EDITABLE_LIST, "");
+        List<ShoppingList> lists = userViewModel.getShoppingLists((int) binding.getUser().getId());
+
+        if (receivedName.equalsIgnoreCase(shoppingList.getName())) {
+          setAction(null);
+          Navigation.findNavController(binding.getRoot())
+              .navigateUp();
+          Toasty.info(binding.getRoot().getContext(), getString(R.string.info_no_changes_made_on,
+              binding.getShoppingList().getName())).show();
+        } else {
+          final boolean wantToCheat =
+              Stream.of(lists).anyMatch(sh -> sh.getName().equalsIgnoreCase(editedName));
+          if (wantToCheat) {
+            binding.listNameContainer.setError(getString(R.string.error_duplicate_shopping_list));
+          } else { // name is actually changed to something else
+            binding.getShoppingList().setUpdatedAt(new Date());
+            listViewModel.update(binding.getShoppingList());
+            setAction(null);
+            Navigation.findNavController(binding.getRoot())
+                .navigateUp();
+          }
+        }
+
+      }
+
     });
   }
 
@@ -188,4 +217,34 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     }
     return false;
   }
+
+  private final TextWatcher listNameWatcher = new TextWatcher() {
+    @Override
+    public void beforeTextChanged(final CharSequence s, final int start, final int count,
+        final int after) {
+
+    }
+
+    @Override
+    public void onTextChanged(final CharSequence s, final int start, final int before,
+        final int count) {
+      if (s.length() == 0) {
+        binding.listNameContainer.setError(getString(R.string.error_empty_shopping_list));
+      }
+      if (s.length() > requireContext().getResources().getInteger(R.integer.max_item_name_length)) {
+        binding.listNameContainer.setError(getString(R.string.error_shopping_list_name_too_long));
+      }
+
+    }
+
+    @Override
+    public void afterTextChanged(final Editable s) {
+      if (!TextUtils.isEmpty(s.toString())) {
+        if (s.length() > 0 && s.length() < getResources()
+            .getInteger(R.integer.max_item_name_length)) {
+          binding.listNameContainer.setError(null);
+        }
+      }
+    }
+  };
 }

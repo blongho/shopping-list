@@ -160,4 +160,6 @@
   <string name="app_channel_description">Notifications for %1$s</string>
   <string name="prompt_username">Display name (nick name)</string>
   <string name="error_item_name_long">Item name too long!</string>
+  <string name="info_no_changes_made_on">No change made on %1$s</string>
+  <string name="error_shopping_list_name_too_long">Shopping list name too long</string>
 </resources>
