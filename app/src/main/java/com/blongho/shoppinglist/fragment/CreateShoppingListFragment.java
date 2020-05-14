@@ -226,7 +226,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     return false;
   }
 
-  private final TextWatcher listNameWatcher = new TextWatcher() {
+  private  TextWatcher listNameWatcher = new TextWatcher() {
     @Override
     public void beforeTextChanged(final CharSequence s, final int start, final int count,
         final int after) {

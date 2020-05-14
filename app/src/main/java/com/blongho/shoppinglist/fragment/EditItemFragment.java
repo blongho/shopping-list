@@ -175,7 +175,7 @@ public class EditItemFragment extends Fragment implements
     });
   }
 
-  private final TextWatcher costWatcher = new TextWatcher() {
+  private TextWatcher costWatcher = new TextWatcher() {
     @Override
     public void beforeTextChanged(final CharSequence s, final int start, final int count,
         final int after) {
