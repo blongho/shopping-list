@@ -1,6 +1,5 @@
 package com.blongho.shoppinglist.fragment;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
@@ -12,6 +11,7 @@ import android.widget.TextView.OnEditorActionListener;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.blongho.shoppinglist.databinding.LayoutBottomModalInputBinding;
+import com.blongho.shoppinglist.util.AppLogger;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 public class AddItemBottomDialog extends BottomSheetDialogFragment implements
@@ -19,6 +19,7 @@ public class AddItemBottomDialog extends BottomSheetDialogFragment implements
 
   private LayoutBottomModalInputBinding binding;
   private AddItemBottomSheetListener listener;
+  private static final String TAG = "AddItemBottomDialog";
 
   @Nullable
   @Override
@@ -26,15 +27,18 @@ public class AddItemBottomDialog extends BottomSheetDialogFragment implements
       @Nullable final ViewGroup container,
       @Nullable final Bundle savedInstanceState) {
     binding = LayoutBottomModalInputBinding.inflate(inflater, container, false);
-
+    binding.itemName.setOnEditorActionListener(this);
     return binding.getRoot();
   }
 
   @Override
   public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
     binding.addItem.setOnClickListener(
-        (v) -> listener.onButtonClick(binding.itemName.getText().toString(),
-            binding.itemDescription.getText().toString()));
+        (v) -> {
+          AppLogger.info(TAG, "Action click recorded");
+          listener.onButtonClick(binding.itemName.getText().toString(),
+              binding.itemDescription.getText().toString());
+        });
   }
 
   @Override
@@ -43,6 +47,7 @@ public class AddItemBottomDialog extends BottomSheetDialogFragment implements
         || actionId == EditorInfo.IME_ACTION_GO) {
       listener.onButtonClick(binding.itemName.getText().toString(),
           binding.itemDescription.getText().toString());
+      AppLogger.info(TAG, "Action recorded");
       return true;
     }
     return false;
@@ -52,7 +57,6 @@ public class AddItemBottomDialog extends BottomSheetDialogFragment implements
 
     void onButtonClick(final String itemName, final String itemDescription);
   }
-
 
 
   public void setListener(
