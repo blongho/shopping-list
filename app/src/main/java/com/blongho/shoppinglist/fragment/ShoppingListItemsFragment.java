@@ -20,6 +20,7 @@ import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterItem;
 import com.blongho.shoppinglist.databinding.LayoutFragmentHomeBinding;
+import com.blongho.shoppinglist.fragment.AddItemBottomDialog.AddItemBottomSheetListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.SwipeItemHelper;
@@ -31,7 +32,8 @@ import com.google.android.material.snackbar.Snackbar;
 import java.util.Collections;
 import java.util.List;
 
-public class ShoppingListItemsFragment extends Fragment implements AdapterItem.OnItemClickListener {
+public class ShoppingListItemsFragment extends Fragment implements AdapterItem.OnItemClickListener,
+    AddItemBottomSheetListener {
 
   private static final String TAG = "FragmentHome";
   private ItemViewModel itemViewModel;
@@ -47,6 +49,9 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
     itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
     listViewModel = new ViewModelProvider(requireActivity())
         .get(ShoppingListViewModel.class);
+    AddItemBottomDialog  bottomSheet = new AddItemBottomDialog();
+    bottomSheet.setListener(this::onButtonClick);
+    bottomSheet.show(getChildFragmentManager(), "add_item_bottom_sheet");
 
     userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
   }
@@ -74,7 +79,7 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
                 Stream.of(items).filter(item -> !item.isBought() || !item.isDeleted()).toList());
           }
         });
-    enableLeftSwap();
+   // enableLeftSwap();
     homeBinding.fabHome.setOnClickListener((View v) -> {
       if (homeBinding.getShoppingList() == null) {
         Navigation.findNavController(v)
@@ -84,12 +89,14 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
             .navigate(R.id.action_global_navigation_add_item);
       }
     });
+    homeBinding.setLifecycleOwner(requireActivity());
+
     return homeBinding.getRoot();
   }
 
+
   @Override
-  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
-    super.onActivityCreated(savedInstanceState);
+  public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
         // todo send user to authentication
@@ -102,8 +109,8 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
         shoppingList -> homeBinding.setShoppingList(shoppingList));
     homeBinding.setLifecycleOwner(requireActivity());
 
-  }
 
+  }
 
   @Override
   public void onItemClick(final Item item) {
@@ -159,4 +166,11 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
     touchHelper.attachToRecyclerView(recyclerView);
   }
 
+
+  @Override
+  public void onButtonClick(final String itemName, final String itemDescription) {
+    Item item = new Item(itemName);
+    item.setDescription(itemDescription);
+    itemViewModel.insert(item);
+  }
 }

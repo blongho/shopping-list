@@ -29,7 +29,6 @@ import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppPreferences;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
-import es.dmoral.toasty.Toasty;
 import java.util.Date;
 
 public class CreateShoppingListFragment extends Fragment implements OnEditorActionListener {
@@ -142,11 +141,15 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
             .updateString(AppPreferences.CURRENT_SHOPPING_LIST,
                 list.getName());
         //listViewModel.setCurrentList(listViewModel.getCurrentShoppingList());
-        Toasty
+     /*   Toasty
             .success(requireContext(),
                 list.getName() + " " + getString(R.string.info_list_created))
-            .show();
-        Navigation.findNavController(binding.getRoot()).navigateUp();
+            .show();*/
+        listViewModel.setCurrentList(list);
+        Navigation.findNavController(binding.getRoot())
+            .navigate(R.id.action_global_shoppingListGalleryFragment);
+        Navigation.findNavController(binding.getRoot())
+            .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
         setAction(null);
       } else {
         binding.listNameContainer
@@ -176,11 +179,14 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
         if (binding.listNameContainer.getError() != null) {
           return;
         }
-        binding.getShoppingList().setUpdatedAt(new Date());
-        listViewModel.update(binding.getShoppingList());
-        setAction(null);
+        shoppingList.setUpdatedAt(new Date());
+        listViewModel.update(shoppingList);
+        listViewModel.setCurrentList(shoppingList);
         Navigation.findNavController(binding.getRoot())
-            .navigateUp();
+            .navigate(R.id.action_global_shoppingListGalleryFragment);
+        Navigation.findNavController(binding.getRoot())
+            .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
+        setAction(null);
       }
 
     });
