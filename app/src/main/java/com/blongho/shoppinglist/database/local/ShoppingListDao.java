@@ -43,21 +43,21 @@ interface ShoppingListDao {
   @Query("SELECT * FROM items item " +
       "WHERE item.id " +
       "IN (SELECT li.itemId FROM shopping_list_item li " +
-      "WHERE li.listId=:shoppingList)")
+      "WHERE li.listId=:shoppingList) ORDER BY item.name ASC")
   List<Item> getItemsInShoppingList(final long shoppingList);
 
   @Transaction
   @Query("SELECT * FROM items item " +
       "WHERE item.id " +
       "IN (SELECT li.itemId FROM shopping_list_item li " +
-      "WHERE li.listId=:listId)")
+      "WHERE li.listId=:listId) ORDER BY item.name ASC")
   LiveData<List<Item>> itemsInCurrentList(final long listId);
 
   @Query("SELECT id FROM shopping_list WHERE LOWER(name)=:shoppingListName")
   long getShoppingListId(final String shoppingListName);
 
 
-  @Query("SELECT * FROM shopping_list WHERE userId =:userId")
+  @Query("SELECT * FROM shopping_list WHERE userId =:userId ORDER BY name ASC")
   List<ShoppingList> getUserShoppingLists(final long userId);
 
 }

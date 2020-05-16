@@ -1,6 +1,5 @@
 package com.blongho.shoppinglist.fragment;
 
-import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -13,11 +12,8 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
-import androidx.recyclerview.widget.ItemTouchHelper;
-import androidx.recyclerview.widget.ItemTouchHelper.SimpleCallback;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterItem;
@@ -28,14 +24,10 @@ import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.util.SwipeItemHelper;
-import com.blongho.shoppinglist.util.SwipeItemHelper.Direction;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
-import com.google.android.material.snackbar.Snackbar;
 import es.dmoral.toasty.Toasty;
-import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
@@ -49,7 +41,7 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
   private LayoutFragmentHomeBinding homeBinding;
-  private AddItemBottomDialog  bottomSheet;
+  private AddItemBottomDialog bottomSheet;
   private ShoppingListController listController;
 
   @Override
@@ -86,7 +78,7 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
                 Stream.of(items).filter(item -> !item.isBought() || !item.isDeleted()).toList());
           }
         });
-   // enableLeftSwap();
+    // enableLeftSwap();
     homeBinding.fabHome.setOnClickListener((View v) -> {
       bottomSheet.show(getChildFragmentManager(), "add_item_bottom_sheet");
 /*
@@ -100,7 +92,6 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
        */
 
     });
-
 
     homeBinding.setLifecycleOwner(requireActivity());
 
@@ -123,9 +114,9 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
 
     bottomSheet = new AddItemBottomDialog();
     bottomSheet.setListener(this);
-    bottomSheet.setCancelable(false);
-    bottomSheet.show(getChildFragmentManager(), "add_item_bottom_sheet");
-    homeBinding.setLifecycleOwner(requireActivity());
+    //bottomSheet.setCancelable(false);
+    //bottomSheet.show(getChildFragmentManager(), "add_item_bottom_sheet");
+    //homeBinding.setLifecycleOwner(requireActivity());
   }
 
   @Override
@@ -135,10 +126,11 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
         .navigate(R.id.action_global_navigation_edit_item);
   }
 
-   @Override
+  @Override
   public void onButtonClick(final String itemName, final String itemDescription) {
     processItem(itemName, itemDescription);
   }
+
   private void processItem(final String value, final String itemDescription) {
     new Handler(Looper.getMainLooper()).post(() -> {
       if (value.isEmpty()) {
