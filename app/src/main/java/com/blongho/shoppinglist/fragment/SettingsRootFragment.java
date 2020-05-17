@@ -139,7 +139,7 @@ public class SettingsRootFragment extends Fragment {
         .navigate(SettingsRootFragmentDirections.actionGlobalNavigationSettings());
   }
 
-  public void toToUserProfile(View v) {
+  public void goToUserProfile(View v) {
     new Handler(Looper.getMainLooper()).post(() -> {
       AppLogger.info(TAG, "toToUserProfile: before");
       Navigation.findNavController(v)

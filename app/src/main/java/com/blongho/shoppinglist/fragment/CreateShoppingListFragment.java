@@ -112,10 +112,9 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     }
     AppLogger.info(TAG, "proceedFurther: current user from binder " + binding.getUser());
 
-    final ShoppingList list = new ShoppingList(value, binding.getUser().getId());
     switch (getAction().toLowerCase()) {
       case "create":
-        performCreate(value, list);
+        createList(value);
         break;
       case "edit":
         performEdit();
@@ -132,10 +131,11 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
   }
 
 
-  private void performCreate(final String value, final ShoppingList list) {
+  private void createList(final String value) {
     new Handler(Looper.getMainLooper()).post(() -> {
       if (listController.isValid(value)) {
         AppLogger.info(TAG, "Creating a shopping list");
+        final ShoppingList list = new ShoppingList(value, binding.getUser().getId());
         listViewModel.insert(list);
         App.PREFERENCE
             .updateString(AppPreferences.CURRENT_SHOPPING_LIST,
@@ -146,8 +146,6 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
                 list.getName() + " " + getString(R.string.info_list_created))
             .show();*/
         listViewModel.setCurrentList(list);
-        Navigation.findNavController(binding.getRoot())
-            .navigate(R.id.action_global_shoppingListGalleryFragment);
         Navigation.findNavController(binding.getRoot())
             .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
         setAction(null);

@@ -81,7 +81,9 @@ public class AdapterItem extends ListAdapter<Item, ItemHolder> {
   public void onBindViewHolder(@NonNull final ItemHolder holder, final int position) {
     final Item item = getItem(position);
     holder.bind(item);
-    holder.itemView.setOnClickListener(v -> listener.onItemClick(item));
+    holder.itemView.setOnClickListener(
+        v -> listener.onItemClick(item)
+    );
   }
 
   /**

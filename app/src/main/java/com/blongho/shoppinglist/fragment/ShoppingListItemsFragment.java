@@ -5,7 +5,11 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
+import android.view.View.OnClickListener;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.widget.TextView;
@@ -16,31 +20,33 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.R;
-import com.blongho.shoppinglist.adapter.AdapterItem;
+import com.blongho.shoppinglist.adapter.AdapterListItems;
 import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListItemsBinding;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
 import com.blongho.shoppinglist.util.AppLogger;
+import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.google.android.material.snackbar.Snackbar;
 import es.dmoral.toasty.Toasty;
 import java.util.Date;
 import java.util.List;
 
-public class ShoppingListItemsFragment extends Fragment implements AdapterItem.OnItemClickListener,
+public class ShoppingListItemsFragment extends Fragment implements
+    AdapterListItems.OnItemContextMenuLister,
     OnEditorActionListener {
 
   private static final String TAG = "FragmentHome";
   private ItemViewModel itemViewModel;
   private RecyclerView recyclerView;
-  private AdapterItem adapterItem;
+  private AdapterListItems adapterItem;
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
   private LayoutFragmentShoppingListItemsBinding binding;
@@ -61,9 +67,7 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
       ViewGroup container, Bundle savedInstanceState) {
     binding = LayoutFragmentShoppingListItemsBinding.inflate(inflater, container, false);
     recyclerView = binding.recyclerView;
-    recyclerView
-        .setLayoutManager(new LinearLayoutManager(requireContext().getApplicationContext()));
-    adapterItem = new AdapterItem();
+    adapterItem = new AdapterListItems();
     adapterItem.setListener(this);
     recyclerView.setAdapter(adapterItem);
     recyclerView.setPreserveFocusAfterLayout(true);
@@ -77,7 +81,7 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
               binding.recyclerEmptyNote.setVisibility(View.GONE);
             }
             adapterItem.submitList(
-                Stream.of(items).filter(item -> !item.isBought() || !item.isDeleted()).toList());
+                Stream.of(items).filterNot(Item::isDeleted).toList());
           }
         });
 
@@ -100,17 +104,11 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
         shoppingList -> binding.setShoppingList(shoppingList));
     binding.itemName.setOnEditorActionListener(this);
-  }
-
-  @Override
-  public void onItemClick(final Item item) {
-    itemViewModel.setSelectedItem(item);
-    Navigation.findNavController(requireView())
-        .navigate(R.id.action_global_navigation_edit_item);
+    setHasOptionsMenu(true);
   }
 
 
-  private void processItem(final String value, final String itemDescription) {
+  private void addItem(final String value, final String itemDescription) {
     new Handler(Looper.getMainLooper()).post(() -> {
       if (value.isEmpty()) {
         binding.itemNameInputLayout.setError(getString(R.string.error_item_name_empty));
@@ -122,7 +120,7 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
       final Item it = new Item(value);
       it.setDescription(itemDescription);
       final ShoppingList list = binding.getShoppingList();
-      //  AppLogger.info(TAG, "ProcessItem Current list is " + list);
+      AppLogger.info(TAG, "ProcessItem Current list is " + list);
       if (!listController.isDuplicateItem(it.getName(), list.getId())) {
         itemViewModel.insert(it);
         list.setUpdatedAt(new Date());
@@ -139,7 +137,7 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
 
 
       } else {
-        binding.itemNameInputLayout.setError( getString(R.string.error_item_name_duplicate));
+        binding.itemNameInputLayout.setError(getString(R.string.error_item_name_duplicate));
         //Toasty.warning(requireContext(), getString(R.string.error_item_name_duplicate)).show();
       }
     });
@@ -150,9 +148,97 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
     if (actionId == EditorInfo.IME_ACTION_DONE
         || actionId == EditorInfo.IME_ACTION_GO) {
       final String itemName = binding.itemName.getText().toString();
-      processItem(itemName, "");
+      addItem(itemName, "");
       return true;
     }
     return false;
   }
+
+  @Override
+  public void onItemClick(final Item item, final MenuItem menuItem) {
+    switch (menuItem.getItemId()) {
+      case R.id.menu_shop_item_edit:
+        editItem(item);
+        break;
+      case R.id.menu_shop_item_delete:
+        deleteItem(item);
+        break;
+      case R.id.menu_shop_item_done:
+        completeItem(item);
+        break;
+    }
+
+  }
+
+  private void completeItem(final Item item) {
+    item.setBought(true);
+    itemViewModel.update(item);
+    Navigation.findNavController(binding.getRoot())
+        .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
+  }
+
+  private void deleteItem(final Item item) {
+    item.setDeleted(true);
+    itemViewModel.update(item);
+    Snackbar snackbar = Snackbar.make(binding.getRoot(),
+        item.getName() + " " + getString(R.string.item_deleted), Snackbar.LENGTH_LONG)
+        .setAction(getString(R.string.undo), new OnClickListener() {
+          @Override
+          public void onClick(final View v) {
+            item.setDeleted(false);
+            itemViewModel.insert(item);
+          }
+        });
+    snackbar.show();
+    Navigation.findNavController(binding.getRoot())
+        .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
+  }
+
+  private void editItem(final Item item) {
+    itemViewModel.setSelectedItem(item);
+    Navigation.findNavController(requireView())
+        .navigate(R.id.action_global_navigation_edit_item);
+  }
+
+  @Override
+  public void onCreateOptionsMenu(@NonNull final Menu menu, @NonNull final MenuInflater inflater) {
+    inflater.inflate(R.menu.menu_shopping_list, menu);
+  }
+
+  @Override
+  public boolean onOptionsItemSelected(@NonNull final MenuItem item) {
+    switch (item.getItemId()) {
+      case R.id.menu_shopping_list_share:
+        shareList();
+        return true;
+      case R.id.menu_shopping_list_edit_name:
+        renameList();
+        return true;
+      default:
+        return super.onOptionsItemSelected(item);
+    }
+  }
+
+  private void renameList() {
+    new Handler(Looper.getMainLooper()).post(() -> {
+      final Bundle edit_bundle = new Bundle();
+      edit_bundle.putString("command", "edit");
+      edit_bundle.putString("list", binding.getShoppingList().getName());
+      listViewModel.setCurrentList(binding.getShoppingList());
+      Navigation.findNavController(binding.getRoot())
+          .navigate(R.id.action_global_navigation_create_shopping_list, edit_bundle);
+      AppLogger.info(TAG, "Editing " + binding.getShoppingList().getName());
+    });
+  }
+
+  private void shareList() {
+    new Handler(Looper.getMainLooper()).post(() -> {
+      AppUtils.shareTextToOtherApps(requireContext(),
+          binding.getShoppingList().printable(requireContext()),
+          getString(R.string.title_share_shopping_list_with_friends,
+              binding.getShoppingList().getName()));
+    });
+  }
+
+
 }
