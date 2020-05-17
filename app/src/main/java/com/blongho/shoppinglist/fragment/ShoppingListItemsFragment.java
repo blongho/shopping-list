@@ -3,9 +3,13 @@ package com.blongho.shoppinglist.fragment;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.widget.TextView;
+import android.widget.TextView.OnEditorActionListener;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -18,8 +22,7 @@ import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterItem;
 import com.blongho.shoppinglist.controller.ShoppingListController;
-import com.blongho.shoppinglist.databinding.LayoutFragmentHomeBinding;
-import com.blongho.shoppinglist.fragment.AddItemBottomDialog.AddItemBottomSheetListener;
+import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListItemsBinding;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
@@ -32,7 +35,7 @@ import java.util.Date;
 import java.util.List;
 
 public class ShoppingListItemsFragment extends Fragment implements AdapterItem.OnItemClickListener,
-    AddItemBottomSheetListener {
+    OnEditorActionListener {
 
   private static final String TAG = "FragmentHome";
   private ItemViewModel itemViewModel;
@@ -40,8 +43,7 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
   private AdapterItem adapterItem;
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
-  private LayoutFragmentHomeBinding homeBinding;
-  private AddItemBottomDialog bottomSheet;
+  private LayoutFragmentShoppingListItemsBinding binding;
   private ShoppingListController listController;
 
   @Override
@@ -57,8 +59,8 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
 
   public View onCreateView(@NonNull LayoutInflater inflater,
       ViewGroup container, Bundle savedInstanceState) {
-    homeBinding = LayoutFragmentHomeBinding.inflate(inflater, container, false);
-    recyclerView = homeBinding.recyclerInclude.recyclerView;
+    binding = LayoutFragmentShoppingListItemsBinding.inflate(inflater, container, false);
+    recyclerView = binding.recyclerView;
     recyclerView
         .setLayoutManager(new LinearLayoutManager(requireContext().getApplicationContext()));
     adapterItem = new AdapterItem();
@@ -70,32 +72,18 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
           @Override
           public void onChanged(final List<Item> items) {
             if (items.isEmpty()) {
-              homeBinding.recyclerEmptyNote.setVisibility(View.VISIBLE);
+              binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
             } else {
-              homeBinding.recyclerEmptyNote.setVisibility(View.GONE);
+              binding.recyclerEmptyNote.setVisibility(View.GONE);
             }
             adapterItem.submitList(
                 Stream.of(items).filter(item -> !item.isBought() || !item.isDeleted()).toList());
           }
         });
-    // enableLeftSwap();
-    homeBinding.fabHome.setOnClickListener((View v) -> {
-      bottomSheet.show(getChildFragmentManager(), "add_item_bottom_sheet");
-/*
-      if (homeBinding.getShoppingList() == null) {
-        Navigation.findNavController(v)
-            .navigate(R.id.action_global_navigation_create_shopping_list);
-      } else {
-        Navigation.findNavController(v)
-            .navigate(R.id.action_global_navigation_add_item);
-      }
-       */
 
-    });
+    binding.setLifecycleOwner(requireActivity());
 
-    homeBinding.setLifecycleOwner(requireActivity());
-
-    return homeBinding.getRoot();
+    return binding.getRoot();
   }
 
 
@@ -107,16 +95,11 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
         AppLogger.error(TAG, "onChanged: Current user is null");
         //Toasty.info(requireContext(), "Exiting because of authentication").show();
       }
-      homeBinding.setUser(user);
+      binding.setUser(user);
     });
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
-        shoppingList -> homeBinding.setShoppingList(shoppingList));
-
-    bottomSheet = new AddItemBottomDialog();
-    bottomSheet.setListener(this);
-    //bottomSheet.setCancelable(false);
-    //bottomSheet.show(getChildFragmentManager(), "add_item_bottom_sheet");
-    //homeBinding.setLifecycleOwner(requireActivity());
+        shoppingList -> binding.setShoppingList(shoppingList));
+    binding.itemName.setOnEditorActionListener(this);
   }
 
   @Override
@@ -126,16 +109,11 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
         .navigate(R.id.action_global_navigation_edit_item);
   }
 
-  @Override
-  public void onButtonClick(final String itemName, final String itemDescription) {
-    processItem(itemName, itemDescription);
-  }
 
   private void processItem(final String value, final String itemDescription) {
     new Handler(Looper.getMainLooper()).post(() -> {
       if (value.isEmpty()) {
-        //binding.navigationAddItem.itemEditName.setError(getString(R.string
-        // .error_item_name_empty));
+        binding.itemNameInputLayout.setError(getString(R.string.error_item_name_empty));
 
         Toasty.warning(requireContext(), getString(R.string.error_item_name_empty)).show();
         return;
@@ -143,7 +121,7 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
 
       final Item it = new Item(value);
       it.setDescription(itemDescription);
-      final ShoppingList list = homeBinding.getShoppingList();
+      final ShoppingList list = binding.getShoppingList();
       //  AppLogger.info(TAG, "ProcessItem Current list is " + list);
       if (!listController.isDuplicateItem(it.getName(), list.getId())) {
         itemViewModel.insert(it);
@@ -156,13 +134,25 @@ public class ShoppingListItemsFragment extends Fragment implements AdapterItem.O
             .insert(requireActivity().getApplication(),
                 list.getName(),
                 it.getName());
-        Navigation.findNavController(homeBinding.getRoot())
+        Navigation.findNavController(binding.getRoot())
             .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
 
 
       } else {
-        Toasty.warning(requireContext(), getString(R.string.error_item_name_duplicate)).show();
+        binding.itemNameInputLayout.setError( getString(R.string.error_item_name_duplicate));
+        //Toasty.warning(requireContext(), getString(R.string.error_item_name_duplicate)).show();
       }
     });
+  }
+
+  @Override
+  public boolean onEditorAction(final TextView v, final int actionId, final KeyEvent event) {
+    if (actionId == EditorInfo.IME_ACTION_DONE
+        || actionId == EditorInfo.IME_ACTION_GO) {
+      final String itemName = binding.itemName.getText().toString();
+      processItem(itemName, "");
+      return true;
+    }
+    return false;
   }
 }

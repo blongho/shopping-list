@@ -7,36 +7,43 @@
   tools:ignore="PrivateResource">
 
   <fragment
-    android:id="@+id/navigation_home"
+    android:id="@+id/navigation_shopping_list_items"
     android:name="com.blongho.shoppinglist.fragment.ShoppingListItemsFragment"
     android:label="@string/title_item_list"
     tools:layout="@layout/layout_fragment_home">
     <action
-      android:id="@+id/action_navigation_home_to_navigation_add_item"
+      android:id="@+id/action_navigation_shopping_list_items_to_navigation_add_item"
       app:destination="@id/navigation_add_item" />
     <action
-      android:id="@+id/action_navigation_home_to_navigation_shopping_list"
+      android:id="@+id/action_navigation_shopping_list_items_to_navigation_shopping_list"
       app:destination="@id/navigation_shopping_list" />
     <action
-      android:id="@+id/action_navigation_home_to_navigation_edit_item"
+      android:id="@+id/action_navigation_shopping_list_items_to_navigation_edit_item"
       app:destination="@id/navigation_edit_item" />
     <action
-      android:id="@+id/action_navigation_home_to_createShoppingListFragment"
+      android:id="@+id/action_navigation_shopping_list_items_to_createShoppingListFragment"
       app:destination="@id/navigation_create_shopping_list" />
     <action
-      android:id="@+id/action_navigation_home_to_settingsFragment"
+      android:id="@+id/action_navigation_shopping_list_items_to_settingsFragment"
       app:destination="@id/navigation_settings" />
     <action
       android:id="@+id/action_navigation_home_to_navigation_user_profile"
       app:destination="@id/navigation_user_profile" />
     <action
-      android:id="@+id/action_navigation_home_to_shoppingListGalleryFragment"
+      android:id="@+id/action_navigation_shopping_list_items_to_shoppingListGalleryFragment"
       app:destination="@id/navigation_shopping_list_gallery" />
     <argument
       android:name="shoppingList"
       android:defaultValue="@null"
       app:argType="com.blongho.shoppinglist.model.ShoppingList"
       app:nullable="true" />
+    <action
+      android:id="@+id/action_navigation_shopping_list_items_pop"
+      app:popUpTo="@id/navigation_shopping_list_items"
+      app:popUpToInclusive="true" />
+    <action
+      android:id="@+id/action_navigation_shopping_list_items_self"
+      app:destination="@id/navigation_shopping_list_items" />
   </fragment>
 
   <fragment
@@ -72,7 +79,7 @@
       app:destination="@id/navigation_shopping_list" />
     <action
       android:id="@+id/action_navigation_add_item_to_navigation_home2"
-      app:destination="@id/navigation_home" />
+      app:destination="@id/navigation_shopping_list_items" />
     <action
       android:id="@+id/action_navigation_add_item_to_navigation_create_shopping_list"
       app:destination="@id/navigation_create_shopping_list" />
@@ -98,7 +105,7 @@
     tools:layout="@layout/layout_fragment_edit_item">
     <action
       android:id="@+id/action_navigation_edit_item_to_navigation_home"
-      app:destination="@id/navigation_home"
+      app:destination="@id/navigation_shopping_list_items"
       app:enterAnim="@anim/fragment_open_enter"
       app:exitAnim="@anim/fragment_open_exit"
       app:popEnterAnim="@android:anim/slide_in_left"
@@ -115,7 +122,7 @@
     tools:layout="@layout/layout_fragment_create_shopping_list">
     <action
       android:id="@+id/action_createShoppingListFragment_to_navigation_home"
-      app:destination="@id/navigation_home" />
+      app:destination="@id/navigation_shopping_list_items" />
     <action
       android:id="@+id/action_createShoppingListFragment_to_navigation_add_item"
       app:destination="@id/navigation_add_item" />
@@ -149,7 +156,7 @@
     android:label="@string/title_settings">
     <action
       android:id="@+id/action_settingsFragment_to_navigation_home"
-      app:destination="@id/navigation_home" />
+      app:destination="@id/navigation_shopping_list_items" />
     <action
       android:id="@+id/action_navigation_settings_to_navigation_settings_root"
       app:destination="@id/navigation_settings_root" />
@@ -168,7 +175,7 @@
     tools:layout="@layout/layout_fragment_user_profile">
     <action
       android:id="@+id/action_navigation_user_profile_to_navigation_home"
-      app:destination="@id/navigation_home" />
+      app:destination="@id/navigation_shopping_list_items" />
     <action
       android:id="@+id/action_navigation_user_profile_self"
       app:destination="@id/navigation_user_profile" />
@@ -225,7 +232,7 @@
     android:label="@string/title_shopping_list_gallery">
     <action
       android:id="@+id/action_shoppingListGalleryFragment_to_navigation_home"
-      app:destination="@id/navigation_home" />
+      app:destination="@id/navigation_shopping_list_items" />
     <action
       android:id="@+id/action_shoppingListGalleryFragment_to_navigation_create_shopping_list"
       app:destination="@id/navigation_create_shopping_list" />
@@ -272,9 +279,6 @@
     android:id="@+id/action_global_navigation_add_item"
     app:destination="@id/navigation_add_item" />
   <action
-    android:id="@+id/action_global_navigation_home"
-    app:destination="@id/navigation_home" />
-  <action
     android:id="@+id/action_global_navigation_shopping_list2"
     app:destination="@id/navigation_shopping_list" />
 
@@ -289,4 +293,5 @@
       android:defaultValue="@null" />
   </fragment>
   <action android:id="@+id/action_global_navigation_shop_mode" app:destination="@id/navigation_shop_mode" />
+  <action android:id="@+id/action_global_navigation_shopping_list_items" app:destination="@id/navigation_shopping_list_items" />
 </navigation>

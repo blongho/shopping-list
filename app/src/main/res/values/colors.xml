@@ -8,10 +8,11 @@
   <color name="colorBackground">#FAFAFA</color>
   <color name="colorSecondary">#902D41</color>
   <color name="my_app_background_color">#F9FBF7</color>
-  <color name="material_green_50">#E8F5E9</color>
+  <color name="material_green_50">#9DE4A2</color>
   <color name="material_green_500">#4CAF50</color>
   <color name="material_green_700">#388E3C</color>
   <color name="material_green_a200">#69F0AE</color>
   <color name="material_lime_a700">#AEEA00</color>
   <color name="material_purple_a700">#AA00FF</color>
+  <color name="white">#FFFFFF</color>
 </resources>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools">
+  <data>
+    <import type="android.view.View" />
+    <variable
+      name="shoppingList"
+      type="com.blongho.shoppinglist.model.ShoppingList" />
+    <variable
+      name="user"
+      type="com.blongho.shoppinglist.model.User" />
+  </data>
+  <androidx.coordinatorlayout.widget.CoordinatorLayout
+    android:id="@+id/navigation_shopping_list_items"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".fragment.ShoppingListItemsFragment">
+    <com.google.android.material.textview.MaterialTextView
+      android:id="@+id/recycler_empty_note"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_gravity="center"
+      android:gravity="center"
+      android:text="@{@string/shopping_list_empty(shoppingList.name)}"
+      android:textAppearance="@android:style/TextAppearance.Large"
+      android:visibility="@{shoppingList.itemCount == 0? View.VISIBLE: View.GONE}" />
+    <androidx.core.widget.NestedScrollView
+      android:layout_width="match_parent"
+      android:layout_height="match_parent">
+      <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="vertical"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/layout_item_view" />
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+      android:layout_marginTop="@dimen/spacing_16dp"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@drawable/rounded_corner"
+      android:layout_gravity="bottom|end"
+      android:baselineAligned="false">
+      <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/item_name_inputLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="@color/material_green_50"
+        android:hint="@string/hint_item_name_prompt"
+        app:counterEnabled="true"
+        app:counterMaxLength="@integer/max_item_name_length"
+        app:errorEnabled="true"
+        app:errorTextColor="@color/errorColor"
+        app:hintEnabled="true">
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/item_name"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:hapticFeedbackEnabled="true"
+          android:imeOptions="actionDone|actionGo|actionSend"
+          android:inputType="textShortMessage" />
+      </com.google.android.material.textfield.TextInputLayout>
+
+    </LinearLayout>
+
+  </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>

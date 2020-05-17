@@ -1,5 +1,6 @@
 package com.blongho.shoppinglist;
 
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -7,6 +8,7 @@ import android.util.Log;
 import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
@@ -82,6 +84,13 @@ public class MainActivity extends AppCompatActivity {
             Log.d(TAG, msg);
           }
         });
+
+    if (Build.VERSION.SDK_INT >= 21) {
+      getWindow().setNavigationBarColor(ContextCompat.getColor(this, R.color.colorPrimary)); // Navigation
+      // bar the soft bottom of some phones like nexus and some Samsung note series
+      getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.colorPrimary)); //status bar or
+      // the time bar at the top
+    }
   }
 
   @Override

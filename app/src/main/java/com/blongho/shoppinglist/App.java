@@ -4,9 +4,11 @@ import android.app.Application;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.ContentProvider;
+import android.os.Build;
 import android.os.Build.VERSION_CODES;
 import android.os.Handler;
 import android.os.Looper;
+import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import com.blongho.shoppinglist.util.AppPreferences;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
@@ -37,6 +39,8 @@ public class App extends Application {
     super.onCreate();
     createNotificationChannel();
     PREFERENCE = AppPreferences.getInstance(getApplicationContext());
+
+
 
   }
 
