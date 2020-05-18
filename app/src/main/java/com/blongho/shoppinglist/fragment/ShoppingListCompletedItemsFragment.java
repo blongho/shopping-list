@@ -58,7 +58,9 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
         .observe(getViewLifecycleOwner(), new Observer<List<Item>>() {
           @Override
           public void onChanged(final List<Item> items) {
-            final List<Item> notBought = Stream.of(items).filter(Item::isBought).toList();
+            final List<Item> notBought = Stream.of(items).filter(Item::isBought)
+                .filterNot(Item::isDeleted)
+                .toList();
             if (notBought.isEmpty()) {
               binding.recyclerEmptyNote.setText(getString(R.string.no_completed_items,
                   binding.getShoppingList().getName()));

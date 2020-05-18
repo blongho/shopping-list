@@ -4,6 +4,6 @@
   <item
     android:id="@+id/navigation_settings_root"
     android:icon="@drawable/ic_settings"
-    app:showAsAction="always"
+    app:showAsAction="never"
     android:title="@string/title_app_settings" />
 </menu>

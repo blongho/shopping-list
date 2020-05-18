@@ -10,4 +10,14 @@
     android:icon="@android:drawable/edit_text"
     android:orderInCategory="102"
     android:title="@string/menu_rename_shopping_list" />
+  <item
+    android:id="@+id/menu_shopping_complete_all"
+    android:icon="@android:drawable/ic_media_next"
+    android:orderInCategory="102"
+    android:title="@string/menu_rename_shopping_complete" />
+  <item
+    android:id="@+id/menu_shopping_delete_all"
+    android:icon="@android:drawable/ic_delete"
+    android:orderInCategory="102"
+    android:title="@string/menu_rename_shopping_delete_all" />
 </menu>

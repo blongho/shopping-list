@@ -87,7 +87,11 @@ public class ShoppingListShopMode extends Fragment implements
               } else {
                 binding.shopRecyclerEmptyNote.setVisibility(View.GONE);
                 AppLogger.info(TAG, "Items in the list are " + items.size());
-                final List<Item> notBought = Stream.of(items).filterNot(Item::isBought).toList();
+                final List<Item> notBought =
+                    Stream.of(items)
+                        .filterNot(Item::isBought)
+                        .filterNot(Item::isDeleted)
+                        .toList();
                 if (notBought.isEmpty()) {
                   binding.shopRecyclerEmptyNote.setText(getString(R.string.all_items_bought,
                       binding.getShoppingList().getName()));

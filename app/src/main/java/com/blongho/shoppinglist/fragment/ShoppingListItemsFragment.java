@@ -36,6 +36,7 @@ import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.snackbar.Snackbar;
 import es.dmoral.toasty.Toasty;
 import java.util.Date;
+import java.util.List;
 
 public class ShoppingListItemsFragment extends Fragment implements
     AdapterListItems.OnItemContextMenuLister,
@@ -132,7 +133,7 @@ public class ShoppingListItemsFragment extends Fragment implements
       it.setDescription(itemDescription);
       final ShoppingList list = binding.getShoppingList();
       AppLogger.info(TAG, "ProcessItem Current list is " + list);
-      if (!listController.isDuplicateItem(it.getName(), list.getId())) {
+      if (!listController.isDuplicateItem(it.getName(), list.getName())) {
         itemViewModel.insert(it);
         list.setUpdatedAt(new Date());
         listViewModel.update(list);
@@ -146,7 +147,6 @@ public class ShoppingListItemsFragment extends Fragment implements
         Navigation.findNavController(binding.getRoot())
             .navigate(
                 ShoppingListItemsFragmentDirections.actionGlobalNavigationShoppingListItems());
-
 
       } else {
         binding.itemNameInputLayout.setError(getString(R.string.error_item_name_duplicate));
@@ -223,9 +223,37 @@ public class ShoppingListItemsFragment extends Fragment implements
       case R.id.menu_shopping_list_edit_name:
         renameList();
         return true;
+      case R.id.menu_shopping_complete_all:
+        completeAllItems();
+        return true;
+      case R.id.menu_shopping_delete_all:
+        deleteAllItems();
+        return true;
       default:
         return super.onOptionsItemSelected(item);
     }
+  }
+
+  private void deleteAllItems() {
+    ShoppingList list = binding.getShoppingList();
+    List<Item> items = list.getItems();
+    Stream.of(items).forEach(
+        item -> {
+          item.setDeleted(true);
+          itemViewModel.update(item);
+        }
+    );
+  }
+
+  private void completeAllItems() {
+    ShoppingList list = binding.getShoppingList();
+    List<Item> items = list.getItems();
+    Stream.of(items).forEach(
+        item -> {
+          item.setBought(true);
+          itemViewModel.update(item);
+        }
+    );
   }
 
   private void renameList() {

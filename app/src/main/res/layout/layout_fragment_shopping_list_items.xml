@@ -27,8 +27,10 @@
       android:textAppearance="@android:style/TextAppearance.Large"
       android:visibility="@{shoppingList.itemCount == 0? View.VISIBLE: View.GONE}" />
     <androidx.core.widget.NestedScrollView
+      android:id="@+id/nestedScrollView"
       android:layout_width="match_parent"
-      android:layout_height="match_parent">
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="@dimen/spacing_72dp">
       <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_view"
         android:layout_width="match_parent"
@@ -37,13 +39,19 @@
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/layout_item_view" />
     </androidx.core.widget.NestedScrollView>
-
+    <View
+      android:id="@+id/divider"
+      android:layout_width="match_parent"
+      android:layout_height="1dp"
+      android:background="?android:attr/listDivider"
+      app:layout_anchor="@+id/nestedScrollView"
+      app:layout_anchorGravity="bottom|center" />
     <LinearLayout
-      android:layout_marginTop="@dimen/spacing_16dp"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:background="@drawable/rounded_corner"
       android:layout_gravity="bottom|end"
+      android:layout_marginTop="@dimen/spacing_16dp"
+      android:background="@drawable/rounded_corner"
       android:baselineAligned="false">
       <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/item_name_inputLayout"
@@ -67,6 +75,7 @@
       </com.google.android.material.textfield.TextInputLayout>
 
     </LinearLayout>
+
 
   </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

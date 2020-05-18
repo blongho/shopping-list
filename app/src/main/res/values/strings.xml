@@ -164,4 +164,6 @@
   <string name="error_shopping_list_name_too_long">Shopping list name too long</string>
   <string name="error_sign_fail">Sign in failed</string>
   <string name="hint_item_name_prompt">Add item to the list</string>
+  <string name="menu_rename_shopping_complete">Complete all</string>
+  <string name="menu_rename_shopping_delete_all">Delete all</string>
 </resources>

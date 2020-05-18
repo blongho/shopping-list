@@ -41,14 +41,14 @@ interface ShoppingListDao {
 
   @Transaction
   @Query("SELECT * FROM items item " +
-      "WHERE item.id " +
+      "WHERE item.isDeleted=0 AND item.id " +
       "IN (SELECT li.itemId FROM shopping_list_item li " +
       "WHERE li.listId=:shoppingList) ORDER BY item.name ASC")
   List<Item> getItemsInShoppingList(final long shoppingList);
 
   @Transaction
   @Query("SELECT * FROM items item " +
-      "WHERE item.id " +
+      "WHERE item.isDeleted=0 AND item.id " +
       "IN (SELECT li.itemId FROM shopping_list_item li " +
       "WHERE li.listId=:listId) ORDER BY item.name ASC")
   LiveData<List<Item>> itemsInCurrentList(final long listId);

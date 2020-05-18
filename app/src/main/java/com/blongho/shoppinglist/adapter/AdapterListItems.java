@@ -82,7 +82,7 @@ public class AdapterListItems extends ListAdapter<Item, AdapterListItems.ItemHol
   public void onBindViewHolder(@NonNull final ItemHolder holder, final int position) {
     final Item item = getItem(position);
     holder.bind(item);
-    holder.itemView.setOnClickListener(
+    holder.itemViewBinding.itemMenu.setOnClickListener(
         v -> {
           final PopupMenu popupMenu = new PopupMenu(holder.itemView.getContext(), v);
           popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_item, popupMenu.getMenu());
