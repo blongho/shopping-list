@@ -29,4 +29,10 @@ public class ShoppingListController {
     final List<Item> items = list.getItems();
     return Stream.of(items).anyMatch(item -> item.getName().equalsIgnoreCase(itemName));
   }
+
+  public boolean isDuplicateItem(final String itemName, final String listName) {
+    final ShoppingList list = listViewModel.selectByName(listName);
+    final List<Item> items = list.getItems();
+    return Stream.of(items).anyMatch(item -> item.getName().equalsIgnoreCase(itemName));
+  }
 }

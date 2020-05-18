@@ -9,15 +9,14 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.View.OnClickListener;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.widget.TextView;
 import android.widget.TextView.OnEditorActionListener;
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
@@ -37,7 +36,6 @@ import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.snackbar.Snackbar;
 import es.dmoral.toasty.Toasty;
 import java.util.Date;
-import java.util.List;
 
 public class ShoppingListItemsFragment extends Fragment implements
     AdapterListItems.OnItemContextMenuLister,
@@ -72,17 +70,14 @@ public class ShoppingListItemsFragment extends Fragment implements
     recyclerView.setAdapter(adapterItem);
     recyclerView.setPreserveFocusAfterLayout(true);
     listViewModel.getItemsWithShoppingListId(listViewModel.getCurrentList().getValue().getId())
-        .observe(getViewLifecycleOwner(), new Observer<List<Item>>() {
-          @Override
-          public void onChanged(final List<Item> items) {
-            if (items.isEmpty()) {
-              binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
-            } else {
-              binding.recyclerEmptyNote.setVisibility(View.GONE);
-            }
-            adapterItem.submitList(
-                Stream.of(items).filterNot(Item::isDeleted).toList());
+        .observe(getViewLifecycleOwner(), items -> {
+          if (items.isEmpty()) {
+            binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
+          } else {
+            binding.recyclerEmptyNote.setVisibility(View.GONE);
           }
+          adapterItem.submitList(
+              Stream.of(items).filterNot(Item::isDeleted).toList());
         });
 
     binding.setLifecycleOwner(requireActivity());
@@ -107,6 +102,22 @@ public class ShoppingListItemsFragment extends Fragment implements
     setHasOptionsMenu(true);
   }
 
+  @Override
+  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
+    super.onActivityCreated(savedInstanceState);
+
+    // Sometimes pressing the back button does not take the user out of this fragment.
+    // Explicitely tell the application what to do here
+    requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(),
+        new OnBackPressedCallback(true) {
+          @Override
+          public void handleOnBackPressed() {
+            Navigation.findNavController(binding.getRoot()).navigate(
+                ShoppingListItemsFragmentDirections
+                    .actionGlobalShoppingListGalleryFragment());
+          }
+        });
+  }
 
   private void addItem(final String value, final String itemDescription) {
     new Handler(Looper.getMainLooper()).post(() -> {
@@ -133,7 +144,8 @@ public class ShoppingListItemsFragment extends Fragment implements
                 list.getName(),
                 it.getName());
         Navigation.findNavController(binding.getRoot())
-            .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
+            .navigate(
+                ShoppingListItemsFragmentDirections.actionGlobalNavigationShoppingListItems());
 
 
       } else {
@@ -174,7 +186,7 @@ public class ShoppingListItemsFragment extends Fragment implements
     item.setBought(true);
     itemViewModel.update(item);
     Navigation.findNavController(binding.getRoot())
-        .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
+        .navigate(ShoppingListItemsFragmentDirections.actionGlobalNavigationShoppingListItems());
   }
 
   private void deleteItem(final Item item) {
@@ -182,16 +194,13 @@ public class ShoppingListItemsFragment extends Fragment implements
     itemViewModel.update(item);
     Snackbar snackbar = Snackbar.make(binding.getRoot(),
         item.getName() + " " + getString(R.string.item_deleted), Snackbar.LENGTH_LONG)
-        .setAction(getString(R.string.undo), new OnClickListener() {
-          @Override
-          public void onClick(final View v) {
-            item.setDeleted(false);
-            itemViewModel.insert(item);
-          }
+        .setAction(getString(R.string.undo), v -> {
+          item.setDeleted(false);
+          itemViewModel.insert(item);
         });
     snackbar.show();
     Navigation.findNavController(binding.getRoot())
-        .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
+        .navigate(ShoppingListItemsFragmentDirections.actionGlobalNavigationShoppingListItems());
   }
 
   private void editItem(final Item item) {
