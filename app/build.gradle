@@ -73,7 +73,8 @@ dependencies {
     implementation 'com.firebaseui:firebase-ui-auth:6.2.0' // firebase ui
     implementation 'com.google.firebase:firebase-perf:19.0.7'// Performance Monitoring library
     implementation 'com.google.android.gms:play-services-ads:19.1.0' // admob
-    implementation 'com.google.firebase:firebase-crashlytics:17.0.0' // crash analytics
+    implementation 'com.google.firebase:firebase-crashlytics:17.0.0'
+    implementation 'com.google.firebase:firebase-ads:19.1.0'// crash analytics
 
 }
 apply plugin: 'com.google.gms.google-services'

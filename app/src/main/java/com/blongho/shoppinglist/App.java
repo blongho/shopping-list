@@ -5,15 +5,17 @@ import android.app.NotificationManager;
 import android.content.ContentProvider;
 import android.os.Build.VERSION_CODES;
 import androidx.multidex.MultiDexApplication;
+import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppPreferences;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.gms.ads.initialization.InitializationStatus;
 import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
+import com.google.android.material.tabs.TabLayout.TabGravity;
 
 public class App extends MultiDexApplication {
 
   public static AppPreferences PREFERENCE;
-
+  private static final String TAG = "App";
   public static final String NOTIFICATION_CHANNEL = "Shopping List Notifications";
 
   /**
@@ -38,6 +40,7 @@ public class App extends MultiDexApplication {
     createNotificationChannel();
     PREFERENCE = AppPreferences.getInstance(getApplicationContext());
     MobileAds.initialize(getApplicationContext(), initializationStatus -> {
+      AppLogger.info(TAG, "Ad initialization called");
     });
 
   }

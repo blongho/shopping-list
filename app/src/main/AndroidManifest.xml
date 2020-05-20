@@ -3,8 +3,6 @@
   package="com.blongho.shoppinglist">
 
   <uses-permission android:name="android.permission.INTERNET" />
-  <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
-  <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
 
   <application
     android:name=".App"
@@ -35,7 +33,7 @@
     <!-- Admod -->
     <meta-data
       android:name="com.google.android.gms.ads.APPLICATION_ID"
-      android:value="ca-app-pub-3940256099942544/6300978111"/>
+      android:value="ca-app-pub-3940256099942544~6300978111"/>
     <!-- END OF Admod -->
 
 

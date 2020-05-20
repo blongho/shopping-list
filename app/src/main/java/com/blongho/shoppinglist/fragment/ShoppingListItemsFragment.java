@@ -38,14 +38,17 @@ import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.material.snackbar.Snackbar;
 import es.dmoral.toasty.Toasty;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
 public class ShoppingListItemsFragment extends Fragment implements
     AdapterListItems.OnItemContextMenuLister,
     OnEditorActionListener {
+
   private AdView adView;
-  private static final String TAG = "FragmentHome";
+
+  private static final String TAG = "ShoppingListItemsFragme";
   private ItemViewModel itemViewModel;
   private RecyclerView recyclerView;
   private AdapterListItems adapterItem;
@@ -103,10 +106,11 @@ public class ShoppingListItemsFragment extends Fragment implements
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
         shoppingList -> binding.setShoppingList(shoppingList));
     binding.itemName.setOnEditorActionListener(this);
+    //Use RequestConfiguration.Builder().setTestDeviceIds(Arrays.asList(
+      //  "05E51DAE4EED6043894226B46C509B31")
     adView = binding.adView;
     AdRequest adRequest = new AdRequest.Builder().build();
-    adView.loadAd(adRequest);
-    adView.setAdListener( new AdListener(){
+    adView.setAdListener(new AdListener() {
       @Override
       public void onAdClosed() {
         super.onAdClosed();
@@ -155,6 +159,7 @@ public class ShoppingListItemsFragment extends Fragment implements
 
       }
     });
+    adView.loadAd(adRequest);
     setHasOptionsMenu(true);
   }
 
@@ -200,8 +205,7 @@ public class ShoppingListItemsFragment extends Fragment implements
                 list.getName(),
                 it.getName());
         Navigation.findNavController(binding.getRoot())
-            .navigate(
-                ShoppingListItemsFragmentDirections.actionGlobalNavigationShoppingListItems());
+            .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
 
       } else {
         binding.itemNameInputLayout.setError(getString(R.string.error_item_name_duplicate));
@@ -241,7 +245,7 @@ public class ShoppingListItemsFragment extends Fragment implements
     item.setBought(true);
     itemViewModel.update(item);
     Navigation.findNavController(binding.getRoot())
-        .navigate(ShoppingListItemsFragmentDirections.actionGlobalNavigationShoppingListItems());
+        .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
   }
 
   private void deleteItem(final Item item) {
@@ -255,7 +259,7 @@ public class ShoppingListItemsFragment extends Fragment implements
         });
     snackbar.show();
     Navigation.findNavController(binding.getRoot())
-        .navigate(ShoppingListItemsFragmentDirections.actionGlobalNavigationShoppingListItems());
+        .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
   }
 
   private void editItem(final Item item) {
@@ -298,6 +302,8 @@ public class ShoppingListItemsFragment extends Fragment implements
           itemViewModel.update(item);
         }
     );
+    Navigation.findNavController(binding.getRoot())
+        .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
   }
 
   private void completeAllItems() {
@@ -309,6 +315,8 @@ public class ShoppingListItemsFragment extends Fragment implements
           itemViewModel.update(item);
         }
     );
+    Navigation.findNavController(binding.getRoot())
+        .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
   }
 
   private void renameList() {
@@ -331,6 +339,5 @@ public class ShoppingListItemsFragment extends Fragment implements
               binding.getShoppingList().getName()));
     });
   }
-
 
 }
