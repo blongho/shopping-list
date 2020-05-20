@@ -205,18 +205,20 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
     @Override
     public void onTextChanged(final CharSequence s, final int start, final int before,
         final int count) {
+    }
+
+    @Override
+    public void afterTextChanged(final Editable s) {
       final String quantity = binding.navigationAddItem.itemEditQuantity.getText().toString();
       final String unit_cost = binding.navigationAddItem.itemEditUnitCost.getText().toString();
+      if (!TextUtils.isDigitsOnly(quantity) | !TextUtils.isDigitsOnly(unit_cost)) {
+        return;
+      }
       final double items = quantity.trim().isEmpty() ? 0 : Double.parseDouble(quantity);
       final double unitCost = unit_cost.trim().isEmpty() ? 0 : Double.parseDouble(unit_cost);
       binding.getItem().setUnitCost(unitCost);
       binding.getItem().setQuantity((int) items);
       binding.getItem().setCost(unitCost * items);
-    }
-
-    @Override
-    public void afterTextChanged(final Editable s) {
-
     }
   };
 
