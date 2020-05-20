@@ -166,4 +166,5 @@
   <string name="hint_item_name_prompt">Add item to the list</string>
   <string name="menu_rename_shopping_complete">Complete all</string>
   <string name="menu_rename_shopping_delete_all">Delete all</string>
+  <string name="ad_banner" translatable="false">ca-app-pub-3900259424194361/5321527839</string>
 </resources>

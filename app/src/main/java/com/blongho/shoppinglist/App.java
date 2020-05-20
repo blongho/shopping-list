@@ -1,19 +1,17 @@
 package com.blongho.shoppinglist;
 
-import android.app.Application;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.ContentProvider;
-import android.os.Build;
 import android.os.Build.VERSION_CODES;
-import android.os.Handler;
-import android.os.Looper;
-import androidx.core.content.ContextCompat;
-import androidx.lifecycle.ViewModelProvider;
+import androidx.multidex.MultiDexApplication;
 import com.blongho.shoppinglist.util.AppPreferences;
-import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.initialization.InitializationStatus;
+import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
 
-public class App extends Application {
+public class App extends MultiDexApplication {
+
   public static AppPreferences PREFERENCE;
 
   public static final String NOTIFICATION_CHANNEL = "Shopping List Notifications";
@@ -39,8 +37,8 @@ public class App extends Application {
     super.onCreate();
     createNotificationChannel();
     PREFERENCE = AppPreferences.getInstance(getApplicationContext());
-
-
+    MobileAds.initialize(getApplicationContext(), initializationStatus -> {
+    });
 
   }
 

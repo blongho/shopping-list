@@ -33,6 +33,9 @@ import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.google.android.gms.ads.AdListener;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdView;
 import com.google.android.material.snackbar.Snackbar;
 import es.dmoral.toasty.Toasty;
 import java.util.Date;
@@ -41,7 +44,7 @@ import java.util.List;
 public class ShoppingListItemsFragment extends Fragment implements
     AdapterListItems.OnItemContextMenuLister,
     OnEditorActionListener {
-
+  private AdView adView;
   private static final String TAG = "FragmentHome";
   private ItemViewModel itemViewModel;
   private RecyclerView recyclerView;
@@ -100,6 +103,58 @@ public class ShoppingListItemsFragment extends Fragment implements
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
         shoppingList -> binding.setShoppingList(shoppingList));
     binding.itemName.setOnEditorActionListener(this);
+    adView = binding.adView;
+    AdRequest adRequest = new AdRequest.Builder().build();
+    adView.loadAd(adRequest);
+    adView.setAdListener( new AdListener(){
+      @Override
+      public void onAdClosed() {
+        super.onAdClosed();
+        AppLogger.info(TAG, "Ad closed " + adView.getAdUnitId());
+
+      }
+
+      @Override
+      public void onAdFailedToLoad(final int i) {
+        super.onAdFailedToLoad(i);
+        AppLogger.info(TAG, "Ad failedToLoad " + adView.getAdUnitId());
+
+      }
+
+      @Override
+      public void onAdLeftApplication() {
+        super.onAdLeftApplication();
+        AppLogger.info(TAG, "Ad left application " + adView.getAdUnitId());
+
+      }
+
+      @Override
+      public void onAdOpened() {
+        super.onAdOpened();
+        AppLogger.info(TAG, "Ad opened " + adView.getAdUnitId());
+
+      }
+
+      @Override
+      public void onAdLoaded() {
+        super.onAdLoaded();
+        AppLogger.info(TAG, "Ad loaded " + adView.getAdUnitId());
+
+      }
+
+      @Override
+      public void onAdClicked() {
+        super.onAdClicked();
+        AppLogger.info(TAG, "Ad clicked " + adView.getAdUnitId());
+      }
+
+      @Override
+      public void onAdImpression() {
+        super.onAdImpression();
+        AppLogger.info(TAG, "Ad impression " + adView.getAdUnitId());
+
+      }
+    });
     setHasOptionsMenu(true);
   }
 
