@@ -145,7 +145,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
             .success(requireContext(),
                 list.getName() + " " + getString(R.string.info_list_created))
             .show();*/
-        listViewModel.setCurrentList(list);
+        listViewModel.setCurrentList(listViewModel.selectByName(value));
         Navigation.findNavController(binding.getRoot())
             .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
         setAction(null);

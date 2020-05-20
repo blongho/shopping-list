@@ -80,7 +80,7 @@ abstract class BaseModel extends BaseObservable implements Serializable {
     final StringBuffer sb = new StringBuffer("MetaData{");
     sb.append("createdAt=").append(createdAt);
     sb.append(", updatedAt=").append(updatedAt);
-    sb.append(", isHidden=").append(isDeleted);
+    sb.append(", isDeleted=").append(isDeleted);
     sb.append(", isUpdated=").append(isUpdated);
     sb.append('}');
     return sb.toString();

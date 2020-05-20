@@ -32,6 +32,7 @@ import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.snackbar.Snackbar;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 
 public class ShoppingListGalleryFragment extends Fragment implements
@@ -67,8 +68,6 @@ public class ShoppingListGalleryFragment extends Fragment implements
 
     recyclerView.setHasFixedSize(true);
     recyclerView.setItemAnimator(new DefaultItemAnimator());
-    recyclerView
-        .setLayoutManager(new GridLayoutManager(requireContext(), 1));
     adapter = new ShoppingListGalleryAdapter();
     recyclerView.setAdapter(adapter);
     adapter.setListener(this);
@@ -182,17 +181,17 @@ public class ShoppingListGalleryFragment extends Fragment implements
       Navigation.findNavController(binding.getRoot()).navigate(
           ShoppingListGalleryFragmentDirections.actionGlobalShoppingListGalleryFragment());
       AppLogger.info(TAG, shoppingList.getName() + " deleted ");
-      final Snackbar snackbar = Snackbar.make(requireView(),
+
+      Snackbar.make(requireView(),
           shoppingList.getName() + " " + getString(R.string.deleted),
           Snackbar.LENGTH_LONG).setAction(
           R.string.undo, v -> {
             shoppingList.setDeleted(false);
             listViewModel.update(shoppingList);
             adapter.notifyDataSetChanged();
-          });
-      snackbar.show();
-    });
+          }).show();
 
+    });
   }
 
   private void detailsMode(final ShoppingList shoppingList) {

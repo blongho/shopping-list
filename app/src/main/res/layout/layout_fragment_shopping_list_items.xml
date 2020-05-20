@@ -30,7 +30,8 @@
       android:id="@+id/nestedScrollView"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:layout_marginBottom="@dimen/spacing_72dp">
+      android:layout_marginBottom="@dimen/spacing_72dp"
+      android:paddingBottom="@dimen/spacing_8dp">
       <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_view"
         android:layout_width="match_parent"
@@ -42,24 +43,21 @@
     <View
       android:id="@+id/divider"
       android:layout_width="match_parent"
-      android:layout_height="1dp"
+      android:layout_height="2dp"
       android:background="?android:attr/listDivider"
       app:layout_anchor="@+id/nestedScrollView"
       app:layout_anchorGravity="bottom|center" />
     <LinearLayout
       android:layout_width="match_parent"
-      android:layout_height="wrap_content"
+      android:layout_height="@dimen/spacing_72dp"
       android:layout_gravity="bottom|end"
-      android:layout_marginBottom="@dimen/spacing_64dp"
-      android:layout_marginTop="@dimen/spacing_16dp"
-      android:background="@drawable/rounded_corner"
+      android:background="@color/material_green_50"
       android:baselineAligned="false">
       <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/item_name_inputLayout"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:background="@color/material_green_50"
+        android:layout_weight="0.8"
         android:hint="@string/hint_item_name_prompt"
         app:counterEnabled="true"
         app:counterMaxLength="@integer/max_item_name_length"
@@ -74,19 +72,28 @@
           android:imeOptions="actionDone|actionGo|actionSend"
           android:inputType="textShortMessage" />
       </com.google.android.material.textfield.TextInputLayout>
-
+      <Button
+        android:id="@+id/item_add_button"
+        style="@style/Widget.AppCompat.Button.Borderless"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="0.1"
+        android:background="@color/colorAccent"
+        android:drawableEnd="@android:drawable/ic_input_add"
+        android:padding="@dimen/spacing_8dp"
+        app:cornerRadius="@dimen/spacing_4dp" />
     </LinearLayout>
 
-    <com.google.android.gms.ads.AdView
-      xmlns:ads="http://schemas.android.com/apk/res-auto"
+    <com.google.android.gms.ads.AdView xmlns:ads="http://schemas.android.com/apk/res-auto"
       android:id="@+id/adView"
       android:layout_width="match_parent"
-      android:layout_gravity="bottom|end"
       android:layout_height="wrap_content"
-      android:layout_centerHorizontal="true"
       android:layout_alignParentBottom="true"
+      android:layout_centerHorizontal="true"
+      android:layout_gravity="top"
+      android:layout_marginBottom="@dimen/spacing_64dp"
+      android:visibility="gone"
       ads:adSize="BANNER"
-      ads:adUnitId="@string/ad_banner">
-    </com.google.android.gms.ads.AdView>
+      ads:adUnitId="@string/ad_banner" />
   </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

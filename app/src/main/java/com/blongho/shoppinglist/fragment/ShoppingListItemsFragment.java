@@ -3,6 +3,8 @@ package com.blongho.shoppinglist.fragment;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -38,7 +40,6 @@ import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.material.snackbar.Snackbar;
 import es.dmoral.toasty.Toasty;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
@@ -84,7 +85,9 @@ public class ShoppingListItemsFragment extends Fragment implements
             binding.recyclerEmptyNote.setVisibility(View.GONE);
           }
           adapterItem.submitList(
-              Stream.of(items).filterNot(Item::isDeleted).toList());
+              Stream.of(items).filterNot(Item::isDeleted)
+                  .sorted((a, b) -> Long.compare(b.getId(), a.getId()))
+                  .toList());
         });
 
     binding.setLifecycleOwner(requireActivity());
@@ -106,10 +109,12 @@ public class ShoppingListItemsFragment extends Fragment implements
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
         shoppingList -> binding.setShoppingList(shoppingList));
     binding.itemName.setOnEditorActionListener(this);
+    binding.itemName.addTextChangedListener(inputWatcher);
     //Use RequestConfiguration.Builder().setTestDeviceIds(Arrays.asList(
-      //  "05E51DAE4EED6043894226B46C509B31")
+    //  "05E51DAE4EED6043894226B46C509B31")
     adView = binding.adView;
-    AdRequest adRequest = new AdRequest.Builder().build();
+    AdRequest adRequest = new AdRequest.Builder().
+        build();
     adView.setAdListener(new AdListener() {
       @Override
       public void onAdClosed() {
@@ -160,6 +165,8 @@ public class ShoppingListItemsFragment extends Fragment implements
       }
     });
     adView.loadAd(adRequest);
+    binding.itemAddButton
+        .setOnClickListener(v -> addItem(binding.itemName.getText().toString(), ""));
     setHasOptionsMenu(true);
   }
 
@@ -168,7 +175,7 @@ public class ShoppingListItemsFragment extends Fragment implements
     super.onActivityCreated(savedInstanceState);
 
     // Sometimes pressing the back button does not take the user out of this fragment.
-    // Explicitely tell the application what to do here
+    // Explicitly tell the application what to do here
     requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(),
         new OnBackPressedCallback(true) {
           @Override
@@ -180,7 +187,34 @@ public class ShoppingListItemsFragment extends Fragment implements
         });
   }
 
+  private TextWatcher inputWatcher = new TextWatcher() {
+    @Override
+    public void beforeTextChanged(final CharSequence s, final int start, final int count,
+        final int after) {
+
+    }
+
+    @Override
+    public void onTextChanged(final CharSequence s, final int start, final int before,
+        final int count) {
+
+    }
+
+    @Override
+    public void afterTextChanged(final Editable s) {
+      if (s.length() > 0 && s.length() <= getResources()
+          .getInteger(R.integer.max_item_name_length)) {
+        binding.itemNameInputLayout.setError(null);
+      }
+    }
+  };
+
   private void addItem(final String value, final String itemDescription) {
+    if (value.length() > requireContext().getResources()
+        .getInteger(R.integer.max_item_name_length)) {
+      binding.itemNameInputLayout.setError(getString(R.string.error_item_name_long));
+      return;
+    }
     new Handler(Looper.getMainLooper()).post(() -> {
       if (value.isEmpty()) {
         binding.itemNameInputLayout.setError(getString(R.string.error_item_name_empty));
@@ -200,10 +234,11 @@ public class ShoppingListItemsFragment extends Fragment implements
         Toasty.success(requireContext(), it.getName() + " " + getString(R.string.info_inserted))
             .show();
         listViewModel.setCurrentList(list);
+        final Item itemWithId = itemViewModel.getItemByName(it.getName());
         DatabaseUpdateService
             .insert(requireActivity().getApplication(),
                 list.getName(),
-                it.getName());
+                itemWithId.getName());
         Navigation.findNavController(binding.getRoot())
             .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
 

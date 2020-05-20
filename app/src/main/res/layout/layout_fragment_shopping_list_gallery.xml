@@ -29,6 +29,7 @@
         <androidx.recyclerview.widget.RecyclerView
           android:id="@+id/gallery_recycler"
           android:layout_width="match_parent"
+          app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
           android:layout_height="wrap_content"
           android:scrollbars="horizontal"
           tools:listitem="@layout/layout_shopping_list_gallery_item" />
