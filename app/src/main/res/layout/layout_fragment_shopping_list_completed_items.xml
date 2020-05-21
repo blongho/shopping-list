@@ -5,6 +5,7 @@
   xmlns:tools="http://schemas.android.com/tools">
   <data>
     <import type="android.view.View" />
+    <import type="com.blongho.shoppinglist.util.AppUtils" />
     <variable
       name="shoppingList"
       type="com.blongho.shoppinglist.model.ShoppingList" />
@@ -27,7 +28,7 @@
       android:layout_height="wrap_content"
       android:layout_gravity="center"
       android:gravity="center"
-      android:text="@{@string/shopping_list_empty(shoppingList.name)}"
+      android:text="@{@string/no_completed_items(shoppingList.name)}"
       android:textAppearance="@android:style/TextAppearance.Large"
       android:visibility="@{shoppingList.itemCount == 0? View.VISIBLE: View.GONE}" />
     <androidx.core.widget.NestedScrollView
@@ -54,31 +55,23 @@
     <androidx.core.widget.NestedScrollView
       android:id="@+id/bottom_sheet"
       android:layout_width="match_parent"
-      android:layout_height="wrap_content"
+      android:layout_height="@dimen/spacing_32dp"
       android:background="@android:color/holo_blue_bright"
       app:behavior_peekHeight="@dimen/spacing_72dp"
       app:layout_behavior="@string/bottom_sheet_behavior">
       <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <com.google.android.material.textview.MaterialTextView
+          android:id="@+id/item_name"
+          style="@style/MyTextViewHalf"
+          android:text="@{shoppingList.name}" />
 
-        <LinearLayout
-          android:layout_width="match_parent"
-          android:layout_height="wrap_content"
-          android:orientation="horizontal">
-          <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/item_name"
-            style="@style/MyTextViewHalf"
-            android:text="This" />
-          <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/item_name_text_input"
-            style="@style/MyTextViewHalf"
-            android:text="that"
-
-            />
-        </LinearLayout>
-
+        <com.google.android.material.textview.MaterialTextView
+          android:id="@+id/item_name_text_input"
+          style="@style/MyTextViewHalf"
+          android:text="@{AppUtils.formatCurrency(context, shoppingList.cost)}" />
       </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
