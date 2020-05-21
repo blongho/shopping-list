@@ -28,6 +28,9 @@ android {
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+        debug{
+            //ext.enableCrashlytics = false
+        }
     }
     compileOptions {
         sourceCompatibility = 1.8

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:ads="http://schemas.android.com/apk/res-auto"
   xmlns:app="http://schemas.android.com/apk/res-auto">
 
   <data>
@@ -14,204 +15,211 @@
       name="item"
       type="com.blongho.shoppinglist.model.Item" />
   </data>
-  <androidx.core.widget.NestedScrollView
+  <androidx.coordinatorlayout.widget.CoordinatorLayout
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
       android:layout_width="match_parent"
-      android:layout_height="match_parent"
-      android:layout_margin="@dimen/spacing_8dp"
-      android:orientation="vertical">
+      android:layout_height="wrap_content">
       <LinearLayout
-        android:id="@+id/item_edit_name_block"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_8dp"
-        android:layout_marginBottom="@dimen/spacing_8dp"
-        android:baselineAligned="false"
-        android:orientation="horizontal">
-        <com.google.android.material.textfield.TextInputLayout
-          android:id="@+id/item_edit_name_field"
+        android:layout_height="match_parent"
+        android:layout_margin="@dimen/spacing_16dp"
+        android:orientation="vertical">
+        <LinearLayout
+          android:id="@+id/item_edit_name_block"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
           android:layout_marginTop="@dimen/spacing_8dp"
           android:layout_marginBottom="@dimen/spacing_8dp"
-          android:hint="@string/hint_item_name"
-          app:counterEnabled="true"
-          app:counterMaxLength="@integer/max_item_name_length"
-          app:counterTextColor="@color/colorGood"
+          android:baselineAligned="false"
+          android:orientation="horizontal">
+          <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/item_edit_name_field"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_8dp"
+            android:layout_marginBottom="@dimen/spacing_8dp"
+            android:hint="@string/hint_item_name"
+            app:counterEnabled="true"
+            app:counterMaxLength="@integer/max_item_name_length"
+            app:counterTextColor="@color/colorGood"
+            app:errorEnabled="true"
+            app:errorTextAppearance="@style/ErrorText"
+            app:errorTextColor="@color/colorError">
+            <com.google.android.material.textfield.TextInputEditText
+              android:id="@+id/item_edit_name"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:inputType="textShortMessage"
+              android:text="@={item.name}" />
+          </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+          android:id="@+id/item_edit_description_text"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/spacing_8dp"
+          android:layout_marginBottom="@dimen/spacing_8dp"
+          android:hint="@string/hint_item_description"
           app:errorEnabled="true"
-          app:errorTextAppearance="@style/ErrorText"
-          app:errorTextColor="@color/colorError">
+          app:errorTextAppearance="@style/ErrorText">
           <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/item_edit_name"
+            android:id="@+id/item_edit_description"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="textShortMessage"
-            android:text="@={item.name}" />
+            android:imeOptions="actionNext"
+            android:inputType="textMultiLine|textAutoComplete"
+            android:text="@={item.description}" />
         </com.google.android.material.textfield.TextInputLayout>
-
-      </LinearLayout>
-
-      <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/item_edit_description_text"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_8dp"
-        android:layout_marginBottom="@dimen/spacing_8dp"
-        android:hint="@string/hint_item_description"
-        app:errorEnabled="true"
-        app:errorTextAppearance="@style/ErrorText">
-        <com.google.android.material.textfield.TextInputEditText
-          android:id="@+id/item_edit_description"
+        <LinearLayout
+          android:id="@+id/item_edit_bought_block"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
-          android:text="@={item.description}" />
-      </com.google.android.material.textfield.TextInputLayout>
-      <LinearLayout
-        android:id="@+id/item_edit_bought_block"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_8dp"
-        android:layout_marginBottom="@dimen/spacing_16dp">
-        <com.google.android.material.checkbox.MaterialCheckBox
-          android:id="@+id/item_edit_bought"
+          android:layout_marginTop="@dimen/spacing_8dp"
+          android:layout_marginBottom="@dimen/spacing_16dp">
+          <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/item_edit_bought"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:checked="@={item.bought}"
+            android:text="@string/complete"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
+        </LinearLayout>
+        <LinearLayout
+          android:id="@+id/item_edit_cost_calculation_block"
           android:layout_width="match_parent"
-          android:layout_height="match_parent"
-          android:checked="@={item.bought}"
-          android:text="@string/complete"
-          android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
-      </LinearLayout>
-      <LinearLayout
-        android:id="@+id/item_edit_cost_calculation_block"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_8dp"
-        android:layout_marginBottom="@dimen/spacing_8dp"
-        android:baselineAligned="false"
-        android:orientation="horizontal">
-        <com.google.android.material.textfield.TextInputLayout
-          android:id="@+id/item_edit_quantity_hint"
-          android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_marginTop="@dimen/spacing_8dp"
           android:layout_marginBottom="@dimen/spacing_8dp"
-          android:layout_weight="1"
-          android:hint="@string/hint_item_quantity">
-          <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/item_edit_quantity"
-            android:layout_width="match_parent"
+          android:baselineAligned="false"
+          android:orientation="horizontal">
+          <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/item_edit_quantity_hint"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_8dp"
+            android:layout_marginBottom="@dimen/spacing_8dp"
             android:layout_weight="1"
-            android:gravity="center_horizontal"
-            android:imeOptions="actionGo|actionDone"
-            android:inputType="numberDecimal"
-            android:text="@={item.quantity + ``, default=@string/item_default_quantity}"
-            android:textAlignment="center" />
-        </com.google.android.material.textfield.TextInputLayout>
-        <com.google.android.material.textfield.TextInputLayout
-          android:id="@+id/item_edit_unit_cost_hint"
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_marginTop="@dimen/spacing_8dp"
-          android:layout_marginBottom="@dimen/spacing_8dp"
-          android:layout_weight="1"
-          android:hint="@string/hint_item_unit_cost">
-          <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/item_edit_unit_cost"
-            android:layout_width="match_parent"
+            android:hint="@string/hint_item_quantity"
+            app:errorEnabled="true"
+            app:errorTextColor="@color/colorError">
+            <com.google.android.material.textfield.TextInputEditText
+              android:id="@+id/item_edit_quantity"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:gravity="center_horizontal"
+              android:imeOptions="actionGo|actionDone"
+              android:inputType="number"
+              android:text="@={item.quantity + ``, default=@string/item_default_quantity}"
+              android:textAlignment="center" />
+          </com.google.android.material.textfield.TextInputLayout>
+          <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/item_edit_unit_cost_hint"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_8dp"
+            android:layout_marginBottom="@dimen/spacing_8dp"
             android:layout_weight="1"
-            android:gravity="center_horizontal"
-            android:imeOptions="actionGo|actionDone"
-            android:inputType="numberDecimal"
-            android:text="@={item.unitCost + ``, default=@string/item_default_unit_cost}"
-            android:textAlignment="center" />
-        </com.google.android.material.textfield.TextInputLayout>
-      </LinearLayout>
-      <LinearLayout
-        android:id="@+id/item_edit_cost_block"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_8dp"
-        android:layout_marginBottom="@dimen/spacing_8dp"
-        android:orientation="horizontal">
-        <com.google.android.material.textview.MaterialTextView
-          android:id="@+id/item_edit_cost_text"
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_weight="1"
-          android:text="@string/item_edit_cost_text"
-          android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
-        <com.google.android.material.textview.MaterialTextView
-          android:id="@+id/item_edit_cost"
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_weight="1"
-          android:focusable="false"
-          android:inputType="numberDecimal"
-          android:text="@{AppUtils.formatCurrency(context, item.cost) , default=0.0}"
-          android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
-      </LinearLayout>
-      <LinearLayout
-        android:id="@+id/item_edit_created_block"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_8dp"
-        android:layout_marginBottom="@dimen/spacing_8dp"
-        android:orientation="horizontal">
-
-        <com.google.android.material.textview.MaterialTextView
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_weight="1"
-          android:text="@string/created_at"
-          android:textAppearance="@style/TextAppearance.AppCompat.Small" />
-        <com.google.android.material.textview.MaterialTextView
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_weight="1"
-          android:text="@{item.createdAt != null? AppUtils.timeAgo(item.createdAt) : @string/empty}"
-          android:textAppearance="@style/TextAppearance.AppCompat.Small" />
-      </LinearLayout>
-      <LinearLayout
-        android:id="@+id/item_edit_updated_block"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_8dp"
-        android:layout_marginBottom="@dimen/spacing_8dp"
-        android:orientation="horizontal"
-        android:visibility="@{item.updated?View.VISIBLE: View.GONE}">
-
-        <com.google.android.material.textview.MaterialTextView
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_weight="1"
-          android:text="@string/item_updated_at"
-          android:textAppearance="@style/TextAppearance.AppCompat.Small" />
-        <com.google.android.material.textview.MaterialTextView
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_weight="1"
-          android:text="@{item.updatedAt != null? AppUtils.timeAgo(item.updatedAt): @string/empty}"
-          android:textAppearance="?android:attr/textAppearanceSmall" />
-      </LinearLayout>
-      <LinearLayout
-        android:layout_width="8dp"
-        android:layout_height="8dp"
-        android:layout_marginTop="@dimen/spacing_32dp"
-        android:layout_marginBottom="@dimen/spacing_8dp"
-        android:orientation="horizontal"
-        android:visibility="gone">
-        <com.google.android.material.textview.MaterialTextView
-          android:id="@+id/item_edit_error"
+            android:hint="@string/hint_item_unit_cost"
+            app:errorEnabled="true"
+            app:errorTextColor="@color/colorError">
+            <com.google.android.material.textfield.TextInputEditText
+              android:id="@+id/item_edit_unit_cost"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:gravity="center_horizontal"
+              android:imeOptions="actionGo|actionDone"
+              android:inputType="numberDecimal"
+              android:text="@={item.unitCost + ``, default=@string/item_default_unit_cost}"
+              android:textAlignment="center" />
+          </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+        <LinearLayout
+          android:id="@+id/item_edit_cost_block"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
           android:layout_marginTop="@dimen/spacing_8dp"
-          android:text="@string/empty"
-          android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-          android:textColor="@color/colorError" />
+          android:layout_marginBottom="@dimen/spacing_8dp"
+          android:orientation="horizontal">
+          <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/item_edit_cost_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/item_edit_cost_text"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
+          <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/item_edit_cost"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:focusable="false"
+            android:inputType="numberDecimal"
+            android:text="@{AppUtils.formatCurrency(context, item.cost) , default=0.0}"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
+        </LinearLayout>
+        <LinearLayout
+          android:id="@+id/item_edit_created_block"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/spacing_8dp"
+          android:layout_marginBottom="@dimen/spacing_8dp"
+          android:orientation="horizontal"
+          android:visibility="gone">
+
+          <com.google.android.material.textview.MaterialTextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/created_at"
+            android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+          <com.google.android.material.textview.MaterialTextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@{item.createdAt != null? AppUtils.timeAgo(item.createdAt) : @string/empty}"
+            android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+        </LinearLayout>
+        <LinearLayout
+          android:id="@+id/item_edit_updated_block"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/spacing_8dp"
+          android:layout_marginBottom="@dimen/spacing_8dp"
+          android:orientation="horizontal"
+          android:visibility="@{item.updated?View.VISIBLE: View.GONE}">
+
+          <com.google.android.material.textview.MaterialTextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/item_updated_at"
+            android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+          <com.google.android.material.textview.MaterialTextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@{item.updatedAt != null? AppUtils.timeAgo(item.updatedAt): @string/empty}"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+        </LinearLayout>
+
       </LinearLayout>
-    </LinearLayout>
-  </androidx.core.widget.NestedScrollView>
+
+    </androidx.core.widget.NestedScrollView>
+    <com.google.android.gms.ads.AdView
+      android:id="@+id/adView"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_alignParentBottom="true"
+      android:layout_centerHorizontal="true"
+      android:layout_gravity="bottom|center_horizontal"
+      android:layout_marginBottom="@dimen/spacing_64dp"
+      ads:adSize="BANNER"
+      ads:adUnitId="@string/ad_banner" />
+  </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

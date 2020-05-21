@@ -30,14 +30,14 @@ import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListItemsBindi
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
+import com.blongho.shoppinglist.util.AdsLoader;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
-import com.google.android.gms.ads.AdListener;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdView;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback;
 import com.google.android.material.snackbar.Snackbar;
 import es.dmoral.toasty.Toasty;
 import java.util.Date;
@@ -47,8 +47,8 @@ public class ShoppingListItemsFragment extends Fragment implements
     AdapterListItems.OnItemContextMenuLister,
     OnEditorActionListener {
 
-  private AdView adView;
-
+  private BottomSheetBehavior bottomSheetBehavior;
+  private AdsLoader adsLoader;
   private static final String TAG = "ShoppingListItemsFragme";
   private ItemViewModel itemViewModel;
   private RecyclerView recyclerView;
@@ -90,6 +90,7 @@ public class ShoppingListItemsFragment extends Fragment implements
                   .toList());
         });
 
+    binding.setItem(new Item());
     binding.setLifecycleOwner(requireActivity());
 
     return binding.getRoot();
@@ -98,6 +99,8 @@ public class ShoppingListItemsFragment extends Fragment implements
 
   @Override
   public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
+    bottomSheetBehavior = BottomSheetBehavior.from(binding.bottomSheet);
+    bottomSheetBehavior.addBottomSheetCallback(BOTTOM_SHEET_CALLBACK);
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
         // todo send user to authentication
@@ -109,64 +112,26 @@ public class ShoppingListItemsFragment extends Fragment implements
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
         shoppingList -> binding.setShoppingList(shoppingList));
     binding.itemName.setOnEditorActionListener(this);
+    binding.itemDescription.setOnEditorActionListener(this);
     binding.itemName.addTextChangedListener(inputWatcher);
     //Use RequestConfiguration.Builder().setTestDeviceIds(Arrays.asList(
     //  "05E51DAE4EED6043894226B46C509B31")
-    adView = binding.adView;
-    AdRequest adRequest = new AdRequest.Builder().
-        build();
-    adView.setAdListener(new AdListener() {
-      @Override
-      public void onAdClosed() {
-        super.onAdClosed();
-        AppLogger.info(TAG, "Ad closed " + adView.getAdUnitId());
+    adsLoader = new AdsLoader(binding.adView);
+    adsLoader.makeRequest();
 
-      }
+    binding.itemAddButton.setOnClickListener(
+        v -> {
+          final Item item = binding.getItem();
+          addItem(item.getName(),
+              item.getDescription());
+        });
 
-      @Override
-      public void onAdFailedToLoad(final int i) {
-        super.onAdFailedToLoad(i);
-        AppLogger.info(TAG, "Ad failedToLoad " + adView.getAdUnitId());
-
-      }
-
-      @Override
-      public void onAdLeftApplication() {
-        super.onAdLeftApplication();
-        AppLogger.info(TAG, "Ad left application " + adView.getAdUnitId());
-
-      }
-
-      @Override
-      public void onAdOpened() {
-        super.onAdOpened();
-        AppLogger.info(TAG, "Ad opened " + adView.getAdUnitId());
-
-      }
-
-      @Override
-      public void onAdLoaded() {
-        super.onAdLoaded();
-        AppLogger.info(TAG, "Ad loaded " + adView.getAdUnitId());
-
-      }
-
-      @Override
-      public void onAdClicked() {
-        super.onAdClicked();
-        AppLogger.info(TAG, "Ad clicked " + adView.getAdUnitId());
-      }
-
-      @Override
-      public void onAdImpression() {
-        super.onAdImpression();
-        AppLogger.info(TAG, "Ad impression " + adView.getAdUnitId());
-
-      }
-    });
-    adView.loadAd(adRequest);
-    binding.itemAddButton
-        .setOnClickListener(v -> addItem(binding.itemName.getText().toString(), ""));
+    binding.itemGoButton.setOnClickListener(
+        v -> {
+          final Item item = binding.getItem();
+          addItem(item.getName(),
+              item.getDescription());
+        });
     setHasOptionsMenu(true);
   }
 
@@ -204,7 +169,7 @@ public class ShoppingListItemsFragment extends Fragment implements
     public void afterTextChanged(final Editable s) {
       if (s.length() > 0 && s.length() <= getResources()
           .getInteger(R.integer.max_item_name_length)) {
-        binding.itemNameInputLayout.setError(null);
+        binding.itemNameTextInput.setError(null);
       }
     }
   };
@@ -212,12 +177,12 @@ public class ShoppingListItemsFragment extends Fragment implements
   private void addItem(final String value, final String itemDescription) {
     if (value.length() > requireContext().getResources()
         .getInteger(R.integer.max_item_name_length)) {
-      binding.itemNameInputLayout.setError(getString(R.string.error_item_name_long));
+      binding.itemNameTextInput.setError(getString(R.string.error_item_name_long));
       return;
     }
     new Handler(Looper.getMainLooper()).post(() -> {
       if (value.isEmpty()) {
-        binding.itemNameInputLayout.setError(getString(R.string.error_item_name_empty));
+        binding.itemNameTextInput.setError(getString(R.string.error_item_name_empty));
 
         Toasty.warning(requireContext(), getString(R.string.error_item_name_empty)).show();
         return;
@@ -243,18 +208,45 @@ public class ShoppingListItemsFragment extends Fragment implements
             .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
 
       } else {
-        binding.itemNameInputLayout.setError(getString(R.string.error_item_name_duplicate));
+        binding.itemNameTextInput.setError(getString(R.string.error_item_name_duplicate));
         //Toasty.warning(requireContext(), getString(R.string.error_item_name_duplicate)).show();
       }
     });
   }
 
+  private final BottomSheetCallback BOTTOM_SHEET_CALLBACK = new BottomSheetCallback() {
+    @Override
+    public void onStateChanged(@NonNull final View bottomSheet, final int newState) {
+      switch (newState) {
+        case BottomSheetBehavior.STATE_EXPANDED:
+          binding.itemAddButton.setVisibility(View.GONE);
+          binding.itemGoButton.setVisibility(View.VISIBLE);
+          break;
+        case BottomSheetBehavior.STATE_COLLAPSED:
+          binding.itemGoButton.setVisibility(View.GONE);
+          binding.itemAddButton.setVisibility(View.VISIBLE);
+          break;
+        case BottomSheetBehavior.STATE_DRAGGING:
+        case BottomSheetBehavior.STATE_HALF_EXPANDED:
+        case BottomSheetBehavior.STATE_HIDDEN:
+        case BottomSheetBehavior.STATE_SETTLING:
+          // Do nothing
+          break;
+      }
+    }
+
+    @Override
+    public void onSlide(@NonNull final View bottomSheet, final float slideOffset) {
+
+    }
+  };
+
   @Override
   public boolean onEditorAction(final TextView v, final int actionId, final KeyEvent event) {
     if (actionId == EditorInfo.IME_ACTION_DONE
         || actionId == EditorInfo.IME_ACTION_GO) {
-      final String itemName = binding.itemName.getText().toString();
-      addItem(itemName, "");
+      final Item item = binding.getItem();
+      addItem(item.getName(), item.getDescription());
       return true;
     }
     return false;
@@ -375,4 +367,21 @@ public class ShoppingListItemsFragment extends Fragment implements
     });
   }
 
+  @Override
+  public void onPause() {
+    adsLoader.pause();
+    super.onPause();
+  }
+
+  @Override
+  public void onResume() {
+    adsLoader.resume();
+    super.onResume();
+  }
+
+  @Override
+  public void onDestroy() {
+    adsLoader.destroy();
+    super.onDestroy();
+  }
 }

@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
-import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
@@ -212,15 +211,27 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
     public void afterTextChanged(final Editable s) {
       final String quantity = binding.navigationAddItem.itemEditQuantity.getText().toString();
       final String unit_cost = binding.navigationAddItem.itemEditUnitCost.getText().toString();
+      double items = 0;
+      double unitCost = 0;
       try {
-        final double items = quantity.trim().isEmpty() ? 0 : Double.parseDouble(quantity);
-        final double unitCost = unit_cost.trim().isEmpty() ? 0 : Double.parseDouble(unit_cost);
-        binding.getItem().setUnitCost(unitCost);
-        binding.getItem().setQuantity((int) items);
-        binding.getItem().setCost(unitCost * items);
+        items =  Double.parseDouble(quantity);
+
       } catch (NumberFormatException e) {
         AppLogger.error(TAG, "Bad character for number entered");
+        /*binding.navigationAddItem.itemEditQuantityHint
+            .setError(getString(R.string.error_bad_number_format));*/
       }
+
+      try {
+        unitCost = Double.parseDouble(unit_cost);
+      } catch (NumberFormatException e) {
+        AppLogger.error(TAG, "Bad character for number entered");
+       /* binding.navigationAddItem.itemEditUnitCostHint
+            .setError(getString(R.string.error_bad_number_format));*/
+      }
+      binding.getItem().setUnitCost(unitCost);
+      binding.getItem().setQuantity((int) items);
+      binding.getItem().setCost(unitCost * items);
     }
   };
 
@@ -269,11 +280,9 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
 
       @Override
       public void afterTextChanged(final Editable s) {
-        if (!TextUtils.isEmpty(s.toString())) {
-          if (s.length() > 0 && s.length() < getResources()
-              .getInteger(R.integer.max_item_name_length)) {
-            binding.navigationAddItem.itemEditNameField.setError(null);
-          }
+        if (s.length() > 0 && s.length() <= getResources()
+            .getInteger(R.integer.max_item_name_length)) {
+          binding.navigationAddItem.itemEditNameField.setError(null);
         }
       }
     });

@@ -73,7 +73,7 @@
   <fragment
     android:id="@+id/navigation_create_shopping_list"
     android:name="com.blongho.shoppinglist.fragment.CreateShoppingListFragment"
-    android:label="@string/create_fragment_title"
+    android:label="@string/app_name"
     tools:layout="@layout/layout_fragment_create_shopping_list">
     <action
       android:id="@+id/action_createShoppingListFragment_to_navigation_add_item"
