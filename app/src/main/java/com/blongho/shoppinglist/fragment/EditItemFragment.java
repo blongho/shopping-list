@@ -84,6 +84,7 @@ public class EditItemFragment extends Fragment implements
     binding.navigationEditItem.itemEditQuantity.setOnEditorActionListener(this);
     binding.navigationEditItem.itemEditUnitCost.addTextChangedListener(costWatcher);
     binding.navigationEditItem.itemEditQuantity.addTextChangedListener(costWatcher);
+    binding.navigationEditItem.itemEditDescription.requestFocus();
     itemNameWatcher();
   }
 

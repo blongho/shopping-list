@@ -30,7 +30,6 @@ import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListItemsBindi
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
-import com.blongho.shoppinglist.util.AdsLoader;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
@@ -47,11 +46,8 @@ public class ShoppingListItemsFragment extends Fragment implements
     AdapterListItems.OnItemContextMenuLister,
     OnEditorActionListener {
 
-  private BottomSheetBehavior bottomSheetBehavior;
-  private AdsLoader adsLoader;
   private static final String TAG = "ShoppingListItemsFragme";
   private ItemViewModel itemViewModel;
-  private RecyclerView recyclerView;
   private AdapterListItems adapterItem;
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
@@ -72,7 +68,7 @@ public class ShoppingListItemsFragment extends Fragment implements
   public View onCreateView(@NonNull LayoutInflater inflater,
       ViewGroup container, Bundle savedInstanceState) {
     binding = LayoutFragmentShoppingListItemsBinding.inflate(inflater, container, false);
-    recyclerView = binding.recyclerView;
+    final RecyclerView recyclerView = binding.recyclerView;
     adapterItem = new AdapterListItems();
     adapterItem.setListener(this);
     recyclerView.setAdapter(adapterItem);
@@ -90,8 +86,6 @@ public class ShoppingListItemsFragment extends Fragment implements
                   .toList());
         });
 
-    adsLoader = new AdsLoader(binding.adView);
-    adsLoader.makeRequest();
     binding.setItem(new Item());
     binding.setLifecycleOwner(requireActivity());
 
@@ -101,7 +95,7 @@ public class ShoppingListItemsFragment extends Fragment implements
 
   @Override
   public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
-    bottomSheetBehavior = BottomSheetBehavior.from(binding.bottomSheet);
+    final BottomSheetBehavior bottomSheetBehavior = BottomSheetBehavior.from(binding.bottomSheet);
     bottomSheetBehavior.addBottomSheetCallback(BOTTOM_SHEET_CALLBACK);
     binding.itemName.requestFocus();
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
@@ -117,9 +111,6 @@ public class ShoppingListItemsFragment extends Fragment implements
     binding.itemName.setOnEditorActionListener(this);
     binding.itemDescription.setOnEditorActionListener(this);
     binding.itemName.addTextChangedListener(inputWatcher);
-    //Use RequestConfiguration.Builder().setTestDeviceIds(Arrays.asList(
-    //  "05E51DAE4EED6043894226B46C509B31")
-
 
     binding.itemAddButton.setOnClickListener(
         v -> {
@@ -367,23 +358,5 @@ public class ShoppingListItemsFragment extends Fragment implements
           getString(R.string.title_share_shopping_list_with_friends,
               binding.getShoppingList().getName()));
     });
-  }
-
-  @Override
-  public void onPause() {
-    adsLoader.pause();
-    super.onPause();
-  }
-
-  @Override
-  public void onResume() {
-    adsLoader.resume();
-    super.onResume();
-  }
-
-  @Override
-  public void onDestroy() {
-    adsLoader.destroy();
-    super.onDestroy();
   }
 }
