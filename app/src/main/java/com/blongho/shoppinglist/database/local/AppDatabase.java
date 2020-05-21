@@ -8,7 +8,6 @@ import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 import com.blongho.shoppinglist.model.Item;
-import com.blongho.shoppinglist.model.ItemCategory;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.model.ShoppingListItemJointTable;
 import com.blongho.shoppinglist.model.User;
@@ -17,7 +16,7 @@ import java.util.UUID;
 import java.util.concurrent.Executors;
 
 @Database(entities = {User.class, Item.class, ShoppingList.class,
-    ShoppingListItemJointTable.class, ItemCategory.class}, version = 1, exportSchema = true)
+    ShoppingListItemJointTable.class}, version = 1, exportSchema = true)
 @TypeConverters({Converters.class})
 abstract class AppDatabase extends RoomDatabase {
 
@@ -33,17 +32,6 @@ abstract class AppDatabase extends RoomDatabase {
         if (instance != null) {
           final String username = UUID.randomUUID().toString();
           instance.userDao().insert(new User(username, username + "@anonymous.com"));
-          instance.itemCategoryDao().insert(
-              new ItemCategory("Food", "An edible item"),
-              new ItemCategory("Pet", "Any thing related to pet"),
-              new ItemCategory("Education", "Education"),
-              new ItemCategory("Housing", "Rents, renovation"),
-              new ItemCategory("Insurance", "E.g. Car insurance, house insurance, life insurance"),
-              new ItemCategory("Loans", "E.g. Mortgage, school loans"),
-              new ItemCategory("Entertainment", "E.g. TV subscription, movie etc"),
-              new ItemCategory("Personal Care", "E.g. Hair cuts, body lotion, etc"),
-              new ItemCategory("Transportation", "E.g. Car fuel, communal train/bus ticket etc")
-          );
         }
         AppLogger.info(TAG, "onCreate: db created " + (System.currentTimeMillis() - start));
       }, null);
@@ -91,6 +79,5 @@ abstract class AppDatabase extends RoomDatabase {
 
   abstract ShoppingListItemDao shoppingListCrossReferenceDao();
 
-  abstract ItemCategoryDao itemCategoryDao();
 
 }

@@ -3,12 +3,10 @@ package com.blongho.shoppinglist.service;
 import android.app.Application;
 import android.app.IntentService;
 import android.content.Intent;
-import com.blongho.shoppinglist.database.local.ItemCategoryRepository;
 import com.blongho.shoppinglist.database.local.ItemRepository;
 import com.blongho.shoppinglist.database.local.ShoppingListItemRepository;
 import com.blongho.shoppinglist.database.local.ShoppingListRepository;
 import com.blongho.shoppinglist.model.Item;
-import com.blongho.shoppinglist.model.ItemCategory;
 
 /**
  * An {@link IntentService} subclass for handling asynchronous task requests in a service on a
@@ -28,7 +26,6 @@ public class DatabaseUpdateService extends IntentService {
   private static ItemRepository itemRepository;
   private static ShoppingListRepository shoppingListRepository;
   private static ShoppingListItemRepository jointTable;
-  private static ItemCategoryRepository itemCategoryRepository;
 
   public DatabaseUpdateService() {
     super("UpdateCrossTableService");
@@ -54,7 +51,6 @@ public class DatabaseUpdateService extends IntentService {
 
   public static void updateItemCategory(Application application, final Item item) {
     Intent intent = new Intent(application, DatabaseUpdateService.class);
-    itemCategoryRepository = new ItemCategoryRepository(application);
     intent.setAction(ACTION_UPDATE);
     intent.putExtra(ITEM_NAME, item.getName());
     intent.putExtra(ITEM_CATEGORY, item.getCategory());
@@ -69,10 +65,6 @@ public class DatabaseUpdateService extends IntentService {
         final String listId = intent.getStringExtra(LIST_ID);
         final String itemId = intent.getStringExtra(ITEM_ID);
         handleInsertIntoItemListJointTable(listId, itemId);
-      } else if (ACTION_UPDATE.equals(action)) {
-        final String item = intent.getStringExtra(ITEM_NAME);
-        final String category = intent.getStringExtra(ITEM_CATEGORY);
-        handleUpdateItemCategoryTable(item, category);
       }
     }
   }
@@ -87,11 +79,5 @@ public class DatabaseUpdateService extends IntentService {
         .insert(new com.blongho.shoppinglist.model.ShoppingListItemJointTable(listId, itemId));
   }
 
-  /**
-   * Handle action Baz in the provided background thread with the provided parameters.
-   */
-  private void handleUpdateItemCategoryTable(String item, String category) {
-    final ItemCategory itemCategory = new ItemCategory(category, item);
-    itemCategoryRepository.insert(itemCategory);
-  }
+
 }
