@@ -65,8 +65,6 @@ public class ShoppingListGalleryFragment extends Fragment implements
     // Inflate the layout for this fragment
     binding = LayoutFragmentShoppingListGalleryBinding.inflate(inflater, container, false);
     recyclerView = binding.galleryRecycler;
-
-    recyclerView.setHasFixedSize(true);
     recyclerView.setItemAnimator(new DefaultItemAnimator());
     adapter = new ShoppingListGalleryAdapter();
     recyclerView.setAdapter(adapter);
@@ -76,13 +74,15 @@ public class ShoppingListGalleryFragment extends Fragment implements
 
     final List<ShoppingList> shoppingLists = listViewModel
         .getShoppingListsByUserId(userId);
-    if (shoppingLists.isEmpty()) {
+    final List<ShoppingList> notDeleted =
+        Stream.of(shoppingLists).filterNot(ShoppingList::isDeleted).toList();
+    if (notDeleted.isEmpty()) {
       binding.galleryNoShoppingList.setVisibility(View.VISIBLE);
       binding.galleryNoShoppingList.setOnClickListener(v -> addList());
     } else {
       binding.galleryNoShoppingList.setVisibility(View.GONE);
     }
-    adapter.submitList(Stream.of(shoppingLists).filter(list -> !list.isDeleted()).toList());
+    adapter.submitList(notDeleted);
 
     binding.setFragment(this);
     binding.setLifecycleOwner(requireActivity());

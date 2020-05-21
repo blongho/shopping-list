@@ -32,6 +32,7 @@ import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
+import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
@@ -211,14 +212,15 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
     public void afterTextChanged(final Editable s) {
       final String quantity = binding.navigationAddItem.itemEditQuantity.getText().toString();
       final String unit_cost = binding.navigationAddItem.itemEditUnitCost.getText().toString();
-      if (!TextUtils.isDigitsOnly(quantity) | !TextUtils.isDigitsOnly(unit_cost)) {
-        return;
+      try {
+        final double items = quantity.trim().isEmpty() ? 0 : Double.parseDouble(quantity);
+        final double unitCost = unit_cost.trim().isEmpty() ? 0 : Double.parseDouble(unit_cost);
+        binding.getItem().setUnitCost(unitCost);
+        binding.getItem().setQuantity((int) items);
+        binding.getItem().setCost(unitCost * items);
+      } catch (NumberFormatException e) {
+        AppLogger.error(TAG, "Bad character for number entered");
       }
-      final double items = quantity.trim().isEmpty() ? 0 : Double.parseDouble(quantity);
-      final double unitCost = unit_cost.trim().isEmpty() ? 0 : Double.parseDouble(unit_cost);
-      binding.getItem().setUnitCost(unitCost);
-      binding.getItem().setQuantity((int) items);
-      binding.getItem().setCost(unitCost * items);
     }
   };
 
