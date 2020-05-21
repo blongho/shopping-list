@@ -15,8 +15,9 @@ public class AdsLoader {
 
   public void makeRequest() {
     AdRequest request = new AdRequest.Builder().build();
-    adView.loadAd(request);
     adView.setAdListener(LISTENER);
+
+    adView.loadAd(request);
   }
 
   private AdListener LISTENER = new AdListener() {
@@ -51,7 +52,6 @@ public class AdsLoader {
     public void onAdLoaded() {
       super.onAdLoaded();
       AppLogger.info(TAG, "Ad loaded " + adView.getAdUnitId());
-
     }
 
     @Override
@@ -70,8 +70,8 @@ public class AdsLoader {
 
   public void resume() {
     if (adView != null) {
+        makeRequest();
       adView.resume();
-      ;
     }
   }
 

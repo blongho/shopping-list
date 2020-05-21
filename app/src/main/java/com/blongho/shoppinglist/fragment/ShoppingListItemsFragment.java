@@ -90,6 +90,8 @@ public class ShoppingListItemsFragment extends Fragment implements
                   .toList());
         });
 
+    adsLoader = new AdsLoader(binding.adView);
+    adsLoader.makeRequest();
     binding.setItem(new Item());
     binding.setLifecycleOwner(requireActivity());
 
@@ -101,6 +103,7 @@ public class ShoppingListItemsFragment extends Fragment implements
   public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
     bottomSheetBehavior = BottomSheetBehavior.from(binding.bottomSheet);
     bottomSheetBehavior.addBottomSheetCallback(BOTTOM_SHEET_CALLBACK);
+    binding.itemName.requestFocus();
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
         // todo send user to authentication
@@ -116,8 +119,7 @@ public class ShoppingListItemsFragment extends Fragment implements
     binding.itemName.addTextChangedListener(inputWatcher);
     //Use RequestConfiguration.Builder().setTestDeviceIds(Arrays.asList(
     //  "05E51DAE4EED6043894226B46C509B31")
-    adsLoader = new AdsLoader(binding.adView);
-    adsLoader.makeRequest();
+
 
     binding.itemAddButton.setOnClickListener(
         v -> {
@@ -218,18 +220,18 @@ public class ShoppingListItemsFragment extends Fragment implements
     @Override
     public void onStateChanged(@NonNull final View bottomSheet, final int newState) {
       switch (newState) {
+        case BottomSheetBehavior.STATE_DRAGGING:
+        case BottomSheetBehavior.STATE_HALF_EXPANDED:
         case BottomSheetBehavior.STATE_EXPANDED:
           binding.itemAddButton.setVisibility(View.GONE);
           binding.itemGoButton.setVisibility(View.VISIBLE);
           break;
+        case BottomSheetBehavior.STATE_SETTLING:
         case BottomSheetBehavior.STATE_COLLAPSED:
           binding.itemGoButton.setVisibility(View.GONE);
           binding.itemAddButton.setVisibility(View.VISIBLE);
           break;
-        case BottomSheetBehavior.STATE_DRAGGING:
-        case BottomSheetBehavior.STATE_HALF_EXPANDED:
         case BottomSheetBehavior.STATE_HIDDEN:
-        case BottomSheetBehavior.STATE_SETTLING:
           // Do nothing
           break;
       }
