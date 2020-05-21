@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+
+  xmlns:tools="http://schemas.android.com/tools">
+  <data>
+    <import type="android.view.View" />
+    <variable
+      name="shoppingList"
+      type="com.blongho.shoppinglist.model.ShoppingList" />
+    <variable
+      name="user"
+      type="com.blongho.shoppinglist.model.User" />
+    <variable
+      name="item"
+      type="com.blongho.shoppinglist.model.Item" />
+  </data>
+  <androidx.coordinatorlayout.widget.CoordinatorLayout
+    android:id="@+id/navigation_shopping_list_items"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".fragment.ShoppingListCompletedItems">
+    <com.google.android.material.textview.MaterialTextView
+      android:id="@+id/recycler_empty_note"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_gravity="center"
+      android:gravity="center"
+      android:text="@{@string/shopping_list_empty(shoppingList.name)}"
+      android:textAppearance="@android:style/TextAppearance.Large"
+      android:visibility="@{shoppingList.itemCount == 0? View.VISIBLE: View.GONE}" />
+    <androidx.core.widget.NestedScrollView
+      android:id="@+id/nestedScrollView"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="@dimen/spacing_72dp"
+      android:paddingBottom="@dimen/spacing_8dp">
+      <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="vertical"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/layout_item_view" />
+    </androidx.core.widget.NestedScrollView>
+    <View
+      android:id="@+id/divider"
+      android:layout_width="match_parent"
+      android:layout_height="2dp"
+      android:background="?android:attr/listDivider"
+      app:layout_anchor="@+id/nestedScrollView"
+      app:layout_anchorGravity="bottom|center" />
+    <androidx.core.widget.NestedScrollView
+      android:id="@+id/bottom_sheet"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@android:color/holo_blue_bright"
+      app:behavior_peekHeight="@dimen/spacing_72dp"
+      app:layout_behavior="@string/bottom_sheet_behavior">
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="horizontal">
+          <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/item_name"
+            style="@style/MyTextViewHalf"
+            android:text="This" />
+          <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/item_name_text_input"
+            style="@style/MyTextViewHalf"
+            android:text="that"
+
+            />
+        </LinearLayout>
+
+      </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!--
+    <com.google.android.gms.ads.AdView
+      android:id="@+id/adView"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_alignParentBottom="true"
+      android:layout_centerHorizontal="true"
+      android:layout_gravity="top"
+      android:layout_marginBottom="@dimen/spacing_64dp"
+      ads:adSize="BANNER"
+      ads:adUnitId="@string/ad_banner" />
+      -->
+  </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>

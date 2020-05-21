@@ -14,29 +14,26 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterItem;
-import com.blongho.shoppinglist.databinding.LayoutFragmentHomeBinding;
+import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListCompletedItemsBinding;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import java.util.List;
 
 public class ShoppingListCompletedItemsFragment extends Fragment implements
     AdapterItem.OnItemClickListener {
 
   private static final String TAG = "FragmentHome";
-  private ItemViewModel itemViewModel;
-  private RecyclerView recyclerView;
   private AdapterItem adapterItem;
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
-  private LayoutFragmentHomeBinding binding;
+  private LayoutFragmentShoppingListCompletedItemsBinding binding;
 
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
     listViewModel = new ViewModelProvider(requireActivity())
         .get(ShoppingListViewModel.class);
 
@@ -45,8 +42,8 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
 
   public View onCreateView(@NonNull LayoutInflater inflater,
       ViewGroup container, Bundle savedInstanceState) {
-    binding = LayoutFragmentHomeBinding.inflate(inflater, container, false);
-    recyclerView = binding.recyclerInclude.recyclerView;
+    binding = LayoutFragmentShoppingListCompletedItemsBinding.inflate(inflater, container, false);
+    final RecyclerView recyclerView = binding.recyclerView;
 
     recyclerView
         .setLayoutManager(new LinearLayoutManager(requireContext().getApplicationContext()));
@@ -75,7 +72,6 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
 
 
         });
-    binding.fabHome.setVisibility(View.GONE);
     return binding.getRoot();
   }
 
@@ -93,6 +89,8 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
     listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
         shoppingList -> binding.setShoppingList(shoppingList));
     binding.setLifecycleOwner(requireActivity());
+
+    BottomSheetBehavior bottomSheetBehavior = BottomSheetBehavior.from(binding.bottomSheet);
   }
 
 

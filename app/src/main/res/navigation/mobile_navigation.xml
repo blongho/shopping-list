@@ -10,7 +10,7 @@
     android:id="@+id/navigation_shopping_list_items"
     android:name="com.blongho.shoppinglist.fragment.ShoppingListItemsFragment"
     android:label="@string/title_item_list"
-    tools:layout="@layout/layout_fragment_home">
+    tools:layout="@layout/layout_fragment_shopping_list_items">
 
     <action
       android:id="@+id/action_navigation_shopping_list_items_pop"
@@ -19,7 +19,7 @@
     <action
       android:id="@+id/action_navigation_shopping_list_items_to_navigation_shopping_list_gallery"
       app:destination="@id/navigation_shopping_list_gallery" />
-    
+
     <action
       android:id="@+id/action_navigation_shopping_list_items_to_navigation_shopping_list_gallery2"
       app:destination="@id/navigation_shopping_list_gallery" />
