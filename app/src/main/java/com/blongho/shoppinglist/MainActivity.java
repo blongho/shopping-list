@@ -1,13 +1,21 @@
 package com.blongho.shoppinglist;
 
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Build;
+import android.os.Build.VERSION_CODES;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
@@ -21,14 +29,16 @@ import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import com.blongho.shoppinglist.databinding.ActivityMainBinding;
+import com.blongho.shoppinglist.fragment.SettingsRootFragmentDirections;
 import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppPreferences;
+import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.navigation.NavigationView;
 import es.dmoral.toasty.Toasty;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity{
 
   private static final String TAG = "MainActivity";
   private AppBarConfiguration mAppBarConfiguration;
@@ -108,6 +118,7 @@ public class MainActivity extends AppCompatActivity {
        }
      }
    });
+
   }
 
   /*
@@ -124,4 +135,77 @@ public class MainActivity extends AppCompatActivity {
     return NavigationUI.navigateUp(navController, mAppBarConfiguration)
         || super.onSupportNavigateUp();
   }
+
+  public void shareApp(MenuItem item) {
+    new Handler(Looper.getMainLooper()).post(() -> {
+      try {
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+        shareIntent.setType("text/plain");
+        shareIntent.putExtra(Intent.EXTRA_SUBJECT,
+            getResources().getString(R.string.app_name));
+        String shareMessage = "\nI think you might find this useful\n\n";
+        shareMessage = shareMessage + "https://play.google.com/store/apps/details?id="
+            + BuildConfig.APPLICATION_ID + "\n\n";
+        shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
+        startActivity(Intent.createChooser(shareIntent,
+            getString(R.string.menu_share_app_extended,
+                getString(R.string.app_name))));
+      } catch (Exception e) {
+        AppLogger.error(TAG, e.getMessage());
+      }
+    });
+
+  }
+
+  @RequiresApi(api = VERSION_CODES.LOLLIPOP)
+  public void rateApp(MenuItem item) {
+    new Handler(Looper.getMainLooper()).post(() -> {
+      Uri uri = Uri.parse("market://details?id=" + getPackageName());
+      Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+      intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY
+          | Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET
+          | Intent.FLAG_ACTIVITY_NEW_DOCUMENT // requires android 5+
+          | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
+      try {
+        startActivity(Intent.createChooser(intent, getString(R.string.menu_rate_app)));
+      } catch (ActivityNotFoundException e) {
+        startActivity(new Intent(Intent.ACTION_VIEW,
+            Uri.parse("http://play.google.com/store/apps/details?id=" + getPackageName())));
+      }
+    });
+
+  }
+
+  public void contactUs(MenuItem item) {
+    new Handler(Looper.getMainLooper()).post(() -> {
+      final Intent intent = new Intent(Intent.ACTION_SENDTO);
+      intent.setData(Uri.parse("mailto:")); // only email apps should handle this
+      intent.putExtra(Intent.EXTRA_EMAIL, new String[]{getString(R.string.developer_email)});
+      intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.contact_from_shopping_list));
+      intent.putExtra(Intent.EXTRA_TEXT,
+          getString(R.string.prompt_leave_device_info, AppUtils.getDeviceInfo()));
+      if (intent.resolveActivity(getPackageManager()) != null) {
+        startActivity(intent);
+      } else {
+        Toasty.error(getApplicationContext(), getString(R.string.error_sending_email)).show();
+        AppLogger.error(TAG, getString(R.string.error_sending_email));
+      }
+    });
+  }
+
+  public void privacyPolicy(MenuItem item) {
+    Toasty.info(getApplicationContext(), getString(R.string.menu_privacy_policy)).show();
+  }
+
+  public void aboutUs(MenuItem item) {
+    Toasty.info(getApplicationContext(), getString(R.string.menu_about_us)).show();
+  }
+
+  public void goToSettings(MenuItem item) {
+    Navigation.findNavController(getCurrentFocus())
+        .navigate(R.id.action_global_navigation_settings);
+  }
+
+
+
 }
