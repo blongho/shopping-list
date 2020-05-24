@@ -29,6 +29,7 @@ import com.blongho.shoppinglist.util.AppPreferences;
 import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import es.dmoral.toasty.Toasty;
 import java.util.List;
 
 
@@ -108,9 +109,19 @@ public class ShoppingListGalleryFragment extends Fragment implements
 
   @Override
   public boolean onOptionsItemSelected(@NonNull final MenuItem item) {
-    if (item.getItemId() == R.id.navigation_settings_root) {
-      Navigation.findNavController(requireView())
-          .navigate(R.id.action_global_navigation_settings_root);
+    if (item.getItemId() == R.id.menu_gallery_add_list) {
+      addList();
+      return true;
+    } else if (item.getItemId() == R.id.menu_gallery_delete_all) {
+      long userid = App.PREFERENCE.getLong(AppPreferences.CURRENT_USER_ID, 0L);
+      final List<ShoppingList> listsByUser =
+          userViewModel.getShoppingLists((int) userid);
+      if (listsByUser != null && !listsByUser.isEmpty()) {
+        Stream.of(listsByUser).forEach(listViewModel::delete);
+        Navigation.findNavController(requireView()).navigate(R.id.action_global_shoppingListGalleryFragment);
+      } else {
+        Toasty.warning(requireContext(), getString(R.string.shopping_list_empty)).show();
+      }
       return true;
     }
     return super.onOptionsItemSelected(item);
