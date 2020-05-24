@@ -180,4 +180,6 @@
   <string name="info">Info</string>
   <string name="delete_shopping_lists">Delete all lists</string>
   <string name="create_shopping_list">Create a new list</string>
+  <string name="admob_id">ca-app-pub-3900259424194361~9093251884</string>
+  <string name="admob_banner_unit_id">ca-app-pub-3900259424194361/5321527839</string>
 </resources>

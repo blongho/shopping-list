@@ -13,8 +13,6 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.TextView;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -23,23 +21,25 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
-import androidx.navigation.NavController.OnDestinationChangedListener;
-import androidx.navigation.NavDestination;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import com.blongho.shoppinglist.databinding.ActivityMainBinding;
-import com.blongho.shoppinglist.fragment.SettingsRootFragmentDirections;
 import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppPreferences;
 import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.google.android.gms.ads.AdListener;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.navigation.NavigationView;
 import es.dmoral.toasty.Toasty;
 
-public class MainActivity extends AppCompatActivity{
+public class MainActivity extends AppCompatActivity {
 
+  private AdView adView;
   private static final String TAG = "MainActivity";
   private AppBarConfiguration mAppBarConfiguration;
 
@@ -55,16 +55,9 @@ public class MainActivity extends AppCompatActivity{
     setSupportActionBar(toolbar);
     final UserViewModel userViewModel = new ViewModelProvider(MainActivity.this)
         .get(UserViewModel.class);
-    /*
-    FloatingActionButton fab = findViewById(R.id.fab);
-    fab.setOnClickListener(new View.OnClickListener() {
-      @Override
-      public void onClick(View view) {
-        Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-            .setAction("Action", null).show();
-      }
+
+    MobileAds.initialize(getApplicationContext(), initializationStatus -> {
     });
-    */
     DrawerLayout drawer = mainBinding.drawerLayout;
     //findViewById(R.id.drawer_layout);
     NavigationView navigationView = mainBinding.navView;
@@ -106,19 +99,11 @@ public class MainActivity extends AppCompatActivity{
           .setStatusBarColor(ContextCompat.getColor(this, R.color.colorPrimary)); //status bar or
       // the time bar at the top
     }
-   navController.addOnDestinationChangedListener(new OnDestinationChangedListener() {
-     @Override
-     public void onDestinationChanged(@NonNull final NavController controller,
-         @NonNull final NavDestination destination, @Nullable final Bundle arguments) {
-       AppLogger.info(TAG,
-           "Current location is " + destination.getId() + " label= " +destination.getLabel());
-       if(destination.getId() == R.id.navigation_shopping_list_items){
-         ((Button)mainBinding.getRoot().findViewById(R.id.ads_view)).setVisibility(View.GONE);
-         Toasty.info(MainActivity.this, "here").show();
-       }
-     }
-   });
 
+    adView = findViewById(R.id.adView);
+    AdRequest adRequest = new AdRequest.Builder().build();
+    adView.loadAd(adRequest);
+    adView.setAdListener(AD_LISTENER);
   }
 
   /*
@@ -135,6 +120,44 @@ public class MainActivity extends AppCompatActivity{
     return NavigationUI.navigateUp(navController, mAppBarConfiguration)
         || super.onSupportNavigateUp();
   }
+
+  private AdListener AD_LISTENER = new AdListener() {
+    @Override
+    public void onAdClosed() {
+      AppLogger.info(TAG, "onAdClosed");
+    }
+
+    @Override
+    public void onAdFailedToLoad(final int i) {
+      AppLogger.info(TAG, "onAdFailedToLoad");
+    }
+
+    @Override
+    public void onAdLeftApplication() {
+      AppLogger.info(TAG, "onAdLeftApplication");
+    }
+
+    @Override
+    public void onAdOpened() {
+      AppLogger.info(TAG, "onAdOpened");
+
+    }
+
+    @Override
+    public void onAdLoaded() {
+      AppLogger.info(TAG, " onAdLoaded");
+    }
+
+    @Override
+    public void onAdClicked() {
+      AppLogger.info(TAG, " onAdClicked");
+    }
+
+    @Override
+    public void onAdImpression() {
+      AppLogger.info(TAG, " onAdImpression");
+    }
+  };
 
   public void shareApp(MenuItem item) {
     new Handler(Looper.getMainLooper()).post(() -> {
@@ -201,11 +224,28 @@ public class MainActivity extends AppCompatActivity{
     Toasty.info(getApplicationContext(), getString(R.string.menu_about_us)).show();
   }
 
-  public void goToSettings(MenuItem item) {
-    Navigation.findNavController(getCurrentFocus())
-        .navigate(R.id.action_global_navigation_settings);
+  @Override
+  protected void onResume() {
+    if (adView != null) {
+      adView.resume();
+    }
+    super.onResume();
   }
 
+  @Override
+  protected void onPause() {
+    if (adView != null) {
+      adView.pause();
+    }
+    super.onPause();
+  }
 
-
+  @Override
+  protected void onDestroy() {
+    if (adView != null) {
+      adView.destroy();
+    }
+    super.onDestroy();
+  }
 }
+

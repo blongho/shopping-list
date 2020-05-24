@@ -26,7 +26,11 @@
     <meta-data
       android:name="firebase_performance_logcat_enabled"
       android:value="true" />
-
+    <!-- ADMOB -->
+    <meta-data
+      android:name="com.google.android.gms.ads.APPLICATION_ID"
+      android:value="@string/admob_id" />
+    <!-- ADMOB END-->
     <activity
       android:name=".MainActivity"
       android:configChanges="keyboard|keyboardHidden|screenLayout|orientation|screenSize|locale|colorMode"

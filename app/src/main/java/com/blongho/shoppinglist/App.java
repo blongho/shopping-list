@@ -6,6 +6,7 @@ import android.content.ContentProvider;
 import android.os.Build.VERSION_CODES;
 import androidx.multidex.MultiDexApplication;
 import com.blongho.shoppinglist.util.AppPreferences;
+import com.google.android.gms.ads.MobileAds;
 
 public class App extends MultiDexApplication {
 
@@ -34,7 +35,6 @@ public class App extends MultiDexApplication {
     super.onCreate();
     createNotificationChannel();
     PREFERENCE = AppPreferences.getInstance(getApplicationContext());
-
 
   }
 
