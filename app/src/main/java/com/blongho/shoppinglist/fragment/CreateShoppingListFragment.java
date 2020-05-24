@@ -181,9 +181,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
         listViewModel.update(shoppingList);
         listViewModel.setCurrentList(shoppingList);
         Navigation.findNavController(binding.getRoot())
-            .navigate(R.id.action_global_shoppingListGalleryFragment);
-        Navigation.findNavController(binding.getRoot())
-            .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
+            .navigateUp();
         setAction(null);
       }
 

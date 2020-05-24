@@ -1,29 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string-array name="categories">
-    <item>Undefined</item>
-    <item>Education</item>
-    <item>Entertainment</item>
-    <item>Food</item>
-    <item>Gift</item>
-    <item>Housing</item>
-    <item>Insurance</item>
-    <item>Loans</item>
-    <item>Personal care</item>
-    <item>Pet</item>
-    <item>Transportation</item>
-  </string-array>
-  <!-- Reply Preference -->
-  <string-array name="reply_entries">
-    <item>Reply</item>
-    <item>Reply to all</item>
-  </string-array>
-
-  <string-array name="reply_values">
-    <item>reply</item>
-    <item>reply_all</item>
-  </string-array>
-
   <string-array name="app_languages">
     <item>English</item>
     <item>Swedish</item>

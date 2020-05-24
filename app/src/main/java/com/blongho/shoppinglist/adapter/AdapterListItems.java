@@ -1,7 +1,6 @@
 package com.blongho.shoppinglist.adapter;
 
 import android.view.LayoutInflater;
-import android.view.MenuItem;
 import android.view.ViewGroup;
 import android.widget.PopupMenu;
 import androidx.annotation.NonNull;
@@ -10,10 +9,12 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 import com.blongho.shoppinglist.BR;
 import com.blongho.shoppinglist.R;
+import com.blongho.shoppinglist.adapter.AdapterListItems.ItemHolder;
 import com.blongho.shoppinglist.databinding.LayoutItemViewBinding;
+import com.blongho.shoppinglist.interfaces.OnItemContextMenuListener;
 import com.blongho.shoppinglist.model.Item;
 
-public class AdapterListItems extends ListAdapter<Item, AdapterListItems.ItemHolder> {
+public class AdapterListItems extends ListAdapter<Item, ItemHolder> {
 
   private static final ItemCallback<Item> DIFF_CALLBACK = new ItemCallback<Item>() {
     /*
@@ -63,7 +64,7 @@ public class AdapterListItems extends ListAdapter<Item, AdapterListItems.ItemHol
     }
   };
 
-  private OnItemContextMenuLister listener;
+  private OnItemContextMenuListener listener;
 
   public AdapterListItems() {
     super(DIFF_CALLBACK);
@@ -101,7 +102,7 @@ public class AdapterListItems extends ListAdapter<Item, AdapterListItems.ItemHol
    * @param listener the listener
    */
   public void setListener(
-      final OnItemContextMenuLister listener) {
+      final OnItemContextMenuListener listener) {
     this.listener = listener;
   }
 
@@ -120,11 +121,6 @@ public class AdapterListItems extends ListAdapter<Item, AdapterListItems.ItemHol
     return super.getItemCount();
   }
 
-
-  public interface OnItemContextMenuLister {
-
-    void onItemClick(final Item item, final MenuItem menuItem);
-  }
 
   /**
    * Item view holder

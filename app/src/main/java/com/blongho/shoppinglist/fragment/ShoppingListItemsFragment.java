@@ -27,6 +27,7 @@ import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterListItems;
 import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListItemsBinding;
+import com.blongho.shoppinglist.interfaces.OnItemContextMenuListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
@@ -43,7 +44,7 @@ import java.util.Date;
 import java.util.List;
 
 public class ShoppingListItemsFragment extends Fragment implements
-    AdapterListItems.OnItemContextMenuLister,
+    OnItemContextMenuListener,
     OnEditorActionListener {
 
   private static final String TAG = "ShoppingListItemsFragme";
@@ -354,8 +355,8 @@ public class ShoppingListItemsFragment extends Fragment implements
   private void shareList() {
     new Handler(Looper.getMainLooper()).post(() -> {
       AppUtils.shareTextToOtherApps(requireContext(),
-          binding.getShoppingList().printable(requireContext()),
-          getString(R.string.title_share_shopping_list_with_friends,
+              binding.getShoppingList().printable(requireContext()),
+              getString(R.string.title_share_shopping_list_with_friends,
               binding.getShoppingList().getName()));
     });
   }

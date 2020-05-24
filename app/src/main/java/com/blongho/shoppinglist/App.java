@@ -5,12 +5,7 @@ import android.app.NotificationManager;
 import android.content.ContentProvider;
 import android.os.Build.VERSION_CODES;
 import androidx.multidex.MultiDexApplication;
-import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppPreferences;
-import com.google.android.gms.ads.MobileAds;
-import com.google.android.gms.ads.initialization.InitializationStatus;
-import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
-import com.google.android.material.tabs.TabLayout.TabGravity;
 
 public class App extends MultiDexApplication {
 
@@ -39,14 +34,12 @@ public class App extends MultiDexApplication {
     super.onCreate();
     createNotificationChannel();
     PREFERENCE = AppPreferences.getInstance(getApplicationContext());
-    MobileAds.initialize(getApplicationContext(), initializationStatus -> {
-      AppLogger.info(TAG, "Ad initialization called");
-    });
+
 
   }
 
   private void createNotificationChannel() {
-    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+    if (android.os.Build.VERSION.SDK_INT >= VERSION_CODES.O) {
       NotificationChannel channel = new NotificationChannel(
           NOTIFICATION_CHANNEL,
           getResources().getString(R.string.app_name),

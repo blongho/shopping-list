@@ -3,8 +3,43 @@
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools"
   android:id="@+id/mobile_navigation"
-  app:startDestination="@id/navigation_shopping_list_gallery"
-  tools:ignore="PrivateResource">
+  app:startDestination="@id/navigation_shopping_list_gallery">
+
+  <fragment
+    android:id="@+id/nav_home"
+    android:name="com.blongho.shoppinglist.ui.home.HomeFragment"
+    android:label="@string/menu_home"
+    tools:layout="@layout/fragment_home">
+
+    <action
+      android:id="@+id/action_HomeFragment_to_HomeSecondFragment"
+      app:destination="@id/nav_home_second" />
+  </fragment>
+  <fragment
+    android:id="@+id/nav_home_second"
+    android:name="com.blongho.shoppinglist.ui.home.HomeSecondFragment"
+    android:label="@string/home_second"
+    tools:layout="@layout/fragment_home_second">
+    <action
+      android:id="@+id/action_HomeSecondFragment_to_HomeFragment"
+      app:destination="@id/nav_home" />
+
+    <argument
+      android:name="myArg"
+      app:argType="string" />
+  </fragment>
+
+  <fragment
+    android:id="@+id/nav_gallery"
+    android:name="com.blongho.shoppinglist.ui.gallery.GalleryFragment"
+    android:label="@string/menu_gallery"
+    tools:layout="@layout/fragment_gallery" />
+
+  <fragment
+    android:id="@+id/nav_slideshow"
+    android:name="com.blongho.shoppinglist.ui.slideshow.SlideshowFragment"
+    android:label="@string/menu_slideshow"
+    tools:layout="@layout/fragment_slideshow" />
 
   <fragment
     android:id="@+id/navigation_shopping_list_items"
@@ -21,11 +56,11 @@
       app:destination="@id/navigation_shopping_list_gallery" />
 
     <action
-      android:id="@+id/action_navigation_shopping_list_items_to_navigation_shopping_list_gallery2"
-      app:destination="@id/navigation_shopping_list_gallery" />
-    <action
       android:id="@+id/action_navigation_shopping_list_items_self"
       app:destination="@id/navigation_shopping_list_items" />
+    <action
+      android:id="@+id/action_navigation_shopping_list_items_to_navigation_edit_item"
+      app:destination="@id/navigation_edit_item" />
   </fragment>
 
   <fragment
@@ -63,7 +98,17 @@
     android:id="@+id/navigation_edit_item"
     android:name="com.blongho.shoppinglist.fragment.EditItemFragment"
     android:label="@string/title_edit_item"
-    tools:layout="@layout/layout_fragment_edit_item" />
+    tools:layout="@layout/layout_fragment_edit_item" >
+    <action
+      android:id="@+id/action_navigation_edit_item_to_navigation_shopping_list_items"
+      app:destination="@id/navigation_shopping_list_items" />
+    <action
+      android:id="@+id/action_navigation_edit_item_to_navigation_shop_mode"
+      app:destination="@id/navigation_shop_mode" />
+    <action
+      android:id="@+id/action_navigation_edit_item_to_shoppingListCompletedItemsFragment"
+      app:destination="@id/shoppingListCompletedItemsFragment" />
+  </fragment>
   <fragment
     android:id="@+id/navigation_create_shopping_list"
     android:name="com.blongho.shoppinglist.fragment.CreateShoppingListFragment"
@@ -104,6 +149,12 @@
       app:popExitAnim="@anim/fragment_open_exit"
       app:popUpTo="@id/navigation_create_shopping_list"
       app:popUpToInclusive="true" />
+    <action
+      android:id="@+id/action_navigation_create_shopping_list_to_navigation_shop_mode"
+      app:destination="@id/navigation_shop_mode" />
+    <action
+      android:id="@+id/action_navigation_create_shopping_list_to_shoppingListCompletedItemsFragment"
+      app:destination="@id/shoppingListCompletedItemsFragment" />
 
   </fragment>
   <fragment
@@ -151,7 +202,8 @@
   <fragment
     android:id="@+id/navigation_shopping_list_gallery"
     android:name="com.blongho.shoppinglist.fragment.ShoppingListGalleryFragment"
-    android:label="@string/title_shopping_list_gallery">
+    android:label="@string/title_shopping_list_gallery"
+    app:startDestination="@id/action_shoppingListGalleryFragment_to_navigation_create_shopping_list">
     <action
       android:id="@+id/action_shoppingListGalleryFragment_to_navigation_create_shopping_list"
       app:destination="@id/navigation_create_shopping_list"
@@ -203,6 +255,15 @@
       android:defaultValue="@null"
       app:argType="string"
       app:nullable="true" />
+    <action
+      android:id="@+id/action_navigation_shop_mode_self"
+      app:destination="@id/navigation_shop_mode" />
+    <action
+      android:id="@+id/action_navigation_shop_mode_to_navigation_edit_item"
+      app:destination="@id/navigation_edit_item" />
+    <action
+      android:id="@+id/action_navigation_shop_mode_to_navigation_create_shopping_list"
+      app:destination="@id/navigation_create_shopping_list" />
   </fragment>
   <action
     android:id="@+id/action_global_navigation_shop_mode"
@@ -242,5 +303,16 @@
     app:exitAnim="@anim/fragment_close_exit"
     app:popEnterAnim="@anim/nav_default_pop_enter_anim"
     app:popExitAnim="@anim/fragment_open_exit" />
-
+  <fragment
+    android:id="@+id/shoppingListCompletedItemsFragment"
+    android:name="com.blongho.shoppinglist.fragment.ShoppingListCompletedItemsFragment"
+    android:label="ShoppingListCompletedItemsFragment" >
+    <action
+      android:id="@+id/action_shoppingListCompletedItemsFragment_to_navigation_create_shopping_list"
+      app:destination="@id/navigation_create_shopping_list" />
+    <action
+      android:id="@+id/action_shoppingListCompletedItemsFragment_to_navigation_edit_item"
+      app:destination="@id/navigation_edit_item" />
+  </fragment>
+  <action android:id="@+id/action_global_shoppingListCompletedItemsFragment" app:destination="@id/shoppingListCompletedItemsFragment" />
 </navigation>

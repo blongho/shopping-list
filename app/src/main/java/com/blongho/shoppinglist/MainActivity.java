@@ -2,112 +2,109 @@ package com.blongho.shoppinglist;
 
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
 import android.view.View;
-import androidx.annotation.NonNull;
+import android.view.View.OnClickListener;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
-import com.blongho.shoppinglist.database.remote.RemoteUserRepository;
-import com.blongho.shoppinglist.util.AppLogger;
+import com.blongho.shoppinglist.databinding.ActivityMainBinding;
+import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AppPreferences;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
-import com.google.android.gms.ads.MobileAds;
-import com.google.android.gms.ads.initialization.InitializationStatus;
-import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.android.material.bottomnavigation.LabelVisibilityMode;
-import com.google.firebase.iid.FirebaseInstanceId;
-import com.google.firebase.iid.InstanceIdResult;
+import com.google.android.material.navigation.NavigationView;
+import es.dmoral.toasty.Toasty;
 
 public class MainActivity extends AppCompatActivity {
 
-  private static final String TAG = "MainActivity";
-  AppBarConfiguration appBarConfiguration;
+  private AppBarConfiguration mAppBarConfiguration;
+  private ActivityMainBinding mainBinding;
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    setContentView(R.layout.layout_activity_main);
-    BottomNavigationView bottomNavigationView = findViewById(R.id.nav_view);
-    // Passing each menu ID as a set of Ids because each
-    // menu should be considered as top level destinations.
-    appBarConfiguration = new AppBarConfiguration.Builder(
-        R.id.navigation_shopping_list_gallery)
-        .build();
-    NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
-    NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
-    NavigationUI.setupWithNavController(bottomNavigationView, navController);
-    bottomNavigationView.setLabelVisibilityMode(LabelVisibilityMode.LABEL_VISIBILITY_LABELED);
-    bottomNavigationView.setVisibility(View.GONE);
-
-    RemoteUserRepository remoteUserRepository = new RemoteUserRepository(getApplication());
-    remoteUserRepository.signInWithEmailAndPassWord("tasse.tufoin@gmail.com", "Faker134", null);
-
-    remoteUserRepository.getLoginSuccess().observe(this, new Observer<Boolean>() {
+    //etContentView(R.layout.activity_main);
+    mainBinding = ActivityMainBinding.inflate(getLayoutInflater());
+    setContentView(mainBinding.getRoot());
+    Toolbar toolbar =
+        findViewById(R.id.toolbar);
+    setSupportActionBar(toolbar);
+    final UserViewModel userViewModel = new ViewModelProvider(MainActivity.this)
+        .get(UserViewModel.class);
+    /*
+    FloatingActionButton fab = findViewById(R.id.fab);
+    fab.setOnClickListener(new View.OnClickListener() {
       @Override
-      public void onChanged(final Boolean aBoolean) {
-        if (aBoolean) {
-          AppLogger.info(TAG, "login successful");
-        }
+      public void onClick(View view) {
+        Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
+            .setAction("Action", null).show();
       }
     });
-    final UserViewModel viewModel =
-        new ViewModelProvider(this).get(UserViewModel.class);
+    */
+    DrawerLayout drawer = mainBinding.drawerLayout;
+    //findViewById(R.id.drawer_layout);
+    NavigationView navigationView = mainBinding.navView;
+    //findViewById(R.id.nav_view);
 
-    new Handler(Looper.getMainLooper()).post(() -> {
-      viewModel.getCurrentUser().observe(this, user -> {
+    userViewModel.getCurrentUser().observe(MainActivity.this, new Observer<User>() {
+      @Override
+      public void onChanged(final User user) {
         App.PREFERENCE.updateString(AppPreferences.CURRENT_USER_NAME, user.getUsername());
         App.PREFERENCE.updateLong(AppPreferences.CURRENT_USER_ID, user.getId());
-      });
+        ((TextView) drawer.findViewById(R.id.user_display_name))
+            .setText(user.getUsername());
+        ((TextView) drawer.findViewById(R.id.user_email))
+            .setText(user.getEmail());
+        ((Button) drawer.findViewById(R.id.user_edit_button)).setOnClickListener(
+            new OnClickListener() {
+              @Override
+              public void onClick(final View v) {
+                Toasty.info(v.getContext(), "I have been clicked. Soon i will edit you").show();
+              }
+            });
+      }
     });
-    FirebaseInstanceId.getInstance().getInstanceId()
-        .addOnCompleteListener(new OnCompleteListener<InstanceIdResult>() {
-          @Override
-          public void onComplete(@NonNull Task<InstanceIdResult> task) {
-            if (!task.isSuccessful()) {
-              Log.w(TAG, "getInstanceId failed", task.getException());
-              return;
-            }
-
-            // Get new Instance ID token
-            String token = task.getResult().getToken();
-
-            // Log
-            String msg = getString(R.string.msg_token_fmt, token);
-            Log.d(TAG, msg);
-          }
-        });
+    // Passing each menu ID as a set of Ids because each
+    // menu should be considered as top level destinations.
+    mAppBarConfiguration = new AppBarConfiguration.Builder(
+        R.id.navigation_fragment_shopping_list_details, R.id.navigation_shopping_list_gallery)
+        .setDrawerLayout(drawer)
+        .build();
+    NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
+    NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
+    NavigationUI.setupWithNavController(navigationView, navController);
 
     if (Build.VERSION.SDK_INT >= 21) {
-      getWindow().setNavigationBarColor(ContextCompat.getColor(this, R.color.colorPrimary)); // Navigation
+      getWindow()
+          .setNavigationBarColor(ContextCompat.getColor(this, R.color.colorPrimary)); // Navigation
       // bar the soft bottom of some phones like nexus and some Samsung note series
-      getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.colorPrimary)); //status bar or
+      getWindow()
+          .setStatusBarColor(ContextCompat.getColor(this, R.color.colorPrimary)); //status bar or
       // the time bar at the top
     }
-
   }
 
+  /*
+  @Override
+  public boolean onCreateOptionsMenu(Menu menu) {
+    // Inflate the menu; this adds items to the action bar if it is present.
+    getMenuInflater().inflate(R.menu.main, menu);
+    return true;
+  }
+*/
   @Override
   public boolean onSupportNavigateUp() {
     NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
-    return NavigationUI.navigateUp(navController, appBarConfiguration)
+    return NavigationUI.navigateUp(navController, mAppBarConfiguration)
         || super.onSupportNavigateUp();
   }
-
-  @Override
-  protected void onResume() {
-    super.onResume();
-  }
-
-
 }

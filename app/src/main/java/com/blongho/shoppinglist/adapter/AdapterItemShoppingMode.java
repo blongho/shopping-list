@@ -2,15 +2,19 @@ package com.blongho.shoppinglist.adapter;
 
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
+import android.widget.PopupMenu;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil.ItemCallback;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 import com.blongho.shoppinglist.BR;
+import com.blongho.shoppinglist.R;
+import com.blongho.shoppinglist.adapter.AdapterItemShoppingMode.ItemHolder;
 import com.blongho.shoppinglist.databinding.LayoutItemShopModeBinding;
+import com.blongho.shoppinglist.interfaces.OnItemContextMenuListener;
 import com.blongho.shoppinglist.model.Item;
 
-public class AdapterItemShoppingMode extends ListAdapter<Item, AdapterItemShoppingMode.ItemHolder> {
+public class AdapterItemShoppingMode extends ListAdapter<Item, ItemHolder> {
 
   private static final ItemCallback<Item> DIFF_CALLBACK = new ItemCallback<Item>() {
     /*
@@ -60,7 +64,7 @@ public class AdapterItemShoppingMode extends ListAdapter<Item, AdapterItemShoppi
     }
   };
 
-  private OnShoppingItemClicked listener;
+  private OnItemContextMenuListener listener;
 
   public AdapterItemShoppingMode() {
     super(DIFF_CALLBACK);
@@ -79,7 +83,16 @@ public class AdapterItemShoppingMode extends ListAdapter<Item, AdapterItemShoppi
   public void onBindViewHolder(@NonNull final ItemHolder holder, final int position) {
     final Item item = getItem(position);
     holder.bind(item);
-    holder.itemViewBinding.shopItemBought.setOnClickListener(v -> listener.onItemClick(item));
+    holder.itemViewBinding.shopItemMenu.setOnClickListener(
+        v -> {
+          final PopupMenu popupMenu = new PopupMenu(holder.itemView.getContext(), v);
+          popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_item, popupMenu.getMenu());
+          popupMenu.setOnMenuItemClickListener(menu -> {
+            listener.onItemClick(item, menu);
+            return true;
+          });
+          popupMenu.show();
+        });
 
   }
 
@@ -88,7 +101,7 @@ public class AdapterItemShoppingMode extends ListAdapter<Item, AdapterItemShoppi
    *
    * @param listener the listener
    */
-  public void setListener(final OnShoppingItemClicked listener) {
+  public void setListener(final OnItemContextMenuListener listener) {
     this.listener = listener;
   }
 
@@ -107,11 +120,6 @@ public class AdapterItemShoppingMode extends ListAdapter<Item, AdapterItemShoppi
     return super.getItemCount();
   }
 
-
-  public interface OnShoppingItemClicked {
-
-    void onItemClick(final Item item);
-  }
 
   /**
    * Item view holder

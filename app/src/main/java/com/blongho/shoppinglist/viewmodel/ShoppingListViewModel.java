@@ -6,14 +6,9 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import com.annimon.stream.Collectors;
-import com.annimon.stream.Stream;
-import com.blongho.shoppinglist.database.local.ItemRepository;
-import com.blongho.shoppinglist.database.local.ShoppingListItemRepository;
 import com.blongho.shoppinglist.database.local.ShoppingListRepository;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
-import com.blongho.shoppinglist.util.AppLogger;
 import java.util.HashMap;
 import java.util.List;
 

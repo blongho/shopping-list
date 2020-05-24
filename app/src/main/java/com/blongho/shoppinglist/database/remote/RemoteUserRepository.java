@@ -1,9 +1,7 @@
 package com.blongho.shoppinglist.database.remote;
 
-import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
-import android.os.AsyncTask;
 import android.os.Handler;
 import android.os.Looper;
 import android.widget.ProgressBar;

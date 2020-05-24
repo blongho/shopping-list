@@ -1,6 +1,5 @@
 apply plugin: 'com.android.application'
-
-apply plugin: 'androidx.navigation.safeargs'
+apply plugin: 'com.google.gms.google-services'
 
 android {
     compileSdkVersion 29
@@ -8,7 +7,7 @@ android {
 
     defaultConfig {
         applicationId "com.blongho.shoppinglist"
-        minSdkVersion 17
+        minSdkVersion 19
         targetSdkVersion 29
         versionCode 1
         versionName "1.0"
@@ -24,12 +23,12 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled true
-            shrinkResources true
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
-        debug{
-            //ext.enableCrashlytics = false
+        debug {
+            ext.enableCrashlytics = false
+            ext.alwaysUpdateBuildId = false
         }
     }
     compileOptions {
@@ -40,7 +39,6 @@ android {
     dataBinding {
         enabled = true
     }
-
 }
 
 dependencies {
@@ -68,16 +66,14 @@ dependencies {
     implementation 'com.google.firebase:firebase-functions:19.0.2' // firebase cloud functions
     implementation 'com.google.firebase:firebase-config:19.1.4'  // firebase config
     implementation 'com.google.firebase:firebase-crashlytics:17.0.0' // crash analytics
-    implementation 'com.google.firebase:firebase-analytics:17.4.1' // firebase analytics
+    implementation 'com.google.firebase:firebase-analytics:17.4.2' // firebase analytics
     implementation 'com.google.firebase:firebase-auth:19.3.1' // phone number auth
     implementation 'com.google.android.gms:play-services-auth:18.0.0' // password-less signin
     implementation 'com.google.firebase:firebase-database:19.3.0' // real-time db
-    implementation 'com.google.firebase:firebase-messaging:20.1.7' // cloud messaging
+    implementation 'com.google.firebase:firebase-messaging:20.2.0' // cloud messaging
     implementation 'com.firebaseui:firebase-ui-auth:6.2.0' // firebase ui
     implementation 'com.google.firebase:firebase-perf:19.0.7'// Performance Monitoring library
-    implementation 'com.google.android.gms:play-services-ads:19.1.0' // admob
-    implementation 'com.google.firebase:firebase-ads:19.1.0'// crash analytics
 }
-apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.firebase-perf' // performance plugin
+apply plugin: 'androidx.navigation.safeargs'

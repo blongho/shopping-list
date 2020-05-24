@@ -1,10 +1,18 @@
-<?xml version="1.0" encoding="utf-8" ?>
 <resources>
   <string name="app_name">Shopping List</string>
-  <string name="nav_header_subtitle" translatable="false">android.studio@android.com</string>
+  <string name="navigation_drawer_open">Open navigation drawer</string>
+  <string name="navigation_drawer_close">Close navigation drawer</string>
+  <string name="nav_header_title">Android Studio</string>
+  <string name="nav_header_desc">Navigation header</string>
   <string name="action_settings">Settings</string>
 
   <string name="menu_home">Home</string>
+  <string name="menu_gallery">Gallery</string>
+  <string name="menu_slideshow">Slideshow</string>
+
+  <string name="home_second">Home Second</string>
+  <string name="nav_header_subtitle" translatable="false">android.studio@android.com</string>
+
 
   <string name="item_name">Name</string>
   <string name="item_cost" translatable="false">100</string>
@@ -166,7 +174,10 @@
   <string name="hint_item_name_prompt">Add item to the list</string>
   <string name="menu_rename_shopping_complete">Complete all</string>
   <string name="menu_rename_shopping_delete_all">Delete all</string>
-  <string name="ad_banner" translatable="false">ca-app-pub-3900259424194361/5321527839</string>
   <string name="error_bad_number_format">Bad number format</string>
   <string name="hint_item_name_prompt_param">Add an item to \'%1$s\'</string>
+  <string name="communicate">Communicate</string>
+  <string name="info">Info</string>
+  <string name="delete_shopping_lists">Delete all lists</string>
+  <string name="create_shopping_list">Create a new list</string>
 </resources>

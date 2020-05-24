@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+  <item
+    android:id="@+id/menu_gallery_add_list"
+    android:icon="@drawable/ic_add_shopping_list"
+    android:orderInCategory="101"
+    android:title="@string/create_shopping_list" />
+  <item
+    android:id="@+id/menu_gallery_delete_all"
+    android:icon="@android:drawable/ic_delete"
+    android:orderInCategory="102"
+    android:title="@string/delete_shopping_lists" />
+</menu>

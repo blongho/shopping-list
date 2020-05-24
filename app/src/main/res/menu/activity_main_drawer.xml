@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools"
+  tools:showIn="navigation_view">
+
+  <item
+    android:id="@+id/navigation_shopping_list_gallery"
+    android:icon="@drawable/ic_shopping_cart"
+    android:title="@string/title_shopping_list_gallery" />
+  <item android:title="@string/communicate">
+    <menu>
+      <item
+        android:id="@+id/navigation_share_app"
+        android:icon="@drawable/ic_menu_share"
+        android:title="@string/menu_share_app" />
+      <item
+        android:id="@+id/navigation_rate_app"
+        android:icon="@drawable/ic_rate_app"
+        android:title="@string/menu_rate_app" />
+      <item
+        android:id="@+id/navigation_contact_us"
+        android:icon="@drawable/ic_contact_us"
+        android:title="@string/menu_contact_us" />
+    </menu>
+  </item>
+
+  <item android:title="@string/empty">
+    <menu>
+      <item
+        android:id="@+id/navigation_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/title_settings" />
+    </menu>
+  </item>
+
+  <item android:title="@string/info">
+    <menu>
+      <item
+        android:id="@+id/navigation_about_us"
+        android:icon="@drawable/ic_info"
+        android:title="@string/menu_about_us" />
+
+      <item
+        android:id="@+id/navigation_privacy_policy"
+        android:icon="@drawable/ic_privacy"
+        android:title="@string/menu_privacy_policy" />
+    </menu>
+  </item>
+</menu>

@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" ?>
 <resources>
 
   <!-- Base application theme. -->
-  <style name="AppTheme" parent="Theme.AppCompat.DayNight">
+  <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
     <!-- Customize your theme here. -->
     <item name="colorPrimary">@color/colorPrimary</item>
     <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
     <item name="colorAccent">@color/colorAccent</item>
     <item name="android:windowBackground">@color/colorBackground</item>
+
   </style>
 
   <style name="AppTheme.NoActionBar">
@@ -18,6 +18,16 @@
   <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
 
   <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
+  <!-- Base application theme. -->
+  <style name="AppThemeDayNight" parent="Theme.AppCompat.DayNight">
+    <!-- Customize your theme here. -->
+    <item name="colorPrimary">@color/colorPrimary</item>
+    <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+    <item name="colorAccent">@color/colorAccent</item>
+    <item name="android:windowBackground">@color/colorBackground</item>
+
+  </style>
 
   <style name="Theme.MyApp" parent="Theme.AppCompat">
 
@@ -89,31 +99,7 @@
 
   <style name="ErrorText" parent="TextAppearance.AppCompat.Small">
     <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault.Small</item>
-    <item name="android:color">@color/errorColor</item>
-    <item name="errorTextColor">@color/errorColor</item>
+    <item name="android:color">@color/colorError</item>
+    <item name="errorTextColor">@color/colorError</item>
   </style>
-  <!-- New MaterialComponents attributes.
-  <item name="colorPrimaryVariant">@color/colorAccent</item>
-  <item name="colorSecondaryVariant">@color/my_app_secondary_variant_color</item>
-  <item name="colorSurface">@color/my_app_surface_color</item>
-  <item name="colorOnPrimary">@color/my_app_color_on_primary</item>
-  <item name="colorOnSecondary">@color/my_app_color_on_secondary</item>
-  <item name="colorOnBackground">@color/my_app_color_on_background</item>
-  <item name="colorOnError">@color/my_app_color_on_error</item>
-  <item name="colorOnSurface">@color/my_app_color_on_surface</item>
-  <item name="scrimBackground">@color/mtrl_scrim_color</item>
-  <item name="textAppearanceHeadline1">@style/TextAppearance.MaterialComponents.Headline1</item>
-  <item name="textAppearanceHeadline2">@style/TextAppearance.MaterialComponents.Headline2</item>
-  <item name="textAppearanceHeadline3">@style/TextAppearance.MaterialComponents.Headline3</item>
-  <item name="textAppearanceHeadline4">@style/TextAppearance.MaterialComponents.Headline4</item>
-  <item name="textAppearanceHeadline5">@style/TextAppearance.MaterialComponents.Headline5</item>
-  <item name="textAppearanceHeadline6">@style/TextAppearance.MaterialComponents.Headline6</item>
-  <item name="textAppearanceSubtitle1">@style/TextAppearance.MaterialComponents.Subtitle1</item>
-  <item name="textAppearanceSubtitle2">@style/TextAppearance.MaterialComponents.Subtitle2</item>
-  <item name="textAppearanceBody1">@style/TextAppearance.MaterialComponents.Body1</item>
-  <item name="textAppearanceBody2">@style/TextAppearance.MaterialComponents.Body2</item>
-  <item name="textAppearanceCaption">@style/TextAppearance.MaterialComponents.Caption</item>
-  <item name="textAppearanceButton">@style/TextAppearance.MaterialComponents.Button</item>
-  <item name="textAppearanceOverline">@style/TextAppearance.MaterialComponents.Overline</item>
--->
 </resources>

@@ -13,7 +13,6 @@ import android.os.LocaleList;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.blongho.shoppinglist.App;
-import com.blongho.shoppinglist.MainActivity;
 import java.text.DateFormat;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
@@ -27,9 +26,7 @@ import java.util.regex.Pattern;
 
 public class AppUtils {
 
-  private static final String TAG = "AppUtils";
-  private static final boolean debugging = true; // TODO change this to false before sharing the app
-  private static final String tag = "com.blongho.household";
+  private static final String TAG = "com.blongho.shoppinglist.AppUtils";
 
   /**
    * Validate a password. Conditions for valid password <br>
@@ -123,7 +120,7 @@ public class AppUtils {
   }
 
   public static String getCurrentLocaleLanguage() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+    if (VERSION.SDK_INT >= Build.VERSION_CODES.N) {
       return LocaleList.getDefault().get(0).getLanguage();
     } else {
       return Locale.getDefault().getLanguage();

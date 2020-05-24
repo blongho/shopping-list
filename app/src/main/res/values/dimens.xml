@@ -1,10 +1,11 @@
-<?xml version="1.0" encoding="UTF-8" ?>
 <resources>
   <!-- Default screen margins, per the Android Design guidelines. -->
   <dimen name="spacing_16dp">16dp</dimen>
-  <dimen name="activity_vertical_margin">16dp</dimen>
+  <dimen name="activity_vertical_margin">@dimen/spacing_16dp</dimen>
   <dimen name="spacing_8dp">8dp</dimen>
-  <dimen name="fab_margin">16dp</dimen>
+  <dimen name="spacing_176dp">176dp</dimen> <!-- Nav drawer height -->
+  <dimen name="fab_margin">@dimen/spacing_16dp</dimen>
+  <!-- Default screen margins, per the Android Design guidelines. -->
   <dimen name="spacing_32dp">32dp</dimen>
   <dimen name="spacing_64dp">64dp</dimen>
   <dimen name="activity_horizontal_margin">8dp</dimen>
