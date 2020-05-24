@@ -16,6 +16,7 @@
   </data>
 
   <FrameLayout
+    android:layout_marginBottom="@dimen/spacing_64dp"
     android:id="@+id/navigation_create_shopping_list"
     android:layout_width="match_parent"
     android:layout_height="match_parent"

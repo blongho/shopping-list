@@ -30,7 +30,6 @@
   <dimen name="spacing_x_large">24dp</dimen>
   <dimen name="spacing_xx_large">32dp</dimen>
   <dimen name="spacing_xxx_large">48dp</dimen>
-  <dimen name="spacing_huge">64dp</dimen>
 
   <dimen name="text_micro">10sp</dimen>
   <dimen name="text_mini">12sp</dimen>

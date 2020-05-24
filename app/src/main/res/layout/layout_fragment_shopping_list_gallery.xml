@@ -40,7 +40,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="end|bottom"
         android:layout_marginEnd="@dimen/spacing_16dp"
-        android:layout_marginBottom="@dimen/spacing_huge"
+        android:layout_marginBottom="@dimen/spacing_64dp"
         android:onClick="@{()->fragment.addList()}"
         app:srcCompat="@drawable/ic_add_shopping_list" />
       <!--

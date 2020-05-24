@@ -5,8 +5,9 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
-import android.widget.LinearLayout;
 import android.widget.TextView;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
@@ -14,11 +15,14 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
+import androidx.navigation.NavController.OnDestinationChangedListener;
+import androidx.navigation.NavDestination;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import com.blongho.shoppinglist.databinding.ActivityMainBinding;
 import com.blongho.shoppinglist.model.User;
+import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppPreferences;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.navigation.NavigationView;
@@ -26,14 +30,15 @@ import es.dmoral.toasty.Toasty;
 
 public class MainActivity extends AppCompatActivity {
 
+  private static final String TAG = "MainActivity";
   private AppBarConfiguration mAppBarConfiguration;
-  private ActivityMainBinding mainBinding;
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     //etContentView(R.layout.activity_main);
-    mainBinding = ActivityMainBinding.inflate(getLayoutInflater());
+    final ActivityMainBinding mainBinding = ActivityMainBinding
+        .inflate(getLayoutInflater());
     setContentView(mainBinding.getRoot());
     Toolbar toolbar =
         findViewById(R.id.toolbar);
@@ -91,6 +96,18 @@ public class MainActivity extends AppCompatActivity {
           .setStatusBarColor(ContextCompat.getColor(this, R.color.colorPrimary)); //status bar or
       // the time bar at the top
     }
+   navController.addOnDestinationChangedListener(new OnDestinationChangedListener() {
+     @Override
+     public void onDestinationChanged(@NonNull final NavController controller,
+         @NonNull final NavDestination destination, @Nullable final Bundle arguments) {
+       AppLogger.info(TAG,
+           "Current location is " + destination.getId() + " label= " +destination.getLabel());
+       if(destination.getId() == R.id.navigation_shopping_list_items){
+         ((Button)mainBinding.getRoot().findViewById(R.id.ads_view)).setVisibility(View.GONE);
+         Toasty.info(MainActivity.this, "here").show();
+       }
+     }
+   });
   }
 
   /*

@@ -17,7 +17,7 @@
       type="com.blongho.shoppinglist.model.Item" />
   </data>
   <androidx.coordinatorlayout.widget.CoordinatorLayout
-    android:id="@+id/navigation_shopping_list_items"
+    android:id="@+id/navigation_shopping_list_completed_items"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"

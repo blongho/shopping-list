@@ -192,7 +192,7 @@ public class ShoppingListItemsFragment extends Fragment implements
         listViewModel.update(list);
        /* Toasty.success(requireContext(), it.getName() + " " + getString(R.string.info_inserted))
             .show();
-            
+
         */
         listViewModel.setCurrentList(list);
         final Item itemWithId = itemViewModel.getItemByName(it.getName());
