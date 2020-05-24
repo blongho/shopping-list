@@ -27,6 +27,8 @@ import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppPreferences;
 import com.blongho.shoppinglist.util.AppUtils;
+import com.blongho.shoppinglist.util.ItemManager;
+import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
@@ -43,7 +45,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
   private RecyclerView recyclerView;
   private ShoppingListGalleryAdapter adapter;
   private ShoppingList currentList;
-
+  private ShoppingListManager listManager;
   public ShoppingListGalleryFragment() {
     // Required empty public constructor
   }
@@ -99,6 +101,8 @@ public class ShoppingListGalleryFragment extends Fragment implements
             requireActivity().finish();
           }
         });
+
+    listManager = new ShoppingListManager(listViewModel, binding.getRoot());
   }
 
   @Override
@@ -133,10 +137,10 @@ public class ShoppingListGalleryFragment extends Fragment implements
     listViewModel.setCurrentList(shoppingList);
     switch (item.getItemId()) {
       case R.id.menu_shopping_list_edit_name:
-        editShoppingListName(shoppingList);
+        listManager.renameList(shoppingList);
         break;
       case R.id.menu_shopping_list_delete:
-        deleteList(shoppingList);
+        listManager.deleteList(shoppingList);
         break;
       case R.id.menu_shopping_list_share:
         AppUtils.shareTextToOtherApps(requireContext(), shoppingList.printable(requireContext()),
@@ -172,36 +176,6 @@ public class ShoppingListGalleryFragment extends Fragment implements
     AppLogger.info(TAG, "Adding a new list item");
   }
 
-
-  private void editShoppingListName(final ShoppingList shoppingList) {
-    final Bundle edit_bundle = new Bundle();
-    edit_bundle.putString("command", "edit");
-    edit_bundle.putString("list", shoppingList.getName());
-    listViewModel.setCurrentList(shoppingList);
-    Navigation.findNavController(binding.getRoot())
-        .navigate(R.id.action_global_navigation_create_shopping_list, edit_bundle);
-    AppLogger.info(TAG, "Editing " + shoppingList.getName());
-  }
-
-  private void deleteList(final ShoppingList shoppingList) {
-    new Handler(Looper.getMainLooper()).post(() -> {
-      shoppingList.setDeleted(true);
-      listViewModel.update(shoppingList);
-      Navigation.findNavController(binding.getRoot()).navigate(
-          ShoppingListGalleryFragmentDirections.actionGlobalShoppingListGalleryFragment());
-      AppLogger.info(TAG, shoppingList.getName() + " deleted ");
-    /*
-      Snackbar.make(requireView(),
-          shoppingList.getName() + " " + getString(R.string.deleted),
-          Snackbar.LENGTH_LONG).setAction(
-          R.string.undo, v -> {
-            shoppingList.setDeleted(false);
-            listViewModel.update(shoppingList);
-            adapter.notifyDataSetChanged();
-          }).show();
-*/
-    });
-  }
 
   private void detailsMode(final ShoppingList shoppingList) {
     Bundle bundle = new Bundle();

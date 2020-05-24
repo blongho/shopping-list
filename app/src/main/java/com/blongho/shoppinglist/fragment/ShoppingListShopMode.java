@@ -9,6 +9,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TabHost;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -18,6 +19,7 @@ import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.annimon.stream.Stream;
+import com.blongho.shoppinglist.MainActivity;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterItemShoppingMode;
 import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListStoreModeBinding;
@@ -26,10 +28,12 @@ import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
+import com.blongho.shoppinglist.util.ItemManager;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.tabs.TabLayout;
 import java.util.List;
 
 
@@ -37,7 +41,7 @@ public class ShoppingListShopMode extends Fragment implements
     OnItemContextMenuListener {
 
   private static final String TAG = "ShoppingListShopMode";
-
+  private ItemManager itemManager;
 
   private ItemViewModel itemViewModel;
   private RecyclerView recyclerView;
@@ -110,9 +114,9 @@ public class ShoppingListShopMode extends Fragment implements
             });
     recyclerView.setAdapter(adapterItemShoppingMode);
     setHasOptionsMenu(true);
+    itemManager = new ItemManager(itemViewModel, binding.getRoot());
     binding.setLifecycleOwner(requireActivity());
   }
-
 
 
   private void handleDone(final Item item) {
@@ -187,6 +191,16 @@ public class ShoppingListShopMode extends Fragment implements
 
   @Override
   public void onItemClick(final Item item, final MenuItem menuItem) {
-
+    switch (menuItem.getItemId()) {
+      case R.id.menu_shop_item_edit:
+        itemManager.editItem(item);
+        break;
+      case R.id.menu_shop_item_delete:
+       itemManager.deleteItem(item);
+        break;
+      case R.id.menu_shop_item_done:
+        itemManager.markItemComplete(item);
+        break;
+    }
   }
 }
