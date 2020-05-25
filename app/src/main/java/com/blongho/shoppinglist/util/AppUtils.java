@@ -7,16 +7,23 @@ import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.BitmapFactory.Options;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Build.VERSION;
+import android.os.Build.VERSION_CODES;
 import android.os.LocaleList;
 import android.util.Base64;
+import android.widget.ImageView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.work.Worker;
+import androidx.work.WorkerParameters;
 import com.blongho.shoppinglist.App;
 import java.io.ByteArrayOutputStream;
+import java.lang.ref.WeakReference;
 import java.text.DateFormat;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
@@ -261,7 +268,7 @@ public class AppUtils {
     App.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_IMAGE, encoded);
   }
 
-  public static Bitmap getCurrentImage() {
+  private static Bitmap getCurrentImage() {
     final String base64encodedData = App.PREFERENCE.getString(PreferenceUtil.CURRENT_USER_IMAGE,
         "");
     if (!base64encodedData.isEmpty()) {
@@ -270,4 +277,58 @@ public class AppUtils {
     }
     return null;
   }
+
+  public static class LoadImageFromBitmapAsync extends AsyncTask<ImageView, Bitmap, Bitmap> {
+
+    private WeakReference<ImageView> imageView; // Use WeakReference to prevent context leak
+
+    public LoadImageFromBitmapAsync() {
+    }
+
+    @Override
+    protected Bitmap doInBackground(final ImageView... imageViews) {
+      imageView = new WeakReference<>(imageViews[0]);
+      final Bitmap bitmap = AppUtils.getCurrentImage();
+      publishProgress(bitmap);
+      return bitmap;
+    }
+
+    @Override
+    protected void onPostExecute(final Bitmap bitmap) {
+      if (bitmap != null) {
+        imageView.get().setImageBitmap(bitmap);
+      }
+    }
+  }
+
+  public static class EncodeImage extends Worker {
+
+    public static final String IMAGE_URL = "image_url";
+
+    public EncodeImage(@NonNull final Context context,
+        @NonNull final WorkerParameters workerParams) {
+      super(context, workerParams);
+    }
+
+    @NonNull
+    @Override
+    public Result doWork() {
+      AppLogger.info(getClass().getCanonicalName(),
+          "Doing work for ");
+      if (VERSION.SDK_INT >= VERSION_CODES.N) {
+        getTags().forEach(System.out::println);
+      }
+      final String imageurl = getInputData().getString(IMAGE_URL);
+      Options options = new Options();
+      // downsizing image as it throws OutOfMemory Exception for larger
+      // images
+      options.inSampleSize = 8;
+      final Bitmap bitmap = BitmapFactory.decodeFile(imageurl, options);
+      saveBitmap(bitmap);
+      return Result.success();
+    }
+  }
+
+
+
 }

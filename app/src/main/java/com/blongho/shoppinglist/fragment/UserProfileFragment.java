@@ -26,11 +26,15 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
+import androidx.work.Data;
+import androidx.work.OneTimeWorkRequest;
+import androidx.work.WorkManager;
 import com.blongho.shoppinglist.App;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.databinding.LayoutFragmentUserProfileBinding;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.util.AppUtils;
+import com.blongho.shoppinglist.util.AppUtils.EncodeImage;
+import com.blongho.shoppinglist.util.AppUtils.LoadImageFromBitmapAsync;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
@@ -108,10 +112,8 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
         }
     );
     imageView = binding.layoutUserProfile.userProfileImage;
-    Bitmap bitmap = AppUtils.getCurrentImage();
-    if (bitmap != null) {
-      imageView.setImageBitmap(bitmap);
-    }
+
+    new LoadImageFromBitmapAsync().execute(imageView);
 
     imageView.setOnClickListener(v -> getPicture());
   }
@@ -182,7 +184,8 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
           options.inSampleSize = 8;
           final Bitmap bitmap = BitmapFactory.decodeFile(selectedImageUri.getPath(), options);
           imageView.setImageBitmap(bitmap);
-          AppUtils.saveBitmap(bitmap);
+          persistImage(selectedImageUri.getPath());
+          //AppUtils.saveBitmap(bitmap);
           //Glide.with(this).load(bitmap).into(binding.layoutUserProfile.userProfileImage);
         } else {
           selectedImageUri = data == null ? null : data.getData();
@@ -197,7 +200,7 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
                 requireContext().getContentResolver().openInputStream(selectedImageUri);
             final Bitmap bitmap = BitmapFactory.decodeStream(input);
             imageView.setImageBitmap(bitmap);
-            AppUtils.saveBitmap(bitmap);
+            persistImage(selectedImageUri.getPath());
             //Glide.with(this).load(bitmap).into(binding.layoutUserProfile.userProfileImage);
           } catch (FileNotFoundException e) {
             e.printStackTrace();
@@ -241,6 +244,18 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
   @Override
   public void onPermissionsDenied(final int requestCode, @NonNull final List<String> perms) {
 
+  }
+
+  private void persistImage(final String image) {
+
+    Data.Builder data = new Data.Builder();
+    data.putString(EncodeImage.IMAGE_URL, image);
+    OneTimeWorkRequest saveImage = new OneTimeWorkRequest.Builder(EncodeImage.class)
+        .setInputData(data.build())
+        .addTag("SaveImageToPreference")
+        .build();
+
+    WorkManager.getInstance(requireContext()).enqueue(saveImage);
   }
 
 }

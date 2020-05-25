@@ -2,7 +2,6 @@ package com.blongho.shoppinglist;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Build.VERSION_CODES;
@@ -10,6 +9,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.MenuItem;
+import android.widget.ImageView;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -24,6 +24,7 @@ import androidx.navigation.ui.NavigationUI;
 import com.blongho.shoppinglist.databinding.ActivityMainBinding;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
+import com.blongho.shoppinglist.util.AppUtils.LoadImageFromBitmapAsync;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.gms.ads.AdListener;
@@ -32,7 +33,6 @@ import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.textview.MaterialTextView;
-import de.hdodenhof.circleimageview.CircleImageView;
 import es.dmoral.toasty.Toasty;
 
 public class MainActivity extends AppCompatActivity {
@@ -105,10 +105,9 @@ public class MainActivity extends AppCompatActivity {
       App.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
       ((MaterialTextView) drawer.findViewById(R.id.user_email)).setText(user.getEmail());
       ((MaterialTextView) drawer.findViewById(R.id.user_display_name)).setText(user.getUsername());
-      Bitmap currentImage = AppUtils.getCurrentImage();
-      if (currentImage != null) {
-        ((CircleImageView) drawer.findViewById(R.id.imageView)).setImageBitmap(currentImage);
-      }
+
+      new LoadImageFromBitmapAsync().execute((ImageView) drawer.findViewById(R.id.imageView));
+
     });
     // Passing each menu ID as a set of Ids because each
     // menu should be considered as top level destinations.
