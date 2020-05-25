@@ -56,6 +56,7 @@ public class ShoppingListItemsFragment extends Fragment implements
   private ShoppingListController listController;
   private ItemManager itemManager;
   private ShoppingListManager listManager;
+
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
@@ -85,6 +86,7 @@ public class ShoppingListItemsFragment extends Fragment implements
           adapterItem.submitList(
               Stream.of(items).filterNot(Item::isDeleted)
                   .sorted((a, b) -> Long.compare(b.getId(), a.getId()))
+                  .sorted((a, b) -> Boolean.compare(a.isBought(), b.isBought()))
                   .toList());
         });
 
@@ -261,8 +263,8 @@ public class ShoppingListItemsFragment extends Fragment implements
         break;
       case R.id.menu_shop_item_done:
         itemManager.markItemComplete(item);
-        adapterItem.notifyDataSetChanged();
-        Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_fragment_shopping_list_details);
+        Navigation.findNavController(requireView())
+            .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
         break;
     }
 
@@ -278,8 +280,10 @@ public class ShoppingListItemsFragment extends Fragment implements
   public boolean onOptionsItemSelected(@NonNull final MenuItem item) {
     switch (item.getItemId()) {
       case R.id.menu_shopping_list_share:
-        AppUtils.shareTextToOtherApps(requireContext(), binding.getShoppingList().printable(requireContext()),
-            getString(R.string.title_share_shopping_list_with_friends, binding.getShoppingList().getName()));
+        AppUtils.shareTextToOtherApps(requireContext(),
+            binding.getShoppingList().printable(requireContext()),
+            getString(R.string.title_share_shopping_list_with_friends,
+                binding.getShoppingList().getName()));
         return true;
       case R.id.menu_shopping_list_edit_name:
         listManager.renameList(binding.getShoppingList());

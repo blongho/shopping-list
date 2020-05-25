@@ -84,11 +84,6 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> {
   public void onBindViewHolder(@NonNull final ItemHolder holder, final int position) {
     final Item item = getItem(position);
     holder.bind(item);
-    /*
-    if(item.isBought()){
-      holder.itemViewBinding.itemContainer
-          .setBackgroundColor(holder.context.getResources().getColor(R.color.browser_actions_bg_grey));
-    }*/
     holder.itemViewBinding.itemMenu.setOnClickListener(
         v -> {
           final PopupMenu popupMenu = new PopupMenu(holder.itemView.getContext(), v);
