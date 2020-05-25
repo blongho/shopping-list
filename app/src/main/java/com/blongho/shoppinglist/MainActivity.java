@@ -27,64 +27,22 @@ import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.AppUtils.LoadImageFromBitmapAsync;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
-import com.google.android.gms.ads.AdListener;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.textview.MaterialTextView;
 import es.dmoral.toasty.Toasty;
 
 public class MainActivity extends AppCompatActivity {
 
-  private ActivityMainBinding mainBinding;
-  private AdView adView;
   private static final String TAG = "MainActivity";
   private AppBarConfiguration mAppBarConfiguration;
   private DrawerLayout drawer;
-  private AdListener AD_LISTENER = new AdListener() {
-    @Override
-    public void onAdClosed() {
-      AppLogger.info(TAG, "onAdClosed");
-    }
 
-    @Override
-    public void onAdFailedToLoad(final int i) {
-      AppLogger.info(TAG, "onAdFailedToLoad code " + i);
-    }
-
-    @Override
-    public void onAdLeftApplication() {
-      AppLogger.info(TAG, "onAdLeftApplication");
-    }
-
-    @Override
-    public void onAdOpened() {
-      AppLogger.info(TAG, "onAdOpened");
-
-    }
-
-    @Override
-    public void onAdLoaded() {
-      AppLogger.info(TAG, " onAdLoaded");
-    }
-
-    @Override
-    public void onAdClicked() {
-      AppLogger.info(TAG, " onAdClicked");
-    }
-
-    @Override
-    public void onAdImpression() {
-      AppLogger.info(TAG, " onAdImpression");
-    }
-  };
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     //etContentView(R.layout.activity_main);
-    mainBinding = ActivityMainBinding
+    final com.blongho.shoppinglist.databinding.ActivityMainBinding mainBinding = ActivityMainBinding
         .inflate(getLayoutInflater());
     setContentView(mainBinding.getRoot());
     Toolbar toolbar =
@@ -93,8 +51,6 @@ public class MainActivity extends AppCompatActivity {
     final UserViewModel userViewModel = new ViewModelProvider(MainActivity.this)
         .get(UserViewModel.class);
 
-    MobileAds.initialize(getApplicationContext(), initializationStatus -> {
-    });
     drawer = mainBinding.drawerLayout;
     //findViewById(R.id.drawer_layout);
     NavigationView navigationView = mainBinding.navView;
@@ -127,13 +83,8 @@ public class MainActivity extends AppCompatActivity {
           .setStatusBarColor(ContextCompat.getColor(this, R.color.colorPrimary)); //status bar or
       // the time bar at the top
     }
-    adView = findViewById(R.id.adView);
-    new Handler(Looper.getMainLooper()).postDelayed(() -> {
-      AdRequest adRequest = new AdRequest.Builder().build();
-      adView.loadAd(adRequest);
-      adView.setAdListener(AD_LISTENER);
-    }, 3000);
   }
+
 
   /*
   @Override
@@ -223,30 +174,6 @@ public class MainActivity extends AppCompatActivity {
 
   public void aboutUs(MenuItem item) {
     Toasty.info(getApplicationContext(), getString(R.string.menu_about_us)).show();
-  }
-
-  @Override
-  protected void onResume() {
-    if (adView != null) {
-      adView.resume();
-    }
-    super.onResume();
-  }
-
-  @Override
-  protected void onPause() {
-    if (adView != null) {
-      adView.pause();
-    }
-    super.onPause();
-  }
-
-  @Override
-  protected void onDestroy() {
-    if (adView != null) {
-      adView.destroy();
-    }
-    super.onDestroy();
   }
 
 }

@@ -19,7 +19,7 @@
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:orientation="horizontal">
-      <TextView
+      <com.google.android.material.textview.MaterialTextView
         android:id="@+id/shop_item_name"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -38,7 +38,7 @@
         android:layout_gravity="end"
         android:textAlignment="viewEnd" />
     </LinearLayout>
-    <TextView
+    <com.google.android.material.textview.MaterialTextView
       android:id="@+id/shop_item_description"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"

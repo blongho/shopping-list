@@ -180,8 +180,6 @@
   <string name="info">Info</string>
   <string name="delete_shopping_lists">Delete all lists</string>
   <string name="create_shopping_list">Create a new list</string>
-  <string name="admob_id">ca-app-pub-3900259424194361~9093251884</string>
-  <string name="admob_banner_unit_id">ca-app-pub-3900259424194361/5321527839</string>
   <string name="pref_key_language">language</string>
   <string name="pref_key_notification">notification</string>
   <string name="pref_title_notification">Notification setting</string>
@@ -193,4 +191,5 @@
   <string name="rationale_camera_and_file_storage">Grant permission for this app to open your camera and/or read from file</string>
   <string name="prompt_select_image_source">Select image source</string>
   <string name="item_bought">Mark done</string>
+
 </resources>

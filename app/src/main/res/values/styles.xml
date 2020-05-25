@@ -53,13 +53,13 @@
   <style name="MyTextInputLayout" parent="Widget.Design.TextInputLayout">
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
-    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault.Large</item>
+    <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>
     <item name="android:layout_marginTop">@dimen/spacing_8dp</item>
     <item name="android:layout_marginBottom">@dimen/spacing_8dp</item>
   </style>
 
   <style name="MyTextInputEditText" parent="Widget.AppCompat.EditText">
-    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault.Medium</item>
+    <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:hint">@string/empty</item>
@@ -67,7 +67,7 @@
   </style>
 
   <style name="MyButtonFullWidth" parent="Widget.AppCompat.ActionButton">
-    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault.Large</item>
+    <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>
     <item name="android:padding">@dimen/spacing_8dp</item>
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
@@ -78,7 +78,7 @@
   </style>
 
   <style name="MyMaterialTextFull" parent="Widget.MaterialComponents.TextView">
-    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault</item>
+    <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:padding">2dp</item>
@@ -94,11 +94,11 @@
   </style>
 
   <style name="SmallText" parent="TextAppearance.AppCompat.Small">
-    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault.Small</item>
+    <item name="android:textAppearance">@android:style/TextAppearance.Small</item>
   </style>
 
   <style name="ErrorText" parent="TextAppearance.AppCompat.Small">
-    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault.Small</item>
+    <item name="android:textAppearance">@android:style/TextAppearance.Small</item>
     <item name="android:color">@color/colorError</item>
     <item name="errorTextColor">@color/colorError</item>
   </style>
