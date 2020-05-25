@@ -1,5 +1,6 @@
 package com.blongho.shoppinglist.adapter;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 import android.widget.PopupMenu;
@@ -87,6 +88,9 @@ public class AdapterItemShoppingMode extends ListAdapter<Item, ItemHolder> {
         v -> {
           final PopupMenu popupMenu = new PopupMenu(holder.itemView.getContext(), v);
           popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_item, popupMenu.getMenu());
+          if (item.isBought()) {
+            popupMenu.getMenu().removeItem(R.id.menu_shop_item_done);
+          }
           popupMenu.setOnMenuItemClickListener(menu -> {
             listener.onItemClick(item, menu);
             return true;
@@ -126,10 +130,12 @@ public class AdapterItemShoppingMode extends ListAdapter<Item, ItemHolder> {
    */
   static class ItemHolder extends RecyclerView.ViewHolder {
 
+    Context context;
     private final LayoutItemShopModeBinding itemViewBinding;
 
     ItemHolder(LayoutItemShopModeBinding binding) {
       super(binding.getRoot());
+      context = binding.getRoot().getContext().getApplicationContext();
       this.itemViewBinding = binding;
     }
 

@@ -18,6 +18,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver;
 import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.MainActivity;
 import com.blongho.shoppinglist.R;
@@ -185,8 +186,11 @@ public class ShoppingListShopMode extends Fragment implements
           itemViewModel.update(item);
         }
     );
-    Navigation.findNavController(binding.getRoot())
+
+    /*Navigation.findNavController(binding.getRoot())
         .navigate(R.id.action_global_navigation_shop_mode);
+
+     */
   }
 
   @Override

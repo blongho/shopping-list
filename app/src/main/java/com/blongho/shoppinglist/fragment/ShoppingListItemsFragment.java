@@ -261,6 +261,8 @@ public class ShoppingListItemsFragment extends Fragment implements
         break;
       case R.id.menu_shop_item_done:
         itemManager.markItemComplete(item);
+        adapterItem.notifyDataSetChanged();
+        Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_fragment_shopping_list_details);
         break;
     }
 

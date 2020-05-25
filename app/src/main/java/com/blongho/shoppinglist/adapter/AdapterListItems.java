@@ -1,5 +1,6 @@
 package com.blongho.shoppinglist.adapter;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 import android.widget.PopupMenu;
@@ -83,12 +84,21 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> {
   public void onBindViewHolder(@NonNull final ItemHolder holder, final int position) {
     final Item item = getItem(position);
     holder.bind(item);
+    /*
+    if(item.isBought()){
+      holder.itemViewBinding.itemContainer
+          .setBackgroundColor(holder.context.getResources().getColor(R.color.browser_actions_bg_grey));
+    }*/
     holder.itemViewBinding.itemMenu.setOnClickListener(
         v -> {
           final PopupMenu popupMenu = new PopupMenu(holder.itemView.getContext(), v);
           popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_item, popupMenu.getMenu());
+          if(item.isBought()){
+            popupMenu.getMenu().removeItem(R.id.menu_shop_item_done);
+          }
           popupMenu.setOnMenuItemClickListener(menu -> {
             listener.onItemClick(item, menu);
+
             return true;
           });
           popupMenu.show();
@@ -126,11 +136,12 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> {
    * Item view holder
    */
   static class ItemHolder extends RecyclerView.ViewHolder {
-
+    final Context context;
     private final LayoutItemViewBinding itemViewBinding;
 
     ItemHolder(LayoutItemViewBinding binding) {
       super(binding.getRoot());
+      context = binding.getRoot().getContext().getApplicationContext();
       this.itemViewBinding = binding;
     }
 

@@ -4,7 +4,7 @@
   <item
     android:id="@+id/menu_shop_item_done"
     android:orderInCategory="1"
-    android:title="@string/bought"
+    android:title="@string/item_bought"
     app:showAsAction="always|withText" />
   <item
     android:id="@+id/menu_shop_item_edit"
