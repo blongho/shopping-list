@@ -40,7 +40,6 @@ import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback;
-import es.dmoral.toasty.Toasty;
 import java.util.Date;
 
 public class ShoppingListItemsFragment extends Fragment implements
@@ -184,11 +183,11 @@ public class ShoppingListItemsFragment extends Fragment implements
       if (value.isEmpty()) {
         binding.itemNameTextInput.setError(getString(R.string.error_item_name_empty));
 
-        Toasty.warning(requireContext(), getString(R.string.error_item_name_empty)).show();
+        //Toasty.warning(requireContext(), getString(R.string.error_item_name_empty)).show();
         return;
       }
 
-      final Item it = new Item(value);
+      final Item it = new Item(value.trim());
       it.setDescription(itemDescription);
       final ShoppingList list = binding.getShoppingList();
       AppLogger.info(TAG, "ProcessItem Current list is " + list);
@@ -288,9 +287,10 @@ public class ShoppingListItemsFragment extends Fragment implements
       case R.id.menu_shopping_list_edit_name:
         listManager.renameList(binding.getShoppingList());
         return true;
+        /*
       case R.id.menu_shopping_complete_all:
         listManager.markAllItemsInListAsComplete(binding.getShoppingList());
-        return true;
+        return true;*/
       case R.id.menu_shopping_delete_all:
         listManager.deleteAllItemsInList(binding.getShoppingList());
         return true;

@@ -10,7 +10,6 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -62,21 +61,18 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
     recyclerView.setAdapter(adapterCompleteItem);
     recyclerView.setPreserveFocusAfterLayout(true);
     listViewModel.getItemsWithShoppingListId(listViewModel.getCurrentList().getValue().getId())
-        .observe(getViewLifecycleOwner(), new Observer<List<Item>>() {
-          @Override
-          public void onChanged(final List<Item> items) {
-            final List<Item> notBought = Stream.of(items).filter(Item::isBought)
-                .filterNot(Item::isDeleted)
-                .toList();
-            if (notBought.isEmpty()) {
-              binding.recyclerEmptyNote.setText(getString(R.string.no_completed_items,
-                  binding.getShoppingList().getName()));
-              binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
+        .observe(getViewLifecycleOwner(), items -> {
+          final List<Item> notBought = Stream.of(items).filter(Item::isBought)
+              .filterNot(Item::isDeleted)
+              .toList();
+          if (notBought.isEmpty()) {
+            binding.recyclerEmptyNote.setText(getString(R.string.no_completed_items,
+                binding.getShoppingList().getName()));
+            binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
 
-            } else {
-              binding.recyclerEmptyNote.setVisibility(View.GONE);
-              adapterCompleteItem.submitList(notBought);
-            }
+          } else {
+            binding.recyclerEmptyNote.setVisibility(View.GONE);
+            adapterCompleteItem.submitList(notBought);
           }
         });
     setHasOptionsMenu(true);
@@ -107,7 +103,6 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
   public void onCreateOptionsMenu(@NonNull final Menu menu, @NonNull final MenuInflater inflater) {
     inflater.inflate(R.menu.menu_shopping_list, menu);
     menu.removeItem(R.id.menu_shopping_delete_all);
-    menu.removeItem(R.id.menu_shopping_complete_all);
   }
 
   @Override

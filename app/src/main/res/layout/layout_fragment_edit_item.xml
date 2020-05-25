@@ -10,7 +10,6 @@
       type="com.blongho.shoppinglist.model.Item" />
   </data>
   <FrameLayout xmlns:tools="http://schemas.android.com/tools"
-    android:layout_marginBottom="@dimen/spacing_64dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".fragment.EditItemFragment">

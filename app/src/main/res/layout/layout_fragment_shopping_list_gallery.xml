@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
-  xmlns:ads="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools">
   <data>
     <variable
@@ -30,17 +29,16 @@
         <androidx.recyclerview.widget.RecyclerView
           android:id="@+id/gallery_recycler"
           android:layout_width="match_parent"
-          app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
           android:layout_height="wrap_content"
           android:scrollbars="horizontal"
+          app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
           tools:listitem="@layout/layout_shopping_list_gallery_item" />
       </androidx.core.widget.NestedScrollView>
       <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="end|bottom"
-        android:layout_marginEnd="@dimen/spacing_16dp"
-        android:layout_marginBottom="@dimen/spacing_64dp"
+        android:layout_margin="@dimen/spacing_16dp"
         android:onClick="@{()->fragment.addList()}"
         app:srcCompat="@drawable/ic_add_shopping_list" />
       <!--
