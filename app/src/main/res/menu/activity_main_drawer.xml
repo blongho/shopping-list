@@ -10,19 +10,19 @@
   <item android:title="@string/communicate">
     <menu>
       <item
-        android:onClick="shareApp"
         android:id="@+id/navigation_share_app"
         android:icon="@drawable/ic_menu_share"
+        android:onClick="shareApp"
         android:title="@string/menu_share_app" />
       <item
-        android:onClick="rateApp"
         android:id="@+id/navigation_rate_app"
         android:icon="@drawable/ic_rate_app"
+        android:onClick="rateApp"
         android:title="@string/menu_rate_app" />
       <item
-        android:onClick="contactUs"
         android:id="@+id/navigation_contact_us"
         android:icon="@drawable/ic_contact_us"
+        android:onClick="contactUs"
         android:title="@string/menu_contact_us" />
     </menu>
   </item>
@@ -33,6 +33,10 @@
         android:id="@+id/navigation_settings"
         android:icon="@drawable/ic_settings"
         android:title="@string/title_settings" />
+      <item
+        android:id="@+id/navigation_user_profile"
+        android:icon="@drawable/ic_person"
+        android:title="@string/pref_title_user_profile" />
     </menu>
   </item>
 

@@ -60,9 +60,9 @@ dependencies {
     implementation 'androidx.room:room-runtime:2.2.5'
     annotationProcessor 'androidx.room:room-compiler:2.2.5'
     implementation 'com.android.support:multidex:1.0.3'
+    implementation 'de.hdodenhof:circleimageview:3.1.0' // circular image view
     implementation 'com.github.GrenderG:Toasty:1.4.2' // Toast with steroids
     implementation 'com.annimon:stream:1.2.1' // custom stream api
-    implementation 'de.hdodenhof:circleimageview:3.1.0' // circular image view
     implementation 'com.google.firebase:firebase-functions:19.0.2' // firebase cloud functions
     implementation 'com.google.firebase:firebase-config:19.1.4'  // firebase config
     implementation 'com.google.firebase:firebase-crashlytics:17.0.0' // crash analytics
@@ -74,6 +74,8 @@ dependencies {
     implementation 'com.firebaseui:firebase-ui-auth:6.2.0' // firebase ui
     implementation 'com.google.firebase:firebase-perf:19.0.7'// Performance Monitoring library
     implementation 'com.google.android.gms:play-services-ads:19.1.0'// ads service
+    implementation 'com.github.bumptech.glide:glide:4.11.0'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.11.0'
 }
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.firebase-perf' // performance plugin

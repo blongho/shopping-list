@@ -86,7 +86,7 @@
   <string name="item_default_quantity" translatable="false">1</string>
   <string name="item_default_unit_cost" translatable="false">0</string>
   <string name="hint_add_item">Add an item</string>
-  <string name="title_app_settings">Settings</string>
+  <string name="title_app_settings">Preferences</string>
   <string name="pref_title_user_profile">Profile</string>
   <string name="profile_user_email" translatable="false">email@example.com</string>
   <string name="profile_user_name">anonymous</string>
@@ -113,9 +113,9 @@
   <string name="error_sign_in_unknown">An unknown error occurred</string>
   <string name="error_no_internet_connection">No internet connection</string>
   <string name="error_sign_in_cancelled">Sign in incomplete</string>
-  <string name="menu_rename_shopping_list">Rename</string>
-  <string name="title_view_shopping_list">Open</string>
-  <string name="title_delete_shopping_list">Delete</string>
+  <string name="menu_rename_shopping_list">Rename list</string>
+  <string name="title_view_shopping_list">Open list</string>
+  <string name="title_delete_shopping_list">Delete list</string>
   <string name="shopping_list_created_on">Created on %1$s</string>
   <string name="shopping_list_updated">Last updated on %1$s</string>
   <string name="shopping_list_items">Items (%1$d \/ %2$d)</string>
@@ -133,7 +133,7 @@
   <string name="has">has</string>
   <string name="items">items</string>
   <string name="unknown">unknown</string>
-  <string name="title_share_shopping_list">Share</string>
+  <string name="title_share_shopping_list">Share list</string>
   <string name="tos_and_pp"><string name="agree_terms_privacy">By continuing, you agree to our
     &lt;a href=http://www.example.com>Terms of Use&lt;/a> and read the &lt;a
     href=http://www.example.com>Privacy Policy&lt;/a></string> </string>
@@ -172,8 +172,8 @@
   <string name="error_shopping_list_name_too_long">Shopping list name too long</string>
   <string name="error_sign_fail">Sign in failed</string>
   <string name="hint_item_name_prompt">Add item to the list</string>
-  <string name="menu_rename_shopping_complete">Complete all</string>
-  <string name="menu_rename_shopping_delete_all">Delete all</string>
+  <string name="menu_rename_shopping_complete">Mark all items bought</string>
+  <string name="menu_rename_shopping_delete_all">Delete all items</string>
   <string name="error_bad_number_format">Bad number format</string>
   <string name="hint_item_name_prompt_param">Add an item to \'%1$s\'</string>
   <string name="communicate">Communicate</string>
@@ -182,4 +182,11 @@
   <string name="create_shopping_list">Create a new list</string>
   <string name="admob_id">ca-app-pub-3900259424194361~9093251884</string>
   <string name="admob_banner_unit_id">ca-app-pub-3900259424194361/5321527839</string>
+  <string name="pref_key_language">language</string>
+  <string name="pref_key_notification">notification</string>
+  <string name="pref_title_notification">Notification setting</string>
+  <string name="pref_summary_language">Your display language</string>
+  <string name="pref_summary_notification">Receive notifications from this app</string>
+  <string name="pref_summary_notification_disabled">Notification disabled</string>
+  <string name="pref_summary_notification_enabled">Notification enabled</string>
 </resources>

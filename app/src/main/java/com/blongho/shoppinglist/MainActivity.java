@@ -9,11 +9,12 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.MenuItem;
-import android.widget.TextView;
+import android.view.View;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
@@ -30,14 +31,16 @@ import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.navigation.NavigationView;
+import com.google.android.material.textview.MaterialTextView;
 import es.dmoral.toasty.Toasty;
 
 public class MainActivity extends AppCompatActivity {
 
+  private ActivityMainBinding mainBinding;
   private AdView adView;
   private static final String TAG = "MainActivity";
   private AppBarConfiguration mAppBarConfiguration;
-
+  private DrawerLayout drawer;
   private AdListener AD_LISTENER = new AdListener() {
     @Override
     public void onAdClosed() {
@@ -76,26 +79,11 @@ public class MainActivity extends AppCompatActivity {
     }
   };
 
-  /*
-  @Override
-  public boolean onCreateOptionsMenu(Menu menu) {
-    // Inflate the menu; this adds items to the action bar if it is present.
-    getMenuInflater().inflate(R.menu.main, menu);
-    return true;
-  }
-*/
-  @Override
-  public boolean onSupportNavigateUp() {
-    NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
-    return NavigationUI.navigateUp(navController, mAppBarConfiguration)
-        || super.onSupportNavigateUp();
-  }
-
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     //etContentView(R.layout.activity_main);
-    final ActivityMainBinding mainBinding = ActivityMainBinding
+    mainBinding = ActivityMainBinding
         .inflate(getLayoutInflater());
     setContentView(mainBinding.getRoot());
     Toolbar toolbar =
@@ -106,7 +94,7 @@ public class MainActivity extends AppCompatActivity {
 
     MobileAds.initialize(getApplicationContext(), initializationStatus -> {
     });
-    DrawerLayout drawer = mainBinding.drawerLayout;
+    drawer = mainBinding.drawerLayout;
     //findViewById(R.id.drawer_layout);
     NavigationView navigationView = mainBinding.navView;
     //findViewById(R.id.nav_view);
@@ -114,12 +102,8 @@ public class MainActivity extends AppCompatActivity {
     userViewModel.getCurrentUser().observe(MainActivity.this, user -> {
       App.PREFERENCE.updateString(AppPreferences.CURRENT_USER_NAME, user.getUsername());
       App.PREFERENCE.updateLong(AppPreferences.CURRENT_USER_ID, user.getId());
-      ((TextView) drawer.findViewById(R.id.user_display_name))
-          .setText(user.getUsername());
-      ((TextView) drawer.findViewById(R.id.user_email))
-          .setText(user.getEmail());
-      drawer.findViewById(R.id.user_edit_button).setOnClickListener(
-          v -> Toasty.info(v.getContext(), "I have been clicked. Soon i will edit you").show());
+      ((MaterialTextView) drawer.findViewById(R.id.user_email)).setText(user.getEmail());
+      ((MaterialTextView) drawer.findViewById(R.id.user_display_name)).setText(user.getUsername());
     });
     // Passing each menu ID as a set of Ids because each
     // menu should be considered as top level destinations.
@@ -144,6 +128,31 @@ public class MainActivity extends AppCompatActivity {
     AdRequest adRequest = new AdRequest.Builder().build();
     adView.loadAd(adRequest);
     adView.setAdListener(AD_LISTENER);
+  }
+
+  /*
+  @Override
+  public boolean onCreateOptionsMenu(Menu menu) {
+    // Inflate the menu; this adds items to the action bar if it is present.
+    getMenuInflater().inflate(R.menu.main, menu);
+    return true;
+  }
+*/
+  @Override
+  public boolean onSupportNavigateUp() {
+    NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
+    return NavigationUI.navigateUp(navController, mAppBarConfiguration)
+        || super.onSupportNavigateUp();
+  }
+
+
+  @Override
+  public void onBackPressed() {
+    if (drawer.isDrawerOpen(GravityCompat.START)) {
+      drawer.closeDrawer(GravityCompat.START);
+    } else {
+      super.onBackPressed();
+    }
   }
 
   public void shareApp(MenuItem item) {
@@ -234,5 +243,11 @@ public class MainActivity extends AppCompatActivity {
     }
     super.onDestroy();
   }
+
+  public void editProfile(View view) {
+    Navigation.findNavController(getCurrentFocus())
+        .navigate(R.id.action_global_navigation_user_profile);
+  }
+
 }
 

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools">
+  <data>
+    <variable
+      name="user"
+      type="com.blongho.shoppinglist.model.User" />
+  </data>
+
+  <androidx.core.widget.NestedScrollView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="@dimen/spacing_16dp">
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:orientation="vertical">
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <de.hdodenhof.circleimageview.CircleImageView
+          android:id="@+id/user_profile_image"
+          android:layout_width="72dp"
+          android:layout_height="72dp"
+          android:layout_margin="@dimen/spacing_16dp"
+          android:importantForAccessibility="auto"
+          android:src="@drawable/ic_person"
+          app:layout_constraintBottom_toTopOf="@+id/divider2"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toTopOf="parent"
+          tools:ignore="VectorDrawableCompat" />
+        <TextView
+          android:id="@+id/user_profile_greetings"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_gravity="center_vertical"
+          android:layout_margin="@dimen/spacing_16dp"
+          android:text="@{`Welcome ` + user.username + `!`, default=@string/welcome}"
+          app:layout_constraintBottom_toTopOf="@+id/divider2"
+          app:layout_constraintEnd_toEndOf="parent"
+          app:layout_constraintStart_toEndOf="@+id/user_profile_image"
+          app:layout_constraintTop_toTopOf="parent" />
+      </LinearLayout>
+
+      <View
+        android:id="@+id/divider2"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?android:attr/listDivider"
+        app:layout_constraintTop_toBottomOf="@id/user_profile_image"
+        tools:layout_editor_absoluteX="1dp" />
+      <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/user_profile_username_container"
+        style="@style/MyTextInputLayout"
+        android:hint="@string/hint_user_profile_username"
+        app:layout_constraintBottom_toTopOf="@+id/user_profile_user_email_container"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/divider2">
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/user_profile_username"
+          style="@style/MyTextInputEditText"
+          android:inputType="textAutoComplete|textAutoCorrect"
+          android:text="@={user.username, default=@string/default_username}" />
+      </com.google.android.material.textfield.TextInputLayout>
+
+      <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/user_profile_user_email_container"
+        style="@style/MyTextInputLayout"
+        android:hint="@string/hint_user_profile_email"
+        app:layout_constraintBottom_toTopOf="@+id/user_profile_user_password_container"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/user_profile_username_container">
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/user_profile_email"
+          style="@style/MyTextInputEditText"
+          android:inputType="textEmailAddress"
+          android:text="@={user.email, default=@string/default_email}" />
+      </com.google.android.material.textfield.TextInputLayout>
+
+      <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/user_profile_user_password_container"
+        style="@style/MyTextInputLayout"
+        android:hint="@string/hint_user_profile_password"
+        app:layout_constraintBottom_toTopOf="@+id/user_profile_phone_container"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/user_profile_user_email_container">
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/user_profile_password"
+          style="@style/MyTextInputEditText"
+          android:inputType="textPassword"
+          android:text="@={user.password}" />
+      </com.google.android.material.textfield.TextInputLayout>
+
+      <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/user_profile_phone_container"
+        style="@style/MyTextInputLayout"
+        android:hint="@string/hint_user_profile_phone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/user_profile_user_password_container">
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/user_profile_phone"
+          style="@style/MyTextInputEditText"
+          android:inputType="phone"
+          android:text="@={user.phoneNumber}" />
+      </com.google.android.material.textfield.TextInputLayout>
+
+      <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/textInputLayout"
+        style="@style/MyTextInputLayout"
+        android:hint="@string/hint_user_profile_full_name"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/user_profile_phone_container">
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/user_profile_full_name"
+          style="@style/MyTextInputEditText"
+          android:text="@={user.name}" />
+      </com.google.android.material.textfield.TextInputLayout>
+      <Button
+        android:id="@+id/user_profile_button_save"
+        style="@style/Widget.AppCompat.Button.Borderless"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_margin="16dp"
+        android:text="@string/save"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textInputLayout" />
+    </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
+</layout>

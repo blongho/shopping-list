@@ -279,4 +279,31 @@
       app:destination="@id/navigation_edit_item" />
   </fragment>
   <action android:id="@+id/action_global_shoppingListCompletedItemsFragment" app:destination="@id/navigation_shopping_list_completed_items" />
+  <fragment
+    android:id="@+id/navigation_user_profile"
+    android:name="com.blongho.shoppinglist.fragment.UserProfileFragment"
+    android:label="@string/pref_title_user_profile">
+    <action
+      android:id="@+id/action_navigation_user_profile_pop"
+      app:popUpTo="@id/navigation_user_profile"
+      app:popUpToInclusive="true" />
+    <action
+      android:id="@+id/action_navigation_user_profile_self"
+      app:destination="@id/navigation_user_profile" />
+    <action
+      android:id="@+id/action_navigation_user_profile_to_mainActivity"
+      app:destination="@id/mainActivity" />
+  </fragment>
+  <action
+    android:id="@+id/action_global_navigation_user_profile"
+    app:destination="@id/navigation_user_profile"
+    app:enterAnim="@android:anim/fade_in"
+    app:exitAnim="@android:anim/fade_out"
+    app:popEnterAnim="@android:anim/slide_in_left"
+    app:popExitAnim="@android:anim/slide_out_right" />
+  <activity
+    android:id="@+id/mainActivity"
+    android:name="com.blongho.shoppinglist.MainActivity"
+    android:label="app_bar_main"
+    tools:layout="@layout/app_bar_main" />
 </navigation>
