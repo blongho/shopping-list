@@ -40,10 +40,8 @@ import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback;
-import com.google.android.material.snackbar.Snackbar;
 import es.dmoral.toasty.Toasty;
 import java.util.Date;
-import java.util.List;
 
 public class ShoppingListItemsFragment extends Fragment implements
     OnItemContextMenuListener,
@@ -203,8 +201,9 @@ public class ShoppingListItemsFragment extends Fragment implements
             .insert(requireActivity().getApplication(),
                 list.getName(),
                 itemWithId.getName());
-        Navigation.findNavController(binding.getRoot())
-            .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
+        binding.setItem(new Item());
+       /* Navigation.findNavController(binding.getRoot())
+            .navigate(R.id.action_global_navigation_fragment_shopping_list_details);*/
 
       } else {
         binding.itemNameTextInput.setError(getString(R.string.error_item_name_duplicate));

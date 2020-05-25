@@ -1,8 +1,6 @@
 package com.blongho.shoppinglist.fragment;
 
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -27,7 +25,6 @@ import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppPreferences;
 import com.blongho.shoppinglist.util.AppUtils;
-import com.blongho.shoppinglist.util.ItemManager;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
@@ -141,6 +138,8 @@ public class ShoppingListGalleryFragment extends Fragment implements
         break;
       case R.id.menu_shopping_list_delete:
         listManager.deleteList(shoppingList);
+        Navigation.findNavController(requireView())
+            .navigate(R.id.action_global_shoppingListGalleryFragment);
         break;
       case R.id.menu_shopping_list_share:
         AppUtils.shareTextToOtherApps(requireContext(), shoppingList.printable(requireContext()),

@@ -29,8 +29,7 @@
       android:layout_gravity="center"
       android:gravity="center"
       android:text="@{@string/no_completed_items(shoppingList.name)}"
-      android:textAppearance="@android:style/TextAppearance.Large"
-      android:visibility="@{shoppingList.itemCount == 0? View.VISIBLE: View.GONE}" />
+      android:textAppearance="@android:style/TextAppearance.Large" />
     <androidx.core.widget.NestedScrollView
       android:id="@+id/nestedScrollView"
       android:layout_width="match_parent"
