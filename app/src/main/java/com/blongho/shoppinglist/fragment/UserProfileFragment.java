@@ -26,15 +26,13 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
-import androidx.work.Data;
-import androidx.work.OneTimeWorkRequest;
-import androidx.work.WorkManager;
 import com.blongho.shoppinglist.App;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.databinding.LayoutFragmentUserProfileBinding;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.util.AppUtils.EncodeImage;
+import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.AppUtils.LoadImageFromBitmapAsync;
+import com.blongho.shoppinglist.util.AppUtils.PersistImageAsync;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
@@ -87,18 +85,6 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       App.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
       App.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
-      /*
-      if (user != null) {
-        if (user.getUsername().equalsIgnoreCase("username")) {
-          Navigation.findNavController(requireView())
-              .navigate(R.id.action_global_navigation_auth);
-        }
-        AppLogger.info(TAG, "onChanged: Current user " + user);
-        binding.setUser(user);
-        //userViewModel.setCurrentUser(user);
-      }
-
-       */
       AppLogger.info(TAG, "onChanged: Current user " + user);
       binding.setUser(user);
       userViewModel.setCurrentUser(user);
@@ -149,7 +135,8 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
     galleryIntent.setAction(Intent.ACTION_PICK);
 
     // Chooser of filesystem options.
-    final Intent chooserIntent = Intent.createChooser(galleryIntent, "Select Source");
+    final Intent chooserIntent = Intent.createChooser(galleryIntent,
+        getString(R.string.prompt_select_image_source));
     // Add the camera options.
     chooserIntent.putExtra(Intent.EXTRA_INITIAL_INTENTS, cameraIntents.toArray(new Parcelable[]{}));
     startActivityForResult(chooserIntent, CAMERA_CAPTURE_IMAGE_REQUEST_CODE);
@@ -184,12 +171,10 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
           options.inSampleSize = 8;
           final Bitmap bitmap = BitmapFactory.decodeFile(selectedImageUri.getPath(), options);
           imageView.setImageBitmap(bitmap);
-          persistImage(selectedImageUri.getPath());
-          //AppUtils.saveBitmap(bitmap);
-          //Glide.with(this).load(bitmap).into(binding.layoutUserProfile.userProfileImage);
+          AppUtils.saveBitmap(bitmap);
         } else {
           selectedImageUri = data == null ? null : data.getData();
-          Log.d("ImageURI", selectedImageUri.getLastPathSegment());
+          AppLogger.debug(TAG, selectedImageUri.getLastPathSegment());
           // /Bitmap factory
           BitmapFactory.Options options = new BitmapFactory.Options();
           // downsizing image as it throws OutOfMemory Exception for larger
@@ -200,8 +185,7 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
                 requireContext().getContentResolver().openInputStream(selectedImageUri);
             final Bitmap bitmap = BitmapFactory.decodeStream(input);
             imageView.setImageBitmap(bitmap);
-            persistImage(selectedImageUri.getPath());
-            //Glide.with(this).load(bitmap).into(binding.layoutUserProfile.userProfileImage);
+            AppUtils.saveBitmap(bitmap);
           } catch (FileNotFoundException e) {
             e.printStackTrace();
           }
@@ -244,18 +228,6 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
   @Override
   public void onPermissionsDenied(final int requestCode, @NonNull final List<String> perms) {
 
-  }
-
-  private void persistImage(final String image) {
-
-    Data.Builder data = new Data.Builder();
-    data.putString(EncodeImage.IMAGE_URL, image);
-    OneTimeWorkRequest saveImage = new OneTimeWorkRequest.Builder(EncodeImage.class)
-        .setInputData(data.build())
-        .addTag("SaveImageToPreference")
-        .build();
-
-    WorkManager.getInstance(requireContext()).enqueue(saveImage);
   }
 
 }

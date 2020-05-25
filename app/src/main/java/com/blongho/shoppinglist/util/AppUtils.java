@@ -278,6 +278,14 @@ public class AppUtils {
     return null;
   }
 
+  private Bitmap decode(final String base64encodedData) {
+    if (!base64encodedData.isEmpty()) {
+      byte[] decodedString = Base64.decode(base64encodedData, Base64.DEFAULT);
+      return BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
+    }
+    return null;
+  }
+
   public static class LoadImageFromBitmapAsync extends AsyncTask<ImageView, Bitmap, Bitmap> {
 
     private WeakReference<ImageView> imageView; // Use WeakReference to prevent context leak
@@ -330,5 +338,15 @@ public class AppUtils {
   }
 
 
+  public  static class PersistImageAsync extends AsyncTask<Bitmap, Void, Void> {
+
+    @Override
+    protected Void doInBackground(final Bitmap... bitmaps) {
+      if (bitmaps.length > 0) {
+        AppUtils.saveBitmap(bitmaps[0]);
+      }
+      return null;
+    }
+  }
 
 }

@@ -191,4 +191,5 @@
   <string name="pref_summary_notification_enabled">Notification enabled</string>
   <string name="error_user_cancelled_image">picture selection canceleld</string>
   <string name="rationale_camera_and_file_storage">Grant permission for this app to open your camera and/or read from file</string>
+  <string name="prompt_select_image_source">Select image source</string>
 </resources>
