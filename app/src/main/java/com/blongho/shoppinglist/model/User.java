@@ -1,15 +1,11 @@
 package com.blongho.shoppinglist.model;
 
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
 import androidx.annotation.DrawableRes;
 import androidx.databinding.BaseObservable;
-import androidx.databinding.BindingAdapter;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
-import com.bumptech.glide.Glide;
 import java.io.Serializable;
 
 /*
@@ -195,18 +191,4 @@ public class User extends BaseObservable implements Serializable {
     this.drawable = drawable;
   }
 
-  @BindingAdapter("android:src")
-  public void setImageFromDrawable(ImageView view, final Drawable drawable) {
-    Glide.with(view.getContext()).load(drawable).into(view);
-  }
-
-  @BindingAdapter("android:src")
-  public void setImageFromUri(ImageView view, final String imageUrl) {
-    Glide.with(view.getContext()).load(imageUrl).into(view);
-  }
-
-  @BindingAdapter("android:src")
-  public void setImageFromRes(ImageView view, @DrawableRes int res) {
-    Glide.with(view.getContext()).load(res).into(view);
-  }
 }

@@ -26,7 +26,7 @@ import com.blongho.shoppinglist.databinding.LayoutFragmentCreateShoppingListBind
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.util.AppPreferences;
+import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import java.util.Date;
@@ -95,7 +95,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
         AppLogger.info(TAG, "onCreate: Current user " + user);
         if (user != null) {
           App.PREFERENCE
-              .updateString(AppPreferences.CURRENT_USER_NAME, user.getUsername());
+              .updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
         }
       }
     });
@@ -138,7 +138,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
         final ShoppingList list = new ShoppingList(value, binding.getUser().getId());
         listViewModel.insert(list);
         App.PREFERENCE
-            .updateString(AppPreferences.CURRENT_SHOPPING_LIST,
+            .updateString(PreferenceUtil.CURRENT_SHOPPING_LIST,
                 list.getName());
         //listViewModel.setCurrentList(listViewModel.getCurrentShoppingList());
      /*   Toasty

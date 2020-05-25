@@ -8,7 +8,7 @@ import com.google.android.material.navigation.NavigationView;
 
 public class NavigationViewBindingAdapter {
 
-  @BindingAdapter({"bind:user"})
+  @BindingAdapter({"user"})
   public static void bind(NavigationView view, User user) {
     NavHeaderMainBinding binding =
         NavHeaderMainBinding.inflate(LayoutInflater.from(view.getContext()));

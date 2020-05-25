@@ -8,11 +8,12 @@
   </data>
 
   <LinearLayout
-    android:id="@+id/nav_header"
+    android:id="@+id/profile"
     android:layout_width="match_parent"
     android:layout_height="@dimen/spacing_176dp"
     android:background="@drawable/side_nav_bar"
     android:gravity="bottom"
+    android:onClick="changeProfile"
     android:orientation="vertical"
     android:paddingLeft="@dimen/spacing_16dp"
     android:paddingTop="@dimen/activity_vertical_margin"

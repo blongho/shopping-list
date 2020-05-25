@@ -4,6 +4,7 @@
   xmlns:bind="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools">
   <data>
+
     <variable
       name="user"
       type="com.blongho.shoppinglist.model.User" />

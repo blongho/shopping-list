@@ -5,14 +5,18 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Build;
 import android.os.Build.VERSION;
 import android.os.LocaleList;
+import android.util.Base64;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.blongho.shoppinglist.App;
+import java.io.ByteArrayOutputStream;
 import java.text.DateFormat;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
@@ -161,7 +165,7 @@ public class AppUtils {
     configuration.setLocale(locale);
     resources.updateConfiguration(configuration, null);
     AppLogger.info(TAG, "setLocale: current language is " + lang);
-    App.PREFERENCE.updateString(AppPreferences.CURRENT_LANGUAGE, lang);
+    App.PREFERENCE.updateString(PreferenceUtil.CURRENT_LANGUAGE, lang);
   }
 
   public static void shareTextToOtherApps(@NonNull Context context, final String textToShare,
@@ -247,5 +251,23 @@ public class AppUtils {
     } else {
       return diff / DAY_MILLIS + " days ago";
     }
+  }
+
+  public static void saveBitmap(final Bitmap bitmap) {
+    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+    bitmap.compress(Bitmap.CompressFormat.PNG, 100, byteArrayOutputStream);
+    byte[] byteArray = byteArrayOutputStream.toByteArray();
+    String encoded = Base64.encodeToString(byteArray, Base64.DEFAULT);
+    App.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_IMAGE, encoded);
+  }
+
+  public static Bitmap getCurrentImage() {
+    final String base64encodedData = App.PREFERENCE.getString(PreferenceUtil.CURRENT_USER_IMAGE,
+        "");
+    if (!base64encodedData.isEmpty()) {
+      byte[] decodedString = Base64.decode(base64encodedData, Base64.DEFAULT);
+      return BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
+    }
+    return null;
   }
 }

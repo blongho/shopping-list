@@ -3,6 +3,7 @@
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools">
   <data>
+
     <variable
       name="user"
       type="com.blongho.shoppinglist.model.User" />
@@ -31,7 +32,7 @@
           app:layout_constraintStart_toStartOf="parent"
           app:layout_constraintTop_toTopOf="parent"
           tools:ignore="VectorDrawableCompat" />
-        <TextView
+        <com.google.android.material.textview.MaterialTextView
           android:id="@+id/user_profile_greetings"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
@@ -79,21 +80,6 @@
           style="@style/MyTextInputEditText"
           android:inputType="textEmailAddress"
           android:text="@={user.email, default=@string/default_email}" />
-      </com.google.android.material.textfield.TextInputLayout>
-
-      <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/user_profile_user_password_container"
-        style="@style/MyTextInputLayout"
-        android:hint="@string/hint_user_profile_password"
-        app:layout_constraintBottom_toTopOf="@+id/user_profile_phone_container"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/user_profile_user_email_container">
-        <com.google.android.material.textfield.TextInputEditText
-          android:id="@+id/user_profile_password"
-          style="@style/MyTextInputEditText"
-          android:inputType="textPassword"
-          android:text="@={user.password}" />
       </com.google.android.material.textfield.TextInputLayout>
 
       <com.google.android.material.textfield.TextInputLayout

@@ -6,38 +6,40 @@ import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-public class AppPreferences {
+public class PreferenceUtil {
 
-  public final static String CURRENT_USER_NAME = "com.blongho.shoppinglist.current_user";
-  public final static String CURRENT_USER_ID = "com.blongho.shoppinglist.current_user_id";
+  public final static String CURRENT_USER_NAME = "com.blongho.shoppinglist.user_name";
+  public final static String CURRENT_USER_ID = "com.blongho.shoppinglist.user_id";
 
-  public final static String CURRENT_SHOPPING_LIST = "com.blongho.shoppinglist.current_shopping_list";
-  public final static String CURRENT_LANGUAGE = "com.blongho.shoppinglist.app_language";
-  public final static String APP_LANGUAGE_SET = "com.blongho.shoppinglist.app_language_set";
+  public final static String CURRENT_SHOPPING_LIST = "com.blongho.shoppinglist.shopping_list";
+  public final static String CURRENT_LANGUAGE = "com.blongho.shoppinglist.language";
+  public final static String APP_LANGUAGE_SET = "com.blongho.shoppinglist.language";
+  public static final String CURRENT_USER_IMAGE = "com.blongho.shoppinglist.user_image";
+
   private final SharedPreferences.Editor editor;
   private final SharedPreferences preferences;
-  private static volatile AppPreferences instance = null;
-
-  public static AppPreferences getInstance(Context context) {
-    if (instance != null) {
-      return instance;
-    }
-    synchronized (AppPreferences.class) {
-      if (instance == null) {
-        instance = new AppPreferences(context);
-      }
-    }
-    return instance;
-  }
+  private static volatile PreferenceUtil instance = null;
 
   @SuppressLint("CommitPrefEdits")
-  private AppPreferences(Context context) {
+  private PreferenceUtil(Context context) {
     editor = context.getApplicationContext()
         .getSharedPreferences(context.getApplicationContext().getPackageName() + ".pref",
             Context.MODE_PRIVATE).edit();
     preferences = context.getApplicationContext()
         .getSharedPreferences(context.getApplicationContext().getPackageName() + ".pref",
             Context.MODE_PRIVATE);
+  }
+
+  public static PreferenceUtil getInstance(Context context) {
+    if (instance != null) {
+      return instance;
+    }
+    synchronized (PreferenceUtil.class) {
+      if (instance == null) {
+        instance = new PreferenceUtil(context);
+      }
+    }
+    return instance;
   }
 
   /**

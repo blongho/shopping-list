@@ -23,8 +23,8 @@ import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter.ShoppingListI
 import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListGalleryBinding;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.util.AppPreferences;
 import com.blongho.shoppinglist.util.AppUtils;
+import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
@@ -67,7 +67,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
     recyclerView.setAdapter(adapter);
     adapter.setListener(this);
     final long userId =
-        App.PREFERENCE.getLong(AppPreferences.CURRENT_USER_ID, -1L);
+        App.PREFERENCE.getLong(PreferenceUtil.CURRENT_USER_ID, -1L);
 
     final List<ShoppingList> shoppingLists = listViewModel
         .getShoppingListsByUserId(userId);
@@ -114,7 +114,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
       addList();
       return true;
     } else if (item.getItemId() == R.id.menu_gallery_delete_all) {
-      long userid = App.PREFERENCE.getLong(AppPreferences.CURRENT_USER_ID, 0L);
+      long userid = App.PREFERENCE.getLong(PreferenceUtil.CURRENT_USER_ID, 0L);
       final List<ShoppingList> listsByUser =
           userViewModel.getShoppingLists((int) userid);
       if (listsByUser != null && !listsByUser.isEmpty()) {

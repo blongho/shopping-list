@@ -76,6 +76,8 @@ dependencies {
     implementation 'com.google.android.gms:play-services-ads:19.1.0'// ads service
     implementation 'com.github.bumptech.glide:glide:4.11.0'
     annotationProcessor 'com.github.bumptech.glide:compiler:4.11.0'
+    implementation 'pub.devrel:easypermissions:3.0.0' // get dangerous permission
+    implementation 'com.github.dhaval2404:imagepicker:1.7.1'
 }
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.firebase-perf' // performance plugin

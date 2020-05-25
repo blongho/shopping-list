@@ -5,12 +5,11 @@ import android.app.NotificationManager;
 import android.content.ContentProvider;
 import android.os.Build.VERSION_CODES;
 import androidx.multidex.MultiDexApplication;
-import com.blongho.shoppinglist.util.AppPreferences;
-import com.google.android.gms.ads.MobileAds;
+import com.blongho.shoppinglist.util.PreferenceUtil;
 
 public class App extends MultiDexApplication {
 
-  public static AppPreferences PREFERENCE;
+  public static PreferenceUtil PREFERENCE;
   private static final String TAG = "App";
   public static final String NOTIFICATION_CHANNEL = "Shopping List Notifications";
 
@@ -34,7 +33,7 @@ public class App extends MultiDexApplication {
   public void onCreate() {
     super.onCreate();
     createNotificationChannel();
-    PREFERENCE = AppPreferences.getInstance(getApplicationContext());
+    PREFERENCE = PreferenceUtil.getInstance(getApplicationContext());
 
   }
 
