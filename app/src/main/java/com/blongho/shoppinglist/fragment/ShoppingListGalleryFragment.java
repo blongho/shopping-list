@@ -43,6 +43,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
   private ShoppingListGalleryAdapter adapter;
   private ShoppingList currentList;
   private ShoppingListManager listManager;
+
   public ShoppingListGalleryFragment() {
     // Required empty public constructor
   }
@@ -119,7 +120,8 @@ public class ShoppingListGalleryFragment extends Fragment implements
           userViewModel.getShoppingLists((int) userid);
       if (listsByUser != null && !listsByUser.isEmpty()) {
         Stream.of(listsByUser).forEach(listViewModel::delete);
-        Navigation.findNavController(requireView()).navigate(R.id.action_global_shoppingListGalleryFragment);
+        Navigation.findNavController(requireView())
+            .navigate(R.id.action_global_shoppingListGalleryFragment);
       } else {
         Toasty.warning(requireContext(), getString(R.string.shopping_list_empty)).show();
       }

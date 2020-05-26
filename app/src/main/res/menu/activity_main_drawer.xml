@@ -46,13 +46,17 @@
         android:id="@+id/navigation_about_us"
         android:icon="@drawable/ic_info"
         android:onClick="aboutUs"
-        android:title="@string/menu_about_us" />
-
+        android:title="@string/menu_about_shopping_list" />
       <item
         android:id="@+id/navigation_privacy_policy"
         android:icon="@drawable/ic_privacy"
         android:onClick="privacyPolicy"
         android:title="@string/menu_privacy_policy" />
+      <item
+        android:id="@+id/licenses"
+        android:icon="@drawable/ic_licences"
+        android:onClick="showLicences"
+        android:title="@string/licences" />
     </menu>
   </item>
 </menu>

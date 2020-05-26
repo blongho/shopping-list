@@ -16,9 +16,12 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import com.blongho.shoppinglist.databinding.ActivityMainBinding;
@@ -27,6 +30,7 @@ import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.AppUtils.LoadImageFromBitmapAsync;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.google.android.gms.oss.licenses.OssLicensesMenuActivity;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.textview.MaterialTextView;
 import es.dmoral.toasty.Toasty;
@@ -169,12 +173,44 @@ public class MainActivity extends AppCompatActivity {
   }
 
   public void privacyPolicy(MenuItem item) {
-    Toasty.info(getApplicationContext(), getString(R.string.menu_privacy_policy)).show();
+    //wToasty.info(getApplicationContext(), getString(R.string.menu_privacy_policy)).show();
+    Bundle data = new Bundle();
+    data.putString("url", getString(R.string.url_privacy_policy));
+    FragmentManager fragmentManager = getSupportFragmentManager();
+    Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
+    if (fragment != null) {
+      NavHostFragment.findNavController(fragment).navigate(R.id.action_global_webViewFragment,
+          data);
+    } else {
+      Toasty.error(getApplicationContext(), getString(R.string.error_loading_privacy_page)).show();
+    }
+    closeDrawer();
   }
 
   public void aboutUs(MenuItem item) {
-    Toasty.info(getApplicationContext(), getString(R.string.menu_about_us)).show();
+    Bundle data = new Bundle();
+    data.putString("url", getString(R.string.url_about_sl));
+    FragmentManager fragmentManager = getSupportFragmentManager();
+    Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
+    if (fragment != null) {
+      NavHostFragment.findNavController(fragment).navigate(R.id.action_global_webViewFragment,
+          data);
+    } else {
+      Toasty.error(getApplicationContext(), getString(R.string.error_loading_privacy_page)).show();
+    }
+    closeDrawer();
   }
 
+
+  private void closeDrawer() {
+    if (drawer.isDrawerOpen(GravityCompat.START)) {
+      drawer.closeDrawer(GravityCompat.START);
+    }
+  }
+
+  public void showLicences(MenuItem item) {
+    OssLicensesMenuActivity.setActivityTitle(getString(R.string.licences));
+    startActivity(new Intent(this, OssLicensesMenuActivity.class));
+  }
 }
 

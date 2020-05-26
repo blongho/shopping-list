@@ -191,5 +191,13 @@
   <string name="rationale_camera_and_file_storage">Grant permission for this app to open your camera and/or read from file</string>
   <string name="prompt_select_image_source">Select image source</string>
   <string name="item_bought">Mark done</string>
+  <string name="url_privacy_policy">https://blongho.github.io/sl/privacy-policy.html</string>
+  <string name="url_tos">https://blongho.github.io/sl/terms-and-conditions.html</string>
+  <string name="error_loading_privacy_page">An error occurred while trying to load the page</string>
+  <string name="url_about_sl">https://blongho.github.io/sl/about-shoppping-list</string>
+  <string name="licences">Licences</string>
+  <string name="menu_about_shopping_list">About this app</string>
+  <string name="info_page_loading">Loading...</string>
+  <string name="prompt_polite_waite">Please wait...</string>
 
 </resources>

@@ -306,4 +306,16 @@
     android:name="com.blongho.shoppinglist.MainActivity"
     android:label="app_bar_main"
     tools:layout="@layout/app_bar_main" />
+  <fragment
+    android:id="@+id/webViewFragment"
+    android:name="com.blongho.shoppinglist.fragment.WebViewFragment"
+    android:label="@string/app_name">
+    <argument
+      android:name="url"
+      app:argType="string"
+      app:nullable="true" />
+  </fragment>
+  <action
+    android:id="@+id/action_global_webViewFragment"
+    app:destination="@id/webViewFragment" />
 </navigation>

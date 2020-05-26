@@ -44,7 +44,7 @@ android {
 dependencies {
     def work_version = "2.3.4"
     def nav_version = "2.2.2"
-    def room_version= "2.2.5"
+    def room_version = "2.2.5"
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     implementation 'androidx.appcompat:appcompat:1.1.0'
@@ -78,7 +78,9 @@ dependencies {
     annotationProcessor 'com.github.bumptech.glide:compiler:4.11.0'
     implementation 'pub.devrel:easypermissions:3.0.0' // get dangerous permission
     implementation "androidx.work:work-runtime:$work_version"
+    implementation 'com.google.android.gms:play-services-oss-licenses:17.0.0'
 }
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.firebase-perf' // performance plugin
 apply plugin: 'androidx.navigation.safeargs'
+apply plugin: 'com.google.android.gms.oss-licenses-plugin'
