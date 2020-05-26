@@ -349,4 +349,11 @@ public class AppUtils {
     }
   }
 
+  private boolean isNetworkConnected(Context context) {
+    ConnectivityManager cm =
+        (ConnectivityManager) context.getApplicationContext()
+            .getSystemService(Context.CONNECTIVITY_SERVICE);
+
+    return cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected();
+  }
 }

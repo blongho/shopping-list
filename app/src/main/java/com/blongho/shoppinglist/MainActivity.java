@@ -32,6 +32,7 @@ import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.gms.oss.licenses.OssLicensesMenuActivity;
 import com.google.android.material.navigation.NavigationView;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textview.MaterialTextView;
 import es.dmoral.toasty.Toasty;
 
@@ -40,7 +41,6 @@ public class MainActivity extends AppCompatActivity {
   private static final String TAG = "MainActivity";
   private AppBarConfiguration mAppBarConfiguration;
   private DrawerLayout drawer;
-
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
@@ -173,30 +173,43 @@ public class MainActivity extends AppCompatActivity {
   }
 
   public void privacyPolicy(MenuItem item) {
-    //wToasty.info(getApplicationContext(), getString(R.string.menu_privacy_policy)).show();
-    Bundle data = new Bundle();
-    data.putString("url", getString(R.string.url_privacy_policy));
-    FragmentManager fragmentManager = getSupportFragmentManager();
-    Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
-    if (fragment != null) {
-      NavHostFragment.findNavController(fragment).navigate(R.id.action_global_webViewFragment,
-          data);
+    if (!AppUtils.isNetworkAvailable(getApplicationContext())) {
+      //Toasty.error(getApplicationContext(), getString(R.string.error_offline)).show();
+      Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT).show();
+
     } else {
-      Toasty.error(getApplicationContext(), getString(R.string.error_loading_privacy_page)).show();
+      Bundle data = new Bundle();
+      data.putString("url", getString(R.string.url_privacy_policy));
+      FragmentManager fragmentManager = getSupportFragmentManager();
+      Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
+      if (fragment != null) {
+        NavHostFragment.findNavController(fragment).navigate(R.id.action_global_webViewFragment,
+            data);
+      } else {
+        Toasty.error(getApplicationContext(), getString(R.string.error_loading_privacy_page))
+            .show();
+      }
     }
     closeDrawer();
   }
 
   public void aboutUs(MenuItem item) {
-    Bundle data = new Bundle();
-    data.putString("url", getString(R.string.url_about_sl));
-    FragmentManager fragmentManager = getSupportFragmentManager();
-    Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
-    if (fragment != null) {
-      NavHostFragment.findNavController(fragment).navigate(R.id.action_global_webViewFragment,
-          data);
+    if (!AppUtils.isNetworkAvailable(getApplicationContext())) {
+      //Toasty.error(getApplicationContext(), getString(R.string.error_offline)).show();
+      Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT).show();
     } else {
-      Toasty.error(getApplicationContext(), getString(R.string.error_loading_privacy_page)).show();
+      Bundle data = new Bundle();
+      data.putString("url", getString(R.string.url_about_sl));
+      FragmentManager fragmentManager = getSupportFragmentManager();
+      Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
+      if (fragment != null) {
+        NavHostFragment.findNavController(fragment).navigate(R.id.action_global_webViewFragment,
+            data);
+      } else {
+        Toasty.error(getApplicationContext(), getString(R.string.error_loading_privacy_page))
+            .show();
+      }
+
     }
     closeDrawer();
   }

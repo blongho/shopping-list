@@ -104,8 +104,8 @@
   <string name="menu_rate_app">Rate the app</string>
   <string name="menu_contact_us">Contact us</string>
   <string name="menu_about_us">About us</string>
-  <string name="menu_privacy_policy"><a href='http://www.example.com'>Privacy
-    policy</a></string>
+  <string name="menu_privacy_policy">Privacy
+    policy</string>
   <string name="default_email">example@email.com</string>
   <string name="default_username">anonymous</string>
   <string name="language_header">Language</string>
@@ -135,9 +135,9 @@
   <string name="unknown">unknown</string>
   <string name="title_share_shopping_list">Share list</string>
   <string name="tos_and_pp"><string name="agree_terms_privacy">By continuing, you agree to our
-    &lt;a href=http://www.example.com>Terms of Use&lt;/a> and read the &lt;a
-    href=http://www.example.com>Privacy Policy&lt;/a></string> </string>
-  <string name="terms_of_service"><a href="http://www.example.com">Terms of Service</a></string>
+    &lt;a https://blongho.github.io/sl/terms-and-conditions.html>Terms of Use&lt;/a> and read the &lt;a
+    https://blongho.github.io/sl/privacy-policy.html>Privacy Policy&lt;/a></string> </string>
+  <string name="terms_of_service">Terms of Service</string>
   <string name="or">OR</string>
   <string name="action_sign_in_anonymous">Sign in as an anonymous user</string>
   <string name="and">and</string>
@@ -199,5 +199,6 @@
   <string name="menu_about_shopping_list">About this app</string>
   <string name="info_page_loading">Loading...</string>
   <string name="prompt_polite_waite">Please wait...</string>
+  <string name="error_offline">Please connect to the internet!</string>
 
 </resources>
