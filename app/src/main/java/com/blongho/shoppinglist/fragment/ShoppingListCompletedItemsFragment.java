@@ -52,7 +52,7 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
   public View onCreateView(@NonNull LayoutInflater inflater,
       ViewGroup container, Bundle savedInstanceState) {
     binding = LayoutFragmentShoppingListCompletedItemsBinding.inflate(inflater, container, false);
-    final RecyclerView recyclerView = binding.recyclerView;
+    final RecyclerView recyclerView = binding.recyclerInclude.recyclerView;
 
     recyclerView
         .setLayoutManager(new LinearLayoutManager(requireContext().getApplicationContext()));

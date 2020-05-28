@@ -71,7 +71,7 @@ public class ShoppingListShopMode extends Fragment implements
 
   @Override
   public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
-    recyclerView = binding.shopRecyclerview;
+    recyclerView = binding.recyclerInclude.recyclerView;
     recyclerView.setPreserveFocusAfterLayout(true);
     recyclerView
         .setLayoutManager(new LinearLayoutManager(requireContext().getApplicationContext()));

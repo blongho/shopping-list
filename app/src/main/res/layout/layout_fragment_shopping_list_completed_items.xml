@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-  xmlns:app="http://schemas.android.com/apk/res-auto"
 
   xmlns:tools="http://schemas.android.com/tools">
   <data>
@@ -20,6 +19,7 @@
     android:id="@+id/navigation_shopping_list_completed_items"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layout_margin="@dimen/spacing_16dp"
     android:orientation="vertical"
     tools:context=".fragment.ShoppingListCompletedItems">
     <com.google.android.material.textview.MaterialTextView
@@ -30,19 +30,10 @@
       android:gravity="center"
       android:text="@{@string/no_completed_items(shoppingList.name)}"
       android:textAppearance="@android:style/TextAppearance.Large" />
-    <androidx.core.widget.NestedScrollView
-      android:id="@+id/nestedScrollView"
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:paddingBottom="@dimen/spacing_8dp">
-      <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recycler_view"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:scrollbars="vertical"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        tools:listitem="@layout/layout_item_view" />
-    </androidx.core.widget.NestedScrollView>
+    <include
+      android:id="@+id/recycler_include"
+      layout="@layout/layout_item_recycler_view" />
+
 
     <!--
     <com.google.android.gms.ads.AdView

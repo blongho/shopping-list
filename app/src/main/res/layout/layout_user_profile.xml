@@ -107,7 +107,7 @@
           style="@style/MyTextInputEditText"
           android:text="@={user.name}" />
       </com.google.android.material.textfield.TextInputLayout>
-      <Button
+      <com.google.android.material.button.MaterialButton
         android:id="@+id/user_profile_button_save"
         style="@style/Widget.AppCompat.Button.Borderless"
         android:layout_width="wrap_content"

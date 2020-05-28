@@ -10,6 +10,7 @@
     android:id="@+id/navigation_shop_mode"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layout_margin="@dimen/spacing_16dp"
     tools:context=".fragment.ShoppingListShopMode">
     <com.google.android.material.textview.MaterialTextView
       android:id="@+id/shop_recycler_empty_note"
@@ -20,17 +21,8 @@
       android:text="@{@string/shopping_list_empty(shoppingList.name)}"
       android:textAppearance="@android:style/TextAppearance.Large" />
 
-    <androidx.core.widget.NestedScrollView
-      android:layout_width="match_parent"
-      android:layout_height="match_parent">
-
-      <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/shop_recyclerview"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:lineSpacingMultiplier="1.2"
-        android:padding="16dp"
-        tools:listitem="@layout/layout_item_view" />
-    </androidx.core.widget.NestedScrollView>
+    <include
+      android:id="@+id/recycler_include"
+      layout="@layout/layout_item_recycler_view" />
   </FrameLayout>
 </layout>

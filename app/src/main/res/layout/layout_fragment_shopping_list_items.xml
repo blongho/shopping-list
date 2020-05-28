@@ -19,6 +19,7 @@
     android:id="@+id/navigation_shopping_list_items"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layout_margin="@dimen/spacing_16dp"
     android:orientation="vertical"
     tools:context=".fragment.ShoppingListItemsFragment">
     <com.google.android.material.textview.MaterialTextView
@@ -30,32 +31,27 @@
       android:text="@{@string/shopping_list_empty(shoppingList.name)}"
       android:textAppearance="@android:style/TextAppearance.Large"
       android:visibility="@{shoppingList.itemCount == 0? View.VISIBLE: View.GONE}" />
-    <androidx.core.widget.NestedScrollView
-      android:id="@+id/nestedScrollView"
+    <include
+      android:id="@+id/recycler_include"
+      layout="@layout/layout_item_recycler_view"
       android:layout_width="match_parent"
-      android:layout_height="wrap_content"
+      android:layout_height="match_parent"
       android:layout_marginBottom="@dimen/spacing_72dp"
-      android:paddingBottom="@dimen/spacing_8dp">
-      <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recycler_view"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:scrollbars="vertical"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        tools:listitem="@layout/layout_item_view" />
-    </androidx.core.widget.NestedScrollView>
+      android:paddingBottom="@dimen/spacing_8dp" />
+
+
     <View
       android:id="@+id/divider"
       android:layout_width="match_parent"
       android:layout_height="2dp"
       android:background="?android:attr/listDivider"
-      app:layout_anchor="@+id/nestedScrollView"
+      app:layout_anchor="@+id/recycler_include"
       app:layout_anchorGravity="bottom|center" />
     <androidx.core.widget.NestedScrollView
       android:id="@+id/bottom_sheet"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:background="#F1F8E9"
+      android:background="@color/inputBackground"
       app:behavior_peekHeight="@dimen/spacing_72dp"
       app:layout_behavior="@string/bottom_sheet_behavior">
       <LinearLayout
@@ -86,13 +82,13 @@
               android:inputType="textShortMessage"
               android:text="@={item.name}" />
           </com.google.android.material.textfield.TextInputLayout>
-          <Button
+          <com.google.android.material.textview.MaterialTextView
             android:id="@+id/item_add_button"
-            style="@style/Widget.AppCompat.Button.Borderless"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_weight="0.1"
             android:drawableEnd="@android:drawable/ic_input_add"
+            android:gravity="center_vertical"
             android:padding="@dimen/spacing_8dp"
             app:cornerRadius="@dimen/spacing_4dp" />
         </LinearLayout>
@@ -117,13 +113,13 @@
               android:inputType="text"
               android:text="@={item.description}" />
           </com.google.android.material.textfield.TextInputLayout>
-          <Button
+          <com.google.android.material.textview.MaterialTextView
             android:id="@+id/item_go_button"
-            style="@style/Widget.AppCompat.Button.Borderless"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_weight="0.1"
             android:drawableEnd="@android:drawable/ic_input_add"
+            android:gravity="center_vertical"
             android:padding="@dimen/spacing_8dp"
             app:cornerRadius="@dimen/spacing_4dp" />
         </LinearLayout>

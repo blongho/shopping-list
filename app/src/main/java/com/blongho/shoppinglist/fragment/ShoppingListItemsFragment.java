@@ -70,7 +70,7 @@ public class ShoppingListItemsFragment extends Fragment implements
   public View onCreateView(@NonNull LayoutInflater inflater,
       ViewGroup container, Bundle savedInstanceState) {
     binding = LayoutFragmentShoppingListItemsBinding.inflate(inflater, container, false);
-    final RecyclerView recyclerView = binding.recyclerView;
+    final RecyclerView recyclerView = binding.recyclerInclude.recyclerView;
     adapterItem = new AdapterListItems();
     adapterItem.setListener(this);
     recyclerView.setAdapter(adapterItem);
@@ -83,9 +83,10 @@ public class ShoppingListItemsFragment extends Fragment implements
             binding.recyclerEmptyNote.setVisibility(View.GONE);
           }
           adapterItem.submitList(
-              Stream.of(items).filterNot(Item::isDeleted)
+              Stream.of(items)
+                  .filterNot(Item::isDeleted)
+                  .filterNot(Item::isDeleted)
                   .sorted((a, b) -> Long.compare(b.getId(), a.getId()))
-                  .sorted((a, b) -> Boolean.compare(a.isBought(), b.isBought()))
                   .toList());
         });
 
@@ -262,8 +263,11 @@ public class ShoppingListItemsFragment extends Fragment implements
         break;
       case R.id.menu_shop_item_done:
         itemManager.markItemComplete(item);
+        /*
         Navigation.findNavController(requireView())
             .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
+
+         */
         break;
     }
 

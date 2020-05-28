@@ -53,8 +53,8 @@ public class ShoppingListDetails extends Fragment {
   public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
     super.onViewCreated(view, savedInstanceState);
     // find views by id
-    ViewPager viewPager = (ViewPager) view.findViewById(R.id.viewpager);
-    TabLayout tabLayout = (TabLayout) view.findViewById(R.id.tablayout);
+    ViewPager viewPager = view.findViewById(R.id.viewpager);
+    TabLayout tabLayout = view.findViewById(R.id.tablayout);
 
     // attach tablayout with viewpager
     tabLayout.setupWithViewPager(viewPager);
@@ -63,7 +63,7 @@ public class ShoppingListDetails extends Fragment {
 
     // add your fragments
     adapter.addFrag(new ShoppingListItemsFragment(), getString(R.string.title_item_list));
-    adapter.addFrag(new ShoppingListShopMode(), getString(R.string.title_shop_mode));
+    //adapter.addFrag(new ShoppingListShopMode(), getString(R.string.title_shop_mode));
     adapter.addFrag(new ShoppingListCompletedItemsFragment(),
         getString(R.string.title_completed_items));
 
