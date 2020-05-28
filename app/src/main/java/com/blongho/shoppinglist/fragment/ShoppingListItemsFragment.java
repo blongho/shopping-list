@@ -18,6 +18,9 @@ import android.widget.TextView.OnEditorActionListener;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.SearchView;
+import androidx.appcompat.widget.SearchView.OnQueryTextListener;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
@@ -41,6 +44,7 @@ import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback;
 import java.util.Date;
+import java.util.List;
 
 public class ShoppingListItemsFragment extends Fragment implements
     OnItemContextMenuListener,
@@ -82,12 +86,12 @@ public class ShoppingListItemsFragment extends Fragment implements
           } else {
             binding.recyclerEmptyNote.setVisibility(View.GONE);
           }
-          adapterItem.submitList(
-              Stream.of(items)
-                  .filterNot(Item::isDeleted)
-                  .filterNot(Item::isDeleted)
-                  .sorted((a, b) -> Long.compare(b.getId(), a.getId()))
-                  .toList());
+          final List<Item> correct = Stream.of(items)
+              .filterNot(Item::isDeleted)
+              .filterNot(Item::isBought)
+              .sorted((a, b) -> Long.compare(b.getId(), a.getId()))
+              .toList();
+          adapterItem.setItems(correct);
         });
 
     binding.setItem(new Item());
@@ -99,7 +103,8 @@ public class ShoppingListItemsFragment extends Fragment implements
 
   @Override
   public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
-    final BottomSheetBehavior bottomSheetBehavior = BottomSheetBehavior.from(binding.bottomSheet);
+    final BottomSheetBehavior<NestedScrollView> bottomSheetBehavior =
+        BottomSheetBehavior.from(binding.bottomSheet);
     bottomSheetBehavior.addBottomSheetCallback(BOTTOM_SHEET_CALLBACK);
     binding.itemName.requestFocus();
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
@@ -277,6 +282,20 @@ public class ShoppingListItemsFragment extends Fragment implements
   @Override
   public void onCreateOptionsMenu(@NonNull final Menu menu, @NonNull final MenuInflater inflater) {
     inflater.inflate(R.menu.menu_shopping_list, menu);
+    MenuItem search = menu.findItem(R.id.action_search);
+    SearchView searchView = (SearchView) search.getActionView();
+    searchView.setOnQueryTextListener(new OnQueryTextListener() {
+      @Override
+      public boolean onQueryTextSubmit(final String query) {
+        return false;
+      }
+
+      @Override
+      public boolean onQueryTextChange(final String newText) {
+        adapterItem.getFilter().filter(newText);
+        return false;
+      }
+    });
   }
 
   @Override

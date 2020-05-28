@@ -196,5 +196,6 @@
   <string name="info_page_loading">Loading…</string>
   <string name="prompt_polite_waite">Please wait…</string>
   <string name="error_offline">Please connect to the internet!</string>
+  <string name="search">Search</string>
 
 </resources>

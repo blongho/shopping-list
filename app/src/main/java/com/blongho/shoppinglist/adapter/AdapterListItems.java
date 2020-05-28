@@ -3,19 +3,26 @@ package com.blongho.shoppinglist.adapter;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
+import android.widget.Adapter;
+import android.widget.Filter;
+import android.widget.Filterable;
 import android.widget.PopupMenu;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil.ItemCallback;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
+import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.BR;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterListItems.ItemHolder;
 import com.blongho.shoppinglist.databinding.LayoutItemViewBinding;
 import com.blongho.shoppinglist.interfaces.OnItemContextMenuListener;
 import com.blongho.shoppinglist.model.Item;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-public class AdapterListItems extends ListAdapter<Item, ItemHolder> {
+public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements Filterable {
 
   private static final ItemCallback<Item> DIFF_CALLBACK = new ItemCallback<Item>() {
     /*
@@ -67,6 +74,38 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> {
 
   private OnItemContextMenuListener listener;
 
+  private List<Item> items = new ArrayList<>();
+  private Filter filter = new Filter() {
+    @Override
+    protected FilterResults performFiltering(final CharSequence constraint) {
+      List<Item> filteredList = new ArrayList<>();
+      if (constraint == null || constraint.length() == 0) {
+        filteredList = new ArrayList<>(getItems());
+      } else {
+        String filteredPattern = constraint.toString().toLowerCase().trim();
+        List<Item> items = getItems();
+        filteredList.addAll(
+            Stream.of(items).filter(it -> it.getName().toLowerCase().contains(filteredPattern))
+                .toList());
+        filteredList.addAll(Stream.of(items)
+            .filter(it -> it.getDescription().toLowerCase().contains(filteredPattern)).toList());
+
+      }
+      FilterResults results = new FilterResults();
+      results.values = filteredList;
+      return results;
+    }
+
+    @Override
+    protected void publishResults(final CharSequence constraint, final FilterResults results) {
+      submitList(Collections.unmodifiableList((List<Item>) results.values));
+    }
+  };
+
+  public List<Item> getItems() {
+    return items;
+  }
+
   public AdapterListItems() {
     super(DIFF_CALLBACK);
   }
@@ -79,26 +118,14 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> {
     return new ItemHolder(binding);
   }
 
-
-  @Override
-  public void onBindViewHolder(@NonNull final ItemHolder holder, final int position) {
-    final Item item = getItem(position);
-    holder.bind(item);
-    holder.itemViewBinding.itemMenu.setOnClickListener(
-        v -> {
-          final PopupMenu popupMenu = new PopupMenu(holder.itemView.getContext(), v);
-          popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_item, popupMenu.getMenu());
-          if(item.isBought()){
-            popupMenu.getMenu().removeItem(R.id.menu_shop_item_done);
-          }
-          popupMenu.setOnMenuItemClickListener(menu -> {
-            listener.onItemClick(item, menu);
-
-            return true;
-          });
-          popupMenu.show();
-        }
-    );
+  /**
+   * Submit the item list and create a copy of it for the search view
+   *
+   * @param itemList The items for this list
+   */
+  public void setItems(final List<Item> itemList) {
+    submitList(itemList);
+    items = new ArrayList<>(itemList);
   }
 
   /**
@@ -126,11 +153,46 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> {
     return super.getItemCount();
   }
 
+  @Override
+  public void onBindViewHolder(@NonNull final ItemHolder holder, final int position) {
+    final Item item = getItem(position);
+    holder.bind(item);
+    holder.itemViewBinding.itemMenu.setOnClickListener(
+        v -> {
+          final PopupMenu popupMenu = new PopupMenu(holder.itemView.getContext(), v);
+          popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_item, popupMenu.getMenu());
+          if (item.isBought()) {
+            popupMenu.getMenu().removeItem(R.id.menu_shop_item_done);
+          }
+          popupMenu.setOnMenuItemClickListener(menu -> {
+            listener.onItemClick(item, menu);
+
+            return true;
+          });
+          popupMenu.show();
+        }
+    );
+  }
+
+  /**
+   * <p>Returns a filter that can be used to constrain data with a filtering
+   * pattern.</p>
+   *
+   * <p>This method is usually implemented by {@link Adapter}
+   * classes.</p>
+   *
+   * @return a filter used to constrain data
+   */
+  @Override
+  public Filter getFilter() {
+    return filter;
+  }
 
   /**
    * Item view holder
    */
   static class ItemHolder extends RecyclerView.ViewHolder {
+
     final Context context;
     private final LayoutItemViewBinding itemViewBinding;
 
@@ -140,7 +202,7 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> {
       this.itemViewBinding = binding;
     }
 
-    void bind(Object obj) {
+    void bind(Item obj) {
       itemViewBinding.setVariable(BR.item, obj);
       itemViewBinding.executePendingBindings();
     }
