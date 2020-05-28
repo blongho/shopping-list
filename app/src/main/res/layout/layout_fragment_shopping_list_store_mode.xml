@@ -30,7 +30,7 @@
         android:layout_height="wrap_content"
         android:lineSpacingMultiplier="1.2"
         android:padding="16dp"
-        tools:listitem="@layout/layout_item_shop_mode" />
+        tools:listitem="@layout/layout_item_view" />
     </androidx.core.widget.NestedScrollView>
   </FrameLayout>
 </layout>

@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.blongho.shoppinglist.BR;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterItemShoppingMode.ItemHolder;
-import com.blongho.shoppinglist.databinding.LayoutItemShopModeBinding;
+import com.blongho.shoppinglist.databinding.LayoutItemViewBinding;
 import com.blongho.shoppinglist.interfaces.OnItemContextMenuListener;
 import com.blongho.shoppinglist.model.Item;
 
@@ -74,7 +74,7 @@ public class AdapterItemShoppingMode extends ListAdapter<Item, ItemHolder> {
   @NonNull
   @Override
   public ItemHolder onCreateViewHolder(@NonNull final ViewGroup parent, final int viewType) {
-    LayoutItemShopModeBinding binding = LayoutItemShopModeBinding
+    LayoutItemViewBinding binding = LayoutItemViewBinding
         .inflate(LayoutInflater.from(parent.getContext()), parent, false);
     return new ItemHolder(binding);
   }
@@ -84,7 +84,7 @@ public class AdapterItemShoppingMode extends ListAdapter<Item, ItemHolder> {
   public void onBindViewHolder(@NonNull final ItemHolder holder, final int position) {
     final Item item = getItem(position);
     holder.bind(item);
-    holder.itemViewBinding.shopItemMenu.setOnClickListener(
+    holder.itemViewBinding.itemMenu.setOnClickListener(
         v -> {
           final PopupMenu popupMenu = new PopupMenu(holder.itemView.getContext(), v);
           popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_item, popupMenu.getMenu());
@@ -131,9 +131,9 @@ public class AdapterItemShoppingMode extends ListAdapter<Item, ItemHolder> {
   static class ItemHolder extends RecyclerView.ViewHolder {
 
     Context context;
-    private final LayoutItemShopModeBinding itemViewBinding;
+    private final LayoutItemViewBinding itemViewBinding;
 
-    ItemHolder(LayoutItemShopModeBinding binding) {
+    ItemHolder(LayoutItemViewBinding binding) {
       super(binding.getRoot());
       context = binding.getRoot().getContext().getApplicationContext();
       this.itemViewBinding = binding;

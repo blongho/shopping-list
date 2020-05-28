@@ -12,6 +12,7 @@
     android:layout_width="match_parent"
     android:layout_height="@dimen/spacing_176dp"
     android:background="@drawable/side_nav_bar"
+    android:onClick="editProfile"
     android:gravity="bottom"
     android:orientation="vertical"
     android:paddingLeft="@dimen/spacing_16dp"
@@ -32,7 +33,6 @@
       android:id="@+id/user_display_name"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-
       android:layout_marginTop="@dimen/spacing_8dp"
       android:text="@={user.username, default=@string/nav_header_title}"
       android:textAppearance="@style/TextAppearance.AppCompat.Small" />
@@ -44,6 +44,5 @@
       android:layout_marginTop="@dimen/spacing_8dp"
       android:text="@={user.email, default=@string/nav_header_subtitle}"
       android:textAppearance="@style/TextAppearance.AppCompat.Small" />
-
   </LinearLayout>
 </layout>

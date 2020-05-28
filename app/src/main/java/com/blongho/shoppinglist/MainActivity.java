@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.ImageView;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
@@ -41,44 +42,30 @@ public class MainActivity extends AppCompatActivity {
   private static final String TAG = "MainActivity";
   private AppBarConfiguration mAppBarConfiguration;
   private DrawerLayout drawer;
+  private ActivityMainBinding mainBinding;
+  private UserViewModel userViewModel;
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     //etContentView(R.layout.activity_main);
-    final com.blongho.shoppinglist.databinding.ActivityMainBinding mainBinding = ActivityMainBinding
-        .inflate(getLayoutInflater());
+    mainBinding = ActivityMainBinding.inflate(getLayoutInflater());
     setContentView(mainBinding.getRoot());
     Toolbar toolbar =
         findViewById(R.id.toolbar);
     setSupportActionBar(toolbar);
-    final UserViewModel userViewModel = new ViewModelProvider(MainActivity.this)
-        .get(UserViewModel.class);
-
     drawer = mainBinding.drawerLayout;
-    //findViewById(R.id.drawer_layout);
-    NavigationView navigationView = mainBinding.navView;
-    //findViewById(R.id.nav_view);
 
-    userViewModel.getCurrentUser().observe(MainActivity.this, user -> {
-      App.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
-      App.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
-      ((MaterialTextView) drawer.findViewById(R.id.user_email)).setText(user.getEmail());
-      ((MaterialTextView) drawer.findViewById(R.id.user_display_name)).setText(user.getUsername());
+    prepareNavigation();
 
-      new LoadImageFromBitmapAsync().execute((ImageView) drawer.findViewById(R.id.imageView));
+    userViewModel = new ViewModelProvider(MainActivity.this).get(UserViewModel.class);
 
-    });
-    // Passing each menu ID as a set of Ids because each
-    // menu should be considered as top level destinations.
-    mAppBarConfiguration = new AppBarConfiguration.Builder(
-        R.id.navigation_fragment_shopping_list_details, R.id.navigation_shopping_list_gallery)
-        .setDrawerLayout(drawer)
-        .build();
-    NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
-    NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
-    NavigationUI.setupWithNavController(navigationView, navController);
+    applyThemeColors();
 
+    updateUserProfile();
+  }
+
+  private void applyThemeColors() {
     if (Build.VERSION.SDK_INT >= 21) {
       getWindow()
           .setNavigationBarColor(ContextCompat.getColor(this, R.color.colorPrimary)); // Navigation
@@ -89,15 +76,30 @@ public class MainActivity extends AppCompatActivity {
     }
   }
 
-
-  /*
-  @Override
-  public boolean onCreateOptionsMenu(Menu menu) {
-    // Inflate the menu; this adds items to the action bar if it is present.
-    getMenuInflater().inflate(R.menu.main, menu);
-    return true;
+  private void updateUserProfile() {
+    userViewModel.getCurrentUser().observe(MainActivity.this, user -> {
+      App.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
+      App.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
+      ((MaterialTextView) drawer.findViewById(R.id.user_email)).setText(user.getEmail());
+      ((MaterialTextView) drawer.findViewById(R.id.user_display_name)).setText(user.getUsername());
+      new LoadImageFromBitmapAsync().execute((ImageView) drawer.findViewById(R.id.imageView));
+    });
   }
-*/
+
+  private void prepareNavigation() {
+    // Passing each menu ID as a set of Ids because each
+    // menu should be considered as top level destinations.
+    mAppBarConfiguration = new AppBarConfiguration.Builder(
+        R.id.navigation_fragment_shopping_list_details, R.id.navigation_shopping_list_gallery)
+        .setDrawerLayout(drawer)
+        .build();
+    NavigationView navigationView = mainBinding.navView;
+    NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
+    NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
+    NavigationUI.setupWithNavController(navigationView, navController);
+  }
+
+
   @Override
   public boolean onSupportNavigateUp() {
     NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
@@ -152,39 +154,36 @@ public class MainActivity extends AppCompatActivity {
             Uri.parse("http://play.google.com/store/apps/details?id=" + getPackageName())));
       }
     });
-
   }
 
   public void contactUs(MenuItem item) {
-    new Handler(Looper.getMainLooper()).post(() -> {
-      final Intent intent = new Intent(Intent.ACTION_SENDTO);
-      intent.setData(Uri.parse("mailto:")); // only email apps should handle this
-      intent.putExtra(Intent.EXTRA_EMAIL, new String[]{getString(R.string.developer_email)});
-      intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.contact_from_shopping_list));
-      intent.putExtra(Intent.EXTRA_TEXT,
-          getString(R.string.prompt_leave_device_info, AppUtils.getDeviceInfo()));
-      if (intent.resolveActivity(getPackageManager()) != null) {
-        startActivity(intent);
-      } else {
-        Toasty.error(getApplicationContext(), getString(R.string.error_sending_email)).show();
-        AppLogger.error(TAG, getString(R.string.error_sending_email));
-      }
-    });
+    final Intent intent = new Intent(Intent.ACTION_SENDTO);
+    intent.setData(Uri.parse("mailto:")); // only email apps should handle this
+    intent.putExtra(Intent.EXTRA_EMAIL, new String[]{getString(R.string.developer_email)});
+    intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.contact_from_shopping_list));
+    intent.putExtra(Intent.EXTRA_TEXT,
+        getString(R.string.prompt_leave_device_info, AppUtils.getDeviceInfo()));
+    if (intent.resolveActivity(getPackageManager()) != null) {
+      startActivity(intent);
+    } else {
+      Toasty.error(getApplicationContext(), getString(R.string.error_sending_email)).show();
+      AppLogger.error(TAG, getString(R.string.error_sending_email));
+    }
   }
 
   public void privacyPolicy(MenuItem item) {
     if (!AppUtils.isNetworkAvailable(getApplicationContext())) {
       //Toasty.error(getApplicationContext(), getString(R.string.error_offline)).show();
       Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT).show();
-
     } else {
       Bundle data = new Bundle();
       data.putString("url", getString(R.string.url_privacy_policy));
       FragmentManager fragmentManager = getSupportFragmentManager();
-      Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
-      if (fragment != null) {
-        NavHostFragment.findNavController(fragment).navigate(R.id.action_global_webViewFragment,
-            data);
+      Fragment supportFragment = fragmentManager.getPrimaryNavigationFragment();
+      if (supportFragment != null) {
+        NavHostFragment.findNavController(supportFragment)
+            .navigate(R.id.action_global_webViewFragment,
+                data);
       } else {
         Toasty.error(getApplicationContext(), getString(R.string.error_loading_privacy_page))
             .show();
@@ -209,11 +208,9 @@ public class MainActivity extends AppCompatActivity {
         Toasty.error(getApplicationContext(), getString(R.string.error_loading_privacy_page))
             .show();
       }
-
     }
     closeDrawer();
   }
-
 
   private void closeDrawer() {
     if (drawer.isDrawerOpen(GravityCompat.START)) {
@@ -224,6 +221,22 @@ public class MainActivity extends AppCompatActivity {
   public void showLicences(MenuItem item) {
     OssLicensesMenuActivity.setActivityTitle(getString(R.string.licences));
     startActivity(new Intent(this, OssLicensesMenuActivity.class));
+  }
+
+  public void editProfile(View view) {
+    FragmentManager fragmentManager = getSupportFragmentManager();
+    Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
+    if (fragment != null) {
+      NavHostFragment.findNavController(fragment)
+          .navigate(R.id.action_global_navigation_user_profile);
+    }
+    closeDrawer();
+  }
+
+  @Override
+  protected void onResume() {
+    super.onResume();
+    updateUserProfile();
   }
 }
 
