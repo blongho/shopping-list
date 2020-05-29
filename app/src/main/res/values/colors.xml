@@ -14,7 +14,7 @@
   <color name="white">#FFFFFF</color>
   <color name="background">#FAFAFA</color>
   <color name="item_bought">#F3E5F5</color>
-  <color name="colorPrimary">#004D40</color>
+  <color name="colorPrimary">#009688</color>
   <color name="colorPrimaryVariant">#00695C</color>
   <color name="colorOnPrimary">#FFFFFF</color>
   <color name="colorSecondaryVariant">#0039CB</color>
@@ -22,7 +22,7 @@
   <color name="colorError">#F44336</color>
   <color name="colorOnError">#FFFFFF</color>
   <color name="colorSurface">#FFFFFF</color>
-  <color name="colorOnSurface">#E65100</color>
-  <color name="colorOnBackground">#827717</color>
+  <color name="colorOnSurface">#1C1A1A</color>
+  <color name="colorOnBackground">#FF6F00</color>
   <color name="inputBackground">#E3F2FD</color>
 </resources>
