@@ -9,13 +9,15 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.SearchView;
+import androidx.appcompat.widget.SearchView.OnQueryTextListener;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.R;
-import com.blongho.shoppinglist.adapter.AdapterCompleteItem;
+import com.blongho.shoppinglist.adapter.AdapterListItems;
 import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListCompletedItemsBinding;
 import com.blongho.shoppinglist.interfaces.OnItemContextMenuListener;
 import com.blongho.shoppinglist.model.Item;
@@ -32,7 +34,7 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
     OnItemContextMenuListener {
 
   private static final String TAG = "FragmentHome";
-  private AdapterCompleteItem adapterCompleteItem;
+  private AdapterListItems adapterCompleteItem;
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
   private LayoutFragmentShoppingListCompletedItemsBinding binding;
@@ -56,7 +58,7 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
 
     recyclerView
         .setLayoutManager(new LinearLayoutManager(requireContext().getApplicationContext()));
-    adapterCompleteItem = new AdapterCompleteItem();
+    adapterCompleteItem = new AdapterListItems();
     adapterCompleteItem.setListener(this);
     recyclerView.setAdapter(adapterCompleteItem);
     recyclerView.setPreserveFocusAfterLayout(true);
@@ -72,7 +74,7 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
 
           } else {
             binding.recyclerEmptyNote.setVisibility(View.GONE);
-            adapterCompleteItem.submitList(notBought);
+            adapterCompleteItem.setItems(notBought);
           }
         });
     setHasOptionsMenu(true);
@@ -103,6 +105,20 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
   public void onCreateOptionsMenu(@NonNull final Menu menu, @NonNull final MenuInflater inflater) {
     inflater.inflate(R.menu.menu_shopping_list, menu);
     menu.removeItem(R.id.menu_shopping_delete_all);
+    MenuItem search = menu.findItem(R.id.action_search);
+    SearchView searchView = (SearchView) search.getActionView();
+    searchView.setOnQueryTextListener(new OnQueryTextListener() {
+      @Override
+      public boolean onQueryTextSubmit(final String query) {
+        return false;
+      }
+
+      @Override
+      public boolean onQueryTextChange(final String newText) {
+        adapterCompleteItem.getFilter().filter(newText);
+        return false;
+      }
+    });
   }
 
   @Override

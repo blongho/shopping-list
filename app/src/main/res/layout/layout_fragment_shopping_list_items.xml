@@ -51,7 +51,7 @@
       android:id="@+id/bottom_sheet"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:background="@color/inputBackground"
+      android:background="@color/background"
       app:behavior_peekHeight="@dimen/spacing_72dp"
       app:layout_behavior="@string/bottom_sheet_behavior">
       <LinearLayout
@@ -82,15 +82,14 @@
               android:inputType="textShortMessage"
               android:text="@={item.name}" />
           </com.google.android.material.textfield.TextInputLayout>
-          <com.google.android.material.textview.MaterialTextView
+          <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/item_add_button"
+            android:layout_height="match_parent"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:background="@color/background"
             android:layout_weight="0.1"
-            android:drawableEnd="@android:drawable/ic_input_add"
-            android:gravity="center_vertical"
-            android:padding="@dimen/spacing_8dp"
-            app:cornerRadius="@dimen/spacing_4dp" />
+            android:drawableStart="@android:drawable/ic_input_add"
+            android:padding="@dimen/spacing_8dp" />
         </LinearLayout>
         <LinearLayout
           android:layout_width="match_parent"
@@ -113,15 +112,15 @@
               android:inputType="text"
               android:text="@={item.description}" />
           </com.google.android.material.textfield.TextInputLayout>
-          <com.google.android.material.textview.MaterialTextView
+          <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/item_go_button"
+            android:layout_height="match_parent"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:background="@color/background"
             android:layout_weight="0.1"
-            android:drawableEnd="@android:drawable/ic_input_add"
+            android:drawableStart="@android:drawable/ic_input_add"
             android:gravity="center_vertical"
-            android:padding="@dimen/spacing_8dp"
-            app:cornerRadius="@dimen/spacing_4dp" />
+            android:padding="@dimen/spacing_8dp" />
         </LinearLayout>
       </LinearLayout>
     </androidx.core.widget.NestedScrollView>

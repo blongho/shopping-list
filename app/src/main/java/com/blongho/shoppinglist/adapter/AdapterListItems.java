@@ -2,6 +2,7 @@ package com.blongho.shoppinglist.adapter;
 
 import android.content.Context;
 import android.view.LayoutInflater;
+import android.view.MenuInflater;
 import android.view.ViewGroup;
 import android.widget.Adapter;
 import android.widget.Filter;
@@ -18,12 +19,14 @@ import com.blongho.shoppinglist.adapter.AdapterListItems.ItemHolder;
 import com.blongho.shoppinglist.databinding.LayoutItemViewBinding;
 import com.blongho.shoppinglist.interfaces.OnItemContextMenuListener;
 import com.blongho.shoppinglist.model.Item;
+import com.blongho.shoppinglist.util.AppLogger;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements Filterable {
 
+  private static final String TAG = "AdapterListItems";
   private static final ItemCallback<Item> DIFF_CALLBACK = new ItemCallback<Item>() {
     /*
      * Called to check whether two objects represent the same item.
@@ -89,6 +92,13 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
                 .toList());
         filteredList.addAll(Stream.of(items)
             .filter(it -> it.getDescription().toLowerCase().contains(filteredPattern)).toList());
+        try {
+          filteredList.addAll(
+              Stream.of(items).filter(it -> String.valueOf(it.getCost()).contains(filteredPattern))
+                  .toList());
+        } catch (Exception ex) {
+          AppLogger.error(TAG, "Error parsing cost -> " + ex.getLocalizedMessage());
+        }
 
       }
       FilterResults results = new FilterResults();
@@ -160,9 +170,11 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
     holder.itemViewBinding.itemMenu.setOnClickListener(
         v -> {
           final PopupMenu popupMenu = new PopupMenu(holder.itemView.getContext(), v);
-          popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_item, popupMenu.getMenu());
+          MenuInflater inflater = popupMenu.getMenuInflater();
           if (item.isBought()) {
-            popupMenu.getMenu().removeItem(R.id.menu_shop_item_done);
+            inflater.inflate(R.menu.menu_completed_item, popupMenu.getMenu());
+          } else {
+            popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_item, popupMenu.getMenu());
           }
           popupMenu.setOnMenuItemClickListener(menu -> {
             listener.onItemClick(item, menu);
