@@ -46,4 +46,5 @@
   <dimen name="zero">0dp</dimen>
   <dimen name="spacing_5dp">5dp</dimen>
   <dimen name="spacing_72dp">72dp</dimen>
+  <item name="corner_radius" format="float" type="dimen">2.0</item>
 </resources>

@@ -1,7 +1,11 @@
 package com.blongho.shoppinglist;
 
+import android.annotation.TargetApi;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Build.VERSION_CODES;
@@ -36,6 +40,7 @@ import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textview.MaterialTextView;
 import es.dmoral.toasty.Toasty;
+import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -237,6 +242,38 @@ public class MainActivity extends AppCompatActivity {
   protected void onResume() {
     super.onResume();
     updateUserProfile();
+  }
+
+  @Override
+  protected void attachBaseContext(Context base) {
+    super.attachBaseContext(updateBaseContextLocale(base));
+  }
+
+  private Context updateBaseContextLocale(Context context) {
+    final String language = App.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "");
+    Locale locale = new Locale(language);
+    Locale.setDefault(locale);
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+      return updateResourcesLocale(context, locale);
+    }
+
+    return updateResourcesLocaleLegacy(context, locale);
+  }
+
+  @TargetApi(Build.VERSION_CODES.N)
+  private Context updateResourcesLocale(Context context, Locale locale) {
+    Configuration configuration = context.getResources().getConfiguration();
+    configuration.setLocale(locale);
+    return context.createConfigurationContext(configuration);
+  }
+
+  private Context updateResourcesLocaleLegacy(Context context, Locale locale) {
+    Resources resources = context.getResources();
+    Configuration configuration = resources.getConfiguration();
+    configuration.locale = locale;
+    resources.updateConfiguration(configuration, resources.getDisplayMetrics());
+    return context;
   }
 }
 

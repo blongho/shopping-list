@@ -96,8 +96,7 @@ public class ShoppingListItemsFragment extends Fragment implements
 
     binding.setItem(new Item());
     binding.setLifecycleOwner(requireActivity());
-
-    return binding.getRoot();
+        return binding.getRoot();
   }
 
 
@@ -106,6 +105,7 @@ public class ShoppingListItemsFragment extends Fragment implements
     final BottomSheetBehavior<NestedScrollView> bottomSheetBehavior =
         BottomSheetBehavior.from(binding.bottomSheet);
     bottomSheetBehavior.addBottomSheetCallback(BOTTOM_SHEET_CALLBACK);
+
     binding.itemName.requestFocus();
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
@@ -137,6 +137,7 @@ public class ShoppingListItemsFragment extends Fragment implements
     itemManager = new ItemManager(itemViewModel, binding.getRoot());
     listManager = new ShoppingListManager(listViewModel, binding.getRoot());
     listManager.setItemViewModel(itemViewModel);
+
     setHasOptionsMenu(true);
   }
 
