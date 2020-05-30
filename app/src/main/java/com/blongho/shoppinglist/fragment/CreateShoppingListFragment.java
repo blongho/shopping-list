@@ -16,15 +16,13 @@ import android.widget.TextView.OnEditorActionListener;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
-import com.blongho.shoppinglist.App;
+import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.LayoutFragmentCreateShoppingListBinding;
 import com.blongho.shoppinglist.model.ShoppingList;
-import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
@@ -72,7 +70,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
       final ShoppingList list = listViewModel.selectByName(shoppingList.toLowerCase());
       binding.setShoppingList(list);
 
-      App.PREFERENCE.updateString(EDITABLE_LIST, shoppingList);
+      EntryPoint.PREFERENCE.updateString(EDITABLE_LIST, shoppingList);
 
       binding.editTextDialogInputTitle
           .setText(getString(R.string.edit_list, binding.getShoppingList().getName()));
@@ -88,15 +86,12 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
     super.onActivityCreated(savedInstanceState);
 
-    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), new Observer<User>() {
-      @Override
-      public void onChanged(final User user) {
-        binding.setUser(user);
-        AppLogger.info(TAG, "onCreate: Current user " + user);
-        if (user != null) {
-          App.PREFERENCE
-              .updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
-        }
+    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
+      binding.setUser(user);
+      AppLogger.info(TAG, "onCreate: Current user " + user);
+      if (user != null) {
+        EntryPoint.PREFERENCE
+            .updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
       }
     });
     binding.setLifecycleOwner(requireActivity());
@@ -137,7 +132,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
         AppLogger.info(TAG, "Creating a shopping list");
         final ShoppingList list = new ShoppingList(value, binding.getUser().getId());
         listViewModel.insert(list);
-        App.PREFERENCE
+        EntryPoint.PREFERENCE
             .updateString(PreferenceUtil.CURRENT_SHOPPING_LIST,
                 list.getName());
         //listViewModel.setCurrentList(listViewModel.getCurrentShoppingList());

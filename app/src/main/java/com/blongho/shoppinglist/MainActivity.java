@@ -83,8 +83,8 @@ public class MainActivity extends AppCompatActivity {
 
   private void updateUserProfile() {
     userViewModel.getCurrentUser().observe(MainActivity.this, user -> {
-      App.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
-      App.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
+      EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
+      EntryPoint.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
       ((MaterialTextView) drawer.findViewById(R.id.user_email)).setText(user.getEmail());
       ((MaterialTextView) drawer.findViewById(R.id.user_display_name)).setText(user.getUsername());
       new LoadImageFromBitmapAsync().execute((ImageView) drawer.findViewById(R.id.imageView));
@@ -250,7 +250,7 @@ public class MainActivity extends AppCompatActivity {
   }
 
   private Context updateBaseContextLocale(Context context) {
-    final String language = App.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "");
+    final String language = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "");
     Locale locale = new Locale(language);
     Locale.setDefault(locale);
 

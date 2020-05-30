@@ -18,14 +18,12 @@ import android.widget.TextView.OnEditorActionListener;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
-import com.blongho.shoppinglist.App;
+import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.LayoutFragmentEditItemBinding;
-import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
@@ -69,16 +67,12 @@ public class EditItemFragment extends Fragment implements
     super.onActivityCreated(savedInstanceState);
     itemViewModel.getSelectedItem().observe(getViewLifecycleOwner(), item -> {
       binding.setItem(item);
-      App.PREFERENCE.updateString(CURRENT_ITEM, item.getName());
+      EntryPoint.PREFERENCE.updateString(CURRENT_ITEM, item.getName());
       //AppLogger.info(TAG, "onChanged: " + item);
     });
 
-    listViewModel.getCurrentList().observe(getViewLifecycleOwner(), new Observer<ShoppingList>() {
-      @Override
-      public void onChanged(final ShoppingList shoppingList) {
-        binding.setCurrentList(shoppingList);
-      }
-    });
+    listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
+        shoppingList -> binding.setCurrentList(shoppingList));
     binding.setLifecycleOwner(getActivity());
     binding.navigationEditItem.itemEditUnitCost.setOnEditorActionListener(this);
     binding.navigationEditItem.itemEditQuantity.setOnEditorActionListener(this);
@@ -128,15 +122,12 @@ public class EditItemFragment extends Fragment implements
 
   @Override
   public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-    switch (item.getItemId()) {
-      case R.id.menu_save_item:
-        processItem();
-        break;
-      default:
-        return super.onOptionsItemSelected(item);
-
+    if (item.getItemId() == R.id.menu_save_item) {
+      processItem();
+      return true;
+    } else {
+      return super.onOptionsItemSelected(item);
     }
-    return super.onOptionsItemSelected(item);
   }
 
   private void processItem() {

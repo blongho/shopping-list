@@ -8,7 +8,7 @@ import android.media.RingtoneManager;
 import android.net.Uri;
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
-import com.blongho.shoppinglist.App;
+import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.MainActivity;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.util.AppLogger;
@@ -97,7 +97,7 @@ public class AppFirebaseMessagingService extends FirebaseMessagingService {
 
     Uri defaultSoundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
     NotificationCompat.Builder notificationBuilder =
-        new NotificationCompat.Builder(this, App.NOTIFICATION_CHANNEL)
+        new NotificationCompat.Builder(this, EntryPoint.NOTIFICATION_CHANNEL)
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle(title)
             .setContentText(messageBody)

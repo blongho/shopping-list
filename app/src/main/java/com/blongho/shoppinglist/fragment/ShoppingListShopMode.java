@@ -141,7 +141,7 @@ public class ShoppingListShopMode extends Fragment implements
   private void shareList() {
     AppUtils.shareTextToOtherApps(requireContext(),
         binding.getShoppingList().printable(requireContext()),
-        getString(R.string.title_share_shopping_list_with_friends,
+        requireContext().getString(R.string.title_share_shopping_list_with_friends,
             binding.getShoppingList().getName()));
   }
 

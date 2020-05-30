@@ -16,7 +16,7 @@ import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.RecyclerView;
 import com.annimon.stream.Stream;
-import com.blongho.shoppinglist.App;
+import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter.ShoppingListItemListener;
@@ -68,7 +68,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
     recyclerView.setAdapter(adapter);
     adapter.setListener(this);
     final long userId =
-        App.PREFERENCE.getLong(PreferenceUtil.CURRENT_USER_ID, -1L);
+        EntryPoint.PREFERENCE.getLong(PreferenceUtil.CURRENT_USER_ID, -1L);
 
     final List<ShoppingList> shoppingLists = listViewModel
         .getShoppingListsByUserId(userId);
@@ -115,7 +115,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
       addList();
       return true;
     } else if (item.getItemId() == R.id.menu_gallery_delete_all) {
-      long userid = App.PREFERENCE.getLong(PreferenceUtil.CURRENT_USER_ID, 0L);
+      long userid = EntryPoint.PREFERENCE.getLong(PreferenceUtil.CURRENT_USER_ID, 0L);
       final List<ShoppingList> listsByUser =
           userViewModel.getShoppingLists((int) userid);
       if (listsByUser != null && !listsByUser.isEmpty()) {
@@ -145,7 +145,8 @@ public class ShoppingListGalleryFragment extends Fragment implements
         break;
       case R.id.menu_shopping_list_share:
         AppUtils.shareTextToOtherApps(requireContext(), shoppingList.printable(requireContext()),
-            getString(R.string.title_share_shopping_list_with_friends, shoppingList.getName()));
+            requireContext().getString(R.string.title_share_shopping_list_with_friends,
+                shoppingList.getName()));
         break;
       case R.id.menu_shopping_list_details:
         detailsMode(shoppingList);

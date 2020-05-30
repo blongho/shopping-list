@@ -21,7 +21,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
-import com.blongho.shoppinglist.App;
+import com.blongho.shoppinglist.EntryPoint;
 import java.io.ByteArrayOutputStream;
 import java.lang.ref.WeakReference;
 import java.text.DateFormat;
@@ -172,7 +172,7 @@ public class AppUtils {
     configuration.setLocale(locale);
     resources.updateConfiguration(configuration, null);
     AppLogger.info(TAG, "setLocale: current language is " + lang);
-    App.PREFERENCE.updateString(PreferenceUtil.CURRENT_LANGUAGE, lang);
+    EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_LANGUAGE, lang);
   }
 
   public static void shareTextToOtherApps(@NonNull Context context, final String textToShare,
@@ -185,37 +185,19 @@ public class AppUtils {
     context.startActivity(Intent.createChooser(sendIntent, title));
   }
 
+  /**
+   * Check if there is network (internet) connection
+   *
+   * @param context The application context
+   * @return true if there is network
+   */
   public static boolean isNetworkAvailable(Context context) {
     ConnectivityManager connectivityManager
         = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
     NetworkInfo activeNetworkInfo = connectivityManager.getActiveNetworkInfo();
     return activeNetworkInfo != null && activeNetworkInfo.isConnected();
   }
-/*
-  public static void setLocale(Context context, @Nullable final String lang){
-    Locale locale = null;
-    if (lang == null) {
-      locale = new Locale(getCurrentLocaleLanguage());
-    } else {
-      locale = new Locale(lang.toLowerCase());
-    }
-    Resources resources = context.getResources();
-    Configuration configuration = resources.getConfiguration();
-    DisplayMetrics displayMetrics = resources.getDisplayMetrics();
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1){
-      configuration.setLocale(locale);
-    } else{
-      configuration.locale=locale;
-    }
-    if (Build.VERSION.SDK_INT > Build.VERSION_CODES.N){
-      context.createConfigurationContext(configuration);
-    } else {
-      resources.updateConfiguration(configuration,displayMetrics);
-    }
-    new AppPreferences(context).updateString(AppPreferences.CURRENT_LANGUAGE, lang);
-  }
 
- */
 
   public static String getDeviceInfo() {
     final String manufacturer = Build.MANUFACTURER;
@@ -228,6 +210,12 @@ public class AppUtils {
         + "\nAPI       " + os;
   }
 
+  /**
+   * Display a 'nice' duration pased
+   *
+   * @param date the time since event occurred
+   * @return a string with the difference in time passed.
+   */
   public static String timeAgo(final Date date) {
     final int SECOND_MILLIS = 1000;
     final int MINUTE_MILLIS = 60 * SECOND_MILLIS;
@@ -260,17 +248,26 @@ public class AppUtils {
     }
   }
 
+  /**
+   * Encodes a bitmap image to string and saves it to the shared preferences
+   *
+   * @param bitmap A bitmap object
+   */
   public static void saveBitmap(final Bitmap bitmap) {
     ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
     bitmap.compress(Bitmap.CompressFormat.PNG, 100, byteArrayOutputStream);
     byte[] byteArray = byteArrayOutputStream.toByteArray();
     String encoded = Base64.encodeToString(byteArray, Base64.DEFAULT);
-    App.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_IMAGE, encoded);
+    EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_IMAGE, encoded);
   }
 
+  /*
+    Get the current user image (String) from shared preferences and covert to Bitmap
+   */
   private static Bitmap getCurrentImage() {
-    final String base64encodedData = App.PREFERENCE.getString(PreferenceUtil.CURRENT_USER_IMAGE,
-        "");
+    final String base64encodedData = EntryPoint.PREFERENCE
+        .getString(PreferenceUtil.CURRENT_USER_IMAGE,
+            "");
     if (!base64encodedData.isEmpty()) {
       byte[] decodedString = Base64.decode(base64encodedData, Base64.DEFAULT);
       return BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
@@ -286,6 +283,9 @@ public class AppUtils {
     return null;
   }
 
+  /**
+   * Load the user profile image asynchronously
+   */
   public static class LoadImageFromBitmapAsync extends AsyncTask<ImageView, Bitmap, Bitmap> {
 
     private WeakReference<ImageView> imageView; // Use WeakReference to prevent context leak
@@ -338,7 +338,7 @@ public class AppUtils {
   }
 
 
-  public  static class PersistImageAsync extends AsyncTask<Bitmap, Void, Void> {
+  public static class PersistImageAsync extends AsyncTask<Bitmap, Void, Void> {
 
     @Override
     protected Void doInBackground(final Bitmap... bitmaps) {
@@ -349,11 +349,4 @@ public class AppUtils {
     }
   }
 
-  private boolean isNetworkConnected(Context context) {
-    ConnectivityManager cm =
-        (ConnectivityManager) context.getApplicationContext()
-            .getSystemService(Context.CONNECTIVITY_SERVICE);
-
-    return cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected();
-  }
 }

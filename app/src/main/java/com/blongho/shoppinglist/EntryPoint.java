@@ -7,7 +7,7 @@ import android.os.Build.VERSION_CODES;
 import androidx.multidex.MultiDexApplication;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 
-public class App extends MultiDexApplication {
+public class EntryPoint extends MultiDexApplication {
 
   public static PreferenceUtil PREFERENCE;
   private static final String TAG = "App";

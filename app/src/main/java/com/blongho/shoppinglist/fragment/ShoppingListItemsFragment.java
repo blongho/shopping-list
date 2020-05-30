@@ -78,25 +78,28 @@ public class ShoppingListItemsFragment extends Fragment implements
     adapterItem = new AdapterListItems();
     adapterItem.setListener(this);
     recyclerView.setAdapter(adapterItem);
-    recyclerView.setPreserveFocusAfterLayout(true);
-    listViewModel.getItemsWithShoppingListId(listViewModel.getCurrentList().getValue().getId())
-        .observe(getViewLifecycleOwner(), items -> {
-          if (items.isEmpty()) {
-            binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
-          } else {
-            binding.recyclerEmptyNote.setVisibility(View.GONE);
-          }
-          final List<Item> correct = Stream.of(items)
-              .filterNot(Item::isDeleted)
-              .filterNot(Item::isBought)
-              .sorted((a, b) -> Long.compare(b.getId(), a.getId()))
-              .toList();
-          adapterItem.setItems(correct);
-        });
+    //recyclerView.setPreserveFocusAfterLayout(true);
+    final ShoppingList list = listViewModel.getCurrentList().getValue();
+    if (list != null) {
+      listViewModel.getItemsWithShoppingListId(list.getId())
+          .observe(getViewLifecycleOwner(), items -> {
+            if (items.isEmpty()) {
+              binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
+            } else {
+              binding.recyclerEmptyNote.setVisibility(View.GONE);
+            }
+            final List<Item> correct = Stream.of(items)
+                .filterNot(Item::isDeleted)
+                .filterNot(Item::isBought)
+                .sorted((a, b) -> Long.compare(b.getId(), a.getId()))
+                .toList();
+            adapterItem.setItems(correct);
+          });
+    }
 
     binding.setItem(new Item());
     binding.setLifecycleOwner(requireActivity());
-        return binding.getRoot();
+    return binding.getRoot();
   }
 
 
@@ -305,7 +308,7 @@ public class ShoppingListItemsFragment extends Fragment implements
       case R.id.menu_shopping_list_share:
         AppUtils.shareTextToOtherApps(requireContext(),
             binding.getShoppingList().printable(requireContext()),
-            getString(R.string.title_share_shopping_list_with_friends,
+            requireContext().getString(R.string.title_share_shopping_list_with_friends,
                 binding.getShoppingList().getName()));
         return true;
       case R.id.menu_shopping_list_edit_name:

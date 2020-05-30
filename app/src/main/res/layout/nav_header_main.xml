@@ -23,8 +23,8 @@
 
     <de.hdodenhof.circleimageview.CircleImageView
       android:id="@+id/imageView"
-      android:layout_width="@dimen/spacing_32dp"
-      android:layout_height="@dimen/spacing_32dp"
+      android:layout_width="@dimen/spacing_64dp"
+      android:layout_height="@dimen/spacing_64dp"
       android:contentDescription="@string/nav_header_desc"
       android:src="@mipmap/ic_launcher"
       app:civ_border_width="2dp" />

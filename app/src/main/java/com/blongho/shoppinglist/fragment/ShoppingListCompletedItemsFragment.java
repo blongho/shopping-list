@@ -125,8 +125,10 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
   public boolean onOptionsItemSelected(@NonNull final MenuItem item) {
     switch (item.getItemId()) {
       case R.id.menu_shopping_list_share:
-        AppUtils.shareTextToOtherApps(requireContext(), binding.getShoppingList().printable(requireContext()),
-            getString(R.string.title_share_shopping_list_with_friends, binding.getShoppingList().getName()));
+        AppUtils.shareTextToOtherApps(requireContext(),
+            binding.getShoppingList().printable(requireContext()),
+            requireContext().getString(R.string.title_share_shopping_list_with_friends,
+                binding.getShoppingList().getName()));
         return true;
       case R.id.menu_shopping_list_edit_name:
         listManager.renameList(binding.getShoppingList());
