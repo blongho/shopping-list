@@ -41,7 +41,7 @@
           android:layout_height="wrap_content"
           android:layout_weight="0.1"
           android:contentDescription="@string/empty"
-          app:srcCompat="@drawable/ic_more_vertical" />
+          app:srcCompat="@drawable/ic_more_horizontal" />
       </LinearLayout>
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/shopping_list_item_count"

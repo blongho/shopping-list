@@ -44,7 +44,6 @@ import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback;
 import java.util.Date;
-import java.util.List;
 
 public class ShoppingListItemsFragment extends Fragment implements
     OnItemContextMenuListener,
@@ -88,12 +87,12 @@ public class ShoppingListItemsFragment extends Fragment implements
             } else {
               binding.recyclerEmptyNote.setVisibility(View.GONE);
             }
-            final List<Item> correct = Stream.of(items)
+            adapterItem.setItems(Stream.of(items)
                 .filterNot(Item::isDeleted)
                 .filterNot(Item::isBought)
                 .sorted((a, b) -> Long.compare(b.getId(), a.getId()))
-                .toList();
-            adapterItem.setItems(correct);
+                .distinct()
+                .toList());
           });
     }
 

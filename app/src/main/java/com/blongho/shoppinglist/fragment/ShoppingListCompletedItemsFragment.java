@@ -64,7 +64,8 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
     recyclerView.setPreserveFocusAfterLayout(true);
     listViewModel.getItemsWithShoppingListId(listViewModel.getCurrentList().getValue().getId())
         .observe(getViewLifecycleOwner(), items -> {
-          final List<Item> notBought = Stream.of(items).filter(Item::isBought)
+          final List<Item> notBought = Stream.of(items)
+              .filter(Item::isBought)
               .filterNot(Item::isDeleted)
               .toList();
           if (notBought.isEmpty()) {

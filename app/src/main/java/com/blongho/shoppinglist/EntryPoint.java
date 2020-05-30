@@ -4,14 +4,41 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.ContentProvider;
 import android.os.Build.VERSION_CODES;
+import android.os.Bundle;
 import androidx.multidex.MultiDexApplication;
 import com.blongho.shoppinglist.util.PreferenceUtil;
+import com.google.firebase.analytics.FirebaseAnalytics;
 
 public class EntryPoint extends MultiDexApplication {
 
   public static PreferenceUtil PREFERENCE;
   private static final String TAG = "App";
   public static final String NOTIFICATION_CHANNEL = "Shopping List Notifications";
+  private static FirebaseAnalytics ANALYTICS;
+
+  public static void logEvent(final String id, final String itemName, final String contentType) {
+    Bundle bundle = new Bundle();
+    bundle.putString(FirebaseAnalytics.Param.ITEM_ID, id);
+    bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, itemName);
+    bundle.putString(FirebaseAnalytics.Param.CONTENT_TYPE, contentType);
+    ANALYTICS.logEvent(FirebaseAnalytics.Event.SELECT_CONTENT, bundle);
+  }
+
+  private void createNotificationChannel() {
+    if (android.os.Build.VERSION.SDK_INT >= VERSION_CODES.O) {
+      NotificationChannel channel = new NotificationChannel(
+          NOTIFICATION_CHANNEL,
+          getResources().getString(R.string.app_name),
+          NotificationManager.IMPORTANCE_DEFAULT
+      );
+      channel.setDescription(getString(R.string.app_channel_description,
+          getString(R.string.app_name)));
+      NotificationManager manager = getSystemService(NotificationManager.class);
+      if (manager != null) {
+        manager.createNotificationChannel(channel);
+      }
+    }
+  }
 
   /**
    * Called when the application is starting, before any activity, service, or receiver objects
@@ -34,22 +61,6 @@ public class EntryPoint extends MultiDexApplication {
     super.onCreate();
     createNotificationChannel();
     PREFERENCE = PreferenceUtil.getInstance(getApplicationContext());
-
-  }
-
-  private void createNotificationChannel() {
-    if (android.os.Build.VERSION.SDK_INT >= VERSION_CODES.O) {
-      NotificationChannel channel = new NotificationChannel(
-          NOTIFICATION_CHANNEL,
-          getResources().getString(R.string.app_name),
-          NotificationManager.IMPORTANCE_DEFAULT
-      );
-      channel.setDescription(getString(R.string.app_channel_description,
-          getString(R.string.app_name)));
-      NotificationManager manager = getSystemService(NotificationManager.class);
-      if (manager != null) {
-        manager.createNotificationChannel(channel);
-      }
-    }
+    ANALYTICS = FirebaseAnalytics.getInstance(getApplicationContext());
   }
 }

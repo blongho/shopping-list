@@ -198,5 +198,22 @@
   <string name="prompt_polite_waite">Please wait…</string>
   <string name="error_offline">Please connect to the internet!</string>
   <string name="search">Search</string>
-
+  <string name="info_share_app">I think you might find this useful</string>
+  <string name="app_author">Author</string>
+  <string name="app_version">Version</string>
+  <string name="app_send_author_email">Send me an email</string>
+  <!-- AUTHOR DATA-->
+  <string name="author_name">Bernard Longho</string>
+  <string name="author_email">blongho02@gmail.com</string>
+  <string name="author_website">https://blongho.github.io/</string>
+  <string name="author_location">Stockholm, Sweden</string>
+  <string name="author_avatar">https://blongho.github.io/profile/bernard.jpg</string>
+  <string name="author_twitter">https://twitter.com/blongho</string>
+  <string name="author_github">https://github.com/blongho</string>
+  <string name="author_facebook">https://www.facebook.com/blongho02/</string>
+  <string name="author_linkedIn">https://www.linkedin.com/in/blongho</string>
+  <string name="social_twitter">Follow me  twitter</string>
+  <string name="social_github">Follow me at Github</string>
+  <string name="social_linkedIn">Check me out at LinkedIn</string>
+  <!--END  AUTHOR DATA-->
 </resources>

@@ -11,7 +11,7 @@ android {
         minSdkVersion 19
         targetSdkVersion 29
         versionCode 1
-        versionName "1.0"
+        versionName "1.0.0"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         javaCompileOptions {
@@ -85,6 +85,8 @@ dependencies {
     implementation 'pub.devrel:easypermissions:3.0.0' // get dangerous permission
     implementation "androidx.work:work-runtime:$work_version"
     implementation 'com.google.android.gms:play-services-oss-licenses:17.0.0'
+    implementation 'com.github.daniel-stoneuk:material-about-library:3.1.2'
+    implementation "com.mikepenz:iconics-core:2.9.5@aar"
 }
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.firebase-perf' // performance plugin

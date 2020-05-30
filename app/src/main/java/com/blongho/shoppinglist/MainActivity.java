@@ -14,7 +14,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.ImageView;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -39,6 +38,7 @@ import com.google.android.gms.oss.licenses.OssLicensesMenuActivity;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textview.MaterialTextView;
+import de.hdodenhof.circleimageview.CircleImageView;
 import es.dmoral.toasty.Toasty;
 import java.util.Locale;
 
@@ -85,9 +85,20 @@ public class MainActivity extends AppCompatActivity {
     userViewModel.getCurrentUser().observe(MainActivity.this, user -> {
       EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
       EntryPoint.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
-      ((MaterialTextView) drawer.findViewById(R.id.user_email)).setText(user.getEmail());
-      ((MaterialTextView) drawer.findViewById(R.id.user_display_name)).setText(user.getUsername());
-      new LoadImageFromBitmapAsync().execute((ImageView) drawer.findViewById(R.id.imageView));
+      final MaterialTextView emailView = (MaterialTextView) findViewById(R.id.user_email);
+      final MaterialTextView displayNameView =
+          (MaterialTextView) findViewById(R.id.user_display_name);
+      final CircleImageView userImage = (CircleImageView) findViewById(R.id.imageView);
+      if (emailView != null) {
+        emailView.setText(user.getEmail());
+      }
+      if (displayNameView != null) {
+        displayNameView.setText(user.getUsername());
+      }
+
+      if (userImage != null) {
+        new LoadImageFromBitmapAsync().execute(userImage);
+      }
     });
   }
 
@@ -129,7 +140,7 @@ public class MainActivity extends AppCompatActivity {
         shareIntent.setType("text/plain");
         shareIntent.putExtra(Intent.EXTRA_SUBJECT,
             getResources().getString(R.string.app_name));
-        String shareMessage = "\nI think you might find this useful\n\n";
+        String shareMessage = getResources().getString(R.string.info_share_app);
         shareMessage = shareMessage + "https://play.google.com/store/apps/details?id="
             + BuildConfig.APPLICATION_ID + "\n\n";
         shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
