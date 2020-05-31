@@ -32,7 +32,7 @@ import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.AppUtils.LoadImageFromBitmapAsync;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
-import com.google.android.gms.oss.licenses.OssLicensesMenuActivity;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textview.MaterialTextView;
@@ -85,7 +85,7 @@ public class MainActivity extends AppCompatActivity {
       final MaterialTextView emailView = (MaterialTextView) findViewById(R.id.user_email);
       final MaterialTextView displayNameView =
           (MaterialTextView) findViewById(R.id.user_display_name);
-      final CircleImageView userImage = (CircleImageView) findViewById(R.id.imageView);
+      final CircleImageView userImage = (CircleImageView) findViewById(R.id.user_image);
       if (emailView != null) {
         emailView.setText(user.getEmail());
       }
@@ -138,7 +138,7 @@ public class MainActivity extends AppCompatActivity {
         shareIntent.putExtra(Intent.EXTRA_SUBJECT,
             getResources().getString(R.string.app_name));
         String shareMessage = getResources().getString(R.string.info_share_app);
-        shareMessage = shareMessage + "https://play.google.com/store/apps/details?id="
+        shareMessage += " https://play.google.com/store/apps/details?id="
             + BuildConfig.APPLICATION_ID + "\n\n";
         shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
         startActivity(Intent.createChooser(shareIntent,
@@ -154,7 +154,7 @@ public class MainActivity extends AppCompatActivity {
   @RequiresApi(api = VERSION_CODES.LOLLIPOP)
   public void rateApp(MenuItem item) {
     new Handler(Looper.getMainLooper()).post(() -> {
-      Uri uri = Uri.parse("market://details?id=" + getPackageName());
+      Uri uri = Uri.parse("market://details?id=" + BuildConfig.APPLICATION_ID);
       Intent intent = new Intent(Intent.ACTION_VIEW, uri);
       intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY
           | Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET
@@ -164,7 +164,8 @@ public class MainActivity extends AppCompatActivity {
         startActivity(Intent.createChooser(intent, getString(R.string.menu_rate_app)));
       } catch (ActivityNotFoundException e) {
         startActivity(new Intent(Intent.ACTION_VIEW,
-            Uri.parse("http://play.google.com/store/apps/details?id=" + getPackageName())));
+            Uri.parse(
+                "https://play.google.com/store/apps/details?id=" + BuildConfig.APPLICATION_ID)));
       }
     });
   }
@@ -187,49 +188,13 @@ public class MainActivity extends AppCompatActivity {
   public void privacyPolicy(MenuItem item) {
 
     if (!AppUtils.isNetworkAvailable(getApplicationContext())) {
-      //Toasty.error(getApplicationContext(), getString(R.string.error_offline)).show();
-      Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT).show();
+      setUpNetwork();
+      // Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT).show();
     } else {
       openLink(R.string.url_privacy_policy);
-/*
-      Bundle data = new Bundle();
-      data.putString("url", getString(R.string.url_privacy_policy));
-      FragmentManager fragmentManager = getSupportFragmentManager();
-      Fragment supportFragment = fragmentManager.getPrimaryNavigationFragment();
-      if (supportFragment != null) {
-        NavHostFragment.findNavController(supportFragment)
-            .navigate(R.id.action_global_webViewFragment,
-                data);
 
-
-      } else {
-        Toasty.error(getApplicationContext(), getString(R.string.error_loading_privacy_page))
-            .show();
-      }
-
- */
     }
 
-    closeDrawer();
-  }
-
-  public void aboutUs(MenuItem item) {
-    if (!AppUtils.isNetworkAvailable(getApplicationContext())) {
-      //Toasty.error(getApplicationContext(), getString(R.string.error_offline)).show();
-      Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT).show();
-    } else {
-      Bundle data = new Bundle();
-      data.putString("url", getString(R.string.url_about_sl));
-      FragmentManager fragmentManager = getSupportFragmentManager();
-      Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
-      if (fragment != null) {
-        NavHostFragment.findNavController(fragment).navigate(R.id.action_global_webViewFragment,
-            data);
-      } else {
-        Toasty.error(getApplicationContext(), getString(R.string.error_loading_privacy_page))
-            .show();
-      }
-    }
     closeDrawer();
   }
 
@@ -239,19 +204,9 @@ public class MainActivity extends AppCompatActivity {
     }
   }
 
-  public void showLicences(MenuItem item) {
-    OssLicensesMenuActivity.setActivityTitle(getString(R.string.licences));
-    startActivity(new Intent(this, OssLicensesMenuActivity.class));
-  }
 
   public void editProfile(View view) {
-    FragmentManager fragmentManager = getSupportFragmentManager();
-    Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
-    if (fragment != null) {
-      NavHostFragment.findNavController(fragment)
-          .navigate(R.id.action_global_navigation_user_profile);
-    }
-    closeDrawer();
+    goToUserProfile();
   }
 
   @Override
@@ -261,9 +216,10 @@ public class MainActivity extends AppCompatActivity {
   }
 
   public void termsOfService(MenuItem item) {
-    if(!AppUtils.isNetworkAvailable(getApplicationContext())){
-      Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT).show();
-    }else {
+    if (!AppUtils.isNetworkAvailable(getApplicationContext())) {
+      setUpNetwork();
+      //Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT).show();
+    } else {
       openLink(R.string.app_tos_url);
     }
     closeDrawer();
@@ -279,6 +235,47 @@ public class MainActivity extends AppCompatActivity {
       getApplicationContext().startActivity(viewIntent);
     } else {
       Toasty.error(getApplicationContext(), getString(R.string.error_loading_page)).show();
+    }
+  }
+
+  public void editProfile(MenuItem item) {
+    goToUserProfile();
+  }
+
+  private void goToUserProfile() {
+    boolean userHasChangedProfileBefore = EntryPoint.PREFERENCE.getBoolean(PreferenceUtil.USER_CHANGED_PROFILE,
+        false);
+    if (!userHasChangedProfileBefore) {
+      new MaterialAlertDialogBuilder(this)
+          .setTitle(getString(R.string.confirm_edit_profile))
+          .setMessage(getString(R.string.update_user_profile_info))
+          .setNegativeButton(android.R.string.no, (d, w) -> d.dismiss())
+          .setPositiveButton(android.R.string.ok, (v, w) -> {
+            profileSettings();
+            EntryPoint.PREFERENCE.updateBoolean(PreferenceUtil.USER_CHANGED_PROFILE, true);
+          })
+          .create()
+          .show();
+    } else {
+      profileSettings();
+    }
+    closeDrawer();
+  }
+
+  private void setUpNetwork() {
+    Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT)
+        .setAction(getString(R.string.enable_network),
+            v -> startActivity(new Intent(android.provider.Settings.ACTION_WIRELESS_SETTINGS))
+        )
+        .show();
+  }
+
+  private void profileSettings() {
+    FragmentManager fragmentManager = getSupportFragmentManager();
+    Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
+    if (fragment != null) {
+      NavHostFragment.findNavController(fragment)
+          .navigate(R.id.action_global_navigation_user_profile);
     }
   }
 }

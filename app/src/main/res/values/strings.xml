@@ -228,5 +228,11 @@
   <string name="communication">Communication</string>
   <string name="privacy_security">Privacy and Terms</string>
   <string name="error_loading_page">Error loading page</string>
+  <string name="confirm_edit_profile">Confirm updating your profile</string>
+  <string name="update_user_profile_info">\nBy clicking OK, you will have the possibility to
+    change your profile image, email, username or real name. These information are saved in
+  your device only  and it is merely for you to get a real look and feel. \n\nWe do not take
+    responsibility if you let un authorized users gain access to such information.\n</string>
+  <string name="enable_network">Enable network</string>
   <!-- END COMMUNICATION -->
 </resources>

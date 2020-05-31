@@ -1,0 +1,16 @@
+Do you still write your Shopping List on paper?
+Do you have to write down your shopping list each time you want to go shopping?
+Do still find it difficult tracking your monthly shopping expenses?
+
+If you answered yes to any of the above questions, then this app is here for you. 
+
+This version of the app comes with the following functionalities
+
+- User can create a Shopping List
+- A Shopping List can have unlimited number of items
+- An item can have a small description as well as estimated cost
+- An item, when created, can be updated (the name, description and cost can be updated)
+- An item can be set as bought or it can be deleted if not needed
+- A Shopping List should not have two items with same name
+- An item can belong to more than one Shopping List
+- A user can create more than one Shopping List

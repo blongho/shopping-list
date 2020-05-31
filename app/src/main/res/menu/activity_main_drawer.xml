@@ -35,8 +35,9 @@
         android:icon="@drawable/ic_settings"
         android:title="@string/title_settings" />
       <item
-        android:id="@+id/navigation_user_profile"
+        android:id="@+id/navigation_profile"
         android:icon="@drawable/ic_person"
+        android:onClick="editProfile"
         android:title="@string/pref_title_user_profile" />
     </menu>
   </item>

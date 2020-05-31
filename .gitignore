@@ -86,3 +86,8 @@ lint/reports/*.orig
 
 shopping-list-da329-firebase-adminsdk-1vrhc-f110d3b4ab.json
 shopping-list-da329-b7ab2da95ff1.json
+**.project
+.settings/
+app/.classpath
+app/.project
+app/.settings/
