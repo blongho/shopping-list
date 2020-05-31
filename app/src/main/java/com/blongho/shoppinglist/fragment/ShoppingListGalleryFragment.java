@@ -76,9 +76,11 @@ public class ShoppingListGalleryFragment extends Fragment implements
         Stream.of(shoppingLists).filterNot(ShoppingList::isDeleted).toList();
     if (notDeleted.isEmpty()) {
       binding.galleryNoShoppingList.setVisibility(View.VISIBLE);
+      binding.fabAddList.setVisibility(View.GONE);
       binding.galleryNoShoppingList.setOnClickListener(v -> addList());
     } else {
       binding.galleryNoShoppingList.setVisibility(View.GONE);
+      binding.fabAddList.setVisibility(View.VISIBLE);
     }
     adapter.submitList(notDeleted);
 

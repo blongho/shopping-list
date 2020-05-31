@@ -7,6 +7,7 @@
     android:id="@+id/navigation_shopping_list_gallery"
     android:icon="@drawable/ic_shopping_cart"
     android:title="@string/title_shopping_list_gallery" />
+
   <item android:title="@string/communicate">
     <menu>
       <item
@@ -39,24 +40,27 @@
         android:title="@string/pref_title_user_profile" />
     </menu>
   </item>
-
-  <item android:title="@string/info">
+  <item android:title="@string/privacy_security">
     <menu>
-      <item
-        android:id="@+id/navigation_about"
-        android:icon="@drawable/ic_info"
-        android:title="@string/menu_about_shopping_list" />
-      <!--
       <item
         android:id="@+id/navigation_privacy_policy"
         android:icon="@drawable/ic_privacy"
         android:onClick="privacyPolicy"
         android:title="@string/menu_privacy_policy" />
       <item
-        android:id="@+id/licenses"
-        android:icon="@drawable/ic_licences"
-        android:onClick="showLicences"
-        android:title="@string/licences" />-->
+        android:id="@+id/terms_of_service"
+        android:icon="@drawable/ic_info"
+        android:onClick="termsOfService"
+        android:title="@string/terms_of_service" />
+    </menu>
+
+  </item>
+  <item android:title="@string/about_app">
+    <menu>
+      <item
+        android:id="@+id/navigation_about"
+        android:icon="@drawable/ic_info"
+        android:title="@string/menu_about_shopping_list" />
     </menu>
   </item>
 </menu>

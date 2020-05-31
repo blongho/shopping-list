@@ -10,19 +10,34 @@
   <FrameLayout
     android:id="@+id/navigation_shopping_list_gallery"
     android:layout_width="match_parent"
-    android:layout_margin="@dimen/spacing_16dp"
     android:layout_height="match_parent"
     tools:context=".fragment.ShoppingListGalleryFragment">
     <androidx.coordinatorlayout.widget.CoordinatorLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent">
-      <Button
+      <LinearLayout
+        android:layout_margin="@dimen/spacing_16dp"
         android:id="@+id/gallery_no_shopping_list"
-        style="@style/Widget.AppCompat.Button.Borderless"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:orientation="vertical"
         android:layout_gravity="center_vertical"
-        android:text="@string/no_shopping_lists" />
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <com.google.android.material.textview.MaterialTextView
+          android:layout_width="match_parent"
+          android:padding="@dimen/spacing_8dp"
+          android:textAppearance="@style/TextAppearance.AppCompat.Large"
+          android:text="@string/no_shopping_lists"
+          android:layout_height="wrap_content"/>
+        <Button
+          android:padding="@dimen/spacing_8dp"
+          style="@style/Widget.AppCompat.Button.Borderless"
+          android:onClick="@{()->fragment.addList()}"
+          android:layout_width="match_parent"
+          android:text="@string/create_shopping_list"
+          android:layout_height="wrap_content"
+           />
+
+      </LinearLayout>
 
       <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -32,11 +47,12 @@
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
           android:scrollbars="horizontal"
-          app:layoutManager="androidx.recyclerview.widget.StaggeredGridLayoutManager"
+          app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
           tools:listitem="@layout/layout_shopping_list_gallery_item" />
       </androidx.core.widget.NestedScrollView>
       <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:layout_width="wrap_content"
+        android:id="@+id/fab_add_list"
         android:layout_height="wrap_content"
         android:layout_gravity="end|bottom"
         android:layout_margin="@dimen/spacing_16dp"

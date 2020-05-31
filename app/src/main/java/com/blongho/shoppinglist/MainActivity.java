@@ -1,11 +1,7 @@
 package com.blongho.shoppinglist;
 
-import android.annotation.TargetApi;
 import android.content.ActivityNotFoundException;
-import android.content.Context;
 import android.content.Intent;
-import android.content.res.Configuration;
-import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Build.VERSION_CODES;
@@ -14,7 +10,9 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.MenuItem;
 import android.view.View;
+import android.webkit.URLUtil;
 import androidx.annotation.RequiresApi;
+import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
@@ -40,7 +38,6 @@ import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textview.MaterialTextView;
 import de.hdodenhof.circleimageview.CircleImageView;
 import es.dmoral.toasty.Toasty;
-import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -188,10 +185,13 @@ public class MainActivity extends AppCompatActivity {
   }
 
   public void privacyPolicy(MenuItem item) {
+
     if (!AppUtils.isNetworkAvailable(getApplicationContext())) {
       //Toasty.error(getApplicationContext(), getString(R.string.error_offline)).show();
       Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT).show();
     } else {
+      openLink(R.string.url_privacy_policy);
+/*
       Bundle data = new Bundle();
       data.putString("url", getString(R.string.url_privacy_policy));
       FragmentManager fragmentManager = getSupportFragmentManager();
@@ -200,11 +200,16 @@ public class MainActivity extends AppCompatActivity {
         NavHostFragment.findNavController(supportFragment)
             .navigate(R.id.action_global_webViewFragment,
                 data);
+
+
       } else {
         Toasty.error(getApplicationContext(), getString(R.string.error_loading_privacy_page))
             .show();
       }
+
+ */
     }
+
     closeDrawer();
   }
 
@@ -255,36 +260,26 @@ public class MainActivity extends AppCompatActivity {
     updateUserProfile();
   }
 
-  @Override
-  protected void attachBaseContext(Context base) {
-    super.attachBaseContext(updateBaseContextLocale(base));
-  }
-
-  private Context updateBaseContextLocale(Context context) {
-    final String language = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "");
-    Locale locale = new Locale(language);
-    Locale.setDefault(locale);
-
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-      return updateResourcesLocale(context, locale);
+  public void termsOfService(MenuItem item) {
+    if(!AppUtils.isNetworkAvailable(getApplicationContext())){
+      Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT).show();
+    }else {
+      openLink(R.string.app_tos_url);
     }
-
-    return updateResourcesLocaleLegacy(context, locale);
+    closeDrawer();
   }
 
-  @TargetApi(Build.VERSION_CODES.N)
-  private Context updateResourcesLocale(Context context, Locale locale) {
-    Configuration configuration = context.getResources().getConfiguration();
-    configuration.setLocale(locale);
-    return context.createConfigurationContext(configuration);
-  }
-
-  private Context updateResourcesLocaleLegacy(Context context, Locale locale) {
-    Resources resources = context.getResources();
-    Configuration configuration = resources.getConfiguration();
-    configuration.locale = locale;
-    resources.updateConfiguration(configuration, resources.getDisplayMetrics());
-    return context;
+  private void openLink(@StringRes int url) {
+    final String mUrl = getString(url);
+    if (URLUtil.isValidUrl(mUrl)) {
+      Intent viewIntent =
+          new Intent(Intent.ACTION_VIEW,
+              Uri.parse(getString(url)));
+      viewIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      getApplicationContext().startActivity(viewIntent);
+    } else {
+      Toasty.error(getApplicationContext(), getString(R.string.error_loading_page)).show();
+    }
   }
 }
 

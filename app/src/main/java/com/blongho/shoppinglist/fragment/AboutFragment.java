@@ -1,201 +1,160 @@
 package com.blongho.shoppinglist.fragment;
 
 import android.content.Context;
-import android.graphics.Color;
+import android.content.Intent;
 import android.net.Uri;
-import android.os.Build.VERSION_CODES;
-import android.os.Bundle;
-import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
+import androidx.core.content.ContextCompat;
+import com.blongho.shoppinglist.BuildConfig;
 import com.blongho.shoppinglist.R;
+import com.blongho.shoppinglist.util.AppLogger;
 import com.danielstone.materialaboutlibrary.ConvenienceBuilder;
 import com.danielstone.materialaboutlibrary.MaterialAboutFragment;
 import com.danielstone.materialaboutlibrary.items.MaterialAboutActionItem;
 import com.danielstone.materialaboutlibrary.items.MaterialAboutTitleItem;
-import com.danielstone.materialaboutlibrary.model.MaterialAboutCard;
+import com.danielstone.materialaboutlibrary.model.MaterialAboutCard.Builder;
 import com.danielstone.materialaboutlibrary.model.MaterialAboutList;
-import com.danielstone.materialaboutlibrary.util.OpenSourceLicense;
+import com.google.android.gms.oss.licenses.OssLicensesMenuActivity;
 import com.mikepenz.iconics.IconicsDrawable;
+
 
 public class AboutFragment extends MaterialAboutFragment {
 
   private static final String TAG = "AboutFragment";
 
-  @Override
-  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
-    super.onActivityCreated(savedInstanceState);
-
-
-  }
-
-  @RequiresApi(api = VERSION_CODES.LOLLIPOP)
-  private MaterialAboutList createMaterialAboutList(final Context c, final int theme) {
-    MaterialAboutCard.Builder appCardBuilder = new MaterialAboutCard.Builder();
+  private MaterialAboutList createMaterialAboutList(final Context c) {
+    Builder appCardBuilder = new Builder();
 
     appCardBuilder.addItem(new MaterialAboutTitleItem.Builder()
         .text(getString(R.string.app_name))
         .desc("© 2020 " + getString(R.string.author_name))
-        .icon(R.mipmap.ic_sign_in_logo)
-        .setOnClickAction(
-            ConvenienceBuilder.createWebsiteOnClickAction(c,
-                Uri.parse(getString(R.string.author_website))))
+        .icon(R.mipmap.ic_launcher)
         .build());
 
     appCardBuilder.addItem(ConvenienceBuilder.createVersionActionItem(c,
         new IconicsDrawable(c)
             .sizeDp(18),
         getString(R.string.app_version),
-        false));
+        false)
+        .setIconRes(R.drawable.ic_info));
 
-    MaterialAboutCard.Builder authorCardBuilder = new MaterialAboutCard.Builder();
+    appCardBuilder.addItem(ConvenienceBuilder.createWebsiteActionItem(c,
+        new IconicsDrawable(c)
+            .sizeDp(18),
+        getString(R.string.report_an_issue),
+        false,
+        Uri.parse(getString(R.string.app_issue_report_url)))
+        .setIconRes(R.drawable.ic_bug));
+
+    Builder authorCardBuilder = new Builder();
     authorCardBuilder.title(getString(R.string.app_author));
-//        authorCardBuilder.titleColor(ContextCompat.getColor(c, R.color.colorAccent));
+    //authorCardBuilder.titleColor(ContextCompat.getColor(c, R.color.colorAccent));
 
     authorCardBuilder.addItem(new MaterialAboutActionItem.Builder()
         .text(R.string.author_name)
         .subText(R.string.author_location)
         .icon(new IconicsDrawable(c)
             .sizeDp(18))
+        .setOnClickAction(
+            ConvenienceBuilder.createWebsiteOnClickAction(c,
+                Uri.parse(getString(R.string.author_website))))
         .build());
+
     authorCardBuilder.addItem(new MaterialAboutActionItem.Builder()
         .text("LinkedIn")
-        .subText(getString(R.string.social_linkedIn))
+        .subText(getString(R.string.author_social_handle_linkedIn))
         .icon(R.drawable.ic_linkedin)
         .setOnClickAction(ConvenienceBuilder
-            .createWebsiteOnClickAction(c, Uri.parse(getString(R.string.author_linkedIn))))
+            .createWebsiteOnClickAction(c,
+                Uri.parse(getString(R.string.author_social_url_linkedIn))))
         .build());
     authorCardBuilder.addItem(new MaterialAboutActionItem.Builder()
         .text("Github")
-        .subText(getString(R.string.social_github))
+        .subText(getString(R.string.author_social_handle_github))
         .icon(R.drawable.ic_github)
         .setOnClickAction(ConvenienceBuilder
-            .createWebsiteOnClickAction(c, Uri.parse(getString(R.string.author_github))))
+            .createWebsiteOnClickAction(c, Uri.parse(getString(R.string.author_social_url_github))))
         .build());
 
     authorCardBuilder.addItem(new MaterialAboutActionItem.Builder()
         .text("Twitter")
-        .subText(getString(R.string.social_twitter))
+        .subText(getString(R.string.author_social_handle_twitter))
         .icon(R.drawable.ic_twitter)
         .setOnClickAction(ConvenienceBuilder
-            .createWebsiteOnClickAction(c, Uri.parse(getString(R.string.author_twitter))))
+            .createWebsiteOnClickAction(c,
+                Uri.parse(getString(R.string.author_social_url_twitter))))
         .build());
 
     authorCardBuilder.addItem(ConvenienceBuilder.createEmailItem(c,
-        c.getDrawable(R.drawable.ic_email),
-        getString(R.string.app_send_author_email), false, getString(R.string.author_email),
+        ContextCompat.getDrawable(c, R.drawable.ic_email),
+        getString(R.string.app_send_author_email), false, getString(R.string.author_social_email),
         ""));
 
-
-
-    MaterialAboutCard.Builder convenienceCardBuilder = new MaterialAboutCard.Builder();
-
-    convenienceCardBuilder.title("Convenience Builder");
-
-    convenienceCardBuilder.addItem(ConvenienceBuilder.createVersionActionItem(c,
+    Builder communicationBuilder = new Builder();
+    communicationBuilder.title(getString(R.string.communication));
+    communicationBuilder.addItem(ConvenienceBuilder.createRateActionItem(c,
         new IconicsDrawable(c)
             .sizeDp(18),
-        getString(R.string.app_version),
-        false));
-
-    convenienceCardBuilder.addItem(ConvenienceBuilder.createWebsiteActionItem(c,
-        new IconicsDrawable(c)
-            .sizeDp(18),
-        "Visit Website",
-        true,
-        Uri.parse("http://danstone.uk")));
-
-    convenienceCardBuilder.addItem(ConvenienceBuilder.createRateActionItem(c,
-        new IconicsDrawable(c)
-            .sizeDp(18),
-        "Rate this app",
+        getString(R.string.rate_this_app),
         null
-    ));
+    )
+        .setIconRes(R.drawable.ic_rate));
 
-    convenienceCardBuilder.addItem(ConvenienceBuilder.createEmailItem(c,
-        new IconicsDrawable(c)
-            .sizeDp(18),
-        "Send an email",
-        true,
-        "apps@danstone.uk",
-        "Question concerning MaterialAboutLibrary"));
-
-    convenienceCardBuilder.addItem(ConvenienceBuilder.createPhoneItem(c,
-        new IconicsDrawable(c)
-            .sizeDp(18),
-        "Call me",
-        true,
-        "+44 12 3456 7890"));
-
-    convenienceCardBuilder.addItem(ConvenienceBuilder.createMapItem(c,
-        new IconicsDrawable(c)
-            .sizeDp(18),
-        "Visit London",
-        null,
-        "London Eye"));
-
-    MaterialAboutCard.Builder otherCardBuilder = new MaterialAboutCard.Builder();
-    otherCardBuilder.title("Other");
-
-    otherCardBuilder.cardColor(Color.parseColor("#c0cfff"));
-
-    otherCardBuilder.addItem(new MaterialAboutActionItem.Builder()
-        .icon(new IconicsDrawable(c)
-            .sizeDp(18))
-        .text("HTML Formatted Sub Text")
-        .subTextHtml(
-            "This is <b>HTML</b> formatted <i>text</i> <br /> This is very cool because it allows lines to get very long which can lead to all kinds of possibilities. <br /> And line breaks. <br /> Oh and by the way, this card has a custom defined background.")
-        .setIconGravity(MaterialAboutActionItem.GRAVITY_TOP)
+    communicationBuilder.addItem(new MaterialAboutActionItem.Builder()
+        .text(getString(R.string.share_with_friends))
+        .icon(R.drawable.ic_share)
+        .setOnClickAction(this::shareApp)
         .build()
     );
 
-    return new MaterialAboutList(appCardBuilder.build(), authorCardBuilder.build(),
-        convenienceCardBuilder.build(), otherCardBuilder.build());
+
+    Builder info = new Builder();
+    info.title(getString(R.string.about_app));
+    info.addItem(ConvenienceBuilder.createWebsiteActionItem(c,
+        new IconicsDrawable(c)
+            .sizeDp(18),
+        getString(R.string.privacy_policy),
+        false,
+        Uri.parse(getString(R.string.app_privacy_url)))
+        .setIconRes(R.drawable.ic_privacy));
+
+    info.addItem(ConvenienceBuilder.createWebsiteActionItem(c,
+        new IconicsDrawable(c)
+            .sizeDp(18),
+        getString(R.string.terms_of_service),
+        false,
+        Uri.parse(getString(R.string.app_tos_url)))
+        .setIconRes(R.drawable.ic_info));
+
+    info.addItem(new MaterialAboutActionItem.Builder()
+        .text(R.string.oss_libraries)
+        .setOnClickAction(this::openSources)
+        .build());
+    return new MaterialAboutList(appCardBuilder.build(), authorCardBuilder.build());
   }
 
-  public static MaterialAboutList createMaterialAboutLicenseList(final Context c) {
-
-    MaterialAboutCard materialAboutLibraryLicenseCard = ConvenienceBuilder.createLicenseCard(c,
-        new IconicsDrawable(c)
-            .sizeDp(18),
-        "material-about-library", "2016", "Daniel Stone",
-        OpenSourceLicense.APACHE_2);
-
-    MaterialAboutCard androidIconicsLicenseCard = ConvenienceBuilder.createLicenseCard(c,
-        new IconicsDrawable(c)
-            .sizeDp(18),
-        "Android Iconics", "2016", "Mike Penz",
-        OpenSourceLicense.APACHE_2);
-
-    MaterialAboutCard leakCanaryLicenseCard = ConvenienceBuilder.createLicenseCard(c,
-        new IconicsDrawable(c)
-            .sizeDp(18),
-        "LeakCanary", "2015", "Square, Inc",
-        OpenSourceLicense.APACHE_2);
-
-    MaterialAboutCard mitLicenseCard = ConvenienceBuilder.createLicenseCard(c,
-        new IconicsDrawable(c)
-            .sizeDp(18),
-        "MIT Example", "2017", "Matthew Ian Thomson",
-        OpenSourceLicense.MIT);
-
-    MaterialAboutCard gplLicenseCard = ConvenienceBuilder.createLicenseCard(c,
-        new IconicsDrawable(c)
-            .sizeDp(18),
-        "GPL Example", "2017", "George Perry Lindsay",
-        OpenSourceLicense.GNU_GPL_3);
-
-    return new MaterialAboutList(
-        materialAboutLibraryLicenseCard,
-        androidIconicsLicenseCard,
-        leakCanaryLicenseCard,
-        mitLicenseCard,
-        gplLicenseCard);
+  private void openSources() {
+    startActivity(new Intent(requireContext(), OssLicensesMenuActivity.class));
   }
 
-  @RequiresApi(api = VERSION_CODES.LOLLIPOP)
+  private void shareApp() {
+    try {
+      Intent shareIntent = new Intent(Intent.ACTION_SEND);
+      shareIntent.setType("text/plain");
+      shareIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name));
+      String shareString =
+          getString(R.string.share_with_friends_text);
+      shareString += BuildConfig.APPLICATION_ID;
+      shareIntent.putExtra(Intent.EXTRA_TEXT, shareString);
+      startActivity(Intent.createChooser(shareIntent, getString(R.string.share_with_title)));
+    } catch (Exception e) {
+      AppLogger.error(TAG, e.getLocalizedMessage());
+    }
+  }
+
+
   @Override
   protected MaterialAboutList getMaterialAboutList(final Context activityContext) {
-    return createMaterialAboutList(activityContext, R.style.AppTheme);
+    return createMaterialAboutList(activityContext);
   }
 
 

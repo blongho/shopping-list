@@ -1,5 +1,6 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto">
+  <!--
   <ListPreference
     app:defaultValue="English"
     app:entries="@array/app_languages"
@@ -9,6 +10,7 @@
 
     app:title="@string/settings_title_language"
     app:useSimpleSummaryProvider="true" />
+-->
   <SwitchPreference
     android:summary="@string/pref_summary_notification"
     android:switchTextOff="@string/pref_summary_notification_disabled"

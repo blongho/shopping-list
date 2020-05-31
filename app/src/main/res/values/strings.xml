@@ -1,6 +1,6 @@
 <resources>
   <string name="app_name">Shopping List</string>
-  <string name="nav_header_title" translatable="false">Android Studio</string>
+  <string name="nav_header_title">Android Studio</string>
   <string name="nav_header_desc" translatable="false">Navigation header</string>
   <string name="action_settings">Settings</string>
 
@@ -15,7 +15,7 @@
   <string name="item_deleted">Item deleted</string>
   <string name="item_add_to_shopping_list">Add to shopping list</string>
   <string name="item_edit">Update item</string>
-  <string name="item_edit_cost_default" translatable="false">0.0</string>
+  <string name="item_edit_cost_default">0.0</string>
   <string name="item_edit_cost_text">Cost</string>
   <string name="hint_item_name">Name</string>
   <string name="hint_item_category">Category</string>
@@ -48,7 +48,7 @@
   <string name="cancel">Cancel</string>
   <string name="create">Create</string>
   <!-- Strings related to login -->
-  <string name="prompt_email">Email*</string>
+  <string name="prompt_email" translatable="false">Email*</string>
   <string name="prompt_password">Password*</string>
   <string name="action_sign_in">Sign in or register</string>
   <string name="action_sign_in_short">Sign in</string>
@@ -118,7 +118,7 @@
   <string name="edit_list">Change name of \'%1$s\'</string>
   <string name="edit">Edit</string>
   <string name="editing">Editing</string>
-  <string name="no_shopping_lists">You have no shopping list. Create one to get started</string>
+  <string name="no_shopping_lists">You have no shopping list.</string>
   <string name="estimated_cost">estimated cost</string>
   <string name="quantity">quantity</string>
   <string name="bought">bought</string>
@@ -131,13 +131,12 @@
   <string name="tos_and_pp"><string name="agree_terms_privacy">By continuing, you agree to our
     &lt;a https://blongho.github.io/sl/terms-and-conditions.html>Terms of Use&lt;/a> and read the &lt;a
     https://blongho.github.io/sl/privacy-policy.html>Privacy Policy&lt;/a></string> </string>
-  <string name="terms_of_service">Terms of Service</string>
   <string name="or">OR</string>
   <string name="action_sign_in_anonymous">Sign in as an anonymous user</string>
   <string name="and">and</string>
   <string name="deleted">deleted</string>
   <string name="error_no_email_client_installed">No email clients installed</string>
-  <string name="developer_email">benorine.info@gmail.com</string>
+  <string name="developer_email">@string/author_social_email</string>
   <string name="contact_from_shopping_list">Contact from Shopping List app</string>
   <string name="prompt_subject">Enter your subject here. Please be as detailed as possible</string>
   <string name="title_send_us_feed_back">We value your feedback</string>
@@ -171,7 +170,6 @@
   <string name="error_bad_number_format">Bad number format</string>
   <string name="hint_item_name_prompt_param">Add an item to \'%1$s\'</string>
   <string name="communicate">Communicate</string>
-  <string name="info">Info</string>
   <string name="delete_shopping_lists">Delete all lists</string>
   <string name="create_shopping_list">Create a new list</string>
   <string name="pref_key_language">language</string>
@@ -185,8 +183,7 @@
   <string name="rationale_camera_and_file_storage">Grant permission for this app to open your camera and/or read from file</string>
   <string name="prompt_select_image_source">Select image source</string>
   <string name="item_bought">Bought</string>
-  <string name="url_privacy_policy" translatable="false">https://blongho.github.io/sl/privacy-policy
-    .html</string>
+  <string name="url_privacy_policy" translatable="false">https://blongho.github.io/sl/privacy-policy</string>
   <string name="url_tos" translatable="false">https://blongho.github.io/sl/terms-and-conditions
     .html</string>
   <string name="error_loading_privacy_page">An error occurred while trying to load the page</string>
@@ -199,21 +196,37 @@
   <string name="error_offline">Please connect to the internet!</string>
   <string name="search">Search</string>
   <string name="info_share_app">I think you might find this useful</string>
-  <string name="app_author">Author</string>
-  <string name="app_version">Version</string>
-  <string name="app_send_author_email">Send me an email</string>
   <!-- AUTHOR DATA-->
-  <string name="author_name">Bernard Longho</string>
-  <string name="author_email">blongho02@gmail.com</string>
-  <string name="author_website">https://blongho.github.io/</string>
-  <string name="author_location">Stockholm, Sweden</string>
-  <string name="author_avatar">https://blongho.github.io/profile/bernard.jpg</string>
-  <string name="author_twitter">https://twitter.com/blongho</string>
-  <string name="author_github">https://github.com/blongho</string>
-  <string name="author_facebook">https://www.facebook.com/blongho02/</string>
-  <string name="author_linkedIn">https://www.linkedin.com/in/blongho</string>
-  <string name="social_twitter">@blongho</string>
-  <string name="social_github">@blongho</string>
-  <string name="social_linkedIn">@blongho</string>
+  <string name="author_name" translatable="false">Bernard Longho</string>
+  <string name="author_social_email" translatable="false">blongho02@gmail.com</string>
+  <string name="author_website" translatable="false">https://blongho.github.io/</string>
+  <string name="author_location" translatable="false">Stockholm, Sweden</string>
+  <string name="author_avatar_url" translatable="false">https://blongho.github.io/profile/bernard.jpg</string>
+  <string name="author_social_url_twitter" translatable="false">https://twitter.com/blongho</string>
+  <string name="author_social_url_github" translatable="false">https://github.com/blongho</string>
+  <string name="author_social_url_linkedIn" translatable="false">https://www.linkedin.com/in/blongho</string>
+  <string name="app_author">Author</string>
+  <string name="app_version" translatable="false">Version</string>
+  <string name="app_send_author_email" translatable="false">Send me an email</string>
+  <string name="author_social_handle_twitter" translatable="false">@blongho</string>
+  <string name="author_social_handle_github" translatable="false">@blongho</string>
+  <string name="author_social_handle_linkedIn" translatable="false">@blongho</string>
   <!--END  AUTHOR DATA-->
+  <!-- COMMUNICATION -->
+  <string name="rate_this_app">Rate this app</string>
+  <string name="share_with_friends">Share app with friends</string>
+  <string name="report_an_issue">Report an issue</string>
+  <string name="app_issue_report_url" translatable="false">https://blongho.atlassian.net/servicedesk/customer/portals/2</string>
+  <string name="share_with_friends_text">I like to share with you Country Data demo app \n https://play.google.com/store/apps/details?id=</string>
+  <string name="share_with_title">Share this app using…</string>
+  <string name="oss_libraries">Open source libraries</string>
+  <string name="app_tos_url" translatable="false">https://blongho.github.io/sl/terms-and-conditions.html</string>
+  <string name="app_privacy_url" translatable="false">https://blongho.github.io/sl/privacy-policy.html</string>
+  <string name="about_app" translatable="false">Info</string>
+  <string name="privacy_policy">Privacy policy</string>
+  <string name="terms_of_service">Terms of Service</string>
+  <string name="communication">Communication</string>
+  <string name="privacy_security">Privacy and Terms</string>
+  <string name="error_loading_page">Error loading page</string>
+  <!-- END COMMUNICATION -->
 </resources>
