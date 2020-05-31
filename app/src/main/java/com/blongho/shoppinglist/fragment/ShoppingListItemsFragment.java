@@ -30,7 +30,7 @@ import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterListItems;
 import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListItemsBinding;
-import com.blongho.shoppinglist.interfaces.OnItemContextMenuListener;
+import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
@@ -46,7 +46,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCa
 import java.util.Date;
 
 public class ShoppingListItemsFragment extends Fragment implements
-    OnItemContextMenuListener,
+    OnItemMenuClickListener,
     OnEditorActionListener {
 
   private static final String TAG = "ShoppingListItemsFragme";
@@ -261,7 +261,7 @@ public class ShoppingListItemsFragment extends Fragment implements
   }
 
   @Override
-  public void onItemClick(final Item item, final MenuItem menuItem) {
+  public void OnItemMenuClicked(final Item item, final MenuItem menuItem) {
     switch (menuItem.getItemId()) {
       case R.id.menu_shop_item_edit:
         itemManager.editItem(item);

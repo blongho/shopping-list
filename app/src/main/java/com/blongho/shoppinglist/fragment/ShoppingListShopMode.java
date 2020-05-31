@@ -18,7 +18,7 @@ import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterItemShoppingMode;
 import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListStoreModeBinding;
-import com.blongho.shoppinglist.interfaces.OnItemContextMenuListener;
+import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AppLogger;
@@ -32,7 +32,7 @@ import java.util.List;
 
 
 public class ShoppingListShopMode extends Fragment implements
-    OnItemContextMenuListener {
+    OnItemMenuClickListener {
 
   private static final String TAG = "ShoppingListShopMode";
   private ItemManager itemManager;
@@ -147,7 +147,7 @@ public class ShoppingListShopMode extends Fragment implements
 
 
   @Override
-  public void onItemClick(final Item item, final MenuItem menuItem) {
+  public void OnItemMenuClicked(final Item item, final MenuItem menuItem) {
     switch (menuItem.getItemId()) {
       case R.id.menu_shop_item_edit:
         itemManager.editItem(item);

@@ -12,7 +12,7 @@ import com.blongho.shoppinglist.BR;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterItemShoppingMode.ItemHolder;
 import com.blongho.shoppinglist.databinding.LayoutItemViewBinding;
-import com.blongho.shoppinglist.interfaces.OnItemContextMenuListener;
+import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
 import com.blongho.shoppinglist.model.Item;
 
 public class AdapterItemShoppingMode extends ListAdapter<Item, ItemHolder> {
@@ -65,7 +65,7 @@ public class AdapterItemShoppingMode extends ListAdapter<Item, ItemHolder> {
     }
   };
 
-  private OnItemContextMenuListener listener;
+  private OnItemMenuClickListener listener;
 
   public AdapterItemShoppingMode() {
     super(DIFF_CALLBACK);
@@ -92,7 +92,7 @@ public class AdapterItemShoppingMode extends ListAdapter<Item, ItemHolder> {
             popupMenu.getMenu().removeItem(R.id.menu_shop_item_done);
           }
           popupMenu.setOnMenuItemClickListener(menu -> {
-            listener.onItemClick(item, menu);
+            listener.OnItemMenuClicked(item, menu);
             return true;
           });
           popupMenu.show();
@@ -105,7 +105,7 @@ public class AdapterItemShoppingMode extends ListAdapter<Item, ItemHolder> {
    *
    * @param listener the listener
    */
-  public void setListener(final OnItemContextMenuListener listener) {
+  public void setListener(final OnItemMenuClickListener listener) {
     this.listener = listener;
   }
 

@@ -1,6 +1,7 @@
 package com.blongho.shoppinglist.adapter;
 
 import android.content.Context;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.MenuInflater;
 import android.view.ViewGroup;
@@ -17,7 +18,7 @@ import com.blongho.shoppinglist.BR;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterListItems.ItemHolder;
 import com.blongho.shoppinglist.databinding.LayoutItemViewBinding;
-import com.blongho.shoppinglist.interfaces.OnItemContextMenuListener;
+import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.util.AppLogger;
 import java.util.ArrayList;
@@ -75,7 +76,7 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
     }
   };
 
-  private OnItemContextMenuListener listener;
+  private OnItemMenuClickListener listener;
 
   private List<Item> items = new ArrayList<>();
   private Filter filter = new Filter() {
@@ -85,21 +86,23 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
       if (constraint == null || constraint.length() == 0) {
         filteredList = new ArrayList<>(getItems());
       } else {
-        String filteredPattern = constraint.toString().toLowerCase().trim();
+        final String filteredPattern = constraint.toString().toLowerCase().trim();
         List<Item> items = getItems();
         filteredList.addAll(
             Stream.of(items).filter(it -> it.getName().toLowerCase().contains(filteredPattern))
                 .toList());
         filteredList.addAll(Stream.of(items)
             .filter(it -> it.getDescription().toLowerCase().contains(filteredPattern)).toList());
-        try {
-          filteredList.addAll(
-              Stream.of(items).filter(it -> String.valueOf(it.getCost()).contains(filteredPattern))
-                  .toList());
-        } catch (Exception ex) {
-          AppLogger.error(TAG, "Error parsing cost -> " + ex.getLocalizedMessage());
+        if (TextUtils.isDigitsOnly(filteredPattern)) {
+          try {
+            filteredList.addAll(
+                Stream.of(items)
+                    .filter(it -> String.valueOf(it.getCost()).contains(filteredPattern))
+                    .toList());
+          } catch (Exception ex) {
+            AppLogger.error(TAG, "Error parsing cost -> " + ex.getLocalizedMessage());
+          }
         }
-
       }
       FilterResults results = new FilterResults();
       results.values = filteredList;
@@ -144,7 +147,7 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
    * @param listener the listener
    */
   public void setListener(
-      final OnItemContextMenuListener listener) {
+      final OnItemMenuClickListener listener) {
     this.listener = listener;
   }
 
@@ -177,7 +180,7 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
             popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_item, popupMenu.getMenu());
           }
           popupMenu.setOnMenuItemClickListener(menu -> {
-            listener.onItemClick(item, menu);
+            listener.OnItemMenuClicked(item, menu);
 
             return true;
           });

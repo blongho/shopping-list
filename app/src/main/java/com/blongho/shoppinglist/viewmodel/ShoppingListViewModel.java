@@ -18,8 +18,6 @@ public class ShoppingListViewModel extends AndroidViewModel {
   private final ShoppingListRepository repository;
   private LiveData<List<ShoppingList>> allShoppingLists;
   private final MutableLiveData<ShoppingList> currentList = new MutableLiveData<>();
-  private final MutableLiveData<HashMap<String, List<Item>>> mutableLiveData =
-      new MutableLiveData<>();
 
   public ShoppingListViewModel(@NonNull final Application application) {
     super(application);

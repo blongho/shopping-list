@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style> body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; padding:1em; } </style>
+    <title>Shopping List | about </title>
+</head>
+
+<body>
+    <main>
+        <h1>Motivation for Shopping List</h1>
+        <p>When i go out for grocery, my wife usually give me a piece of paper with the items to buy. If I do not forget it on the table in the kitchen, i will forget it inside the car. Even when i do not forget it, i have to constantly call here while buying
+            to confirm the brand and quantity of the various items. I once went to the shop with an under-estimation of the prices and i had to call her while i was at the cashier. This cycle has repeated at least once</p>
+        <p>I have therefore decided to create a simple Android application has the following features</p>
+        <ul>
+            <li>User can create a Shopping List</li>
+            <li>A Shopping List can have unlimited number of items</li>
+            <li>An item can have a small description as well as estimated cost </li>
+            <li>An item, when created, can be updated (the name, description and cost can be updated)</li>
+            <li>An item can be set as bought or it can be deleted if not needed</li>
+            <li>A Shopping List should not have two items with same name</li>
+            <li>An item can belong to more than one Shopping List</li>
+            <li>A user can create more than one Shopping List</li>
+            <li><b>More than one person can update a Shopping List. Won't it be nice to have my own preferred goodies in the list while my wife is at the shop? I mean, real time without calling?</b></li>
+            <li><b>A Shopping List can be re-used. Should one create a Shopping List every time?</b></li>
+
+        </ul>
+
+
+        <h2>Technical Details</h2>
+        <p>This app and all content were created by the Bernard Che Longho as a side project, in-order to keep his knowledge up-to-date with the latest Android developments. This app uses some of the newest architectural components in the Android framework.
+            Some of which include
+            <ul>
+                <li><a href="https://developer.android.com/topic/libraries/data-binding/two-way" target="_blank" rel="noopener noreferrer">Two-way data binding</a></li>
+                <li><a href="https://developer.android.com/guide/navigation" target="_blank" rel="noopener noreferrer">Navigation Componenents</a>
+                    <li><a href="https://developer.android.com/topic/libraries/architecture/livedata?hl=en" target="_blank" rel="noopener noreferrer">Live Data</a></li>
+                    <li><a href="https://developer.android.com/topic/libraries/architecture/room?hl=en" target="_blank" rel="noopener noreferrer">Room Persistence Library</a></li>
+                    <li><a href="https://developer.android.com/topic/libraries/architecture/viewmodel?hl=en" target="_blank" rel="noopener noreferrer">View Model</a></li>
+            </ul>
+
+            With these framework, Shopping List is built using the <b>one activity</b> pattern. It has just one activity and the rest of the UI are controlled by fragments. Fragments share data with each other using View Models as well as Navigation safe
+            args
+        </p>
+
+
+        <h2>Lesson Leant</h2>
+        <p>Most of the components used in this app are pretty new and by the time i was studying Android development in school, they never existed. I have put my skills to test and voila Shopping List is here. I think the time spent is worth it</p>
+
+
+        <h3>Contact</h3>
+        <p>Any feedback from you is highly appreciated. I am reachable at <a href="mailto:blongho02@gmail.com">blongho02[at]gmail.com</a></p>
+
+
+    </main>
+</body>
+
+</html>

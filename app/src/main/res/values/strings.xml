@@ -212,8 +212,8 @@
   <string name="author_github">https://github.com/blongho</string>
   <string name="author_facebook">https://www.facebook.com/blongho02/</string>
   <string name="author_linkedIn">https://www.linkedin.com/in/blongho</string>
-  <string name="social_twitter">Follow me  twitter</string>
-  <string name="social_github">Follow me at Github</string>
-  <string name="social_linkedIn">Check me out at LinkedIn</string>
+  <string name="social_twitter">@blongho</string>
+  <string name="social_github">@blongho</string>
+  <string name="social_linkedIn">@blongho</string>
   <!--END  AUTHOR DATA-->
 </resources>
