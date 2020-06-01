@@ -321,7 +321,7 @@
   <fragment
     android:id="@+id/navigation_about"
     android:name="com.blongho.shoppinglist.fragment.AboutFragment"
-    android:label="AboutFragment" />
+    android:label="@string/title_about_app" />
   <action
     android:id="@+id/action_global_navigation_about"
     app:destination="@id/navigation_about" />

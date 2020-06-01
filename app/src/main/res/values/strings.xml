@@ -235,4 +235,5 @@
     responsibility if you let un authorized users gain access to such information.\n</string>
   <string name="enable_network">Enable network</string>
   <!-- END COMMUNICATION -->
+  <string name="title_about_app">App information</string>
 </resources>
