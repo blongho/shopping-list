@@ -16,10 +16,9 @@ public class PreferenceUtil {
   public final static String APP_LANGUAGE_SET = "com.blongho.shoppinglist.language";
   public static final String CURRENT_USER_IMAGE = "com.blongho.shoppinglist.user_image";
   public static final String USER_CHANGED_PROFILE = "com.blongho.shoppinglist.user_profile_changed";
-
+  private static volatile PreferenceUtil instance = null;
   private final SharedPreferences.Editor editor;
   private final SharedPreferences preferences;
-  private static volatile PreferenceUtil instance = null;
 
   @SuppressLint("CommitPrefEdits")
   private PreferenceUtil(Context context) {

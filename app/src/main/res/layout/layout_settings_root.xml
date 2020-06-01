@@ -79,8 +79,8 @@
 
       <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/settings_action_settings"
-        android:drawableEnd="@drawable/ic_chevron_right"
         style="@style/MyButtonFullWidth"
+        android:drawableEnd="@drawable/ic_chevron_right"
         android:onClick="@{(v)->fragment.goToSettings(v)}"
         android:text="@string/title_application_settings" />
 

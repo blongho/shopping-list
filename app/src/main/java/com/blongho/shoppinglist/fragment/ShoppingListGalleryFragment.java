@@ -24,6 +24,7 @@ import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListGalleryBin
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
+import com.blongho.shoppinglist.util.BannerAdsUtil;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
@@ -43,6 +44,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
   private ShoppingListGalleryAdapter adapter;
   private ShoppingList currentList;
   private ShoppingListManager listManager;
+  private BannerAdsUtil adsUtil;
 
   public ShoppingListGalleryFragment() {
     // Required empty public constructor
@@ -87,7 +89,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
     binding.setFragment(this);
     binding.setLifecycleOwner(requireActivity());
     setHasOptionsMenu(true);
-
+    adsUtil = new BannerAdsUtil(binding.adsContainer, requireContext());
     return binding.getRoot();
   }
 
@@ -103,6 +105,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
         });
 
     listManager = new ShoppingListManager(listViewModel, binding.getRoot());
+    binding.adsContainer.post(() -> adsUtil.loadBanner());
   }
 
   @Override
@@ -189,4 +192,21 @@ public class ShoppingListGalleryFragment extends Fragment implements
         .navigate(R.id.action_global_navigation_fragment_shopping_list_details, bundle);
   }
 
+  @Override
+  public void onPause() {
+    adsUtil.pause();
+    super.onPause();
+  }
+
+  @Override
+  public void onResume() {
+    adsUtil.resume();
+    super.onResume();
+  }
+
+  @Override
+  public void onDestroy() {
+    adsUtil.destroy();
+    super.onDestroy();
+  }
 }

@@ -32,6 +32,7 @@ import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.AppUtils.LoadImageFromBitmapAsync;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
@@ -57,7 +58,6 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.toolbar);
     setSupportActionBar(toolbar);
     drawer = mainBinding.drawerLayout;
-
     prepareNavigation();
 
     userViewModel = new ViewModelProvider(MainActivity.this).get(UserViewModel.class);
@@ -65,6 +65,8 @@ public class MainActivity extends AppCompatActivity {
     applyThemeColors();
 
     updateUserProfile();
+    initAds();
+
   }
 
   private void applyThemeColors() {
@@ -139,7 +141,7 @@ public class MainActivity extends AppCompatActivity {
             getResources().getString(R.string.app_name));
         String shareMessage = getResources().getString(R.string.info_share_app);
         shareMessage += " https://play.google.com/store/apps/details?id="
-            + BuildConfig.APPLICATION_ID + "\n\n";
+            + getApplication().getPackageName() + "\n\n";
         shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
         startActivity(Intent.createChooser(shareIntent,
             getString(R.string.menu_share_app_extended,
@@ -154,7 +156,7 @@ public class MainActivity extends AppCompatActivity {
   @RequiresApi(api = VERSION_CODES.LOLLIPOP)
   public void rateApp(MenuItem item) {
     new Handler(Looper.getMainLooper()).post(() -> {
-      Uri uri = Uri.parse("market://details?id=" + BuildConfig.APPLICATION_ID);
+      Uri uri = Uri.parse("market://details?id=" + getApplication().getPackageName());
       Intent intent = new Intent(Intent.ACTION_VIEW, uri);
       intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY
           | Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET
@@ -165,7 +167,8 @@ public class MainActivity extends AppCompatActivity {
       } catch (ActivityNotFoundException e) {
         startActivity(new Intent(Intent.ACTION_VIEW,
             Uri.parse(
-                "https://play.google.com/store/apps/details?id=" + BuildConfig.APPLICATION_ID)));
+                "https://play.google.com/store/apps/details?id=" + getApplication()
+                    .getPackageName())));
       }
     });
   }
@@ -243,8 +246,9 @@ public class MainActivity extends AppCompatActivity {
   }
 
   private void goToUserProfile() {
-    boolean userHasChangedProfileBefore = EntryPoint.PREFERENCE.getBoolean(PreferenceUtil.USER_CHANGED_PROFILE,
-        false);
+    boolean userHasChangedProfileBefore = EntryPoint.PREFERENCE
+        .getBoolean(PreferenceUtil.USER_CHANGED_PROFILE,
+            false);
     if (!userHasChangedProfileBefore) {
       new MaterialAlertDialogBuilder(this)
           .setTitle(getString(R.string.confirm_edit_profile))
@@ -277,6 +281,11 @@ public class MainActivity extends AppCompatActivity {
       NavHostFragment.findNavController(fragment)
           .navigate(R.id.action_global_navigation_user_profile);
     }
+  }
+
+  private void initAds() {
+    MobileAds.initialize(this, initializationStatus -> {
+    });
   }
 }
 

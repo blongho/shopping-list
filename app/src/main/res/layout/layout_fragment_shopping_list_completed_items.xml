@@ -21,7 +21,8 @@
     android:layout_height="match_parent"
     android:layout_margin="@dimen/spacing_16dp"
     android:orientation="vertical"
-    tools:context=".fragment.ShoppingListCompletedItems">
+    tools:context=".ui.fragment.ShoppingListCompletedItems">
+
     <com.google.android.material.textview.MaterialTextView
       android:id="@+id/recycler_empty_note"
       android:layout_width="match_parent"
@@ -33,19 +34,12 @@
     <include
       android:id="@+id/recycler_include"
       layout="@layout/layout_item_recycler_view" />
-
-
-    <!--
-    <com.google.android.gms.ads.AdView
-      android:id="@+id/adView"
+    <LinearLayout
+      android:layout_margin="@dimen/spacing_16dp"
+      android:id="@+id/ads_container"
+      android:orientation="vertical"
+      android:layout_gravity="bottom"
       android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:layout_alignParentBottom="true"
-      android:layout_centerHorizontal="true"
-      android:layout_gravity="top"
-      android:layout_marginBottom="@dimen/spacing_64dp"
-      ads:adSize="BANNER"
-      ads:adUnitId="@string/ad_banner" />
-      -->
+      android:layout_height="wrap_content"/>
   </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

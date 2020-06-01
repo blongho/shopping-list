@@ -48,6 +48,45 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
   private Spinner spinner;
   private ShoppingListController listController;
   private UserViewModel userViewModel;
+  private TextWatcher costWatcher = new TextWatcher() {
+    @Override
+    public void beforeTextChanged(final CharSequence s, final int start, final int count,
+        final int after) {
+
+    }
+
+    @Override
+    public void onTextChanged(final CharSequence s, final int start, final int before,
+        final int count) {
+    }
+
+    @Override
+    public void afterTextChanged(final Editable s) {
+      final String quantity = binding.navigationAddItem.itemEditQuantity.getText().toString();
+      final String unit_cost = binding.navigationAddItem.itemEditUnitCost.getText().toString();
+      double items = 0;
+      double unitCost = 0;
+      try {
+        items = Double.parseDouble(quantity);
+
+      } catch (NumberFormatException e) {
+        AppLogger.error(TAG, "Bad character for number entered");
+        /*binding.navigationAddItem.itemEditQuantityHint
+            .setError(getString(R.string.error_bad_number_format));*/
+      }
+
+      try {
+        unitCost = Double.parseDouble(unit_cost);
+      } catch (NumberFormatException e) {
+        AppLogger.error(TAG, "Bad character for number entered");
+       /* binding.navigationAddItem.itemEditUnitCostHint
+            .setError(getString(R.string.error_bad_number_format));*/
+      }
+      binding.getItem().setUnitCost(unitCost);
+      binding.getItem().setQuantity((int) items);
+      binding.getItem().setCost(unitCost * items);
+    }
+  };
 
   public AddItemFragment() {
     // Required empty public constructor
@@ -61,7 +100,6 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
     listController = new ShoppingListController(listViewModel);
     userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
   }
-
 
   @Override
   public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
@@ -125,7 +163,6 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
     menu.findItem(R.id.menu_save_item).setTitle(R.string.hint_add);
     super.onCreateOptionsMenu(menu, inflater);
   }
-
 
   @Override
   public boolean onOptionsItemSelected(@NonNull MenuItem item) {
@@ -193,48 +230,6 @@ public class AddItemFragment extends Fragment implements OnItemSelectedListener,
     super.onViewStateRestored(savedInstanceState);
     onCreate(savedInstanceState);
   }
-
-
-  private TextWatcher costWatcher = new TextWatcher() {
-    @Override
-    public void beforeTextChanged(final CharSequence s, final int start, final int count,
-        final int after) {
-
-    }
-
-    @Override
-    public void onTextChanged(final CharSequence s, final int start, final int before,
-        final int count) {
-    }
-
-    @Override
-    public void afterTextChanged(final Editable s) {
-      final String quantity = binding.navigationAddItem.itemEditQuantity.getText().toString();
-      final String unit_cost = binding.navigationAddItem.itemEditUnitCost.getText().toString();
-      double items = 0;
-      double unitCost = 0;
-      try {
-        items =  Double.parseDouble(quantity);
-
-      } catch (NumberFormatException e) {
-        AppLogger.error(TAG, "Bad character for number entered");
-        /*binding.navigationAddItem.itemEditQuantityHint
-            .setError(getString(R.string.error_bad_number_format));*/
-      }
-
-      try {
-        unitCost = Double.parseDouble(unit_cost);
-      } catch (NumberFormatException e) {
-        AppLogger.error(TAG, "Bad character for number entered");
-       /* binding.navigationAddItem.itemEditUnitCostHint
-            .setError(getString(R.string.error_bad_number_format));*/
-      }
-      binding.getItem().setUnitCost(unitCost);
-      binding.getItem().setQuantity((int) items);
-      binding.getItem().setCost(unitCost * items);
-    }
-  };
-
 
   /*
    * Called when an action is being performed.

@@ -24,6 +24,7 @@ import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.LayoutFragmentCreateShoppingListBinding;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AppLogger;
+import com.blongho.shoppinglist.util.BannerAdsUtil;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
@@ -31,13 +32,43 @@ import java.util.Date;
 
 public class CreateShoppingListFragment extends Fragment implements OnEditorActionListener {
 
+  public static final String EDITABLE_LIST = "list_to_edit";
   private static final String TAG = "CreateShoppingListFragm";
   private LayoutFragmentCreateShoppingListBinding binding;
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
   private ShoppingListController listController;
   private String action;
-  public static final String EDITABLE_LIST = "list_to_edit";
+  private BannerAdsUtil adsUtil;
+  private TextWatcher listNameWatcher = new TextWatcher() {
+    @Override
+    public void beforeTextChanged(final CharSequence s, final int start, final int count,
+        final int after) {
+
+    }
+
+    @Override
+    public void onTextChanged(final CharSequence s, final int start, final int before,
+        final int count) {
+      if (s.length() == 0) {
+        binding.listNameContainer.setError(getString(R.string.error_empty_shopping_list));
+      }
+      if (s.length() > requireContext().getResources().getInteger(R.integer.max_item_name_length)) {
+        binding.listNameContainer.setError(getString(R.string.error_shopping_list_name_too_long));
+      }
+
+    }
+
+    @Override
+    public void afterTextChanged(final Editable s) {
+      if (!TextUtils.isEmpty(s.toString())) {
+        if (s.length() > 0 && s.length() < getResources()
+            .getInteger(R.integer.max_item_name_length)) {
+          binding.listNameContainer.setError(null);
+        }
+      }
+    }
+  };
 
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
@@ -78,9 +109,9 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
       binding.editTextDialogInputValue.setText(binding.getShoppingList().getName());
       binding.editTextDialogInputValue.addTextChangedListener(listNameWatcher);
     }
+    adsUtil = new BannerAdsUtil(binding.adsContainer, requireContext());
     return binding.getRoot();
   }
-
 
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
@@ -94,6 +125,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
             .updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
       }
     });
+    binding.adsContainer.post(()->adsUtil.loadBanner());
     binding.setLifecycleOwner(requireActivity());
   }
 
@@ -124,7 +156,6 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
   private void setAction(final String action) {
     this.action = action;
   }
-
 
   private void createList(final String value) {
     new Handler(Looper.getMainLooper()).post(() -> {
@@ -202,34 +233,21 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     }
     return false;
   }
+  @Override
+  public void onPause() {
+    adsUtil.pause();
+    super.onPause();
+  }
 
-  private TextWatcher listNameWatcher = new TextWatcher() {
-    @Override
-    public void beforeTextChanged(final CharSequence s, final int start, final int count,
-        final int after) {
+  @Override
+  public void onResume() {
+    adsUtil.resume();
+    super.onResume();
+  }
 
-    }
-
-    @Override
-    public void onTextChanged(final CharSequence s, final int start, final int before,
-        final int count) {
-      if (s.length() == 0) {
-        binding.listNameContainer.setError(getString(R.string.error_empty_shopping_list));
-      }
-      if (s.length() > requireContext().getResources().getInteger(R.integer.max_item_name_length)) {
-        binding.listNameContainer.setError(getString(R.string.error_shopping_list_name_too_long));
-      }
-
-    }
-
-    @Override
-    public void afterTextChanged(final Editable s) {
-      if (!TextUtils.isEmpty(s.toString())) {
-        if (s.length() > 0 && s.length() < getResources()
-            .getInteger(R.integer.max_item_name_length)) {
-          binding.listNameContainer.setError(null);
-        }
-      }
-    }
-  };
+  @Override
+  public void onDestroy() {
+    adsUtil.destroy();
+    super.onDestroy();
+  }
 }

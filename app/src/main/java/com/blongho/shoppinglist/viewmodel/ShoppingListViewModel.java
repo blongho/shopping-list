@@ -9,15 +9,14 @@ import androidx.lifecycle.MutableLiveData;
 import com.blongho.shoppinglist.database.local.ShoppingListRepository;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
-import java.util.HashMap;
 import java.util.List;
 
 public class ShoppingListViewModel extends AndroidViewModel {
 
   private static final String TAG = "ShoppingListViewModel";
   private final ShoppingListRepository repository;
-  private LiveData<List<ShoppingList>> allShoppingLists;
   private final MutableLiveData<ShoppingList> currentList = new MutableLiveData<>();
+  private LiveData<List<ShoppingList>> allShoppingLists;
 
   public ShoppingListViewModel(@NonNull final Application application) {
     super(application);

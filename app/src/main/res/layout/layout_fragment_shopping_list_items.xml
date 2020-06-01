@@ -31,13 +31,24 @@
       android:text="@{@string/shopping_list_empty(shoppingList.name)}"
       android:textAppearance="@android:style/TextAppearance.Large"
       android:visibility="@{shoppingList.itemCount == 0? View.VISIBLE: View.GONE}" />
-    <include
-      android:id="@+id/recycler_include"
-      layout="@layout/layout_item_recycler_view"
+    <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:layout_marginBottom="@dimen/spacing_72dp"
-      android:paddingBottom="@dimen/spacing_8dp" />
+      android:orientation="vertical">
+      <LinearLayout
+        android:id="@+id/ads_container"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+      <include
+        android:id="@+id/recycler_include"
+        layout="@layout/layout_item_recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="@dimen/spacing_72dp"
+        android:paddingBottom="@dimen/spacing_8dp" />
+    </LinearLayout>
+
 
 
     <View
@@ -85,10 +96,10 @@
           </com.google.android.material.textfield.TextInputLayout>
           <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/item_add_button"
-            android:layout_height="match_parent"
             android:layout_width="0dp"
-            android:background="@color/background"
+            android:layout_height="match_parent"
             android:layout_weight="0.1"
+            android:background="@color/background"
             android:drawableStart="@android:drawable/ic_input_add"
             android:padding="@dimen/spacing_8dp" />
         </LinearLayout>
@@ -115,10 +126,10 @@
           </com.google.android.material.textfield.TextInputLayout>
           <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/item_go_button"
-            android:layout_height="match_parent"
             android:layout_width="0dp"
-            android:background="@color/background"
+            android:layout_height="match_parent"
             android:layout_weight="0.1"
+            android:background="@color/background"
             android:drawableStart="@android:drawable/ic_input_add"
             android:gravity="center_vertical"
             android:padding="@dimen/spacing_8dp" />
@@ -126,17 +137,5 @@
       </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!--
-    <com.google.android.gms.ads.AdView
-      android:id="@+id/adView"
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:layout_alignParentBottom="true"
-      android:layout_centerHorizontal="true"
-      android:layout_gravity="top"
-      android:layout_marginBottom="@dimen/spacing_64dp"
-      ads:adSize="BANNER"
-      ads:adUnitId="@string/ad_banner" />
-      -->
   </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

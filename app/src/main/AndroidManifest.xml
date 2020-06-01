@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:dist="http://schemas.android.com/apk/distribution"
   xmlns:tools="http://schemas.android.com/tools"
-  package="com.blongho.shoppinglist"
-  xmlns:dist="http://schemas.android.com/apk/distribution">
+  package="com.blongho.shoppinglist">
 
   <dist:module dist:instant="true" />
 
@@ -24,6 +24,9 @@
     android:supportsRtl="true"
     android:theme="@style/AppTheme"
     tools:targetApi="q">
+    <meta-data
+      android:name="com.google.android.gms.ads.APPLICATION_ID"
+      android:value="@string/admob_app_id" />
     <meta-data
       android:name="com.blongho.shoppinglist.default_notification_icon"
       android:resource="@drawable/ic_notification_icon" />

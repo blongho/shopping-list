@@ -106,7 +106,6 @@ public class AboutFragment extends MaterialAboutFragment {
         .build()
     );
 
-
     Builder info = new Builder();
     info.title(getString(R.string.about_app));
     info.addItem(ConvenienceBuilder.createWebsiteActionItem(c,

@@ -36,6 +36,7 @@ import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
+import com.blongho.shoppinglist.util.BannerAdsUtil;
 import com.blongho.shoppinglist.util.ItemManager;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
@@ -55,9 +56,56 @@ public class ShoppingListItemsFragment extends Fragment implements
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
   private LayoutFragmentShoppingListItemsBinding binding;
+  private BannerAdsUtil adsUtil;
+  private final BottomSheetCallback BOTTOM_SHEET_CALLBACK = new BottomSheetCallback() {
+    @Override
+    public void onStateChanged(@NonNull final View bottomSheet, final int newState) {
+      switch (newState) {
+        case BottomSheetBehavior.STATE_DRAGGING:
+        case BottomSheetBehavior.STATE_HALF_EXPANDED:
+        case BottomSheetBehavior.STATE_EXPANDED:
+          binding.itemAddButton.setVisibility(View.GONE);
+          binding.itemGoButton.setVisibility(View.VISIBLE);
+          break;
+        case BottomSheetBehavior.STATE_SETTLING:
+        case BottomSheetBehavior.STATE_COLLAPSED:
+          binding.itemGoButton.setVisibility(View.GONE);
+          binding.itemAddButton.setVisibility(View.VISIBLE);
+          break;
+        case BottomSheetBehavior.STATE_HIDDEN:
+          // Do nothing
+          break;
+      }
+    }
+
+    @Override
+    public void onSlide(@NonNull final View bottomSheet, final float slideOffset){
+    }
+  };
   private ShoppingListController listController;
   private ItemManager itemManager;
   private ShoppingListManager listManager;
+  private TextWatcher inputWatcher = new TextWatcher() {
+    @Override
+    public void beforeTextChanged(final CharSequence s, final int start, final int count,
+        final int after) {
+
+    }
+
+    @Override
+    public void onTextChanged(final CharSequence s, final int start, final int before,
+        final int count) {
+
+    }
+
+    @Override
+    public void afterTextChanged(final Editable s) {
+      if (s.length() > 0 && s.length() <= getResources()
+          .getInteger(R.integer.max_item_name_length)) {
+        binding.itemNameTextInput.setError(null);
+      }
+    }
+  };
 
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
@@ -101,7 +149,6 @@ public class ShoppingListItemsFragment extends Fragment implements
     return binding.getRoot();
   }
 
-
   @Override
   public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
     final BottomSheetBehavior<NestedScrollView> bottomSheetBehavior =
@@ -141,6 +188,8 @@ public class ShoppingListItemsFragment extends Fragment implements
     listManager.setItemViewModel(itemViewModel);
 
     setHasOptionsMenu(true);
+    adsUtil = new BannerAdsUtil(binding.adsContainer, requireContext());
+    binding.adsContainer.post(()->adsUtil.loadBanner());
   }
 
   @Override
@@ -159,28 +208,6 @@ public class ShoppingListItemsFragment extends Fragment implements
           }
         });
   }
-
-  private TextWatcher inputWatcher = new TextWatcher() {
-    @Override
-    public void beforeTextChanged(final CharSequence s, final int start, final int count,
-        final int after) {
-
-    }
-
-    @Override
-    public void onTextChanged(final CharSequence s, final int start, final int before,
-        final int count) {
-
-    }
-
-    @Override
-    public void afterTextChanged(final Editable s) {
-      if (s.length() > 0 && s.length() <= getResources()
-          .getInteger(R.integer.max_item_name_length)) {
-        binding.itemNameTextInput.setError(null);
-      }
-    }
-  };
 
   private void addItem(final String value, final String itemDescription) {
     if (value.length() > requireContext().getResources()
@@ -221,33 +248,6 @@ public class ShoppingListItemsFragment extends Fragment implements
       }
     });
   }
-
-  private final BottomSheetCallback BOTTOM_SHEET_CALLBACK = new BottomSheetCallback() {
-    @Override
-    public void onStateChanged(@NonNull final View bottomSheet, final int newState) {
-      switch (newState) {
-        case BottomSheetBehavior.STATE_DRAGGING:
-        case BottomSheetBehavior.STATE_HALF_EXPANDED:
-        case BottomSheetBehavior.STATE_EXPANDED:
-          binding.itemAddButton.setVisibility(View.GONE);
-          binding.itemGoButton.setVisibility(View.VISIBLE);
-          break;
-        case BottomSheetBehavior.STATE_SETTLING:
-        case BottomSheetBehavior.STATE_COLLAPSED:
-          binding.itemGoButton.setVisibility(View.GONE);
-          binding.itemAddButton.setVisibility(View.VISIBLE);
-          break;
-        case BottomSheetBehavior.STATE_HIDDEN:
-          // Do nothing
-          break;
-      }
-    }
-
-    @Override
-    public void onSlide(@NonNull final View bottomSheet, final float slideOffset) {
-
-    }
-  };
 
   @Override
   public boolean onEditorAction(final TextView v, final int actionId, final KeyEvent event) {
@@ -323,6 +323,23 @@ public class ShoppingListItemsFragment extends Fragment implements
       default:
         return super.onOptionsItemSelected(item);
     }
+  }
+  @Override
+  public void onPause() {
+    adsUtil.pause();
+    super.onPause();
+  }
+
+  @Override
+  public void onResume() {
+    adsUtil.resume();
+    super.onResume();
+  }
+
+  @Override
+  public void onDestroy() {
+    adsUtil.destroy();
+    super.onDestroy();
   }
 
 }

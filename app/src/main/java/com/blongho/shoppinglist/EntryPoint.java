@@ -11,9 +11,9 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 
 public class EntryPoint extends MultiDexApplication {
 
-  public static PreferenceUtil PREFERENCE;
-  private static final String TAG = "App";
   public static final String NOTIFICATION_CHANNEL = "Shopping List Notifications";
+  private static final String TAG = "App";
+  public static PreferenceUtil PREFERENCE;
   private static FirebaseAnalytics ANALYTICS;
 
   public static void logEvent(final String id, final String itemName, final String contentType) {

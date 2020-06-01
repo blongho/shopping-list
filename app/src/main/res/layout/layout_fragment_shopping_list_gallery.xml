@@ -16,58 +16,59 @@
       android:layout_width="match_parent"
       android:layout_height="match_parent">
       <LinearLayout
-        android:layout_margin="@dimen/spacing_16dp"
         android:id="@+id/gallery_no_shopping_list"
-        android:orientation="vertical"
-        android:layout_gravity="center_vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_margin="@dimen/spacing_16dp"
+        android:orientation="vertical">
         <com.google.android.material.textview.MaterialTextView
           android:layout_width="match_parent"
-          android:padding="@dimen/spacing_8dp"
-          android:textAppearance="@style/TextAppearance.AppCompat.Large"
-          android:text="@string/no_shopping_lists"
-          android:layout_height="wrap_content"/>
-        <Button
-          android:padding="@dimen/spacing_8dp"
-          style="@style/Widget.AppCompat.Button.Borderless"
-          android:onClick="@{()->fragment.addList()}"
-          android:layout_width="match_parent"
-          android:text="@string/create_shopping_list"
           android:layout_height="wrap_content"
-           />
+          android:padding="@dimen/spacing_8dp"
+          android:text="@string/no_shopping_lists"
+          android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+        <Button
+          style="@style/Widget.AppCompat.Button.Borderless"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:onClick="@{()->fragment.addList()}"
+          android:padding="@dimen/spacing_8dp"
+          android:text="@string/create_shopping_list" />
 
       </LinearLayout>
 
       <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-        <androidx.recyclerview.widget.RecyclerView
-          android:id="@+id/gallery_recycler"
+        <LinearLayout
           android:layout_width="match_parent"
-          android:layout_height="wrap_content"
-          android:scrollbars="horizontal"
-          app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-          tools:listitem="@layout/layout_shopping_list_gallery_item" />
+          android:orientation="vertical"
+          android:layout_height="match_parent">
+          <LinearLayout
+            android:id="@+id/ads_container"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+          <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/gallery_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="horizontal"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/layout_shopping_list_gallery_item" />
+        </LinearLayout>
+
       </androidx.core.widget.NestedScrollView>
       <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:layout_width="wrap_content"
         android:id="@+id/fab_add_list"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="end|bottom"
         android:layout_margin="@dimen/spacing_16dp"
         android:onClick="@{()->fragment.addList()}"
         app:srcCompat="@drawable/ic_add_shopping_list" />
-      <!--
-      <com.google.android.gms.ads.AdView
-        android:id="@+id/adView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_gravity="bottom|end"
-        ads:adSize="BANNER"
-        ads:adUnitId="@string/ad_banner" /> -->
+
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
   </FrameLayout>
 </layout>

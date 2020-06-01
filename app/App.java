@@ -8,15 +8,12 @@ import androidx.multidex.MultiDexApplication;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppPreferences;
 import com.google.android.gms.ads.MobileAds;
-import com.google.android.gms.ads.initialization.InitializationStatus;
-import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
-import com.google.android.material.tabs.TabLayout.TabGravity;
 
 public class App extends MultiDexApplication {
 
-  public static AppPreferences PREFERENCE;
-  private static final String TAG = "App";
   public static final String NOTIFICATION_CHANNEL = "Shopping List Notifications";
+  private static final String TAG = "App";
+  public static AppPreferences PREFERENCE;
 
   /**
    * Called when the application is starting, before any activity, service, or receiver objects

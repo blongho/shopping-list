@@ -17,16 +17,17 @@ public class ItemManager {
     this.view = view;
   }
 
-  public void deleteItem(Item item){
+  public void deleteItem(Item item) {
     item.setDeleted(true);
     itemViewModel.update(item);
   }
-  public void markItemComplete(Item item){
+
+  public void markItemComplete(Item item) {
     item.setBought(true);
     itemViewModel.update(item);
   }
 
-  public void editItem(Item item){
+  public void editItem(Item item) {
     itemViewModel.setSelectedItem(item);
     Navigation.findNavController(view)
         .navigate(R.id.action_global_navigation_edit_item);

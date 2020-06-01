@@ -48,6 +48,7 @@ android {
 }
 
 dependencies {
+    implementation 'androidx.cardview:cardview:1.0.0'
     def work_version = "2.3.4"
     def nav_version = "2.2.2"
     def room_version = "2.2.5"
@@ -87,6 +88,7 @@ dependencies {
     implementation 'com.google.android.gms:play-services-oss-licenses:17.0.0'
     implementation 'com.github.daniel-stoneuk:material-about-library:3.1.2'
     implementation "com.mikepenz:iconics-core:2.9.5@aar"
+    implementation 'com.google.android.gms:play-services-ads:19.1.0' // ads
 }
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.firebase-perf' // performance plugin

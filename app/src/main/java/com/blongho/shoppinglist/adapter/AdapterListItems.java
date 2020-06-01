@@ -115,20 +115,12 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
     }
   };
 
-  public List<Item> getItems() {
-    return items;
-  }
-
   public AdapterListItems() {
     super(DIFF_CALLBACK);
   }
 
-  @NonNull
-  @Override
-  public ItemHolder onCreateViewHolder(@NonNull final ViewGroup parent, final int viewType) {
-    LayoutItemViewBinding binding = LayoutItemViewBinding
-        .inflate(LayoutInflater.from(parent.getContext()), parent, false);
-    return new ItemHolder(binding);
+  public List<Item> getItems() {
+    return items;
   }
 
   /**
@@ -139,6 +131,14 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
   public void setItems(final List<Item> itemList) {
     submitList(itemList);
     items = new ArrayList<>(itemList);
+  }
+
+  @NonNull
+  @Override
+  public ItemHolder onCreateViewHolder(@NonNull final ViewGroup parent, final int viewType) {
+    LayoutItemViewBinding binding = LayoutItemViewBinding
+        .inflate(LayoutInflater.from(parent.getContext()), parent, false);
+    return new ItemHolder(binding);
   }
 
   /**

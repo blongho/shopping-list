@@ -14,11 +14,11 @@ import java.util.List;
 
 public class ShoppingListManager {
 
+  private static final String TAG = "ShoppingListManager";
   private final Context context;
   private final ShoppingListViewModel listViewModel;
   private final View view;
   private ItemViewModel itemViewModel;
-  private static final String TAG = "ShoppingListManager";
 
   public ShoppingListManager(
       final ShoppingListViewModel listViewModel, final View view) {
@@ -40,7 +40,6 @@ public class ShoppingListManager {
         .navigate(R.id.action_global_navigation_create_shopping_list, edit_bundle);
     AppLogger.info(TAG, "Editing " + shoppingList.getName());
   }
-
 
 
   public void deleteAllItemsInList(ShoppingList shoppingList) {

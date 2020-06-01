@@ -14,13 +14,11 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import com.blongho.shoppinglist.BuildConfig;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.databinding.LayoutFragmentSettingsRootBinding;
-import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
@@ -59,12 +57,7 @@ public class SettingsRootFragment extends Fragment {
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
     super.onActivityCreated(savedInstanceState);
-    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), new Observer<User>() {
-      @Override
-      public void onChanged(final User user) {
-        binding.setUser(user);
-      }
-    });
+    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> binding.setUser(user));
 
   }
 

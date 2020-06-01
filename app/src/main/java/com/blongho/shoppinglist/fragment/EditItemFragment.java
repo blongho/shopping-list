@@ -25,6 +25,7 @@ import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.LayoutFragmentEditItemBinding;
 import com.blongho.shoppinglist.util.AppLogger;
+import com.blongho.shoppinglist.util.BannerAdsUtil;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import java.util.Date;
@@ -38,6 +39,47 @@ public class EditItemFragment extends Fragment implements
   private ItemViewModel itemViewModel;
   private ShoppingListController listController;
   private ShoppingListViewModel listViewModel;
+  private BannerAdsUtil adsUtil;
+  private TextWatcher costWatcher = new TextWatcher() {
+    @Override
+    public void beforeTextChanged(final CharSequence s, final int start, final int count,
+        final int after) {
+
+    }
+
+    @Override
+    public void onTextChanged(final CharSequence s, final int start, final int before,
+        final int count) {
+
+    }
+
+    @Override
+    public void afterTextChanged(final Editable s) {
+      final String quantity = binding.navigationEditItem.itemEditQuantity.getText().toString();
+      final String unit_cost = binding.navigationEditItem.itemEditUnitCost.getText().toString();
+      double items = 0;
+      double unitCost = 0;
+      try {
+        items = Double.parseDouble(quantity);
+
+      } catch (NumberFormatException e) {
+        AppLogger.error(TAG, "Bad character for number entered");
+        /*binding.navigationEditItem.itemEditQuantityHint
+            .setError(getString(R.string.error_bad_number_format));*/
+      }
+
+      try {
+        unitCost = Double.parseDouble(unit_cost);
+      } catch (NumberFormatException e) {
+        AppLogger.error(TAG, "Bad character for number entered");
+        /*binding.navigationEditItem.itemEditUnitCostHint
+            .setError(getString(R.string.error_bad_number_format));*/
+      }
+      binding.getItem().setUnitCost(unitCost);
+      binding.getItem().setQuantity((int) items);
+      binding.getItem().setCost(unitCost * items);
+    }
+  };
 
   public EditItemFragment() {
     // Required empty public constructor
@@ -57,7 +99,7 @@ public class EditItemFragment extends Fragment implements
       Bundle savedInstanceState) {
     // Inflate the layout for this fragment
     binding = LayoutFragmentEditItemBinding.inflate(inflater, container, false);
-
+    adsUtil = new BannerAdsUtil(binding.adsContainer, requireContext());
     // return root;
     return binding.getRoot();
   }
@@ -80,6 +122,7 @@ public class EditItemFragment extends Fragment implements
     binding.navigationEditItem.itemEditQuantity.addTextChangedListener(costWatcher);
     binding.navigationEditItem.itemEditDescription.requestFocus();
     itemNameWatcher();
+    binding.adsContainer.post(()->adsUtil.loadBanner());
   }
 
   private void itemNameWatcher() {
@@ -111,7 +154,6 @@ public class EditItemFragment extends Fragment implements
       }
     });
   }
-
 
   @Override
   public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
@@ -154,47 +196,6 @@ public class EditItemFragment extends Fragment implements
     });
   }
 
-  private TextWatcher costWatcher = new TextWatcher() {
-    @Override
-    public void beforeTextChanged(final CharSequence s, final int start, final int count,
-        final int after) {
-
-    }
-
-    @Override
-    public void onTextChanged(final CharSequence s, final int start, final int before,
-        final int count) {
-
-    }
-
-    @Override
-    public void afterTextChanged(final Editable s) {
-      final String quantity = binding.navigationEditItem.itemEditQuantity.getText().toString();
-      final String unit_cost = binding.navigationEditItem.itemEditUnitCost.getText().toString();
-      double items = 0;
-      double unitCost = 0;
-      try {
-        items = Double.parseDouble(quantity);
-
-      } catch (NumberFormatException e) {
-        AppLogger.error(TAG, "Bad character for number entered");
-        /*binding.navigationEditItem.itemEditQuantityHint
-            .setError(getString(R.string.error_bad_number_format));*/
-      }
-
-      try {
-        unitCost = Double.parseDouble(unit_cost);
-      } catch (NumberFormatException e) {
-        AppLogger.error(TAG, "Bad character for number entered");
-        /*binding.navigationEditItem.itemEditUnitCostHint
-            .setError(getString(R.string.error_bad_number_format));*/
-      }
-      binding.getItem().setUnitCost(unitCost);
-      binding.getItem().setQuantity((int) items);
-      binding.getItem().setCost(unitCost * items);
-    }
-  };
-
   @Override
   public boolean onEditorAction(final TextView v, final int actionId, final KeyEvent event) {
     if (actionId == EditorInfo.IME_ACTION_DONE
@@ -203,5 +204,23 @@ public class EditItemFragment extends Fragment implements
       return true;
     }
     return false;
+  }
+
+  @Override
+  public void onPause() {
+    adsUtil.pause();
+    super.onPause();
+  }
+
+  @Override
+  public void onResume() {
+    adsUtil.resume();
+    super.onResume();
+  }
+
+  @Override
+  public void onDestroy() {
+    adsUtil.destroy();
+    super.onDestroy();
   }
 }

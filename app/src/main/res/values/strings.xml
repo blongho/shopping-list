@@ -236,4 +236,7 @@
   <string name="enable_network">Enable network</string>
   <!-- END COMMUNICATION -->
   <string name="title_about_app">App information</string>
+  <string name="admob_app_id">ca-app-pub-3900259424194361~9093251884</string>
+  <string name="admob_native_id">ca-app-pub-3900259424194361/3767390123</string>
+  <string name="admob_banner_id">ca-app-pub-3900259424194361/5321527839</string>
 </resources>

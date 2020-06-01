@@ -130,8 +130,8 @@ public class AdapterItemShoppingMode extends ListAdapter<Item, ItemHolder> {
    */
   static class ItemHolder extends RecyclerView.ViewHolder {
 
-    Context context;
     private final LayoutItemViewBinding itemViewBinding;
+    Context context;
 
     ItemHolder(LayoutItemViewBinding binding) {
       super(binding.getRoot());

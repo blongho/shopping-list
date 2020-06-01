@@ -62,7 +62,7 @@
     android:id="@+id/navigation_edit_item"
     android:name="com.blongho.shoppinglist.fragment.EditItemFragment"
     android:label="@string/title_edit_item"
-    tools:layout="@layout/layout_fragment_edit_item" >
+    tools:layout="@layout/layout_fragment_edit_item">
     <action
       android:id="@+id/action_navigation_edit_item_to_navigation_shopping_list_items"
       app:destination="@id/navigation_shopping_list_items" />
@@ -270,7 +270,7 @@
   <fragment
     android:id="@+id/navigation_shopping_list_completed_items"
     android:name="com.blongho.shoppinglist.fragment.ShoppingListCompletedItemsFragment"
-    android:label="@string/title_completed_items" >
+    android:label="@string/title_completed_items">
     <action
       android:id="@+id/action_shoppingListCompletedItemsFragment_to_navigation_create_shopping_list"
       app:destination="@id/navigation_create_shopping_list" />
@@ -278,7 +278,9 @@
       android:id="@+id/action_shoppingListCompletedItemsFragment_to_navigation_edit_item"
       app:destination="@id/navigation_edit_item" />
   </fragment>
-  <action android:id="@+id/action_global_shoppingListCompletedItemsFragment" app:destination="@id/navigation_shopping_list_completed_items" />
+  <action
+    android:id="@+id/action_global_shoppingListCompletedItemsFragment"
+    app:destination="@id/navigation_shopping_list_completed_items" />
   <fragment
     android:id="@+id/navigation_user_profile"
     android:name="com.blongho.shoppinglist.fragment.UserProfileFragment"

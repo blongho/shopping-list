@@ -23,6 +23,7 @@ import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
+import com.blongho.shoppinglist.util.BannerAdsUtil;
 import com.blongho.shoppinglist.util.ItemManager;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
@@ -41,6 +42,7 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
   private ItemViewModel itemViewModel;
   private ItemManager itemManager;
   private ShoppingListManager listManager;
+  private BannerAdsUtil adsUtil;
 
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
@@ -79,6 +81,7 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
           }
         });
     setHasOptionsMenu(true);
+    adsUtil = new BannerAdsUtil(binding.adsContainer, requireContext());
     return binding.getRoot();
   }
 
@@ -98,7 +101,7 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
     itemManager = new ItemManager(itemViewModel, binding.getRoot());
     listManager = new ShoppingListManager(listViewModel, binding.getRoot());
     binding.setLifecycleOwner(requireActivity());
-
+    binding.adsContainer.post(()->adsUtil.loadBanner());
   }
 
 
@@ -144,6 +147,23 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
     if (menuItem.getItemId() == R.id.menu_shop_item_edit) {
       itemManager.editItem(item);
     }
+  }
+  @Override
+  public void onPause() {
+    adsUtil.pause();
+    super.onPause();
+  }
+
+  @Override
+  public void onResume() {
+    adsUtil.resume();
+    super.onResume();
+  }
+
+  @Override
+  public void onDestroy() {
+    adsUtil.destroy();
+    super.onDestroy();
   }
 
 }
