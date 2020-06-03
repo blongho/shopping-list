@@ -96,7 +96,7 @@ public class WebViewFragment extends Fragment {
     public void onPageStarted(final WebView view, final String url, final Bitmap favicon) {
       super.onPageStarted(view, url, favicon);
       progressDialog.setTitle(getResources().getString(R.string.info_page_loading));
-      progressDialog.setMessage(getResources().getString(R.string.prompt_polite_waite));
+      progressDialog.setMessage(getResources().getString(R.string.prompt_polite_wait));
       progressDialog.setCancelable(false);
       progressDialog.show();
       countDownTimer = new CountDownTimer(0, 5000) {

@@ -9,16 +9,31 @@ import com.blongho.shoppinglist.R;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.InterstitialAd;
 
 public class AdsUtil {
 
   private final LinearLayout container;
   private final Context appContext;
   private AdView adView;
+  private InterstitialAd interstitialAd;
 
   public AdsUtil(final LinearLayout container, final Context context) {
     this.container = container;
     this.appContext = context;
+  }
+
+  public InterstitialAd initInterstitialAd() {
+    interstitialAd = new InterstitialAd(appContext);
+    interstitialAd.setAdUnitId(appContext.getString(R.string.admob_interstitial_id));
+    return interstitialAd;
+  }
+
+  public void loadInterstitialAd() {
+    if (!interstitialAd.isLoading() && !interstitialAd.isLoaded()) {
+      AdRequest adRequest = new AdRequest.Builder().build();
+      interstitialAd.loadAd(adRequest);
+    }
   }
 
   public void pause() {

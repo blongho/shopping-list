@@ -192,7 +192,7 @@
   <string name="licences">Licences</string>
   <string name="menu_about_shopping_list">About this app</string>
   <string name="info_page_loading">Loading…</string>
-  <string name="prompt_polite_waite">Please wait…</string>
+  <string name="prompt_polite_wait">Please wait…</string>
   <string name="error_offline">Please connect to the internet!</string>
   <string name="search">Search</string>
   <string name="info_share_app">I think you might find this useful</string>

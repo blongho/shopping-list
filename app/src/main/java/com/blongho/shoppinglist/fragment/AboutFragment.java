@@ -16,10 +16,12 @@ import com.danielstone.materialaboutlibrary.model.MaterialAboutList;
 import com.google.android.gms.oss.licenses.OssLicensesMenuActivity;
 import com.mikepenz.iconics.IconicsDrawable;
 
-
 public class AboutFragment extends MaterialAboutFragment {
 
   private static final String TAG = "AboutFragment";
+
+  AboutFragment() {
+  }
 
   private MaterialAboutList createMaterialAboutList(final Context c) {
     Builder appCardBuilder = new Builder();
@@ -153,6 +155,7 @@ public class AboutFragment extends MaterialAboutFragment {
 
   @Override
   protected MaterialAboutList getMaterialAboutList(final Context activityContext) {
+
     return createMaterialAboutList(activityContext);
   }
 

@@ -16,6 +16,8 @@ public class PreferenceUtil {
   public final static String APP_LANGUAGE_SET = "com.blongho.shoppinglist.language";
   public static final String CURRENT_USER_IMAGE = "com.blongho.shoppinglist.user_image";
   public static final String USER_CHANGED_PROFILE = "com.blongho.shoppinglist.user_profile_changed";
+  public static final String USER_HAS_MORE_THAN_ONE_LIST = "com.blongho.shoppinglist"
+      + ".user_lists_more_than_one";
   private static volatile PreferenceUtil instance = null;
   private final SharedPreferences.Editor editor;
   private final SharedPreferences preferences;

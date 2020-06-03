@@ -1,5 +1,6 @@
 package com.blongho.shoppinglist;
 
+import android.app.ProgressDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
@@ -26,14 +27,15 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import com.blongho.shoppinglist.databinding.ActivityMainBinding;
+import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.AppUtils.LoadImageFromBitmapAsync;
 import com.blongho.shoppinglist.util.BackgroundManager;
+import com.blongho.shoppinglist.util.LoadingDialog;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.gms.ads.AdListener;
-import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.InterstitialAd;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -51,12 +53,15 @@ public class MainActivity extends AppCompatActivity {
   private ActivityMainBinding mainBinding;
   private UserViewModel userViewModel;
   private InterstitialAd interstitialAd;
+  private AdsUtil adsUtil;
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     //etContentView(R.layout.activity_main);
     mainBinding = ActivityMainBinding.inflate(getLayoutInflater());
+    final LoadingDialog loadingDialog = LoadingDialog.getDefault(this);
+    loadingDialog.show();
     setContentView(mainBinding.getRoot());
     Toolbar toolbar =
         findViewById(R.id.toolbar);
@@ -69,7 +74,9 @@ public class MainActivity extends AppCompatActivity {
     applyThemeColors();
 
     updateUserProfile();
+    adsUtil = new AdsUtil(mainBinding.adsContainer, this);
     BackgroundManager.getInstance().getHandler().post(this::initAds);
+    loadingDialog.cancel();
   }
 
   private void applyThemeColors() {
@@ -278,8 +285,13 @@ public class MainActivity extends AppCompatActivity {
   }
 
   private void profileSettings() {
-    requestInterstitialAd();
-    new CountDownTimer(1000, 3000) {
+    if (interstitialAd == null) {
+      interstitialAd = adsUtil.initInterstitialAd();
+    }
+    adsUtil.loadInterstitialAd();
+    final ProgressDialog progressDialog = LoadingDialog.getDefault(this);
+    progressDialog.show();
+    new CountDownTimer(0, 3000) {
       @Override
       public void onTick(final long millisUntilFinished) {
 
@@ -287,7 +299,7 @@ public class MainActivity extends AppCompatActivity {
 
       @Override
       public void onFinish() {
-
+        progressDialog.cancel();
         redirectToProfile();
       }
     }.start();
@@ -296,17 +308,19 @@ public class MainActivity extends AppCompatActivity {
       @Override
       public void onAdClosed() {
         super.onAdClosed();
+        redirectToProfile();
+        if (progressDialog.isShowing()) {
+          progressDialog.cancel();
+        }
 
       }
 
       @Override
       public void onAdFailedToLoad(final int i) {
-        super.onAdFailedToLoad(i);
       }
 
       @Override
       public void onAdLeftApplication() {
-        super.onAdLeftApplication();
       }
 
       @Override
@@ -317,16 +331,15 @@ public class MainActivity extends AppCompatActivity {
       @Override
       public void onAdLoaded() {
         interstitialAd.show();
+        progressDialog.cancel();
       }
 
       @Override
       public void onAdClicked() {
-        super.onAdClicked();
       }
 
       @Override
       public void onAdImpression() {
-        super.onAdImpression();
       }
     });
 
@@ -335,8 +348,7 @@ public class MainActivity extends AppCompatActivity {
   private void initAds() {
     MobileAds.initialize(this, initializationStatus -> {
     });
-    interstitialAd = new InterstitialAd(this);
-    interstitialAd.setAdUnitId(getString(R.string.admob_interstitial_id));
+    interstitialAd = adsUtil.initInterstitialAd();
   }
 
   @Override
@@ -348,25 +360,8 @@ public class MainActivity extends AppCompatActivity {
   @Override
   protected void onPause() {
     super.onPause();
-    BackgroundManager.getInstance().cleanUp();
   }
 
-  private boolean isInterstitialAdLoaded() {
-    // Show the ad if it's ready. Otherwise toast and restart the game.
-    if (interstitialAd != null && interstitialAd.isLoaded()) {
-      return true;
-    } else {
-      AppLogger.info(TAG, "Ad did not load");
-      return false;
-    }
-  }
-
-  private void requestInterstitialAd() {
-    if (!interstitialAd.isLoading() && !interstitialAd.isLoaded()) {
-      AdRequest adRequest = new AdRequest.Builder().build();
-      interstitialAd.loadAd(adRequest);
-    }
-  }
 
   private void redirectToProfile() {
     FragmentManager fragmentManager = getSupportFragmentManager();
