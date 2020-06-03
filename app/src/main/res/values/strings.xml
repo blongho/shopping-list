@@ -239,4 +239,5 @@
   <string name="admob_app_id">ca-app-pub-3900259424194361~9093251884</string>
   <string name="admob_native_id">ca-app-pub-3900259424194361/3767390123</string>
   <string name="admob_banner_id">ca-app-pub-3900259424194361/5321527839</string>
+  <string name="admob_interstitial_id">ca-app-pub-3900259424194361/5287181890</string>
 </resources>

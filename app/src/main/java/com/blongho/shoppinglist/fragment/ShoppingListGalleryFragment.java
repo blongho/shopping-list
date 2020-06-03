@@ -22,13 +22,14 @@ import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter.ShoppingListItemListener;
 import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListGalleryBinding;
 import com.blongho.shoppinglist.model.ShoppingList;
+import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
-import com.blongho.shoppinglist.util.BannerAdsUtil;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.google.android.gms.ads.InterstitialAd;
 import es.dmoral.toasty.Toasty;
 import java.util.List;
 
@@ -44,7 +45,8 @@ public class ShoppingListGalleryFragment extends Fragment implements
   private ShoppingListGalleryAdapter adapter;
   private ShoppingList currentList;
   private ShoppingListManager listManager;
-  private BannerAdsUtil adsUtil;
+  private AdsUtil adsUtil;
+  private InterstitialAd interstitialAd;
 
   public ShoppingListGalleryFragment() {
     // Required empty public constructor
@@ -89,7 +91,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
     binding.setFragment(this);
     binding.setLifecycleOwner(requireActivity());
     setHasOptionsMenu(true);
-    adsUtil = new BannerAdsUtil(binding.adsContainer, requireContext());
+    adsUtil = new AdsUtil(binding.adsContainer, requireContext());
     return binding.getRoot();
   }
 

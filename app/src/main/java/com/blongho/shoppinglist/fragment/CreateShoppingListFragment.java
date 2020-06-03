@@ -23,8 +23,8 @@ import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.LayoutFragmentCreateShoppingListBinding;
 import com.blongho.shoppinglist.model.ShoppingList;
+import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.util.BannerAdsUtil;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
@@ -39,7 +39,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
   private UserViewModel userViewModel;
   private ShoppingListController listController;
   private String action;
-  private BannerAdsUtil adsUtil;
+  private AdsUtil adsUtil;
   private TextWatcher listNameWatcher = new TextWatcher() {
     @Override
     public void beforeTextChanged(final CharSequence s, final int start, final int count,
@@ -109,7 +109,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
       binding.editTextDialogInputValue.setText(binding.getShoppingList().getName());
       binding.editTextDialogInputValue.addTextChangedListener(listNameWatcher);
     }
-    adsUtil = new BannerAdsUtil(binding.adsContainer, requireContext());
+    adsUtil = new AdsUtil(binding.adsContainer, requireContext());
     return binding.getRoot();
   }
 

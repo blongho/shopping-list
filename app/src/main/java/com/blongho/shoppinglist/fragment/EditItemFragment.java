@@ -24,8 +24,8 @@ import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.LayoutFragmentEditItemBinding;
+import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.util.BannerAdsUtil;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import java.util.Date;
@@ -39,7 +39,7 @@ public class EditItemFragment extends Fragment implements
   private ItemViewModel itemViewModel;
   private ShoppingListController listController;
   private ShoppingListViewModel listViewModel;
-  private BannerAdsUtil adsUtil;
+  private AdsUtil adsUtil;
   private TextWatcher costWatcher = new TextWatcher() {
     @Override
     public void beforeTextChanged(final CharSequence s, final int start, final int count,
@@ -99,7 +99,7 @@ public class EditItemFragment extends Fragment implements
       Bundle savedInstanceState) {
     // Inflate the layout for this fragment
     binding = LayoutFragmentEditItemBinding.inflate(inflater, container, false);
-    adsUtil = new BannerAdsUtil(binding.adsContainer, requireContext());
+    adsUtil = new AdsUtil(binding.adsContainer, requireContext());
     // return root;
     return binding.getRoot();
   }

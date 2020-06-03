@@ -34,9 +34,9 @@ import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
+import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
-import com.blongho.shoppinglist.util.BannerAdsUtil;
 import com.blongho.shoppinglist.util.ItemManager;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
@@ -56,7 +56,7 @@ public class ShoppingListItemsFragment extends Fragment implements
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
   private LayoutFragmentShoppingListItemsBinding binding;
-  private BannerAdsUtil adsUtil;
+  private AdsUtil adsUtil;
   private final BottomSheetCallback BOTTOM_SHEET_CALLBACK = new BottomSheetCallback() {
     @Override
     public void onStateChanged(@NonNull final View bottomSheet, final int newState) {
@@ -188,8 +188,8 @@ public class ShoppingListItemsFragment extends Fragment implements
     listManager.setItemViewModel(itemViewModel);
 
     setHasOptionsMenu(true);
-    adsUtil = new BannerAdsUtil(binding.adsContainer, requireContext());
-    binding.adsContainer.post(()->adsUtil.loadBanner());
+    adsUtil = new AdsUtil(binding.adsContainer, requireContext());
+    binding.adsContainer.post(() -> adsUtil.loadBanner());
   }
 
   @Override

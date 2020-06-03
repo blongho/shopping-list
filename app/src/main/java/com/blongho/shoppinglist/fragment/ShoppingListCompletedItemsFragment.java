@@ -21,9 +21,9 @@ import com.blongho.shoppinglist.adapter.AdapterListItems;
 import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListCompletedItemsBinding;
 import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
 import com.blongho.shoppinglist.model.Item;
+import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
-import com.blongho.shoppinglist.util.BannerAdsUtil;
 import com.blongho.shoppinglist.util.ItemManager;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
@@ -42,7 +42,7 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
   private ItemViewModel itemViewModel;
   private ItemManager itemManager;
   private ShoppingListManager listManager;
-  private BannerAdsUtil adsUtil;
+  private AdsUtil adsUtil;
 
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
@@ -81,7 +81,7 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
           }
         });
     setHasOptionsMenu(true);
-    adsUtil = new BannerAdsUtil(binding.adsContainer, requireContext());
+    adsUtil = new AdsUtil(binding.adsContainer, requireContext());
     return binding.getRoot();
   }
 

@@ -28,10 +28,10 @@ import androidx.navigation.Navigation;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.databinding.LayoutFragmentUserProfileBinding;
+import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.AppUtils.LoadImageFromBitmapAsync;
-import com.blongho.shoppinglist.util.BannerAdsUtil;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
@@ -56,7 +56,7 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
   private UserViewModel userViewModel;
   private Uri outputFileUri;
   private ImageView imageView;
-  private BannerAdsUtil adsUtil;
+  private AdsUtil adsUtil;
 
   public UserProfileFragment() {
     // Required empty public constructor
@@ -74,7 +74,7 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
       Bundle savedInstanceState) {
     // Inflate the layout for this fragment
     binding = LayoutFragmentUserProfileBinding.inflate(inflater, container, false);
-    adsUtil = new BannerAdsUtil(binding.adsContainer, requireContext());
+    adsUtil = new AdsUtil(binding.adsContainer, requireContext());
     AppLogger.info(TAG, "onCreateView: ");
     return binding.getRoot();
   }

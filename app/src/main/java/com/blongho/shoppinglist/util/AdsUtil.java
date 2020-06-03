@@ -10,14 +10,13 @@ import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
 
-public class BannerAdsUtil {
+public class AdsUtil {
 
   private final LinearLayout container;
   private final Context appContext;
   private AdView adView;
 
-
-  public BannerAdsUtil(final LinearLayout container, final Context context) {
+  public AdsUtil(final LinearLayout container, final Context context) {
     this.container = container;
     this.appContext = context;
   }
@@ -58,7 +57,7 @@ public class BannerAdsUtil {
 
   private AdSize getAdSize() {
     // Determine the screen width (less decorations) to use for the ad width.
-    Display display = ((Activity)appContext).getWindowManager().getDefaultDisplay();
+    Display display = ((Activity) appContext).getWindowManager().getDefaultDisplay();
     DisplayMetrics outMetrics = new DisplayMetrics();
     display.getMetrics(outMetrics);
 

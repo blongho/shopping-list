@@ -6,8 +6,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Build.VERSION_CODES;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
+import android.os.CountDownTimer;
 import android.view.MenuItem;
 import android.view.View;
 import android.webkit.URLUtil;
@@ -30,8 +29,12 @@ import com.blongho.shoppinglist.databinding.ActivityMainBinding;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.AppUtils.LoadImageFromBitmapAsync;
+import com.blongho.shoppinglist.util.BackgroundManager;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.google.android.gms.ads.AdListener;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.InterstitialAd;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.navigation.NavigationView;
@@ -47,6 +50,7 @@ public class MainActivity extends AppCompatActivity {
   private DrawerLayout drawer;
   private ActivityMainBinding mainBinding;
   private UserViewModel userViewModel;
+  private InterstitialAd interstitialAd;
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
@@ -65,8 +69,7 @@ public class MainActivity extends AppCompatActivity {
     applyThemeColors();
 
     updateUserProfile();
-    initAds();
-
+    BackgroundManager.getInstance().getHandler().post(this::initAds);
   }
 
   private void applyThemeColors() {
@@ -84,10 +87,10 @@ public class MainActivity extends AppCompatActivity {
     userViewModel.getCurrentUser().observe(MainActivity.this, user -> {
       EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
       EntryPoint.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
-      final MaterialTextView emailView = (MaterialTextView) findViewById(R.id.user_email);
+      final MaterialTextView emailView = findViewById(R.id.user_email);
       final MaterialTextView displayNameView =
-          (MaterialTextView) findViewById(R.id.user_display_name);
-      final CircleImageView userImage = (CircleImageView) findViewById(R.id.user_image);
+          findViewById(R.id.user_display_name);
+      final CircleImageView userImage = findViewById(R.id.user_image);
       if (emailView != null) {
         emailView.setText(user.getEmail());
       }
@@ -133,7 +136,7 @@ public class MainActivity extends AppCompatActivity {
   }
 
   public void shareApp(MenuItem item) {
-    new Handler(Looper.getMainLooper()).post(() -> {
+    BackgroundManager.getInstance().getHandler().post(() -> {
       try {
         Intent shareIntent = new Intent(Intent.ACTION_SEND);
         shareIntent.setType("text/plain");
@@ -155,7 +158,7 @@ public class MainActivity extends AppCompatActivity {
 
   @RequiresApi(api = VERSION_CODES.LOLLIPOP)
   public void rateApp(MenuItem item) {
-    new Handler(Looper.getMainLooper()).post(() -> {
+    BackgroundManager.getInstance().getHandler().post(() -> {
       Uri uri = Uri.parse("market://details?id=" + getApplication().getPackageName());
       Intent intent = new Intent(Intent.ACTION_VIEW, uri);
       intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY
@@ -275,17 +278,103 @@ public class MainActivity extends AppCompatActivity {
   }
 
   private void profileSettings() {
+    requestInterstitialAd();
+    new CountDownTimer(1000, 3000) {
+      @Override
+      public void onTick(final long millisUntilFinished) {
+
+      }
+
+      @Override
+      public void onFinish() {
+
+        redirectToProfile();
+      }
+    }.start();
+
+    interstitialAd.setAdListener(new AdListener() {
+      @Override
+      public void onAdClosed() {
+        super.onAdClosed();
+
+      }
+
+      @Override
+      public void onAdFailedToLoad(final int i) {
+        super.onAdFailedToLoad(i);
+      }
+
+      @Override
+      public void onAdLeftApplication() {
+        super.onAdLeftApplication();
+      }
+
+      @Override
+      public void onAdOpened() {
+        super.onAdOpened();
+      }
+
+      @Override
+      public void onAdLoaded() {
+        interstitialAd.show();
+      }
+
+      @Override
+      public void onAdClicked() {
+        super.onAdClicked();
+      }
+
+      @Override
+      public void onAdImpression() {
+        super.onAdImpression();
+      }
+    });
+
+  }
+
+  private void initAds() {
+    MobileAds.initialize(this, initializationStatus -> {
+    });
+    interstitialAd = new InterstitialAd(this);
+    interstitialAd.setAdUnitId(getString(R.string.admob_interstitial_id));
+  }
+
+  @Override
+  protected void onDestroy() {
+    BackgroundManager.getInstance().cleanUp();
+    super.onDestroy();
+  }
+
+  @Override
+  protected void onPause() {
+    super.onPause();
+    BackgroundManager.getInstance().cleanUp();
+  }
+
+  private boolean isInterstitialAdLoaded() {
+    // Show the ad if it's ready. Otherwise toast and restart the game.
+    if (interstitialAd != null && interstitialAd.isLoaded()) {
+      return true;
+    } else {
+      AppLogger.info(TAG, "Ad did not load");
+      return false;
+    }
+  }
+
+  private void requestInterstitialAd() {
+    if (!interstitialAd.isLoading() && !interstitialAd.isLoaded()) {
+      AdRequest adRequest = new AdRequest.Builder().build();
+      interstitialAd.loadAd(adRequest);
+    }
+  }
+
+  private void redirectToProfile() {
     FragmentManager fragmentManager = getSupportFragmentManager();
     Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
     if (fragment != null) {
       NavHostFragment.findNavController(fragment)
           .navigate(R.id.action_global_navigation_user_profile);
     }
-  }
-
-  private void initAds() {
-    MobileAds.initialize(this, initializationStatus -> {
-    });
   }
 }
 
