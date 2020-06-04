@@ -143,16 +143,15 @@ public class User extends BaseObservable implements Serializable {
 
   @Override
   public String toString() {
-    final StringBuffer sb = new StringBuffer("User{");
-    sb.append("id=").append(id);
-    sb.append(", username='").append(username).append('\'');
-    sb.append(", email='").append(email).append('\'');
-    sb.append(", password='").append(password).append('\'');
-    sb.append(", phoneNumber='").append(phoneNumber).append('\'');
-    sb.append(", name='").append(name).append('\'');
-    sb.append(", imageUrl='").append(imageUrl).append('\'');
-    sb.append('}');
-    return sb.toString();
+    final String sb = "User{" + "id=" + id
+        + ", username='" + username + '\''
+        + ", email='" + email + '\''
+        + ", password='" + password + '\''
+        + ", phoneNumber='" + phoneNumber + '\''
+        + ", name='" + name + '\''
+        + ", imageUrl='" + imageUrl + '\''
+        + '}';
+    return sb;
   }
 
   @Override

@@ -28,10 +28,6 @@ public class LoadingDialog extends ProgressDialog {
     setMessage(message);
   }
 
-  public void show() {
-    super.show();
-  }
-
   public void close() {
     super.cancel();
   }

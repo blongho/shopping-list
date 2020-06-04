@@ -19,22 +19,15 @@ import android.util.Base64;
 import android.widget.ImageView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RawRes;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 import com.blongho.shoppinglist.EntryPoint;
-import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.lang.ref.WeakReference;
-import java.nio.charset.StandardCharsets;
 import java.text.DateFormat;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
-import java.util.Currency;
 import java.util.Date;
 import java.util.Locale;
 import java.util.Random;
@@ -152,13 +145,12 @@ public class AppUtils {
     return numberFormat.format(value);
   }
 
-  public static String currencySymbol(Context context) {
-    final Locale current = context.getResources().getConfiguration().locale;
-    final Currency currency = Currency.getInstance(current);
-    return currency.getSymbol();
-  }
+
 
   public static String formatCurrency(Context context, final double number) {
+    if (number == 0) {
+      return "";
+    }
     final Locale current = context.getResources().getConfiguration().locale;
     NumberFormat numberFormat = NumberFormat.getCurrencyInstance(current);
     numberFormat.setMaximumFractionDigits(2);
@@ -281,44 +273,6 @@ public class AppUtils {
     return null;
   }
 
-  /**
-   * Read contents from a file in the raw directory
-   *
-   * @param context the application context
-   * @param resourceID the file name. The file should should be saved inside the raw folder
-   * @return a string the content as a string
-   * <p>
-   * NB: Call this method in a separate thread if calling from the main thread
-   **/
-  public final static String readFromAssets(@NonNull final Context context,
-      @RawRes final int resourceID) {
-    BufferedReader bufferedReader = null;
-    try {
-      final InputStream is = context.getResources().openRawResource(resourceID);
-      bufferedReader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
-      int read;
-
-      final StringBuilder stringBuffer = new StringBuilder();
-
-      final char[] charsRead = new char[1024];
-      while ((read = bufferedReader.read(charsRead)) != -1) {
-        stringBuffer.append(charsRead, 0, read);
-      }
-      return stringBuffer.toString();
-
-    } catch (IOException ex) {
-      AppLogger.error(TAG, ex.getMessage());
-      return null;
-    } finally {
-      if (bufferedReader != null) {
-        try {
-          bufferedReader.close();
-        } catch (IOException e) {
-          e.printStackTrace();
-        }
-      }
-    }
-  }
 
   private Bitmap decode(final String base64encodedData) {
     if (!base64encodedData.isEmpty()) {

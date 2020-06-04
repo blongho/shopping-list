@@ -12,11 +12,8 @@ import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
-import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager.widget.ViewPager;
 import com.blongho.shoppinglist.R;
-import com.blongho.shoppinglist.model.ShoppingList;
-import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.google.android.material.tabs.TabLayout;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,8 +25,6 @@ import java.util.List;
 public class ShoppingListDetails extends Fragment {
 
   private static final String TAG = "ShoppingListDetails";
-  private ShoppingListViewModel listViewModel;
-  private ShoppingList currentList;
 
   public ShoppingListDetails() {
     // Required empty public constructor
@@ -38,15 +33,13 @@ public class ShoppingListDetails extends Fragment {
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
   }
 
   @Override
   public View onCreateView(LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState) {
-    ViewGroup root = (ViewGroup) inflater
+    return inflater
         .inflate(R.layout.fragment_shopping_list_details, container, false);
-    return root;
   }
 
   @Override

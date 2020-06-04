@@ -16,7 +16,7 @@ public class ShoppingListViewModel extends AndroidViewModel {
   private static final String TAG = "ShoppingListViewModel";
   private final ShoppingListRepository repository;
   private final MutableLiveData<ShoppingList> currentList = new MutableLiveData<>();
-  private LiveData<List<ShoppingList>> allShoppingLists;
+  private final LiveData<List<ShoppingList>> allShoppingLists;
 
   public ShoppingListViewModel(@NonNull final Application application) {
     super(application);

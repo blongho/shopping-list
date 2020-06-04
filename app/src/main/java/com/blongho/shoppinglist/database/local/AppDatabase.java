@@ -23,7 +23,7 @@ abstract class AppDatabase extends RoomDatabase {
   private static final String TAG = "AppDatabase";
   private final static String dbname = "com.blongho.shoppinglist_db";
   private static AppDatabase instance;
-  private static RoomDatabase.Callback ROOM_CALLBACK = new RoomDatabase.Callback() {
+  private final static RoomDatabase.Callback ROOM_CALLBACK = new RoomDatabase.Callback() {
     @Override
     public void onCreate(@NonNull SupportSQLiteDatabase db) {
       super.onCreate(db);

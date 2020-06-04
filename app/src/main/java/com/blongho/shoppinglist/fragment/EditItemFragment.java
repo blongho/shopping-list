@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
+import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
@@ -22,7 +23,6 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
-import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.LayoutFragmentEditItemBinding;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
@@ -37,7 +37,6 @@ public class EditItemFragment extends Fragment implements
   private static final String TAG = "EditItemFragment";
   private LayoutFragmentEditItemBinding binding;
   private ItemViewModel itemViewModel;
-  private ShoppingListController listController;
   private ShoppingListViewModel listViewModel;
   private AdsUtil adsUtil;
   private TextWatcher costWatcher = new TextWatcher() {
@@ -59,22 +58,18 @@ public class EditItemFragment extends Fragment implements
       final String unit_cost = binding.navigationEditItem.itemEditUnitCost.getText().toString();
       double items = 0;
       double unitCost = 0;
-      try {
-        items = Double.parseDouble(quantity);
+      if (TextUtils.isDigitsOnly(quantity) && TextUtils.isDigitsOnly(unit_cost)) {
+        try {
 
-      } catch (NumberFormatException e) {
-        AppLogger.error(TAG, "Bad character for number entered");
+          items = Double.parseDouble(quantity);
+          unitCost = Double.parseDouble(unit_cost);
+        } catch (NumberFormatException e) {
+          AppLogger.error(TAG, "Bad character for number entered");
         /*binding.navigationEditItem.itemEditQuantityHint
             .setError(getString(R.string.error_bad_number_format));*/
+        }
       }
 
-      try {
-        unitCost = Double.parseDouble(unit_cost);
-      } catch (NumberFormatException e) {
-        AppLogger.error(TAG, "Bad character for number entered");
-        /*binding.navigationEditItem.itemEditUnitCostHint
-            .setError(getString(R.string.error_bad_number_format));*/
-      }
       binding.getItem().setUnitCost(unitCost);
       binding.getItem().setQuantity((int) items);
       binding.getItem().setCost(unitCost * items);
@@ -90,7 +85,6 @@ public class EditItemFragment extends Fragment implements
     super.onCreate(savedInstanceState);
     itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
     listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
-    listController = new ShoppingListController(listViewModel);
     setHasOptionsMenu(true);
   }
 

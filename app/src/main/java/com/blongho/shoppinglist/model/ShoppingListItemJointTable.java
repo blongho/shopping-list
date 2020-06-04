@@ -72,11 +72,10 @@ public class ShoppingListItemJointTable {
 
   @Override
   public String toString() {
-    final StringBuffer sb = new StringBuffer("ShoppingListItemCrossRef{");
-    sb.append("id=").append(id);
-    sb.append(", listId=").append(listId);
-    sb.append(", itemId=").append(itemId);
-    sb.append('}');
-    return sb.toString();
+    final String sb = "ShoppingListItemCrossRef{" + "id=" + id
+        + ", listId=" + listId
+        + ", itemId=" + itemId
+        + '}';
+    return sb;
   }
 }

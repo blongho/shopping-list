@@ -13,12 +13,11 @@ public class SettingsFragment extends PreferenceFragmentCompat implements
     OnPreferenceChangeListener {
 
   private static final String TAG = "SettingsFragment";
-  private ListPreference languagePreference;
 
   @Override
   public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
     setPreferencesFromResource(R.xml.root_preferences, rootKey);
-    languagePreference = findPreference("language");
+    final ListPreference languagePreference = findPreference("language");
     if (languagePreference != null) {
       languagePreference.setOnPreferenceChangeListener(this);
     }
@@ -27,7 +26,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements
   @Override
   public boolean onPreferenceChange(final Preference preference, final Object newValue) {
     if (preference instanceof ListPreference) {
-      final String language = (String) newValue.toString().toLowerCase();
+      final String language = newValue.toString().toLowerCase();
       switch (language) {
         case "swedish":
           AppLogger.info(TAG, "onPreferenceChange: in swedish language " + language);

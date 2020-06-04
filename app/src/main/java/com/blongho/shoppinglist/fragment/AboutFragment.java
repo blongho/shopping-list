@@ -111,7 +111,7 @@ public class AboutFragment extends MaterialAboutFragment {
             .sizeDp(18),
         getString(R.string.privacy_policy),
         false,
-        Uri.parse(getString(R.string.app_privacy_url)))
+        Uri.parse(getString(R.string.url_privacy_policy)))
         .setIconRes(R.drawable.ic_privacy));
 
     info.addItem(ConvenienceBuilder.createWebsiteActionItem(c,

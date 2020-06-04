@@ -13,9 +13,9 @@ public class ItemViewModel extends AndroidViewModel {
 
   private static final String TAG = "ItemViewModel";
   private final MutableLiveData<Item> selectedItem = new MutableLiveData<>();
-  private ItemRepository repository;
-  private MutableLiveData<Item> editableItem = new MutableLiveData<>();
-  private LiveData<List<Item>> allItems;
+  private final ItemRepository repository;
+  private final MutableLiveData<Item> editableItem = new MutableLiveData<>();
+  private final LiveData<List<Item>> allItems;
 
   public ItemViewModel(Application application) {
     super(application);

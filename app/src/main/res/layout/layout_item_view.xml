@@ -25,7 +25,7 @@
           android:id="@+id/item_name"
           android:layout_width="0dp"
           android:layout_height="wrap_content"
-          android:layout_weight="0.6"
+          android:layout_weight="0.7"
           android:ellipsize="end"
           android:gravity="start"
           android:maxLines="1"
@@ -33,21 +33,15 @@
           android:textAlignment="textStart"
           android:textAppearance="@style/TextAppearance.AppCompat.Large" />
         <com.google.android.material.textview.MaterialTextView
-          android:id="@+id/item_cost"
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:layout_weight="0.3"
-          android:text="@{AppUtils.formatCurrency(context,item.cost), default=@string/item_cost}"
-          android:textAlignment="viewEnd"
-          android:textAppearance="@style/TextAppearance.AppCompat.Small"
-          android:visibility="@{item.cost == 0 ? View.GONE : View.VISIBLE}" />
-        <com.google.android.material.textview.MaterialTextView
           android:id="@+id/item_menu"
           android:layout_width="0dp"
           android:layout_height="wrap_content"
-          android:layout_weight="0.1"
+          android:layout_weight="0.3"
           android:drawableEnd="@drawable/ic_more_vertical"
-          android:gravity="end" />
+          android:textAlignment="viewEnd"
+          android:text="@{AppUtils.formatCurrency(context,item.cost)}"
+          android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+
       </LinearLayout>
       <LinearLayout
         android:layout_width="match_parent"

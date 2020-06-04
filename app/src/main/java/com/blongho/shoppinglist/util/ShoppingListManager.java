@@ -1,6 +1,5 @@
 package com.blongho.shoppinglist.util;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
 import androidx.navigation.Navigation;
@@ -15,7 +14,6 @@ import java.util.List;
 public class ShoppingListManager {
 
   private static final String TAG = "ShoppingListManager";
-  private final Context context;
   private final ShoppingListViewModel listViewModel;
   private final View view;
   private ItemViewModel itemViewModel;
@@ -24,7 +22,6 @@ public class ShoppingListManager {
       final ShoppingListViewModel listViewModel, final View view) {
     this.listViewModel = listViewModel;
     this.view = view;
-    this.context = view.getContext().getApplicationContext();
   }
 
   public void setItemViewModel(final ItemViewModel itemViewModel) {

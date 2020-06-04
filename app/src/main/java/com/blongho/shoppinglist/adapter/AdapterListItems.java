@@ -90,14 +90,18 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
         List<Item> items = getItems();
         filteredList.addAll(
             Stream.of(items).filter(it -> it.getName().toLowerCase().contains(filteredPattern))
+                .distinct()
                 .toList());
         filteredList.addAll(Stream.of(items)
-            .filter(it -> it.getDescription().toLowerCase().contains(filteredPattern)).toList());
+            .filter(it -> it.getDescription().toLowerCase().contains(filteredPattern))
+            .distinct()
+            .toList());
         if (TextUtils.isDigitsOnly(filteredPattern)) {
           try {
             filteredList.addAll(
                 Stream.of(items)
                     .filter(it -> String.valueOf(it.getCost()).contains(filteredPattern))
+                    .distinct()
                     .toList());
           } catch (Exception ex) {
             AppLogger.error(TAG, "Error parsing cost -> " + ex.getLocalizedMessage());

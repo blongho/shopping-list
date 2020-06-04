@@ -128,17 +128,16 @@ public class Item extends BaseModel {
 
   @Override
   public String toString() {
-    final StringBuffer sb = new StringBuffer("Item{");
-    sb.append("id=").append(id);
-    sb.append(", name='").append(name).append('\'');
-    sb.append(", category='").append(category).append('\'');
-    sb.append(", isBought=").append(isBought);
-    sb.append(", cost=").append(cost);
-    sb.append(", description='").append(description).append('\'');
-    sb.append(", quantity=").append(quantity);
-    sb.append(", unitCost=").append(unitCost);
-    sb.append('}').append(", ").append(super.toString());
-    return sb.toString();
+    final String sb = "Item{" + "id=" + id
+        + ", name='" + name + '\''
+        + ", category='" + category + '\''
+        + ", isBought=" + isBought
+        + ", cost=" + cost
+        + ", description='" + description + '\''
+        + ", quantity=" + quantity
+        + ", unitCost=" + unitCost
+        + '}' + ", " + super.toString();
+    return sb;
   }
 
   @Override

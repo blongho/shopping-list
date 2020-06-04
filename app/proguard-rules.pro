@@ -24,7 +24,7 @@
 # This rule will properly ProGuard all the model classes in
 # the package com.yourcompany.models. Modify to fit the structure
 # of your app.
--keepclassmembers class com.blongho.shoppinglist.model.** {
+-keepclassmembers class com.blongho.shoppinglist.model.* {
   public *;
 }
 
@@ -33,12 +33,12 @@
     @android.webkit.JavascriptInterface <methods>;
 }
 # For Google Play Services
--keep public class com.google.android.gms.ads.**{
+-keep public class com.google.android.gms.ads.*{
    public *;
 }
 
 # For old ads classes
--keep public class com.google.ads.**{
+-keep public class com.google.ads.*{
    public *;
 }
 # Other required classes for Google Play Services
@@ -67,8 +67,6 @@
   public *;
 }
 
-# for DexGuard only
--keepresourcexmlelements manifest/application/meta-data@value=GlideModule
 
 # For communication with AdColony's WebView
 -keepclassmembers class * {

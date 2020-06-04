@@ -5,9 +5,9 @@ import android.os.HandlerThread;
 
 public class BackgroundManager {
 
-  private static volatile BackgroundManager INSTANCE = new BackgroundManager();
+  private static final BackgroundManager INSTANCE = new BackgroundManager();
   private final HandlerThread handlerThread = new HandlerThread("BackgroundManager");
-  private Handler handler;
+  private final Handler handler;
 
   private BackgroundManager() {
     handlerThread.start();
