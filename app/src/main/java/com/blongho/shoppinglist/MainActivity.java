@@ -317,6 +317,7 @@ public class MainActivity extends AppCompatActivity {
 
       @Override
       public void onAdFailedToLoad(final int i) {
+        redirectToProfile();
       }
 
       @Override

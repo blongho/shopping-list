@@ -19,10 +19,6 @@ import com.mikepenz.iconics.IconicsDrawable;
 public class AboutFragment extends MaterialAboutFragment {
 
   private static final String TAG = "AboutFragment";
-
-  AboutFragment() {
-  }
-
   private MaterialAboutList createMaterialAboutList(final Context c) {
     Builder appCardBuilder = new Builder();
 

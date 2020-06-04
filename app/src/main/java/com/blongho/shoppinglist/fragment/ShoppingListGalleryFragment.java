@@ -3,7 +3,6 @@ package com.blongho.shoppinglist.fragment;
 import static com.blongho.shoppinglist.util.PreferenceUtil.USER_HAS_MORE_THAN_ONE_LIST;
 
 import android.os.Bundle;
-import android.os.CountDownTimer;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -28,13 +27,10 @@ import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
-import com.blongho.shoppinglist.util.LoadingDialog;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
-import com.google.android.gms.ads.AdListener;
-import com.google.android.gms.ads.InterstitialAd;
 import es.dmoral.toasty.Toasty;
 import java.util.List;
 
@@ -48,7 +44,6 @@ public class ShoppingListGalleryFragment extends Fragment implements
   private LayoutFragmentShoppingListGalleryBinding binding;
   private ShoppingListManager listManager;
   private AdsUtil adsUtil;
-  private InterstitialAd interstitialAd;
   public ShoppingListGalleryFragment() {
     // Required empty public constructor
   }
@@ -94,7 +89,6 @@ public class ShoppingListGalleryFragment extends Fragment implements
     binding.setLifecycleOwner(requireActivity());
     setHasOptionsMenu(true);
     adsUtil = new AdsUtil(binding.adsContainer, requireContext());
-    interstitialAd = adsUtil.initInterstitialAd();
     return binding.getRoot();
   }
 
@@ -181,71 +175,8 @@ public class ShoppingListGalleryFragment extends Fragment implements
   }
 
   public void addList() {
-    final LoadingDialog loadingDialog = LoadingDialog.getDefault(requireContext());
-    loadingDialog.show();
-    final boolean userHasMoreThanOneList =
-        EntryPoint.PREFERENCE.getBoolean(USER_HAS_MORE_THAN_ONE_LIST, false);
-    if (!userHasMoreThanOneList) {
-      redirectToCreateMoreList();
-    } else {
-      adsUtil.loadInterstitialAd();
-      new CountDownTimer(1000, 2000) {
-        @Override
-        public void onTick(final long millisUntilFinished) {
+    redirectToCreateMoreList();
 
-        }
-
-        @Override
-        public void onFinish() {
-          if (loadingDialog.isShowing()) {
-            loadingDialog.cancel();
-          }
-          redirectToCreateMoreList();
-        }
-      }.start();
-      interstitialAd.setAdListener(new AdListener() {
-        @Override
-        public void onAdClosed() {
-          redirectToCreateMoreList();
-        }
-
-        @Override
-        public void onAdFailedToLoad(final int i) {
-          super.onAdFailedToLoad(i);
-        }
-
-        @Override
-        public void onAdLeftApplication() {
-          super.onAdLeftApplication();
-        }
-
-        @Override
-        public void onAdOpened() {
-          if (loadingDialog.isShowing()) {
-            loadingDialog.cancel();
-          }
-          super.onAdOpened();
-        }
-
-        @Override
-        public void onAdLoaded() {
-          interstitialAd.show();
-          if (loadingDialog.isShowing()) {
-            loadingDialog.cancel();
-          }
-        }
-
-        @Override
-        public void onAdClicked() {
-          super.onAdClicked();
-        }
-
-        @Override
-        public void onAdImpression() {
-          super.onAdImpression();
-        }
-      });
-    }
   }
 
 
