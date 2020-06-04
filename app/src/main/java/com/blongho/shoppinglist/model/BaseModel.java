@@ -77,12 +77,11 @@ abstract class BaseModel extends BaseObservable implements Serializable {
 
   @Override
   public String toString() {
-    final String sb = "MetaData{" + "createdAt=" + createdAt
+    return "MetaData{" + "createdAt=" + createdAt
         + ", updatedAt=" + updatedAt
         + ", isDeleted=" + isDeleted
         + ", isUpdated=" + isUpdated
         + '}';
-    return sb;
   }
 
   /**

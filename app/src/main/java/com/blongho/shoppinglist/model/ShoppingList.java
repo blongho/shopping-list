@@ -1,5 +1,6 @@
 package com.blongho.shoppinglist.model;
 
+import android.annotation.NonNull;
 import android.content.Context;
 import android.content.res.Resources;
 import androidx.databinding.Bindable;
@@ -172,6 +173,7 @@ public class ShoppingList extends BaseModel {
     return result;
   }
 
+  @NonNull
   @Override
   public String toString() {
     final StringBuffer sb = new StringBuffer("ShoppingList{");

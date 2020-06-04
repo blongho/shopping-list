@@ -143,7 +143,7 @@ public class User extends BaseObservable implements Serializable {
 
   @Override
   public String toString() {
-    final String sb = "User{" + "id=" + id
+    return "User{" + "id=" + id
         + ", username='" + username + '\''
         + ", email='" + email + '\''
         + ", password='" + password + '\''
@@ -151,7 +151,6 @@ public class User extends BaseObservable implements Serializable {
         + ", name='" + name + '\''
         + ", imageUrl='" + imageUrl + '\''
         + '}';
-    return sb;
   }
 
   @Override

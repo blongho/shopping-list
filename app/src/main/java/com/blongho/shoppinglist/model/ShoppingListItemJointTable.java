@@ -72,10 +72,9 @@ public class ShoppingListItemJointTable {
 
   @Override
   public String toString() {
-    final String sb = "ShoppingListItemCrossRef{" + "id=" + id
+    return "ShoppingListItemCrossRef{" + "id=" + id
         + ", listId=" + listId
         + ", itemId=" + itemId
         + '}';
-    return sb;
   }
 }

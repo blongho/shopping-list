@@ -128,7 +128,7 @@ public class Item extends BaseModel {
 
   @Override
   public String toString() {
-    final String sb = "Item{" + "id=" + id
+    return "Item{" + "id=" + id
         + ", name='" + name + '\''
         + ", category='" + category + '\''
         + ", isBought=" + isBought
@@ -137,7 +137,6 @@ public class Item extends BaseModel {
         + ", quantity=" + quantity
         + ", unitCost=" + unitCost
         + '}' + ", " + super.toString();
-    return sb;
   }
 
   @Override
