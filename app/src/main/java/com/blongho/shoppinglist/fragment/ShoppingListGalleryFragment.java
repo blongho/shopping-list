@@ -31,6 +31,7 @@ import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import es.dmoral.toasty.Toasty;
 import java.util.List;
 
@@ -44,6 +45,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
   private LayoutFragmentShoppingListGalleryBinding binding;
   private ShoppingListManager listManager;
   private AdsUtil adsUtil;
+
   public ShoppingListGalleryFragment() {
     // Required empty public constructor
   }
@@ -73,7 +75,9 @@ public class ShoppingListGalleryFragment extends Fragment implements
     final List<ShoppingList> shoppingLists = listViewModel
         .getShoppingListsByUserId(userId);
     final List<ShoppingList> notDeleted =
-        Stream.of(shoppingLists).filterNot(ShoppingList::isDeleted).toList();
+        Stream.of(shoppingLists).filterNot(ShoppingList::isDeleted)
+            .filterNot(ShoppingList::isCompleted)
+            .toList();
     if (notDeleted.isEmpty()) {
       binding.galleryNoShoppingList.setVisibility(View.VISIBLE);
       binding.fabAddList.setVisibility(View.GONE);
@@ -99,7 +103,18 @@ public class ShoppingListGalleryFragment extends Fragment implements
         new OnBackPressedCallback(true) {
           @Override
           public void handleOnBackPressed() {
-            requireActivity().finish();
+            new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(getString(R.string.confirm_exit))
+                .setMessage(getString(R.string.info_confirm_exit_app))
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                  d.dismiss();
+                  requireActivity().finish();
+
+                })
+                .setNegativeButton(android.R.string.cancel, (d, w) -> d.dismiss())
+                .create()
+                .show();
+
           }
         });
 

@@ -51,15 +51,11 @@
         android:id="@+id/shopping_list_estimated_cost"
         style="@style/MyMaterialTextFull"
         android:text="@{@string/shopping_list_estimated_cost(AppUtils.formatCurrency(context, shoppingList.cost))}" />
-      <!--
-            <com.google.android.material.textview.MaterialTextView
-              android:id="@+id/shopping_list_last_updated"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:padding="1dp"
-              android:text="@{shoppingList.updatedAt != null? @string/shopping_list_updated(AppUtils.dateTimeFormatter(shoppingList.updatedAt)): @string/empty}"
-              android:textAppearance="@android:style/TextAppearance.DeviceDefault"
-              android:visibility="@{shoppingList.updated?View.VISIBLE:View.GONE}" />-->
+      <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/shopping_list_last_updated"
+        style="@style/MyMaterialTextFull"
+        android:text="@{shoppingList.updatedAt != null? @string/shopping_list_updated(AppUtils.dateTimeFormatter(shoppingList.updatedAt)): @string/empty}"
+        android:visibility="@{shoppingList.completed?View.VISIBLE:View.GONE}" />
     </LinearLayout>
   </androidx.cardview.widget.CardView>
 </layout>

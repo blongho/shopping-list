@@ -4,8 +4,11 @@
   xmlns:tools="http://schemas.android.com/tools">
   <data>
     <variable
-      name="fragment"
-      type="com.blongho.shoppinglist.fragment.ShoppingListGalleryFragment" />
+    name="fragment"
+    type="com.blongho.shoppinglist.fragment.ShoppingListGalleryFragment" />
+    <variable
+      name="history"
+      type="com.blongho.shoppinglist.fragment.ShoppingListHistoryFragment" />
   </data>
   <FrameLayout
     android:id="@+id/navigation_shopping_list_gallery"

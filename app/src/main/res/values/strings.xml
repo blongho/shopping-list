@@ -111,7 +111,7 @@
   <string name="title_view_shopping_list">Open list</string>
   <string name="title_delete_shopping_list">Delete list</string>
   <string name="shopping_list_created_on">Created on %1$s</string>
-  <string name="shopping_list_updated">Last updated on %1$s</string>
+  <string name="shopping_list_updated">Completed on %1$s</string>
   <string name="shopping_list_items">Items (%1$d \/ %2$d)</string>
   <string name="shopping_list_estimated_cost">Estimated cost %1$s</string>
   <string name="error_duplicate_shopping_list">A shopping list with that name already exist!</string>
@@ -205,9 +205,9 @@
   <string name="app_author">Author</string>
   <string name="app_version" translatable="false">Version</string>
   <string name="app_send_author_email" translatable="false">Send me an email</string>
-  <string name="author_social_handle_twitter" translatable="false">\0040blongho</string>
-  <string name="author_social_handle_github" translatable="false">\0040blongho</string>
-  <string name="author_social_handle_linkedIn" translatable="false">\0040blongho</string>
+  <string name="author_social_handle_twitter" translatable="false">&#64;blongho</string>
+  <string name="author_social_handle_github" translatable="false">&#64;blongho</string>
+  <string name="author_social_handle_linkedIn" translatable="false">&#64;blongho</string>
   <!--END  AUTHOR DATA-->
   <!-- COMMUNICATION -->
   <string name="rate_this_app">Rate this app</string>
@@ -236,4 +236,8 @@
   <string name="admob_native_id">ca-app-pub-3900259424194361/3767390123</string>
   <string name="admob_banner_id">ca-app-pub-3900259424194361/5321527839</string>
   <string name="admob_interstitial_id">ca-app-pub-3900259424194361/5287181890</string>
+  <string name="previous_shopping_lists">Previous Lists</string>
+  <string name="title_reopen_shopping_list">Re-use</string>
+  <string name="confirm_exit">Confirm Exit</string>
+  <string name="info_confirm_exit_app">Do you want to exit this application?</string>
 </resources>

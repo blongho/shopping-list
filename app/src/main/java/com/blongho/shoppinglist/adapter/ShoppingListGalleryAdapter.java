@@ -1,6 +1,7 @@
 package com.blongho.shoppinglist.adapter;
 
 import android.view.LayoutInflater;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.ViewGroup;
 import android.widget.PopupMenu;
@@ -51,7 +52,12 @@ public class ShoppingListGalleryAdapter extends ListAdapter<ShoppingList, Shoppi
     holder.bind(list);
     holder.itemBinding.shoppingListActions.setOnClickListener(v -> {
       final PopupMenu popupMenu = new PopupMenu(holder.itemView.getContext(), v);
-      popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_list_card, popupMenu.getMenu());
+      final Menu menu = popupMenu.getMenu();
+      if (list.isCompleted()) {
+        popupMenu.getMenuInflater().inflate(R.menu.menu_history_item, menu);
+      } else {
+        popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_list_card, menu);
+      }
       popupMenu.setOnMenuItemClickListener(item -> {
         listener.onMenuSelected(list, item);
         return true;
