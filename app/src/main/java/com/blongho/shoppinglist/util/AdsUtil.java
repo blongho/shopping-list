@@ -2,14 +2,21 @@ package com.blongho.shoppinglist.util;
 
 import android.app.Activity;
 import android.content.Context;
+import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.view.Display;
 import android.widget.LinearLayout;
 import com.blongho.shoppinglist.R;
+import com.google.ads.consent.ConsentForm;
+import com.google.ads.consent.ConsentFormListener;
+import com.google.ads.consent.ConsentStatus;
+import com.google.ads.mediation.admob.AdMobAdapter;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.InterstitialAd;
+import java.net.MalformedURLException;
+import java.net.URL;
 
 public class AdsUtil {
 
@@ -64,10 +71,11 @@ public class AdsUtil {
     AdSize adSize = getAdSize();
     adView.setAdSize(adSize);
 
-    AdRequest adRequest = new AdRequest.Builder().build();
+    // AdRequest adRequest = new AdRequest.Builder().build();
 
     // Start loading the ad in the background.
-    adView.loadAd(adRequest);
+    AdRequest request = new AdRequest.Builder().build();
+    adView.loadAd(request);
   }
 
   private AdSize getAdSize() {
@@ -89,4 +97,58 @@ public class AdsUtil {
 
     return AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(appContext, adWidth);
   }
+
+  public void buildConsentForm() {
+    URL privacyUrl = null;
+    try {
+      privacyUrl = new URL(appContext.getResources().getString(R.string.url_privacy_policy));
+    } catch (MalformedURLException e) {
+      e.printStackTrace();
+      // Handle error.
+    }
+    // Consent form loaded successfully.
+    // Consent form was displayed.
+    // Consent form error.
+    final ConsentForm consentForm = new ConsentForm.Builder(appContext, privacyUrl)
+        .withListener(new ConsentFormListener() {
+          @Override
+          public void onConsentFormLoaded() {
+            // Consent form loaded successfully.
+          }
+
+          @Override
+          public void onConsentFormOpened() {
+            // Consent form was displayed.
+          }
+
+          @Override
+          public void onConsentFormClosed(
+              ConsentStatus consentStatus, Boolean userPrefersAdFree) {
+            Bundle extras = new Bundle();
+            switch (consentStatus) {
+              case NON_PERSONALIZED:
+                extras.putString("npa", "1");
+                break;
+              case PERSONALIZED:
+                extras.putString("npa", "0");
+                break;
+            }
+            AdRequest request = new AdRequest.Builder()
+                .addNetworkExtrasBundle(AdMobAdapter.class, extras)
+                .build();
+          }
+
+          @Override
+          public void onConsentFormError(String errorDescription) {
+            // Consent form error.
+          }
+        })
+        .withPersonalizedAdsOption()
+        .withNonPersonalizedAdsOption()
+        .withAdFreeOption()
+        .build();
+    consentForm.load();
+    consentForm.show();
+  }
+
 }

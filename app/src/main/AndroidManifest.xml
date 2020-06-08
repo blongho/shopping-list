@@ -44,6 +44,10 @@
       android:name="firebase_performance_logcat_enabled"
       android:value="true" />
 
+    <!-- Delay app measurement until MobileAds.initialize() is called. -->
+    <meta-data
+      android:name="com.google.android.gms.ads.DELAY_APP_MEASUREMENT_INIT"
+      android:value="true"/>
     <activity
       android:name=".MainActivity"
       android:configChanges="keyboard|keyboardHidden|screenLayout|orientation|screenSize|locale|colorMode"

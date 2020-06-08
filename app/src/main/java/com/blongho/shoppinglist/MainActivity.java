@@ -31,7 +31,6 @@ import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.AppUtils.LoadImageFromBitmapAsync;
-import com.blongho.shoppinglist.util.BackgroundManager;
 import com.blongho.shoppinglist.util.LoadingDialog;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
@@ -75,7 +74,7 @@ public class MainActivity extends AppCompatActivity {
 
     updateUserProfile();
     adsUtil = new AdsUtil(mainBinding.adsContainer, this);
-    BackgroundManager.getInstance().getHandler().post(this::initAds);
+    initAds();
     loadingDialog.cancel();
   }
 
@@ -115,7 +114,8 @@ public class MainActivity extends AppCompatActivity {
     // Passing each menu ID as a set of Ids because each
     // menu should be considered as top level destinations.
     mAppBarConfiguration = new AppBarConfiguration.Builder(
-        R.id.navigation_fragment_shopping_list_details, R.id.navigation_shopping_list_gallery)
+        R.id.navigation_fragment_shopping_list_details, R.id.navigation_shopping_list_gallery,
+        R.id.navigation_shopping_list_history)
         .setDrawerLayout(drawer)
         .build();
     NavigationView navigationView = mainBinding.navView;
@@ -143,44 +143,39 @@ public class MainActivity extends AppCompatActivity {
   }
 
   public void shareApp(MenuItem item) {
-    BackgroundManager.getInstance().getHandler().post(() -> {
-      try {
-        Intent shareIntent = new Intent(Intent.ACTION_SEND);
-        shareIntent.setType("text/plain");
-        shareIntent.putExtra(Intent.EXTRA_SUBJECT,
-            getResources().getString(R.string.app_name));
-        String shareMessage = getResources().getString(R.string.info_share_app);
-        shareMessage += " https://play.google.com/store/apps/details?id="
-            + getApplication().getPackageName() + "\n\n";
-        shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
-        startActivity(Intent.createChooser(shareIntent,
-            getString(R.string.menu_share_app_extended,
-                getString(R.string.app_name))));
-      } catch (Exception e) {
-        AppLogger.error(TAG, e.getMessage());
-      }
-    });
-
+    try {
+      Intent shareIntent = new Intent(Intent.ACTION_SEND);
+      shareIntent.setType("text/plain");
+      shareIntent.putExtra(Intent.EXTRA_SUBJECT,
+          getResources().getString(R.string.app_name));
+      String shareMessage = getResources().getString(R.string.info_share_app);
+      shareMessage += " https://play.google.com/store/apps/details?id="
+          + getApplication().getPackageName() + "\n\n";
+      shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
+      startActivity(Intent.createChooser(shareIntent,
+          getString(R.string.menu_share_app_extended,
+              getString(R.string.app_name))));
+    } catch (Exception e) {
+      AppLogger.error(TAG, e.getMessage());
+    }
   }
 
   @RequiresApi(api = VERSION_CODES.LOLLIPOP)
   public void rateApp(MenuItem item) {
-    BackgroundManager.getInstance().getHandler().post(() -> {
-      Uri uri = Uri.parse("market://details?id=" + getApplication().getPackageName());
-      Intent intent = new Intent(Intent.ACTION_VIEW, uri);
-      intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY
-          | Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET
-          | Intent.FLAG_ACTIVITY_NEW_DOCUMENT // requires android 5+
-          | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
-      try {
-        startActivity(Intent.createChooser(intent, getString(R.string.menu_rate_app)));
-      } catch (ActivityNotFoundException e) {
-        startActivity(new Intent(Intent.ACTION_VIEW,
-            Uri.parse(
-                "https://play.google.com/store/apps/details?id=" + getApplication()
-                    .getPackageName())));
-      }
-    });
+    Uri uri = Uri.parse("market://details?id=" + getApplication().getPackageName());
+    Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+    intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY
+        | Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET
+        | Intent.FLAG_ACTIVITY_NEW_DOCUMENT // requires android 5+
+        | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
+    try {
+      startActivity(Intent.createChooser(intent, getString(R.string.menu_rate_app)));
+    } catch (ActivityNotFoundException e) {
+      startActivity(new Intent(Intent.ACTION_VIEW,
+          Uri.parse(
+              "https://play.google.com/store/apps/details?id=" + getApplication()
+                  .getPackageName())));
+    }
   }
 
   public void contactUs(MenuItem item) {
@@ -225,7 +220,6 @@ public class MainActivity extends AppCompatActivity {
   @Override
   protected void onResume() {
     super.onResume();
-    updateUserProfile();
   }
 
   public void termsOfService(MenuItem item) {
@@ -350,11 +344,12 @@ public class MainActivity extends AppCompatActivity {
     MobileAds.initialize(this, initializationStatus -> {
     });
     interstitialAd = adsUtil.initInterstitialAd();
+    adsUtil.buildConsentForm();
+
   }
 
   @Override
   protected void onDestroy() {
-    BackgroundManager.getInstance().cleanUp();
     super.onDestroy();
   }
 

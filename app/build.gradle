@@ -11,7 +11,7 @@ android {
         minSdkVersion 19
         targetSdkVersion 29
         versionCode 1
-        versionName "1.0.0"
+        versionName "1.1.0"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         javaCompileOptions {
@@ -24,7 +24,7 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
@@ -75,8 +75,8 @@ dependencies {
     implementation 'com.annimon:stream:1.2.1' // custom stream api
     implementation 'com.google.firebase:firebase-functions:19.0.2' // firebase cloud functions
     implementation 'com.google.firebase:firebase-config:19.1.4'  // firebase config
-    implementation 'com.google.firebase:firebase-crashlytics:17.0.0' // crash analytics
-    implementation 'com.google.firebase:firebase-analytics:17.4.2' // firebase analytics
+    implementation 'com.google.firebase:firebase-crashlytics:17.0.1' // crash analytics
+    implementation 'com.google.firebase:firebase-analytics:17.4.3' // firebase analytics
     implementation 'com.google.android.gms:play-services-auth:18.0.0' // password-less signin
     implementation 'com.google.firebase:firebase-database:19.3.0' // real-time db
     implementation 'com.google.firebase:firebase-messaging:20.2.0' // cloud messaging
@@ -89,6 +89,7 @@ dependencies {
     implementation 'com.github.daniel-stoneuk:material-about-library:3.1.2'
     implementation "com.mikepenz:iconics-core:2.9.5@aar"
     implementation 'com.google.android.gms:play-services-ads:19.1.0' // ads
+    implementation 'com.google.android.ads.consent:consent-library:1.0.8'
 }
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.firebase-perf' // performance plugin
