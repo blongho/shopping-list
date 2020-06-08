@@ -240,4 +240,7 @@
   <string name="title_reopen_shopping_list">Re-use</string>
   <string name="confirm_exit">Confirm Exit</string>
   <string name="info_confirm_exit_app">Do you want to exit this application?</string>
+  <string name="sort_list">Sort List</string>
+  <string name="no_completed_list">Your completed lists will be saved here so that you can re-use them at a later date.</string>
+  <string name="info_cannot_sort_empty_list">Cannot perform sort on an empty list!</string>
 </resources>

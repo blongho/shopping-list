@@ -58,9 +58,7 @@ public class EditItemFragment extends Fragment implements
       final String unit_cost = binding.navigationEditItem.itemEditUnitCost.getText().toString();
       double items = 0;
       double unitCost = 0;
-      if (TextUtils.isDigitsOnly(quantity) && TextUtils.isDigitsOnly(unit_cost)) {
         try {
-
           items = Double.parseDouble(quantity);
           unitCost = Double.parseDouble(unit_cost);
         } catch (NumberFormatException e) {
@@ -68,7 +66,6 @@ public class EditItemFragment extends Fragment implements
         /*binding.navigationEditItem.itemEditQuantityHint
             .setError(getString(R.string.error_bad_number_format));*/
         }
-      }
 
       binding.getItem().setUnitCost(unitCost);
       binding.getItem().setQuantity((int) items);

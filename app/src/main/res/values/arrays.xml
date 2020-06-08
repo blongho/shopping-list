@@ -4,4 +4,12 @@
     <item>English</item>
     <item>Swedish</item>
   </string-array>
+  <string-array name="sort_list_choices">
+    <item>By name (a-z)</item>
+    <item>By name (z-a)</item>
+    <item>By cost (0–10)</item>
+    <item>By cost (10–0)</item>
+    <item>By last updated (newest first)</item>
+    <item>By last updated (oldest first)</item>
+  </string-array>
 </resources>

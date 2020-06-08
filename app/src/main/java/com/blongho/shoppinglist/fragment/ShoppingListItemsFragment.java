@@ -5,6 +5,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -44,7 +45,10 @@ import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import es.dmoral.toasty.Toasty;
 import java.util.Date;
+import java.util.List;
 
 public class ShoppingListItemsFragment extends Fragment implements
     OnItemMenuClickListener,
@@ -79,7 +83,7 @@ public class ShoppingListItemsFragment extends Fragment implements
     }
 
     @Override
-    public void onSlide(@NonNull final View bottomSheet, final float slideOffset){
+    public void onSlide(@NonNull final View bottomSheet, final float slideOffset) {
     }
   };
   private ShoppingListController listController;
@@ -138,7 +142,7 @@ public class ShoppingListItemsFragment extends Fragment implements
             adapterItem.setItems(Stream.of(items)
                 .filterNot(Item::isDeleted)
                 .filterNot(Item::isBought)
-                .sorted((a, b) -> Long.compare(b.getId(), a.getId()))
+                //.sorted((a, b) -> Long.compare(b.getId(), a.getId()))
                 .distinct()
                 .toList());
           });
@@ -320,10 +324,69 @@ public class ShoppingListItemsFragment extends Fragment implements
       case R.id.menu_shopping_delete_all:
         listManager.deleteAllItemsInList(binding.getShoppingList());
         return true;
+
+      case R.id.menu_shopping_list_sort:
+        performSort();
+        return true;
       default:
         return super.onOptionsItemSelected(item);
     }
   }
+
+  private void performSort() {
+    final List<Item> items = adapterItem.getCurrentList();
+    if(items.isEmpty()){
+      Toasty.info(requireContext(), getString(R.string.info_cannot_sort_empty_list)).show();
+      return;
+    }
+    final String[] choices = requireContext().getResources()
+        .getStringArray(R.array.sort_list_choices);
+
+    new MaterialAlertDialogBuilder(requireContext())
+        .setTitle(getString(R.string.sort_list))
+
+        .setSingleChoiceItems(choices, -1, (dialog, which) -> {
+         AppLogger.info(TAG, "performSort: item index is " + which + "->" + choices[which] + " "
+              + "items in list " + items.size());
+          switch (which) {
+            case 0: // a-z name
+              adapterItem.submitList(
+                  Stream.of(items).sorted((a, b) -> a.getName().compareToIgnoreCase(b.getName()))
+                      .toList());
+              break;
+            case 1: // name z-a
+              adapterItem.submitList(
+                  Stream.of(items).sorted((b, a) -> a.getName().compareToIgnoreCase(b.getName()))
+                      .toList());
+              break;
+            case 2: //cost 0-10
+              adapterItem.submitList(Stream.of(items).sorted(
+                  (a, b) -> Double.compare(a.getCost(), b.getCost())).toList());
+              break;
+            case 3: // cost 10 - 0
+              adapterItem.submitList(Stream.of(items).sorted(
+                  (b, a) -> Double.compare(a.getCost(), b.getCost())).toList());
+              break;
+            case 4: // updated now - epoch
+              adapterItem.submitList(Stream.of(items).sorted(
+                  (a, b) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
+              break;
+            case 5: // updated epoch - now
+              adapterItem.submitList(Stream.of(items).sorted(
+                  (b, a) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
+              break;
+
+          }
+          dialog.dismiss();
+        })
+        .setNegativeButton(android.R.string.cancel, (dialog, which) -> {
+          dialog.dismiss();
+
+        })
+        .create()
+        .show();
+  }
+
   @Override
   public void onPause() {
     adsUtil.pause();

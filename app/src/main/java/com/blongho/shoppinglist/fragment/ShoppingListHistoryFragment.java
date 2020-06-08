@@ -4,8 +4,6 @@ import static com.blongho.shoppinglist.util.PreferenceUtil.USER_HAS_MORE_THAN_ON
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
-import android.view.Menu;
-import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
@@ -34,7 +32,6 @@ import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import es.dmoral.toasty.Toasty;
 import java.util.List;
 
 public class ShoppingListHistoryFragment extends Fragment implements
@@ -42,9 +39,7 @@ public class ShoppingListHistoryFragment extends Fragment implements
 
   private static final String TAG = "ShoppingListGalleryFrag";
   private ShoppingListViewModel listViewModel;
-  private UserViewModel userViewModel;
   private LayoutFragmentShoppingListGalleryBinding binding;
-  private ShoppingListManager listManager;
   private AdsUtil adsUtil;
   private ItemViewModel itemViewModel;
 
@@ -56,7 +51,6 @@ public class ShoppingListHistoryFragment extends Fragment implements
   @Override
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
     listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
     itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
 
@@ -72,29 +66,28 @@ public class ShoppingListHistoryFragment extends Fragment implements
     final ShoppingListGalleryAdapter adapter = new ShoppingListGalleryAdapter();
     recyclerView.setAdapter(adapter);
     adapter.setListener(this);
+    binding.fabAddList.setVisibility(View.GONE);
+    binding.buttonCreateList.setVisibility(View.GONE);
     final long userId =
         EntryPoint.PREFERENCE.getLong(PreferenceUtil.CURRENT_USER_ID, -1L);
 
-    final List<ShoppingList> shoppingLists = listViewModel
-        .getShoppingListsByUserId(userId);
-    final List<ShoppingList> notDeleted =
-        Stream.of(shoppingLists).filterNot(ShoppingList::isDeleted)
+    final List<ShoppingList> shoppingLists = listViewModel.getShoppingListsByUserId(userId);
+    final List<ShoppingList> completed =
+        Stream.of(shoppingLists)
+            .filterNot(ShoppingList::isDeleted)
             .filter(ShoppingList::isCompleted)
             .toList();
-    if (notDeleted.isEmpty()) {
+    if (completed.isEmpty()) {
       binding.galleryNoShoppingList.setVisibility(View.VISIBLE);
-      binding.fabAddList.setVisibility(View.GONE);
-      binding.galleryNoShoppingList.setOnClickListener(v -> addList());
+      binding.galleryNoShoppingListText.setText(getString(R.string.no_completed_list));
     } else {
       binding.galleryNoShoppingList.setVisibility(View.GONE);
-      binding.fabAddList.setVisibility(View.VISIBLE);
       EntryPoint.PREFERENCE.updateBoolean(USER_HAS_MORE_THAN_ONE_LIST, true);
     }
-    adapter.submitList(notDeleted);
+    adapter.submitList(completed);
 
     binding.setHistory(this);
     binding.setLifecycleOwner(requireActivity());
-    setHasOptionsMenu(true);
     adsUtil = new AdsUtil(binding.adsContainer, requireContext());
     return binding.getRoot();
   }
@@ -106,50 +99,13 @@ public class ShoppingListHistoryFragment extends Fragment implements
         new OnBackPressedCallback(true) {
           @Override
           public void handleOnBackPressed() {
-            new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(getString(R.string.confirm_exit))
-                .setMessage(getString(R.string.info_confirm_exit_app))
-                .setPositiveButton(android.R.string.ok, (d, w) -> {
-                  d.dismiss();
-                  requireActivity().finish();
-
-                })
-                .setNegativeButton(android.R.string.cancel, (d, w) -> d.dismiss())
-                .create()
-                .show();
+            Navigation.findNavController(requireView()).navigate(R.id.action_global_shoppingListGalleryFragment);
           }
         });
 
-    listManager = new ShoppingListManager(listViewModel, binding.getRoot());
     binding.adsContainer.post(() -> adsUtil.loadBanner());
   }
 
-  @Override
-  public void onCreateOptionsMenu(@NonNull final Menu menu, @NonNull final MenuInflater inflater) {
-    inflater.inflate(R.menu.menu_history_item, menu);
-    super.onCreateOptionsMenu(menu, inflater);
-  }
-
-  @Override
-  public boolean onOptionsItemSelected(@NonNull final MenuItem item) {
-    if (item.getItemId() == R.id.menu_gallery_add_list) {
-      addList();
-      return true;
-    } else if (item.getItemId() == R.id.menu_gallery_delete_all) {
-      long userid = EntryPoint.PREFERENCE.getLong(PreferenceUtil.CURRENT_USER_ID, 0L);
-      final List<ShoppingList> listsByUser =
-          userViewModel.getShoppingLists((int) userid);
-      if (listsByUser != null && !listsByUser.isEmpty()) {
-        Stream.of(listsByUser).forEach(listViewModel::delete);
-        Navigation.findNavController(requireView())
-            .navigate(R.id.action_global_shoppingListGalleryFragment);
-      } else {
-        Toasty.warning(requireContext(), getString(R.string.shopping_list_empty)).show();
-      }
-      return true;
-    }
-    return super.onOptionsItemSelected(item);
-  }
 
   @Override
   public void onMenuSelected(@NonNull final ShoppingList shoppingList, final MenuItem item) {
@@ -177,17 +133,6 @@ public class ShoppingListHistoryFragment extends Fragment implements
     //showDetails(shoppingList);
   }
 
-  private void showDetails(final ShoppingList shoppingList) {
-    listViewModel.setCurrentList(shoppingList);
-    detailsMode(shoppingList);
-  }
-
-  public void addList() {
-    redirectToCreateMoreList();
-
-  }
-
-
   private void detailsMode(final ShoppingList shoppingList) {
     Bundle bundle = new Bundle();
     bundle.putString("label", shoppingList.getName());
@@ -202,13 +147,6 @@ public class ShoppingListHistoryFragment extends Fragment implements
     AppLogger.info(TAG, "Going for details of " + shoppingList.getName());
   }
 
-  private void redirectToCreateMoreList() {
-    final Bundle createBundle = new Bundle();
-    createBundle.putString("command", "create");
-    Navigation.findNavController(binding.getRoot())
-        .navigate(R.id.action_global_navigation_create_shopping_list, createBundle);
-    AppLogger.info(TAG, "Adding a new list item");
-  }
 
   @Override
   public void onPause() {

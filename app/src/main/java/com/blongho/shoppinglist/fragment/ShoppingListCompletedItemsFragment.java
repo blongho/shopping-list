@@ -29,6 +29,8 @@ import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import es.dmoral.toasty.Toasty;
 import java.util.List;
 
 public class ShoppingListCompletedItemsFragment extends Fragment implements
@@ -101,7 +103,7 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
     itemManager = new ItemManager(itemViewModel, binding.getRoot());
     listManager = new ShoppingListManager(listViewModel, binding.getRoot());
     binding.setLifecycleOwner(requireActivity());
-    binding.adsContainer.post(()->adsUtil.loadBanner());
+    binding.adsContainer.post(() -> adsUtil.loadBanner());
   }
 
 
@@ -137,17 +139,76 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
       case R.id.menu_shopping_list_edit_name:
         listManager.renameList(binding.getShoppingList());
         return true;
+      case R.id.menu_shopping_list_sort:
+        performSort();
+        return true;
       default:
         return super.onOptionsItemSelected(item);
     }
   }
 
+  /**
+   * Sort the list based on user preference
+   */
+  private void performSort() {
+    final List<Item> items = adapterCompleteItem.getCurrentList();
+    if(items.isEmpty()){
+      Toasty.info(requireContext(), getString(R.string.info_cannot_sort_empty_list)).show();
+      return;
+    }
+    final String[] choices = requireContext().getResources()
+        .getStringArray(R.array.sort_list_choices);
+    new MaterialAlertDialogBuilder(requireContext())
+        .setTitle(getString(R.string.sort_list))
+
+        .setSingleChoiceItems(choices, -1, (dialog, which) -> {
+          AppLogger.info(TAG, "performSort: item index is " + which + "->" + choices[which] + " "
+              + "items in list " + items.size());
+          switch (which) {
+            case 0: // a-z name
+              adapterCompleteItem.submitList(
+                  Stream.of(items).sorted((a, b) -> a.getName().compareToIgnoreCase(b.getName()))
+                      .toList());
+              break;
+            case 1: // name z-a
+              adapterCompleteItem.submitList(
+                  Stream.of(items).sorted((b, a) -> a.getName().compareToIgnoreCase(b.getName()))
+                      .toList());
+              break;
+            case 2: //cost 0-10
+              adapterCompleteItem.submitList(Stream.of(items).sorted(
+                  (a, b) -> Double.compare(a.getCost(), b.getCost())).toList());
+              break;
+            case 3: // cost 10 - 0
+              adapterCompleteItem.submitList(Stream.of(items).sorted(
+                  (b, a) -> Double.compare(a.getCost(), b.getCost())).toList());
+              break;
+            case 4: // updated now - epoch
+              adapterCompleteItem.submitList(Stream.of(items).sorted(
+                  (a, b) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
+              break;
+            case 5: // updated epoch - now
+              adapterCompleteItem.submitList(Stream.of(items).sorted(
+                  (b, a) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
+              break;
+
+          }
+          dialog.dismiss();
+        })
+        .setNegativeButton(android.R.string.cancel, (dialog, which) -> {
+          dialog.dismiss();
+
+        })
+        .create()
+        .show();
+  }
   @Override
   public void OnItemMenuClicked(final Item item, final MenuItem menuItem) {
     if (menuItem.getItemId() == R.id.menu_shop_item_edit) {
       itemManager.editItem(item);
     }
   }
+
   @Override
   public void onPause() {
     adsUtil.pause();
