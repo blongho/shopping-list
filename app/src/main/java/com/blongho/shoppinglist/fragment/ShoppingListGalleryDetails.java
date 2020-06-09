@@ -15,6 +15,7 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 import com.blongho.shoppinglist.R;
+import com.blongho.shoppinglist.util.AppLogger;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.tabs.TabLayout;
 import java.util.ArrayList;
@@ -26,10 +27,35 @@ import java.util.List;
  */
 public class ShoppingListGalleryDetails extends Fragment {
 
-  private static final String TAG = "ShoppingListDetails";
+  private static final String TAG = "ShoppingListGalleryDetails";
 
   public ShoppingListGalleryDetails() {
     // Required empty public constructor
+  }
+  @Override
+  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
+    super.onActivityCreated(savedInstanceState);
+
+    requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(),
+        new OnBackPressedCallback(true) {
+          @Override
+          public void handleOnBackPressed() {
+            new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(getString(R.string.confirm_exit))
+                .setMessage(getString(R.string.info_confirm_exit_app))
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                  d.dismiss();
+                  requireActivity().finish();
+
+                })
+                .setNegativeButton(android.R.string.cancel, (d, w) -> d.dismiss())
+                .create()
+                .show();
+            AppLogger.info(TAG, "Back pressed");
+          }
+        });
+    AppLogger.info(TAG, "Activity created");
+
   }
 
   @Override
@@ -41,7 +67,7 @@ public class ShoppingListGalleryDetails extends Fragment {
   public View onCreateView(LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState) {
     return inflater
-        .inflate(R.layout.fragment_shopping_list_details, container, false);
+        .inflate(R.layout.fragment_shoppinglist_gallery_details, container, false);
   }
 
   @Override
@@ -74,6 +100,7 @@ public class ShoppingListGalleryDetails extends Fragment {
     Navigation.findNavController(requireView())
         .getCurrentDestination()
         .setLabel(getString(R.string.title_shopping_list_details, title));*/
+
   }
 
 
@@ -207,27 +234,5 @@ public class ShoppingListGalleryDetails extends Fragment {
     }
   }
 
-  @Override
-  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
-    super.onActivityCreated(savedInstanceState);
-    requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(),
-        new OnBackPressedCallback(true) {
-          @Override
-          public void handleOnBackPressed() {
-            new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(getString(R.string.confirm_exit))
-                .setMessage(getString(R.string.info_confirm_exit_app))
-                .setPositiveButton(android.R.string.ok, (d, w) -> {
-                  d.dismiss();
-                  requireActivity().finish();
-
-                })
-                .setNegativeButton(android.R.string.cancel, (d, w) -> d.dismiss())
-                .create()
-                .show();
-
-          }
-        });
-  }
 
 }

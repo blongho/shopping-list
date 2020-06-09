@@ -81,10 +81,20 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
             binding.recyclerEmptyNote.setText(getString(R.string.no_completed_items,
                 binding.getShoppingList().getName()));
             binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
+            binding.metaContainer.setVisibility(View.GONE);
 
           } else {
             binding.recyclerEmptyNote.setVisibility(View.GONE);
+            binding.metaContainer.setVisibility(View.VISIBLE);
             updateList(notBought, sortType);
+            final double completedItemsCost =
+                Stream.of(notBought).mapToDouble(Item::getCost).sum();
+            if (completedItemsCost == 0) {
+              binding.completedItemCost.setText("0");
+            } else {
+              binding.completedItemCost
+                  .setText(AppUtils.formatCurrency(requireContext(), completedItemsCost));
+            }
           }
         });
     setHasOptionsMenu(true);

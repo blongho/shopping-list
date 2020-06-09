@@ -58,7 +58,7 @@ public class ShoppingListDetails extends Fragment {
     adapter.addFrag(new ShoppingListItemsFragment(), getString(R.string.title_item_list));
     //adapter.addFrag(new ShoppingListShopMode(), getString(R.string.title_shop_mode));
     adapter.addFrag(new ShoppingListCompletedItemsFragment(),
-        getString(R.string.title_completed_items));
+        getString(R.string.title_completed_items_in_list));
 
     // set adapter on viewpager
     viewPager.setAdapter(adapter);

@@ -229,7 +229,7 @@
   <fragment
     android:id="@+id/navigation_shopping_list_completed_items"
     android:name="com.blongho.shoppinglist.fragment.ShoppingListCompletedItemsFragment"
-    android:label="@string/title_completed_items">
+    android:label="@string/title_completed_items_in_list">
     <action
       android:id="@+id/action_shoppingListCompletedItemsFragment_to_navigation_create_shopping_list"
       app:destination="@id/navigation_create_shopping_list" />
