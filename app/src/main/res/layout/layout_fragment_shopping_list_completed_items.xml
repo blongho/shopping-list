@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
 
-  xmlns:tools="http://schemas.android.com/tools"
-  xmlns:app="http://schemas.android.com/apk/res-auto">
+  xmlns:tools="http://schemas.android.com/tools">
   <data>
     <import type="android.view.View" />
     <import type="com.blongho.shoppinglist.util.AppUtils" />
@@ -47,19 +46,24 @@
 
     <LinearLayout
       android:id="@+id/meta_container"
-      android:background="@color/background"
       android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:layout_gravity="bottom"
-      android:layout_margin="@dimen/spacing_8dp">
+      android:layout_height="@dimen/spacing_32dp"
+      android:layout_gravity="bottom|center_horizontal"
+      android:layout_marginLeft="@dimen/spacing_8dp"
+      android:layout_marginTop="@dimen/spacing_8dp"
+      android:layout_marginRight="@dimen/spacing_8dp"
+      android:layout_marginBottom="0dp"
+      android:background="@color/colorSecondaryVariant">
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/completed_item_cost_text"
         style="@style/MyTextViewHalf"
-        android:text="@string/estimated_cost" />
+        android:text="@string/estimated_cost"
+        android:textAlignment="viewStart" />
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/completed_item_cost"
         style="@style/MyTextViewHalf"
-        android:text="@string/empty" />
+        android:text="@string/empty"
+        android:textAlignment="viewStart" />
     </LinearLayout>
 
   </androidx.coordinatorlayout.widget.CoordinatorLayout>
