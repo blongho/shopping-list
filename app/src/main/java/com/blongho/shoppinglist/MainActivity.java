@@ -41,6 +41,12 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textview.MaterialTextView;
+import com.google.android.play.core.appupdate.AppUpdateInfo;
+import com.google.android.play.core.appupdate.AppUpdateManager;
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
+import com.google.android.play.core.install.model.AppUpdateType;
+import com.google.android.play.core.install.model.UpdateAvailability;
+import com.google.android.play.core.tasks.Task;
 import de.hdodenhof.circleimageview.CircleImageView;
 import es.dmoral.toasty.Toasty;
 
@@ -115,7 +121,7 @@ public class MainActivity extends AppCompatActivity {
     // menu should be considered as top level destinations.
     mAppBarConfiguration = new AppBarConfiguration.Builder(
         R.id.navigation_fragment_shopping_list_details, R.id.navigation_shopping_list_gallery,
-        R.id.navigation_shopping_list_history)
+        R.id.navigation_shopping_list_history, R.id.navigation_shoppinglist_gallery_details)
         .setDrawerLayout(drawer)
         .build();
     NavigationView navigationView = mainBinding.navView;
@@ -367,5 +373,7 @@ public class MainActivity extends AppCompatActivity {
           .navigate(R.id.action_global_navigation_user_profile);
     }
   }
+
+
 }
 

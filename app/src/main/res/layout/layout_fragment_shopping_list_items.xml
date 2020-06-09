@@ -77,9 +77,8 @@
           android:orientation="horizontal">
           <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/item_name_text_input"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="0.9"
             android:hint="@{@string/hint_item_name_prompt_param(shoppingList.name)}"
             app:counterEnabled="true"
             app:counterMaxLength="@integer/max_item_name_length"
@@ -96,6 +95,7 @@
           </com.google.android.material.textfield.TextInputLayout>
           <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/item_add_button"
+            android:visibility="gone"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="0.1"

@@ -3,7 +3,7 @@
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools"
   android:id="@+id/mobile_navigation"
-  app:startDestination="@id/navigation_shopping_list_gallery"
+  app:startDestination="@id/navigation_shoppinglist_gallery_details"
   tools:ignore="PrivateResource">
 
   <fragment
@@ -282,4 +282,11 @@
   <action
     android:id="@+id/action_global_navigation_shopping_list_history"
     app:destination="@id/navigation_shopping_list_history" />
+  <fragment
+    android:id="@+id/navigation_shoppinglist_gallery_details"
+    android:name="com.blongho.shoppinglist.fragment.ShoppingListGalleryDetails"
+    android:label="@string/title_shopping_list_gallery" />
+  <action
+    android:id="@+id/action_global_navigation_shoppinglist_gallery_details"
+    app:destination="@id/navigation_shoppinglist_gallery_details" />
 </navigation>

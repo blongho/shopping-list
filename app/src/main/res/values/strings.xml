@@ -151,7 +151,7 @@
   <string name="delete">Delete</string>
   <string name="complete">Complete</string>
   <string name="undo">Undo</string>
-  <string name="title_completed_items">Completed</string>
+  <string name="title_completed_items">Completed List</string>
   <string name="no_completed_items">%1$s has no completed items!</string>
   <string name="all_items_bought">%1$s completed!</string>
   <string name="menu_share_app_extended">Share %1$s with friends and family</string>
@@ -243,4 +243,5 @@
   <string name="sort_list">Sort List</string>
   <string name="no_completed_list">Your completed lists will be saved here so that you can re-use them at a later date.</string>
   <string name="info_cannot_sort_empty_list">Cannot perform sort on an empty list!</string>
+  <string name="title_current_lists">Current</string>
 </resources>

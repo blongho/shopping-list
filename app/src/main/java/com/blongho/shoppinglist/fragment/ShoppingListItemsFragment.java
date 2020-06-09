@@ -1,11 +1,12 @@
 package com.blongho.shoppinglist.fragment;
 
+import static com.blongho.shoppinglist.util.PreferenceUtil.SORT_TYPE;
+
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.util.Log;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -27,6 +28,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
 import com.annimon.stream.Stream;
+import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterListItems;
 import com.blongho.shoppinglist.controller.ShoppingListController;
@@ -131,6 +133,7 @@ public class ShoppingListItemsFragment extends Fragment implements
     recyclerView.setAdapter(adapterItem);
     //recyclerView.setPreserveFocusAfterLayout(true);
     final ShoppingList list = listViewModel.getCurrentList().getValue();
+    final int sortType = EntryPoint.PREFERENCE.getInteger(SORT_TYPE, 0);
     if (list != null) {
       listViewModel.getItemsWithShoppingListId(list.getId())
           .observe(getViewLifecycleOwner(), items -> {
@@ -139,12 +142,13 @@ public class ShoppingListItemsFragment extends Fragment implements
             } else {
               binding.recyclerEmptyNote.setVisibility(View.GONE);
             }
-            adapterItem.setItems(Stream.of(items)
+            final List<Item> filtered = Stream.of(items)
                 .filterNot(Item::isDeleted)
                 .filterNot(Item::isBought)
                 //.sorted((a, b) -> Long.compare(b.getId(), a.getId()))
                 .distinct()
-                .toList());
+                .toList();
+            updateList(filtered, sortType);
           });
     }
 
@@ -158,6 +162,7 @@ public class ShoppingListItemsFragment extends Fragment implements
     final BottomSheetBehavior<NestedScrollView> bottomSheetBehavior =
         BottomSheetBehavior.from(binding.bottomSheet);
     bottomSheetBehavior.addBottomSheetCallback(BOTTOM_SHEET_CALLBACK);
+    bottomSheetBehavior.setState(BottomSheetBehavior.STATE_EXPANDED);
 
     binding.itemName.requestFocus();
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
@@ -207,8 +212,7 @@ public class ShoppingListItemsFragment extends Fragment implements
           @Override
           public void handleOnBackPressed() {
             Navigation.findNavController(binding.getRoot()).navigate(
-                ShoppingListItemsFragmentDirections
-                    .actionGlobalShoppingListGalleryFragment());
+                R.id.action_global_navigation_shoppinglist_gallery_details);
           }
         });
   }
@@ -335,48 +339,25 @@ public class ShoppingListItemsFragment extends Fragment implements
 
   private void performSort() {
     final List<Item> items = adapterItem.getCurrentList();
-    if(items.isEmpty()){
+
+    if (items.isEmpty()) {
       Toasty.info(requireContext(), getString(R.string.info_cannot_sort_empty_list)).show();
       return;
     }
+    final int sortType = EntryPoint.PREFERENCE.getInteger(SORT_TYPE, 0);
+
     final String[] choices = requireContext().getResources()
         .getStringArray(R.array.sort_list_choices);
 
     new MaterialAlertDialogBuilder(requireContext())
         .setTitle(getString(R.string.sort_list))
 
-        .setSingleChoiceItems(choices, -1, (dialog, which) -> {
-         AppLogger.info(TAG, "performSort: item index is " + which + "->" + choices[which] + " "
+        .setSingleChoiceItems(choices, sortType, (dialog, which) -> {
+          AppLogger.info(TAG, "performSort: item index is " + which + "->" + choices[which] + " "
               + "items in list " + items.size());
-          switch (which) {
-            case 0: // a-z name
-              adapterItem.submitList(
-                  Stream.of(items).sorted((a, b) -> a.getName().compareToIgnoreCase(b.getName()))
-                      .toList());
-              break;
-            case 1: // name z-a
-              adapterItem.submitList(
-                  Stream.of(items).sorted((b, a) -> a.getName().compareToIgnoreCase(b.getName()))
-                      .toList());
-              break;
-            case 2: //cost 0-10
-              adapterItem.submitList(Stream.of(items).sorted(
-                  (a, b) -> Double.compare(a.getCost(), b.getCost())).toList());
-              break;
-            case 3: // cost 10 - 0
-              adapterItem.submitList(Stream.of(items).sorted(
-                  (b, a) -> Double.compare(a.getCost(), b.getCost())).toList());
-              break;
-            case 4: // updated now - epoch
-              adapterItem.submitList(Stream.of(items).sorted(
-                  (a, b) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
-              break;
-            case 5: // updated epoch - now
-              adapterItem.submitList(Stream.of(items).sorted(
-                  (b, a) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
-              break;
+          EntryPoint.PREFERENCE.updateInteger(SORT_TYPE, which);
+          updateList(items, which);
 
-          }
           dialog.dismiss();
         })
         .setNegativeButton(android.R.string.cancel, (dialog, which) -> {
@@ -405,4 +386,35 @@ public class ShoppingListItemsFragment extends Fragment implements
     super.onDestroy();
   }
 
+  private void updateList(final List<Item> items, final int sortType) {
+    switch (sortType) {
+      case 0: // a-z name
+        adapterItem.setItems(
+            Stream.of(items).sorted((a, b) -> a.getName().compareToIgnoreCase(b.getName()))
+                .toList());
+        break;
+      case 1: // name z-a
+        adapterItem.setItems(
+            Stream.of(items).sorted((b, a) -> a.getName().compareToIgnoreCase(b.getName()))
+                .toList());
+        break;
+      case 2: //cost 0-10
+        adapterItem.setItems(Stream.of(items).sorted(
+            (a, b) -> Double.compare(a.getCost(), b.getCost())).toList());
+        break;
+      case 3: // cost 10 - 0
+        adapterItem.setItems(Stream.of(items).sorted(
+            (b, a) -> Double.compare(a.getCost(), b.getCost())).toList());
+        break;
+      case 4: // updated now - epoch
+        adapterItem.setItems(Stream.of(items).sorted(
+            (a, b) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
+        break;
+      case 5: // updated epoch - now
+        adapterItem.setItems(Stream.of(items).sorted(
+            (b, a) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
+        break;
+
+    }
+  }
 }

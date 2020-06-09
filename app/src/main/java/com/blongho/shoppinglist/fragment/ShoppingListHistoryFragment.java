@@ -130,7 +130,12 @@ public class ShoppingListHistoryFragment extends Fragment implements
    */
   @Override
   public void onCardClicked(final ShoppingList shoppingList) {
-    //showDetails(shoppingList);
+    showDetails(shoppingList);
+  }
+
+  private void showDetails(final ShoppingList shoppingList) {
+    listViewModel.setCurrentList(shoppingList);
+    Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_shoppingListCompletedItemsFragment);
   }
 
   private void detailsMode(final ShoppingList shoppingList) {
