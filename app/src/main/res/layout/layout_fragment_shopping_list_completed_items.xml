@@ -22,7 +22,6 @@
     android:layout_margin="@dimen/spacing_16dp"
     android:orientation="vertical"
     tools:context=".ui.fragment.ShoppingListCompletedItems">
-
     <com.google.android.material.textview.MaterialTextView
       android:id="@+id/recycler_empty_note"
       android:layout_width="match_parent"
@@ -31,39 +30,42 @@
       android:gravity="center"
       android:text="@{@string/no_completed_items(shoppingList.name)}"
       android:textAppearance="@android:style/TextAppearance.Large" />
-    <include
-      android:id="@+id/recycler_include"
-      layout="@layout/layout_item_recycler_view" />
-
     <LinearLayout
-      android:id="@+id/ads_container"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:layout_gravity="bottom"
-      android:layout_margin="@dimen/spacing_16dp"
-      android:orientation="vertical"
-      android:visibility="gone" />
+      android:orientation="vertical">
+
+      <LinearLayout
+        android:id="@+id/ads_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="top"
+        android:orientation="vertical" />
+      <include
+        android:id="@+id/recycler_include"
+        layout="@layout/layout_item_recycler_view" />
+    </LinearLayout>
 
     <LinearLayout
       android:id="@+id/meta_container"
       android:layout_width="match_parent"
-      android:layout_height="@dimen/spacing_32dp"
+      android:layout_height="wrap_content"
       android:layout_gravity="bottom|center_horizontal"
-      android:layout_marginLeft="@dimen/spacing_8dp"
-      android:layout_marginTop="@dimen/spacing_8dp"
-      android:layout_marginRight="@dimen/spacing_8dp"
-      android:layout_marginBottom="0dp"
-      android:background="@color/colorSecondaryVariant">
+      android:background="@color/colorSecondaryVariant"
+      android:orientation="horizontal"
+      android:padding="@dimen/spacing_8dp">
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/completed_item_cost_text"
         style="@style/MyTextViewHalf"
         android:text="@string/estimated_cost"
-        android:textAlignment="viewStart" />
+        android:textAlignment="viewStart"
+        android:textAppearance="@style/TextAppearance.AppCompat.Subhead" />
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/completed_item_cost"
         style="@style/MyTextViewHalf"
         android:text="@string/empty"
-        android:textAlignment="viewStart" />
+        android:textAlignment="center"
+        android:textAppearance="@style/TextAppearance.AppCompat.Subhead" />
     </LinearLayout>
 
   </androidx.coordinatorlayout.widget.CoordinatorLayout>

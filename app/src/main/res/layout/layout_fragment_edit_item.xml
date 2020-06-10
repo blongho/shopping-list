@@ -14,17 +14,22 @@
     android:layout_height="match_parent"
     tools:context=".fragment.EditItemFragment">
 
-    <include
-      android:id="@+id/navigation_edit_item"
-      layout="@layout/layout_item_edit_details"
-      bind:currentList="@{currentList}"
-      bind:item="@{item}" />
     <LinearLayout
-      android:id="@+id/ads_container"
-      android:layout_margin="@dimen/spacing_16dp"
-      android:orientation="vertical"
-      android:layout_gravity="bottom"
       android:layout_width="match_parent"
-      android:layout_height="wrap_content"/>
+      android:orientation="vertical"
+      android:layout_height="match_parent">
+      <LinearLayout
+        android:id="@+id/ads_container"
+        android:layout_margin="@dimen/spacing_16dp"
+        android:orientation="vertical"
+        android:layout_gravity="top"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+      <include
+        android:id="@+id/navigation_edit_item"
+        layout="@layout/layout_item_edit_details"
+        bind:currentList="@{currentList}"
+        bind:item="@{item}" />
+    </LinearLayout>
   </FrameLayout>
 </layout>

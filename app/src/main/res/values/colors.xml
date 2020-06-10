@@ -3,8 +3,8 @@
   <color name="colorPrimary">#00695C</color>
   <color name="colorPrimaryVariant">#009688</color>
   <color name="colorOnPrimary">#FFFFFF</color>
-  <color name="colorSecondary">#F44336</color>
-  <color name="colorSecondaryVariant">#FF9800</color>
+  <color name="colorSecondary">#FF9800</color>
+  <color name="colorSecondaryVariant">#FFE0B2</color>
   <color name="colorOnSecondary">#FFFFFF</color>
   <color name="colorAccent">#E91E63</color>
   <color name="colorGood">#11AB04</color>
@@ -25,4 +25,5 @@
   <color name="colorOnSurface">#1C1A1A</color>
   <color name="colorOnBackground">#FF6F00</color>
   <color name="inputBackground">#E3F2FD</color>
+
 </resources>

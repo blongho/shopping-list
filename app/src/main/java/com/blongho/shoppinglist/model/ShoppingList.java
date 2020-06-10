@@ -93,6 +93,9 @@ public class ShoppingList extends BaseModel {
   }
 
   public boolean isCompleted() {
+    if (completedItems == 0) {
+      return false;
+    }
     return Stream.of(items).allMatch(Item::isBought);
   }
 
