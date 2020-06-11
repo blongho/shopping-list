@@ -66,24 +66,20 @@
         android:id="@+id/input_area"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        app:behavior_peekHeight="@dimen/spacing_72dp">
+        android:orientation="vertical">
 
         <LinearLayout
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
-
           android:background="@color/colorSecondaryVariant"
           android:orientation="horizontal">
           <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/item_name_text_input"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-
             android:background="@color/colorSecondaryVariant"
             android:hint="@{@string/hint_item_name_prompt_param(shoppingList.name)}"
             app:counterEnabled="true"
-
             app:counterMaxLength="@integer/max_item_name_length"
             app:counterTextColor="@color/colorGood"
             app:errorEnabled="true"
@@ -101,11 +97,9 @@
             android:id="@+id/item_add_button"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-
             android:layout_weight="0.1"
             android:background="@color/colorSecondaryVariant"
             android:drawableStart="@android:drawable/ic_input_add"
-            android:padding="@dimen/spacing_8dp"
             android:visibility="gone" />
         </LinearLayout>
         <LinearLayout
@@ -118,7 +112,6 @@
             android:layout_height="wrap_content"
             android:layout_weight="0.9"
             android:background="@color/colorSecondaryVariant"
-
             android:hint="@string/hint_item_description"
             app:counterTextColor="@color/colorGood"
             app:errorEnabled="true"
@@ -127,7 +120,6 @@
               android:id="@+id/item_description"
               android:layout_width="match_parent"
               android:layout_height="wrap_content"
-
               android:background="@color/colorSecondaryVariant"
               android:imeOptions="actionDone"
               android:inputType="textMultiLine"
@@ -137,12 +129,10 @@
             android:id="@+id/item_go_button"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-
             android:layout_weight="0.1"
             android:background="@color/colorSecondaryVariant"
             android:drawableStart="@android:drawable/ic_input_add"
-            android:gravity="center_vertical"
-            android:padding="@dimen/spacing_8dp" />
+            android:gravity="center_vertical" />
         </LinearLayout>
       </LinearLayout>
     </androidx.core.widget.NestedScrollView>

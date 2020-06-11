@@ -98,7 +98,7 @@ public class AboutFragment extends MaterialAboutFragment {
         .setIconRes(R.drawable.ic_rate));
 
     communicationBuilder.addItem(new MaterialAboutActionItem.Builder()
-        .text(getString(R.string.share_with_friends))
+        .text(getString(R.string.menu_share_app_extended, getString(R.string.app_name)))
         .icon(R.drawable.ic_share)
         .setOnClickAction(this::shareApp)
         .build()
@@ -139,7 +139,7 @@ public class AboutFragment extends MaterialAboutFragment {
       shareIntent.setType("text/plain");
       shareIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name));
       String shareString =
-          getString(R.string.share_with_friends_text);
+          getString(R.string.share_with_friends_text_and_link, getString(R.string.app_name));
       shareString += BuildConfig.APPLICATION_ID;
       shareIntent.putExtra(Intent.EXTRA_TEXT, shareString);
       startActivity(Intent.createChooser(shareIntent, getString(R.string.share_with_title)));

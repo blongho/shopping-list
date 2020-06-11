@@ -232,7 +232,7 @@ public class ShoppingListItemsFragment extends Fragment implements
       }
 
       final Item it = new Item(value.trim());
-      it.setDescription(itemDescription);
+      it.setDescription(itemDescription.trim());
       final ShoppingList list = binding.getShoppingList();
       AppLogger.info(TAG, "ProcessItem Current list is " + list);
       if (!listController.isDuplicateItem(it.getName(), list.getName())) {

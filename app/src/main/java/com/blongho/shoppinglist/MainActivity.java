@@ -3,8 +3,10 @@ package com.blongho.shoppinglist;
 import android.app.ProgressDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Build.VERSION;
 import android.os.Build.VERSION_CODES;
 import android.os.Bundle;
 import android.os.CountDownTimer;
@@ -41,14 +43,9 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textview.MaterialTextView;
-import com.google.android.play.core.appupdate.AppUpdateInfo;
-import com.google.android.play.core.appupdate.AppUpdateManager;
-import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
-import com.google.android.play.core.install.model.AppUpdateType;
-import com.google.android.play.core.install.model.UpdateAvailability;
-import com.google.android.play.core.tasks.Task;
 import de.hdodenhof.circleimageview.CircleImageView;
 import es.dmoral.toasty.Toasty;
+import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -97,21 +94,23 @@ public class MainActivity extends AppCompatActivity {
 
   private void updateUserProfile() {
     userViewModel.getCurrentUser().observe(MainActivity.this, user -> {
-      EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
-      EntryPoint.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
-      final MaterialTextView emailView = findViewById(R.id.user_email);
-      final MaterialTextView displayNameView =
-          findViewById(R.id.user_display_name);
-      final CircleImageView userImage = findViewById(R.id.user_image);
-      if (emailView != null) {
-        emailView.setText(user.getEmail());
-      }
-      if (displayNameView != null) {
-        displayNameView.setText(user.getUsername());
-      }
+      if(user != null) {
+        EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
+        EntryPoint.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
+        final MaterialTextView emailView = findViewById(R.id.user_email);
+        final MaterialTextView displayNameView =
+            findViewById(R.id.user_display_name);
+        final CircleImageView userImage = findViewById(R.id.user_image);
+        if (emailView != null) {
+          emailView.setText(user.getEmail());
+        }
+        if (displayNameView != null) {
+          displayNameView.setText(user.getUsername());
+        }
 
-      if (userImage != null) {
-        new LoadImageFromBitmapAsync().execute(userImage);
+        if (userImage != null) {
+          new LoadImageFromBitmapAsync().execute(userImage);
+        }
       }
     });
   }
@@ -188,7 +187,8 @@ public class MainActivity extends AppCompatActivity {
     final Intent intent = new Intent(Intent.ACTION_SENDTO);
     intent.setData(Uri.parse("mailto:")); // only email apps should handle this
     intent.putExtra(Intent.EXTRA_EMAIL, new String[]{getString(R.string.developer_email)});
-    intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.contact_from_shopping_list));
+    final String appName = getString(R.string.app_name);
+    intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.contact_from_shopping_list, appName));
     intent.putExtra(Intent.EXTRA_TEXT,
         getString(R.string.prompt_leave_device_info, AppUtils.getDeviceInfo()));
     if (intent.resolveActivity(getPackageManager()) != null) {
@@ -225,6 +225,7 @@ public class MainActivity extends AppCompatActivity {
 
   @Override
   protected void onResume() {
+    EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "english");
     super.onResume();
   }
 
@@ -361,6 +362,7 @@ public class MainActivity extends AppCompatActivity {
 
   @Override
   protected void onPause() {
+   EntryPoint.getInstance().setLocale();
     super.onPause();
   }
 
@@ -374,6 +376,17 @@ public class MainActivity extends AppCompatActivity {
     }
   }
 
+
+  private void setLocale(){
+    Resources resources = getResources();
+    Locale locale;
+    if (VERSION.SDK_INT >= VERSION_CODES.N) {
+      locale = resources.getConfiguration().getLocales().get(0);
+    }else{
+      locale = resources.getConfiguration().locale;
+    }
+    EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_LANGUAGE, locale.getDisplayLanguage());
+  }
 
 }
 
