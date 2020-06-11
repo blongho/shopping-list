@@ -2,6 +2,7 @@
 <resources>
   <string-array name="app_languages">
     <item>English</item>
+    <item>French</item>
     <item>Swedish</item>
   </string-array>
   <string-array name="sort_list_choices">

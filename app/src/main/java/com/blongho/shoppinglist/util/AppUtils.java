@@ -146,7 +146,6 @@ public class AppUtils {
   }
 
 
-
   public static String formatCurrency(Context context, final double number) {
     if (number == 0) {
       return "";
@@ -161,16 +160,16 @@ public class AppUtils {
   public static void setLocale(Context context, @Nullable final String lang) {
     Locale locale = null;
     if (lang == null) {
-      locale = new Locale(getCurrentLocaleLanguage());
+      locale = Locale.ENGLISH;
     } else {
       locale = new Locale(lang.toLowerCase());
     }
-    final Resources resources = context.getResources();
-    final Configuration configuration = resources.getConfiguration();
+    Resources resources = context.getResources();
+    Configuration configuration = resources.getConfiguration();
     configuration.setLocale(locale);
     resources.updateConfiguration(configuration, null);
-    AppLogger.info(TAG, "setLocale: current language is " + lang);
-    EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_LANGUAGE, lang);
+    AppLogger.info(TAG, "setLocale: current language is " + locale.getDisplayLanguage());
+    EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_LANGUAGE, locale.getDisplayLanguage());
   }
 
   public static void shareTextToOtherApps(@NonNull Context context, final String textToShare,
@@ -244,6 +243,50 @@ public class AppUtils {
     } else {
       return diff / DAY_MILLIS + " days ago";
     }
+  }
+
+  public static String makeGreeting() {
+    final int timeOfDay = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
+    final String language = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "english");
+    String greeting = null;
+    if (timeOfDay >= 0 && timeOfDay < 12) {
+      switch (language.toLowerCase()) {
+        case "english":
+          greeting=  "Good morning";
+          break;
+        case "french":
+          greeting = "Bonjour";
+          break;
+        case "swedish":
+          greeting = "Godmorgon";
+          break;
+      }
+    } else if (timeOfDay>12 && timeOfDay < 16) {
+      switch (language.toLowerCase()) {
+        case "english":
+          greeting = "Good afternoon";
+          break;
+        case "french":
+          greeting = "Bonne après-midi";
+          break;
+        case "swedish":
+          greeting = "God dag";
+          break;
+      }
+    } else if (timeOfDay >16 &&  timeOfDay < 24) {
+      switch (language.toLowerCase()) {
+        case "english":
+          greeting = "Good evening";
+          break;
+        case "french":
+          greeting = "Bonne soir";
+          break;
+        case "swedish":
+          greeting = "God kväll";
+          break;
+      }
+    }
+    return greeting;
   }
 
   /**

@@ -7,6 +7,7 @@
     <variable
       name="user"
       type="com.blongho.shoppinglist.model.User" />
+   <import type="com.blongho.shoppinglist.util.AppUtils"/>
   </data>
 
   <androidx.core.widget.NestedScrollView
@@ -38,7 +39,7 @@
           android:layout_height="wrap_content"
           android:layout_gravity="center_vertical"
           android:layout_margin="@dimen/spacing_16dp"
-          android:text="@{`Welcome ` + user.username + `!`, default=@string/welcome}"
+          android:text="@{AppUtils.makeGreeting() + ` `+  user.username + `!`}"
           app:layout_constraintBottom_toTopOf="@+id/divider2"
           app:layout_constraintEnd_toEndOf="parent"
           app:layout_constraintStart_toEndOf="@+id/user_profile_image"

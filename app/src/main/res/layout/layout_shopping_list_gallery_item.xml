@@ -54,7 +54,7 @@
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/shopping_list_last_updated"
         style="@style/MyMaterialTextFull"
-        android:text="@{shoppingList.updatedAt != null? @string/shopping_list_updated(AppUtils.dateTimeFormatter(shoppingList.updatedAt)): @string/empty}"
+        android:text="@{shoppingList.updatedAt != null? @string/shopping_list_completed_on(AppUtils.dateTimeFormatter(shoppingList.updatedAt)): @string/empty}"
         android:visibility="@{shoppingList.completed?View.VISIBLE:View.GONE}" />
     </LinearLayout>
   </androidx.cardview.widget.CardView>
