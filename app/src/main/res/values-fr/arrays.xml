@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string-array name="app_languages">
+    <item>Anglais</item>
+    <item>Français</item>
+    <item>Suédois</item>
+  </string-array>
+  <string-array name="sort_list_choices">
+    <item>Par nom (a–z)</item>
+    <item>Par nom (z–a)</item>
+    <item>Par coût (0–10)</item>
+    <item>Par coût (10–0)</item>
+  </string-array>
+</resources>

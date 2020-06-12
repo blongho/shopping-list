@@ -37,7 +37,6 @@
   <string name="prompt_password">Mot de passe*</string>
   <string name="action_sign_in">Connexion ou Inscription</string>
   <string name="action_sign_in_short">Connexion</string>
-  <string name="welcome">%1$s, %2$s!</string>
   <string name="invalid_username">Mot de passe invalid</string>
   <string name="invalid_password">Le mot de passe doit être >5 charactères</string>
   <string name="login_failed">Connexion échouée</string>
@@ -103,7 +102,6 @@
   <string name="shopping_list_completed_on">Complet le %1$s</string>
   <string name="or">OU</string>
   <string name="action_sign_in_anonymous">Connectez-vous en tant qu\'utilisateur anonyme</string>
-  <string name="and">ET</string>
   <string name="deleted">supprimé</string>
   <string name="error_no_email_client_installed">Aucun client de messagerie installé</string>
   <string name="contact_from_shopping_list">Contact depuis l\'application  %1$s</string>
@@ -121,7 +119,7 @@
   <string name="undo">Annuler</string>
   <string name="title_completed_items_in_list">Articles complète</string>
   <string name="title_completed_items">Complèt</string>
-  <string name="no_completed_items">%1$s n\'a aucun article complet!</string>
+  <string name="no_completed_items">\\\'%1$s\\\' n\'a aucun article complet!</string>
   <string name="all_items_bought">%1$s terminé!</string>
   <string name="menu_share_app_extended">Partager %1$s avec vos amis et famille</string>
   <string name="app_channel_description">Notifications pour %1$s</string>
@@ -179,4 +177,6 @@
   <string name="info_cannot_sort_empty_list">Impossible d\'effectuer le tri sur une liste vide!</string>
   <string name="title_current_lists">Actuelle</string>
   <string name="update_user_profile_info">En cliquant sur OK, vous aurez la possibilité de changer votre image de profil, email, nom d\'utilisateur ou vrai nom. Ces informations ne sont enregistrées que dans votre appareil. Ce, simplement pour vous d\'obtenir un vrai look et feel. Nous ne sommes pas responsables au cas où vous laissez des utilisateurs non autorisés accéder à vos informations.</string>
+  <string name="prompt_email">Email*</string>
+  <string name="and">et</string>
 </resources>
