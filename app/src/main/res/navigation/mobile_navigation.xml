@@ -13,10 +13,6 @@
     tools:layout="@layout/layout_fragment_shopping_list_items">
 
     <action
-      android:id="@+id/action_navigation_shopping_list_items_pop"
-      app:popUpTo="@id/navigation_shopping_list_items"
-      app:popUpToInclusive="true" />
-    <action
       android:id="@+id/action_navigation_shopping_list_items_to_navigation_shopping_list_gallery"
       app:destination="@id/navigation_shopping_list_gallery" />
 
@@ -84,30 +80,11 @@
     android:id="@+id/navigation_settings"
     android:name="com.blongho.shoppinglist.fragment.SettingsFragment"
     android:label="@string/title_settings">
-    <action
-      android:id="@+id/action_navigation_settings_to_navigation_settings_root"
-      app:destination="@id/navigation_settings_root"
-      app:enterAnim="@anim/fragment_open_enter"
-      app:exitAnim="@anim/fragment_close_exit"
-      app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-      app:popExitAnim="@anim/fragment_open_exit" />
-    <action
-      android:id="@+id/action_navigation_settings_pop"
-      app:enterAnim="@anim/fragment_open_enter"
-      app:exitAnim="@anim/fragment_close_exit"
-      app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-      app:popExitAnim="@anim/fragment_open_exit"
-      app:popUpTo="@id/navigation_settings"
-      app:popUpToInclusive="true" />
-  </fragment>
+    </fragment>
   <action
     android:id="@+id/action_global_navigation_create_shopping_list"
     app:destination="@id/navigation_create_shopping_list" />
 
-
-  <action
-    android:id="@+id/action_global_navigation_settings_root"
-    app:destination="@id/navigation_settings_root" />
   <action
     android:id="@+id/action_global_navigation_settings"
     app:destination="@id/navigation_settings" />
@@ -201,14 +178,7 @@
     android:id="@+id/navigation_user_profile"
     android:name="com.blongho.shoppinglist.fragment.UserProfileFragment"
     android:label="@string/pref_title_user_profile">
-    <action
-      android:id="@+id/action_navigation_user_profile_pop"
-      app:popUpTo="@id/navigation_user_profile"
-      app:popUpToInclusive="true" />
-    <action
-      android:id="@+id/action_navigation_user_profile_self"
-      app:destination="@id/navigation_user_profile" />
-    <action
+     <action
       android:id="@+id/action_navigation_user_profile_to_mainActivity"
       app:destination="@id/mainActivity" />
   </fragment>
