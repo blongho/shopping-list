@@ -31,7 +31,7 @@ public class Item extends BaseModel {
   private boolean isBought;
   private double cost;
   private String description;
-  private int quantity;
+  private double quantity;
   private double unitCost;
 
   @Ignore
@@ -41,7 +41,7 @@ public class Item extends BaseModel {
     this.category = category;
     this.isBought = isBought;
     this.cost = cost;
-    quantity = 1;
+    quantity = 1.0;
     description = "";
   }
 
@@ -110,11 +110,11 @@ public class Item extends BaseModel {
     this.description = description;
   }
 
-  public int getQuantity() {
+  public double getQuantity() {
     return quantity;
   }
 
-  public void setQuantity(final int quantity) {
+  public void setQuantity(final double quantity) {
     this.quantity = quantity;
   }
 

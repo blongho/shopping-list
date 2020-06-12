@@ -68,7 +68,7 @@ public class EditItemFragment extends Fragment implements
         }
 
       binding.getItem().setUnitCost(unitCost);
-      binding.getItem().setQuantity((int) items);
+      binding.getItem().setQuantity(items);
       binding.getItem().setCost(unitCost * items);
     }
   };
