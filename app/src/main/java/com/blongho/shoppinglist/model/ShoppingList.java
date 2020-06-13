@@ -59,7 +59,7 @@ public class ShoppingList extends BaseModel {
 
   @Ignore
   public ShoppingList(final String name) {
-    this.name = name;
+    this.name = (name.isEmpty() ? name : name.trim());
   }
 
   public ShoppingList() {
@@ -73,7 +73,7 @@ public class ShoppingList extends BaseModel {
   }
 
   public void setName(final String name) {
-    this.name = name;
+    this.name = (name.isEmpty() ? name : name.trim());
   }
 
   public long getId() {
@@ -224,8 +224,9 @@ public class ShoppingList extends BaseModel {
           .append(AppUtils.formatCurrency(context, cost))
           .append("\n\n");
       int idx = 0;
-      Collections.sort(items, (o1, o2) -> o1.getName().compareTo(o2.getName()));
-      for (final Item item : items) {
+      final List<Item> sorted =
+          Stream.of(items).sorted((a,b)->a.getName().compareToIgnoreCase(b.getName())).toList();
+      for (final Item item : sorted) {
         if (item != null) {
           builder.append(++idx).append(". ");
           builder.append(item.printable(context));

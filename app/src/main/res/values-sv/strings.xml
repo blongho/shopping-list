@@ -120,7 +120,7 @@
   <string name="complete">Köpt</string>
   <string name="undo">Ångra</string>
   <string name="title_completed_items_in_list">Köpta artiklar</string>
-  <string name="title_completed_items">Köpta</string>
+  <string name="title_completed_items">Avklarad</string>
   <string name="no_completed_items">\'%1$s\' har inga köpta artiklar!</string>
   <string name="all_items_bought">Alla artiklar från %1$s är köpta!</string>
   <string name="menu_share_app_extended">Dela %1$s med familj och vänner</string>
@@ -176,7 +176,8 @@
   <string name="confirm_exit">Bekräfta utgången</string>
   <string name="info_confirm_exit_app">Vill du avsluta det här programmet?</string>
   <string name="sort_list">Sortera lista</string>
-  <string name="no_completed_list">Dina ifyllda listor sparas här så att du kan använda dem vid ett senare tillfälle.</string>
+  <string name="no_completed_list">Dina avklarad listor sparas här så att du kan använda dem vid
+    ett senare tillfälle.</string>
   <string name="info_cannot_sort_empty_list">Lista är tom!</string>
   <string name="title_current_lists">Actuell</string>
   <string name="title_shopping_lists">Inköpslistor</string>

@@ -73,7 +73,7 @@ public class Item extends BaseModel {
   }
 
   public void setName(final String name) {
-    this.name = name;
+    this.name = (name.isEmpty() ? name : name.trim());
   }
 
   public String getCategory() {
@@ -81,7 +81,7 @@ public class Item extends BaseModel {
   }
 
   public void setCategory(final String category) {
-    this.category = category;
+    this.category = (category.isEmpty() ? category : category.trim());
   }
 
   public boolean isBought() {
@@ -107,7 +107,7 @@ public class Item extends BaseModel {
   }
 
   public void setDescription(final String description) {
-    this.description = description;
+    this.description = (description.isEmpty() ? description : description.trim());
   }
 
   public double getQuantity() {
@@ -172,8 +172,8 @@ public class Item extends BaseModel {
   @Override
   public String printable(Context context) {
     final Resources res = context.getResources();
-    return name + " (" + description
-        + "), " + res.getString(R.string.quantity) + "=" + quantity
+    return name + (!description.isEmpty()? " (" + description
+        + "), ": "") + res.getString(R.string.quantity) + "=" + quantity
         + ", " + res.getString(R.string.estimated_cost) + "= "
         + (cost == 0 ? res.getString(R.string.unknown) : AppUtils.formatCurrency(context, cost))
         + ".";

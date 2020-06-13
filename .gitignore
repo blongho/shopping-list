@@ -92,3 +92,4 @@ app/.classpath
 app/.project
 .idea/intellij-javadocs-4.0.1.xml
 .idea/misc.xml
+app/release/output.json

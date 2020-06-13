@@ -205,14 +205,14 @@ public class ShoppingListItemsFragment extends Fragment implements
 
     // Sometimes pressing the back button does not take the user out of this fragment.
     // Explicitly tell the application what to do here
-    /*requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(),
+    requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(),
         new OnBackPressedCallback(true) {
           @Override
           public void handleOnBackPressed() {
             Navigation.findNavController(binding.getRoot()).navigate(
                 R.id.action_global_navigation_shoppinglist_gallery_details);
           }
-        });*/
+        });
   }
 
   private void addItem(final String value, final String itemDescription) {
