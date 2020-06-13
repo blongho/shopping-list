@@ -27,11 +27,8 @@ import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.PreferenceUtil;
-import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
-import com.blongho.shoppinglist.viewmodel.UserViewModel;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.List;
 
 public class ShoppingListHistoryFragment extends Fragment implements
@@ -99,7 +96,8 @@ public class ShoppingListHistoryFragment extends Fragment implements
         new OnBackPressedCallback(true) {
           @Override
           public void handleOnBackPressed() {
-            Navigation.findNavController(requireView()).navigate(R.id.action_global_shoppingListGalleryFragment);
+            Navigation.findNavController(requireView())
+                .navigate(R.id.action_global_shoppingListGalleryFragment);
           }
         });
 
@@ -135,7 +133,8 @@ public class ShoppingListHistoryFragment extends Fragment implements
 
   private void showDetails(final ShoppingList shoppingList) {
     listViewModel.setCurrentList(shoppingList);
-    Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_shoppingListCompletedItemsFragment);
+    Navigation.findNavController(binding.getRoot())
+        .navigate(R.id.action_global_shoppingListCompletedItemsFragment);
   }
 
   private void detailsMode(final ShoppingList shoppingList) {
@@ -155,19 +154,25 @@ public class ShoppingListHistoryFragment extends Fragment implements
 
   @Override
   public void onPause() {
-    adsUtil.pause();
+    if (adsUtil != null) {
+      adsUtil.pause();
+    }
     super.onPause();
   }
 
   @Override
   public void onResume() {
-    adsUtil.resume();
+    if (adsUtil != null) {
+      adsUtil.resume();
+    }
     super.onResume();
   }
 
   @Override
   public void onDestroy() {
-    adsUtil.destroy();
+    if (adsUtil != null) {
+      adsUtil.destroy();
+    }
     super.onDestroy();
   }
 }

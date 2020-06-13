@@ -28,39 +28,44 @@ import java.util.List;
 public class ShoppingListGalleryDetails extends Fragment {
 
   private static final String TAG = "ShoppingListGalleryDetails";
+  private OnBackPressedCallback callback = new OnBackPressedCallback(true) {
+    @Override
+    public void handleOnBackPressed() {
+      new MaterialAlertDialogBuilder(requireContext())
+          .setTitle(getString(R.string.confirm_exit))
+          .setMessage(getString(R.string.info_confirm_exit_app))
+          .setPositiveButton(android.R.string.ok, (d, w) -> {
+            d.dismiss();
+            setEnabled(false);
+            requireActivity().finish();
+
+          })
+          .setNegativeButton(android.R.string.cancel, (d, w) ->{ d.dismiss();
+            requireActivity().onBackPressed();
+          })
+          .create()
+          .show();
+      AppLogger.info(TAG, "Back pressed");
+    }
+  };
 
   public ShoppingListGalleryDetails() {
     // Required empty public constructor
   }
+
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
     super.onActivityCreated(savedInstanceState);
 
-    requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(),
-        new OnBackPressedCallback(true) {
-          @Override
-          public void handleOnBackPressed() {
-            new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(getString(R.string.confirm_exit))
-                .setMessage(getString(R.string.info_confirm_exit_app))
-                .setPositiveButton(android.R.string.ok, (d, w) -> {
-                  d.dismiss();
-                  requireActivity().finish();
-
-                })
-                .setNegativeButton(android.R.string.cancel, (d, w) -> d.dismiss())
-                .create()
-                .show();
-            AppLogger.info(TAG, "Back pressed");
-          }
-        });
     AppLogger.info(TAG, "Activity created");
+    requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), callback);
 
   }
 
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
+
   }
 
   @Override
@@ -83,7 +88,7 @@ public class ShoppingListGalleryDetails extends Fragment {
     ViewPagerAdapter adapter = new ViewPagerAdapter(getChildFragmentManager());
 
     // add your fragments
-    adapter.addFrag(new ShoppingListGalleryFragment(), getString(R.string.title_current_lists));
+    adapter.addFrag(new ShoppingListFragment(), getString(R.string.title_current_lists));
     //adapter.addFrag(new ShoppingListShopMode(), getString(R.string.title_shop_mode));
     adapter.addFrag(new ShoppingListHistoryFragment(),
         getString(R.string.title_completed_items));
@@ -95,6 +100,7 @@ public class ShoppingListGalleryDetails extends Fragment {
     } else {
       viewPager.setPageTransformer(true, new ZoomOutPageTransformer());
     }
+
 
     /*String title = ShoppingListDetailsArgs.fromBundle(getArguments()).getLabel();
     Navigation.findNavController(requireView())
@@ -233,6 +239,4 @@ public class ShoppingListGalleryDetails extends Fragment {
       }
     }
   }
-
-
 }

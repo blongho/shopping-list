@@ -19,7 +19,7 @@
     android:id="@+id/navigation_shopping_list_completed_items"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_margin="@dimen/spacing_16dp"
+
     android:orientation="vertical"
     tools:context=".ui.fragment.ShoppingListCompletedItems">
     <com.google.android.material.textview.MaterialTextView
@@ -27,12 +27,16 @@
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:layout_gravity="center"
+      android:layout_margin="@dimen/spacing_16dp"
+
       android:gravity="center"
       android:text="@{@string/no_completed_items(shoppingList.name)}"
       android:textAppearance="@android:style/TextAppearance.Large" />
     <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
+      android:layout_margin="@dimen/spacing_16dp"
+
       android:orientation="vertical">
 
       <LinearLayout

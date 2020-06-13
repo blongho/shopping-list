@@ -1,5 +1,6 @@
 package com.blongho.shoppinglist;
 
+import android.app.Application;
 import android.app.ProgressDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -13,6 +14,8 @@ import android.os.CountDownTimer;
 import android.view.MenuItem;
 import android.view.View;
 import android.webkit.URLUtil;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,6 +27,8 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
+import androidx.navigation.NavController.OnDestinationChangedListener;
+import androidx.navigation.NavDestination;
 import androidx.navigation.Navigation;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
@@ -78,7 +83,8 @@ public class MainActivity extends AppCompatActivity {
     updateUserProfile();
     adsUtil = new AdsUtil(mainBinding.adsContainer, this);
     initAds();
-    loadingDialog.cancel();
+    loadingDialog.close();
+    setLocale();
   }
 
   private void applyThemeColors() {
@@ -93,8 +99,11 @@ public class MainActivity extends AppCompatActivity {
   }
 
   private void updateUserProfile() {
+    final LoadingDialog dialog = LoadingDialog.getDefault(this);
     userViewModel.getCurrentUser().observe(MainActivity.this, user -> {
-      if(user != null) {
+      dialog.show();
+      if (user != null) {
+        dialog.close();
         EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
         EntryPoint.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
         final MaterialTextView emailView = findViewById(R.id.user_email);
@@ -119,14 +128,22 @@ public class MainActivity extends AppCompatActivity {
     // Passing each menu ID as a set of Ids because each
     // menu should be considered as top level destinations.
     mAppBarConfiguration = new AppBarConfiguration.Builder(
-        R.id.navigation_fragment_shopping_list_details, R.id.navigation_shopping_list_gallery,
-        R.id.navigation_shopping_list_history, R.id.navigation_shoppinglist_gallery_details)
+        R.id.navigation_fragment_shopping_list_details, R.id.navigation_settings,
+        R.id.navigation_user_profile, R.id.navigation_shoppinglist_gallery_details)
         .setDrawerLayout(drawer)
         .build();
     NavigationView navigationView = mainBinding.navView;
     NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
     NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
     NavigationUI.setupWithNavController(navigationView, navController);
+
+    navController.addOnDestinationChangedListener(new OnDestinationChangedListener() {
+      @Override
+      public void onDestinationChanged(@NonNull final NavController controller,
+          @NonNull final NavDestination destination, @Nullable final Bundle arguments) {
+        AppLogger.info(TAG, "Destination -> " + (String)destination.getLabel());
+      }
+    });
   }
 
 
@@ -225,7 +242,7 @@ public class MainActivity extends AppCompatActivity {
 
   @Override
   protected void onResume() {
-    EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "english");
+    EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
     super.onResume();
   }
 
@@ -362,7 +379,6 @@ public class MainActivity extends AppCompatActivity {
 
   @Override
   protected void onPause() {
-   EntryPoint.getInstance().setLocale();
     super.onPause();
   }
 
@@ -377,15 +393,18 @@ public class MainActivity extends AppCompatActivity {
   }
 
 
-  private void setLocale(){
+  private void setLocale() {
     Resources resources = getResources();
     Locale locale;
     if (VERSION.SDK_INT >= VERSION_CODES.N) {
       locale = resources.getConfiguration().getLocales().get(0);
-    }else{
+    } else {
       locale = resources.getConfiguration().locale;
     }
-    EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_LANGUAGE, locale.getDisplayLanguage());
+    AppLogger.info(TAG,
+        "Current local is " + locale + " display language is " + locale.getDisplayLanguage());
+    EntryPoint.PREFERENCE
+        .updateString(PreferenceUtil.CURRENT_LANGUAGE, locale.getDisplayLanguage());
   }
 
 }

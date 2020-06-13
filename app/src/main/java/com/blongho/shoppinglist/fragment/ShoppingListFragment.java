@@ -3,6 +3,7 @@ package com.blongho.shoppinglist.fragment;
 import static com.blongho.shoppinglist.util.PreferenceUtil.USER_HAS_MORE_THAN_ONE_LIST;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -14,7 +15,11 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
+import androidx.navigation.NavController.OnDestinationChangedListener;
+import androidx.navigation.NavDestination;
 import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.RecyclerView;
 import com.annimon.stream.Stream;
@@ -36,7 +41,7 @@ import es.dmoral.toasty.Toasty;
 import java.util.List;
 
 
-public class ShoppingListGalleryFragment extends Fragment implements
+public class ShoppingListFragment extends Fragment implements
     ShoppingListItemListener {
 
   private static final String TAG = "ShoppingListGalleryFrag";
@@ -46,7 +51,7 @@ public class ShoppingListGalleryFragment extends Fragment implements
   private ShoppingListManager listManager;
   private AdsUtil adsUtil;
 
-  public ShoppingListGalleryFragment() {
+  public ShoppingListFragment() {
     // Required empty public constructor
   }
 
@@ -56,7 +61,6 @@ public class ShoppingListGalleryFragment extends Fragment implements
     super.onCreate(savedInstanceState);
     userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
     listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
-
   }
 
   @Override
@@ -213,19 +217,25 @@ public class ShoppingListGalleryFragment extends Fragment implements
 
   @Override
   public void onPause() {
-    adsUtil.pause();
+    if (adsUtil != null) {
+      adsUtil.pause();
+    }
     super.onPause();
   }
 
   @Override
   public void onResume() {
-    adsUtil.resume();
+    if (adsUtil != null) {
+      adsUtil.resume();
+    }
     super.onResume();
   }
 
   @Override
   public void onDestroy() {
-    adsUtil.destroy();
+    if (adsUtil != null) {
+      adsUtil.destroy();
+    }
     super.onDestroy();
   }
 }

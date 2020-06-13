@@ -233,4 +233,5 @@
   <string name="info_cannot_sort_empty_list">Cannot perform sort on an empty list!</string>
   <string name="title_current_lists">Current</string>
   <string name="hint_item_description">Description/Note</string>
+  <string name="title_shopping_lists">Shopping Lists</string>
 </resources>

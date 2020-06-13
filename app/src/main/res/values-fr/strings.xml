@@ -179,4 +179,5 @@
   <string name="update_user_profile_info">En cliquant sur OK, vous aurez la possibilité de changer votre image de profil, email, nom d\'utilisateur ou vrai nom. Ces informations ne sont enregistrées que dans votre appareil. Ce, simplement pour vous d\'obtenir un vrai look et feel. Nous ne sommes pas responsables au cas où vous laissez des utilisateurs non autorisés accéder à vos informations.</string>
   <string name="prompt_email">Email*</string>
   <string name="and">et</string>
+  <string name="title_shopping_lists">"Listes "</string>
 </resources>

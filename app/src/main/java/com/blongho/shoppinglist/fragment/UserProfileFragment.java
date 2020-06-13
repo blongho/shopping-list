@@ -20,11 +20,13 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.databinding.LayoutFragmentUserProfileBinding;
@@ -32,6 +34,7 @@ import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.AppUtils.LoadImageFromBitmapAsync;
+import com.blongho.shoppinglist.util.LoadingDialog;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
@@ -57,7 +60,12 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
   private Uri outputFileUri;
   private ImageView imageView;
   private AdsUtil adsUtil;
-
+  private OnBackPressedCallback callback = new OnBackPressedCallback(true) {
+    @Override
+    public void handleOnBackPressed() {
+      NavHostFragment.findNavController(requireParentFragment()).navigate(R.id.action_global_navigation_shoppinglist_gallery_details);
+    }
+  };
   public UserProfileFragment() {
     // Required empty public constructor
   }
@@ -75,21 +83,25 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
     // Inflate the layout for this fragment
     binding = LayoutFragmentUserProfileBinding.inflate(inflater, container, false);
     adsUtil = new AdsUtil(binding.adsContainer, requireContext());
-    AppLogger.info(TAG, "onCreateView: ");
     return binding.getRoot();
   }
 
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
     super.onActivityCreated(savedInstanceState);
+    LoadingDialog dialog = LoadingDialog.getDefault(requireContext());
     AppLogger.info(TAG, "onActivityCreated: ");
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
-      EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
-      EntryPoint.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
-      AppLogger.info(TAG, "onChanged: Current user " + user);
-      binding.setUser(user);
-      userViewModel.setCurrentUser(user);
+      if(user != null) {
+        dialog.close();
+        EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
+        EntryPoint.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
+        AppLogger.info(TAG, "onChanged: Current user " + user);
+        binding.setUser(user);
+        userViewModel.setCurrentUser(user);
+      }
     });
+
     binding.setLifecycleOwner(requireActivity());
 
     binding.layoutUserProfile.userProfileButtonSave.setOnClickListener(v -> {
@@ -105,6 +117,8 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
     imageView.setOnClickListener(v -> getPicture());
 
     binding.adsContainer.post(() -> adsUtil.loadBanner());
+
+    requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(),callback);
   }
 
   private void openImageIntent() {
@@ -251,4 +265,8 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
     super.onDestroy();
   }
 
+  @Override
+  public void onDestroyView() {
+    super.onDestroyView();
+  }
 }

@@ -61,6 +61,7 @@
       android:id="@+id/bottom_sheet"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
+      app:behavior_peekHeight="@dimen/spacing_72dp"
       app:layout_behavior="@string/bottom_sheet_behavior">
       <LinearLayout
         android:id="@+id/input_area"
@@ -90,6 +91,7 @@
               android:layout_height="wrap_content"
               android:background="@color/colorSecondaryVariant"
               android:imeOptions="actionDone|actionGo"
+              android:drawableEnd="@drawable/ic_unfold"
               android:inputType="textShortMessage"
               android:text="@={item.name}" />
           </com.google.android.material.textfield.TextInputLayout>

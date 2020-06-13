@@ -68,52 +68,12 @@ public class EntryPoint extends MultiDexApplication {
     createNotificationChannel();
     PREFERENCE = PreferenceUtil.getInstance(getApplicationContext());
     ANALYTICS = FirebaseAnalytics.getInstance(getApplicationContext());
-    setLocale();
   }
 
   @Override
   public void onConfigurationChanged(@androidx.annotation.NonNull Configuration newConfig) {
     super.onConfigurationChanged(newConfig);
-    setLocale();
-  }
-
-  public void setLocale() {
-    final Resources resources = getResources();
-    final Configuration configuration = resources.getConfiguration();
-    final Locale locale = getLocale(this);
-    if (!configuration.locale.equals(locale)) {
-      configuration.setLocale(locale);
-      resources.updateConfiguration(configuration, null);
-    }
-    for (Locale local : Locale.getAvailableLocales()) {
-      System.out.println(local.getDisplayCountry() + "<- getDisplayCountry  GetLanguage=" + local.getLanguage() +
-      ", GetDisplayLangue=" + local.getDisplayLanguage() + ", displayCountry" + local.getDisplayCountry());
-    }
-    AppLogger.info(TAG,
-        "getCountry()=" + locale.getCountry() + ", getLangu " + locale.getLanguage() + ", getDisLang " + locale.getDisplayLanguage());
-    PREFERENCE.updateString(PreferenceUtil.CURRENT_LANGUAGE, locale.getDisplayLanguage());
-    AppLogger.info(TAG,
-        "Current locale is " + locale + " language=" + PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en"));
   }
 
 
-  public Locale getLocale(Context context) {
-    String lang = PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
-    switch (lang.toLowerCase()) {
-      case "english":
-        lang = "en";
-        break;
-      case "french":
-        lang = "es";
-        break;
-      case "swedish":
-        lang = "sv";
-        break;
-    }
-    return new Locale(lang);
-  }
-
-  public static EntryPoint getInstance() {
-    return entryPoint;
-  }
 }

@@ -235,19 +235,19 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
   }
   @Override
   public void onPause() {
-    adsUtil.pause();
+    if(adsUtil!= null) adsUtil.pause();
     super.onPause();
   }
 
   @Override
   public void onResume() {
-    adsUtil.resume();
+    if(adsUtil!= null) adsUtil.resume();
     super.onResume();
   }
 
   @Override
   public void onDestroy() {
-    adsUtil.destroy();
+    if(adsUtil!= null)adsUtil.destroy();
     super.onDestroy();
   }
 }

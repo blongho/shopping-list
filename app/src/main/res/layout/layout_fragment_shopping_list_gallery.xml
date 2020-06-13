@@ -5,7 +5,7 @@
   <data>
     <variable
       name="fragment"
-      type="com.blongho.shoppinglist.fragment.ShoppingListGalleryFragment" />
+      type="com.blongho.shoppinglist.fragment.ShoppingListFragment" />
     <variable
       name="history"
       type="com.blongho.shoppinglist.fragment.ShoppingListHistoryFragment" />
@@ -14,7 +14,7 @@
     android:id="@+id/navigation_shopping_list_gallery"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".fragment.ShoppingListGalleryFragment">
+    tools:context=".fragment.ShoppingListFragment">
     <androidx.coordinatorlayout.widget.CoordinatorLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent">

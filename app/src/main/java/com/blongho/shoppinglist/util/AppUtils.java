@@ -162,14 +162,15 @@ public class AppUtils {
     if (lang == null) {
       locale = Locale.ENGLISH;
     } else {
-      locale = new Locale(lang.toLowerCase());
+      locale = new Locale(lang);
     }
     Resources resources = context.getResources();
     Configuration configuration = resources.getConfiguration();
     configuration.setLocale(locale);
     resources.updateConfiguration(configuration, null);
     AppLogger.info(TAG, "setLocale: current language is " + locale.getDisplayLanguage());
-    EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_LANGUAGE, locale.getDisplayLanguage());
+    EntryPoint.PREFERENCE
+        .updateString(PreferenceUtil.CURRENT_LANGUAGE, locale.getDisplayLanguage());
   }
 
   public static void shareTextToOtherApps(@NonNull Context context, final String textToShare,
@@ -247,41 +248,41 @@ public class AppUtils {
 
   public static String makeGreeting() {
     final int timeOfDay = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
-    final String language = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "english");
+    final String language = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
     String greeting = null;
     if (timeOfDay >= 0 && timeOfDay < 12) {
       switch (language.toLowerCase()) {
-        case "english":
-          greeting=  "Good morning";
+        case "en":
+          greeting = "Good morning";
           break;
-        case "french":
+        case "fr":
           greeting = "Bonjour";
           break;
-        case "swedish":
+        case "sv":
           greeting = "Godmorgon";
           break;
       }
-    } else if (timeOfDay>12 && timeOfDay < 16) {
+    } else if (timeOfDay > 12 && timeOfDay < 16) {
       switch (language.toLowerCase()) {
-        case "english":
+        case "en":
           greeting = "Good afternoon";
           break;
-        case "french":
+        case "fr":
           greeting = "Bonne après-midi";
           break;
-        case "swedish":
+        case "sv":
           greeting = "God dag";
           break;
       }
-    } else if (timeOfDay >16 &&  timeOfDay < 24) {
+    } else if (timeOfDay > 16 && timeOfDay < 24) {
       switch (language.toLowerCase()) {
-        case "english":
+        case "en":
           greeting = "Good evening";
           break;
-        case "french":
+        case "fr":
           greeting = "Bonne soir";
           break;
-        case "swedish":
+        case "sv":
           greeting = "God kväll";
           break;
       }
@@ -329,7 +330,6 @@ public class AppUtils {
    * Load the user profile image asynchronously
    */
   public static class LoadImageFromBitmapAsync extends AsyncTask<ImageView, Bitmap, Bitmap> {
-
     private WeakReference<ImageView> imageView; // Use WeakReference to prevent context leak
 
     public LoadImageFromBitmapAsync() {

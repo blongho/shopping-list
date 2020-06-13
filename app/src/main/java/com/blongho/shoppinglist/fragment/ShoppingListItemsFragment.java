@@ -146,7 +146,6 @@ public class ShoppingListItemsFragment extends Fragment implements
                 .filterNot(Item::isDeleted)
                 .filterNot(Item::isBought)
                 //.sorted((a, b) -> Long.compare(b.getId(), a.getId()))
-                .distinct()
                 .toList();
             updateList(filtered, sortType);
           });
@@ -162,7 +161,6 @@ public class ShoppingListItemsFragment extends Fragment implements
     final BottomSheetBehavior<NestedScrollView> bottomSheetBehavior =
         BottomSheetBehavior.from(binding.bottomSheet);
     bottomSheetBehavior.addBottomSheetCallback(BOTTOM_SHEET_CALLBACK);
-    bottomSheetBehavior.setState(BottomSheetBehavior.STATE_EXPANDED);
 
     binding.itemName.requestFocus();
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
@@ -207,14 +205,14 @@ public class ShoppingListItemsFragment extends Fragment implements
 
     // Sometimes pressing the back button does not take the user out of this fragment.
     // Explicitly tell the application what to do here
-    requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(),
+    /*requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(),
         new OnBackPressedCallback(true) {
           @Override
           public void handleOnBackPressed() {
             Navigation.findNavController(binding.getRoot()).navigate(
                 R.id.action_global_navigation_shoppinglist_gallery_details);
           }
-        });
+        });*/
   }
 
   private void addItem(final String value, final String itemDescription) {
@@ -247,6 +245,7 @@ public class ShoppingListItemsFragment extends Fragment implements
                 list.getName(),
                 itemWithId.getName());
         binding.setItem(new Item());
+        binding.itemName.requestFocus();
        /* Navigation.findNavController(binding.getRoot())
             .navigate(R.id.action_global_navigation_fragment_shopping_list_details);*/
 
@@ -370,19 +369,19 @@ public class ShoppingListItemsFragment extends Fragment implements
 
   @Override
   public void onPause() {
-    adsUtil.pause();
+    if(adsUtil!= null) adsUtil.pause();
     super.onPause();
   }
 
   @Override
   public void onResume() {
-    adsUtil.resume();
+    if(adsUtil!= null)adsUtil.resume();
     super.onResume();
   }
 
   @Override
   public void onDestroy() {
-    adsUtil.destroy();
+    if(adsUtil!= null)adsUtil.destroy();
     super.onDestroy();
   }
 

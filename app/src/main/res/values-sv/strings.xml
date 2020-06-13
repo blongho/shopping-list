@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">Inköpslist</string>
+  <string name="app_name">Inköpslista</string>
   <string name="action_settings">Inställningar</string>
   <string name="menu_home">Hem</string>
   <string name="item_name">Namn</string>
@@ -78,9 +78,9 @@
   <string name="error_sign_in_unknown">Ett okänt fel inträffade</string>
   <string name="error_no_internet_connection">Internetuppkoppling saknas</string>
   <string name="error_sign_in_cancelled">Inloggning misslyckades</string>
-  <string name="menu_rename_shopping_list">Byt namn på inköpslista</string>
-  <string name="title_view_shopping_list">Öppna inköpslistan</string>
-  <string name="title_delete_shopping_list">Ta bort inköpslista</string>
+  <string name="menu_rename_shopping_list">Byt namn</string>
+  <string name="title_view_shopping_list">Öppna</string>
+  <string name="title_delete_shopping_list">Ta bort</string>
   <string name="shopping_list_created_on">Skapad den %1$s</string>
   <string name="shopping_list_completed_on">Färdig den %1$s</string>
   <string name="shopping_list_items">Artiklar (%1$d / %2$d)</string>
@@ -90,7 +90,7 @@
   <string name="edit">Redigera</string>
   <string name="editing">Redigering</string>
   <string name="no_shopping_lists">Skapa en shoppinglista för att komma igång</string>
-  <string name="estimated_cost">uppskattat pris</string>
+  <string name="estimated_cost">Uppskattat pris</string>
   <string name="quantity">antal</string>
   <string name="bought">köpt</string>
   <string name="not_bought">ej köpt</string>
@@ -114,7 +114,7 @@
   <string name="refresh">Updatera</string>
   <string name="title_shop_mode">Köpläge</string>
   <string name="title_shopping_list_details">%1$s detaljer</string>
-  <string name="current_list">Detailjer</string>
+  <string name="current_list">Inköplista</string>
   <string name="title_shopping_list_gallery">Listgalleri</string>
   <string name="delete">Ta bort</string>
   <string name="complete">Köpt</string>
@@ -179,4 +179,5 @@
   <string name="no_completed_list">Dina ifyllda listor sparas här så att du kan använda dem vid ett senare tillfälle.</string>
   <string name="info_cannot_sort_empty_list">Lista är tom!</string>
   <string name="title_current_lists">Actuell</string>
+  <string name="title_shopping_lists">Inköpslistor</string>
 </resources>

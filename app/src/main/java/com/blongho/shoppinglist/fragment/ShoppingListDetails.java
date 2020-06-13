@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -73,6 +74,8 @@ public class ShoppingListDetails extends Fragment {
         .getCurrentDestination()
         .setLabel(getString(R.string.title_shopping_list_details, title));*/
   }
+
+
 
 
   public static class ViewPagerAdapter extends FragmentPagerAdapter {
