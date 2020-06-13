@@ -6,7 +6,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -16,7 +15,6 @@ import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.tabs.TabLayout;
 import java.util.ArrayList;
 import java.util.List;
@@ -136,10 +134,9 @@ public class ShoppingListGalleryDetails extends Fragment {
      * Apply a property transformation to the given page.
      *
      * @param view Apply the transformation to this page
-     * @param position Position of page relative to the current front-and-center position of the
-     * pager. 0 is front and center. 1 is one full page position to the right, and -2 is two pages
-     * to the left. Minimum / maximum observed values depend on how many pages we keep attached,
-     * which depends on offscreenPageLimit.
+     * @param position Position of page relative to the current front-and-center position of the pager. 0 is front and
+     * center. 1 is one full page position to the right, and -2 is two pages to the left. Minimum / maximum observed
+     * values depend on how many pages we keep attached, which depends on offscreenPageLimit.
      */
     @Override
     public void transformPage(@NonNull final View view, final float position) {

@@ -22,22 +22,21 @@
     android:theme="@style/ThemeOverlay.AppCompat.Dark">
 
     <com.google.android.material.card.MaterialCardView
-      app:layout_constraintBottom_toTopOf="@+id/divider2"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
       android:layout_width="@dimen/spacing_64dp"
       android:layout_height="@dimen/spacing_64dp"
       app:cardCornerRadius="50dp"
-      app:strokeWidth="1dp"
-      app:strokeColor="@color/round_image_border">
-    <ImageView
-      android:layout_width="fill_parent"
-      android:layout_height="fill_parent"
-      android:id="@+id/user_image"
-      android:contentDescription="@string/nav_header_desc"
-      android:scaleType="fitCenter"
-      android:src="@mipmap/ic_launcher"
-      />
+      app:layout_constraintBottom_toTopOf="@+id/divider2"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      app:strokeColor="@color/round_image_border"
+      app:strokeWidth="1dp">
+      <ImageView
+        android:id="@+id/user_image"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:contentDescription="@string/nav_header_desc"
+        android:scaleType="fitCenter"
+        android:src="@mipmap/ic_launcher" />
     </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.textview.MaterialTextView

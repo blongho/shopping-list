@@ -38,8 +38,8 @@
           android:layout_height="wrap_content"
           android:layout_weight="0.3"
           android:drawableEnd="@drawable/ic_more_vertical"
-          android:textAlignment="viewEnd"
           android:text="@{AppUtils.formatCurrency(context,item.cost)}"
+          android:textAlignment="viewEnd"
           android:textAppearance="@style/TextAppearance.AppCompat.Small" />
 
       </LinearLayout>

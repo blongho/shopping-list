@@ -12,13 +12,11 @@ import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.BR;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.util.AppUtils;
-import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
 /**
- * A shopping list is made by a user, it has a name and contains items Deleting a user, deletes all
- * the shopping lists
+ * A shopping list is made by a user, it has a name and contains items Deleting a user, deletes all the shopping lists
  */
 @Entity(tableName = "shopping_list",
     foreignKeys = {
@@ -225,7 +223,7 @@ public class ShoppingList extends BaseModel {
           .append("\n\n");
       int idx = 0;
       final List<Item> sorted =
-          Stream.of(items).sorted((a,b)->a.getName().compareToIgnoreCase(b.getName())).toList();
+          Stream.of(items).sorted((a, b) -> a.getName().compareToIgnoreCase(b.getName())).toList();
       for (final Item item : sorted) {
         if (item != null) {
           builder.append(++idx).append(". ");

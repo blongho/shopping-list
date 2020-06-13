@@ -15,6 +15,7 @@ import com.mikepenz.iconics.IconicsDrawable;
 public class AboutFragment extends MaterialAboutFragment {
 
   private static final String TAG = "AboutFragment";
+
   private MaterialAboutList createMaterialAboutList(final Context c) {
     Builder appCardBuilder = new Builder();
 
@@ -87,8 +88,7 @@ public class AboutFragment extends MaterialAboutFragment {
     Builder otherCardBuilder = new Builder();
     otherCardBuilder.title(R.string.other_contributors);
 
-   // otherCardBuilder.cardColor(getResources().getColor(R.color.infoColor));
-
+    // otherCardBuilder.cardColor(getResources().getColor(R.color.infoColor));
 
     otherCardBuilder.addItem(new MaterialAboutActionItem.Builder()
         .icon(new IconicsDrawable(c)
@@ -112,7 +112,6 @@ public class AboutFragment extends MaterialAboutFragment {
     return new MaterialAboutList(appCardBuilder.build(), authorCardBuilder.build(),
         otherCardBuilder.build());
   }
-
 
 
   @Override

@@ -13,8 +13,8 @@ import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.util.AppUtils;
 
 /**
- * An Item can be in one or more Shopping List An Item has a unique name An Item has properties
- * common to other models. These commonalities are encapsulated in BaseModel
+ * An Item can be in one or more Shopping List An Item has a unique name An Item has properties common to other models.
+ * These commonalities are encapsulated in BaseModel
  */
 @Entity(tableName = "items",
     indices = {
@@ -172,8 +172,8 @@ public class Item extends BaseModel {
   @Override
   public String printable(Context context) {
     final Resources res = context.getResources();
-    return name + (!description.isEmpty()? " (" + description
-        + "), ": "") + res.getString(R.string.quantity) + "=" + quantity
+    return name + (!description.isEmpty() ? " (" + description
+        + "), " : "") + res.getString(R.string.quantity) + "=" + quantity
         + ", " + res.getString(R.string.estimated_cost) + "= "
         + (cost == 0 ? res.getString(R.string.unknown) : AppUtils.formatCurrency(context, cost))
         + ".";

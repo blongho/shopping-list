@@ -125,7 +125,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
             .updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
       }
     });
-    binding.adsContainer.post(()->adsUtil.loadBanner());
+    binding.adsContainer.post(() -> adsUtil.loadBanner());
     binding.setLifecycleOwner(requireActivity());
   }
 
@@ -218,9 +218,8 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
    * Called when an action is being performed.
    *
    * @param v The view that was clicked.
-   * @param actionId Identifier of the action.  This will be either the identifier you supplied, or
-   * {@link EditorInfo#IME_NULL EditorInfo.IME_NULL} if being called due to the enter key being
-   * pressed.
+   * @param actionId Identifier of the action.  This will be either the identifier you supplied, or {@link
+   * EditorInfo#IME_NULL EditorInfo.IME_NULL} if being called due to the enter key being pressed.
    * @param event If triggered by an enter key, this is the event; otherwise, this is null.
    * @return Return true if you have consumed the action, else false.
    */
@@ -233,21 +232,28 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     }
     return false;
   }
+
   @Override
   public void onPause() {
-    if(adsUtil!= null) adsUtil.pause();
+    if (adsUtil != null) {
+      adsUtil.pause();
+    }
     super.onPause();
   }
 
   @Override
   public void onResume() {
-    if(adsUtil!= null) adsUtil.resume();
+    if (adsUtil != null) {
+      adsUtil.resume();
+    }
     super.onResume();
   }
 
   @Override
   public void onDestroy() {
-    if(adsUtil!= null)adsUtil.destroy();
+    if (adsUtil != null) {
+      adsUtil.destroy();
+    }
     super.onDestroy();
   }
 }

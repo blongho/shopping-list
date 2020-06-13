@@ -3,16 +3,12 @@ package com.blongho.shoppinglist;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.ContentProvider;
-import android.content.Context;
 import android.content.res.Configuration;
-import android.content.res.Resources;
 import android.os.Build.VERSION_CODES;
 import android.os.Bundle;
 import androidx.multidex.MultiDexApplication;
-import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.google.firebase.analytics.FirebaseAnalytics;
-import java.util.Locale;
 
 public class EntryPoint extends MultiDexApplication {
 

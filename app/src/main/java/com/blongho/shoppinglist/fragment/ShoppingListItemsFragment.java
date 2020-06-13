@@ -62,7 +62,6 @@ public class ShoppingListItemsFragment extends Fragment implements
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
   private LayoutFragmentShoppingListItemsBinding binding;
-  private AdsUtil adsUtil;
   private final BottomSheetCallback BOTTOM_SHEET_CALLBACK = new BottomSheetCallback() {
     @Override
     public void onStateChanged(@NonNull final View bottomSheet, final int newState) {
@@ -88,6 +87,7 @@ public class ShoppingListItemsFragment extends Fragment implements
     public void onSlide(@NonNull final View bottomSheet, final float slideOffset) {
     }
   };
+  private AdsUtil adsUtil;
   private ShoppingListController listController;
   private ItemManager itemManager;
   private ShoppingListManager listManager;
@@ -360,7 +360,7 @@ public class ShoppingListItemsFragment extends Fragment implements
           dialog.dismiss();
         })
         .setNegativeButton(android.R.string.cancel, (dialog, which) -> {
-          AppLogger.info(TAG, "performSort: item index is " + which  + " "
+          AppLogger.info(TAG, "performSort: item index is " + which + " "
               + "items in list " + items.size());
           dialog.dismiss();
 
@@ -372,19 +372,25 @@ public class ShoppingListItemsFragment extends Fragment implements
 
   @Override
   public void onPause() {
-    if(adsUtil!= null) adsUtil.pause();
+    if (adsUtil != null) {
+      adsUtil.pause();
+    }
     super.onPause();
   }
 
   @Override
   public void onResume() {
-    if(adsUtil!= null)adsUtil.resume();
+    if (adsUtil != null) {
+      adsUtil.resume();
+    }
     super.onResume();
   }
 
   @Override
   public void onDestroy() {
-    if(adsUtil!= null)adsUtil.destroy();
+    if (adsUtil != null) {
+      adsUtil.destroy();
+    }
     super.onDestroy();
   }
 

@@ -4,14 +4,15 @@
   <item
     android:id="@+id/action_search"
     android:icon="@drawable/ic_search"
-    android:title="@string/search"
     android:orderInCategory="99"
+    android:title="@string/search"
     app:actionViewClass="androidx.appcompat.widget.SearchView"
     app:showAsAction="ifRoom|collapseActionView" />
-  <item android:id="@+id/menu_shopping_list_sort"
+  <item
+    android:id="@+id/menu_shopping_list_sort"
     android:icon="@android:drawable/ic_menu_sort_alphabetically"
-    android:title="@string/sort_list"
-    android:orderInCategory="100"/>
+    android:orderInCategory="100"
+    android:title="@string/sort_list" />
   <item
     android:id="@+id/menu_shopping_list_share"
     android:icon="@android:drawable/ic_menu_share"

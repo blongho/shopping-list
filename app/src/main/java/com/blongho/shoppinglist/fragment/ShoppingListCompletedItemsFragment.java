@@ -206,19 +206,25 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
 
   @Override
   public void onPause() {
-    if(adsUtil!= null)adsUtil.pause();
+    if (adsUtil != null) {
+      adsUtil.pause();
+    }
     super.onPause();
   }
 
   @Override
   public void onResume() {
-    if(adsUtil!= null) adsUtil.resume();
+    if (adsUtil != null) {
+      adsUtil.resume();
+    }
     super.onResume();
   }
 
   @Override
   public void onDestroy() {
-    if(adsUtil!= null)adsUtil.destroy();
+    if (adsUtil != null) {
+      adsUtil.destroy();
+    }
     super.onDestroy();
   }
 

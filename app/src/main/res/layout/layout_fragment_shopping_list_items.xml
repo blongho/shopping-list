@@ -90,8 +90,8 @@
               android:layout_width="match_parent"
               android:layout_height="wrap_content"
               android:background="@color/colorSecondaryVariant"
-              android:imeOptions="actionDone|actionGo"
               android:drawableEnd="@drawable/ic_unfold"
+              android:imeOptions="actionDone|actionGo"
               android:inputType="textShortMessage"
               android:text="@={item.name}" />
           </com.google.android.material.textfield.TextInputLayout>

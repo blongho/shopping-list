@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
-import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
@@ -58,14 +57,14 @@ public class EditItemFragment extends Fragment implements
       final String unit_cost = binding.navigationEditItem.itemEditUnitCost.getText().toString();
       double items = 0;
       double unitCost = 0;
-        try {
-          items = Double.parseDouble(quantity);
-          unitCost = Double.parseDouble(unit_cost);
-        } catch (NumberFormatException e) {
-          AppLogger.error(TAG, "Bad character for number entered");
+      try {
+        items = Double.parseDouble(quantity);
+        unitCost = Double.parseDouble(unit_cost);
+      } catch (NumberFormatException e) {
+        AppLogger.error(TAG, "Bad character for number entered");
         /*binding.navigationEditItem.itemEditQuantityHint
             .setError(getString(R.string.error_bad_number_format));*/
-        }
+      }
 
       binding.getItem().setUnitCost(unitCost);
       binding.getItem().setQuantity(items);
@@ -113,7 +112,7 @@ public class EditItemFragment extends Fragment implements
     binding.navigationEditItem.itemEditQuantity.addTextChangedListener(costWatcher);
     binding.navigationEditItem.itemEditDescription.requestFocus();
     itemNameWatcher();
-    binding.adsContainer.post(()->adsUtil.loadBanner());
+    binding.adsContainer.post(() -> adsUtil.loadBanner());
   }
 
   private void itemNameWatcher() {
@@ -199,19 +198,25 @@ public class EditItemFragment extends Fragment implements
 
   @Override
   public void onPause() {
-    if(adsUtil!= null)adsUtil.pause();
+    if (adsUtil != null) {
+      adsUtil.pause();
+    }
     super.onPause();
   }
 
   @Override
   public void onResume() {
-    if(adsUtil!= null)adsUtil.resume();
+    if (adsUtil != null) {
+      adsUtil.resume();
+    }
     super.onResume();
   }
 
   @Override
   public void onDestroy() {
-    if(adsUtil!= null)adsUtil.destroy();
+    if (adsUtil != null) {
+      adsUtil.destroy();
+    }
     super.onDestroy();
   }
 }

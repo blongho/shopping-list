@@ -23,14 +23,12 @@ abstract class BaseModel extends BaseObservable implements Serializable {
    */
   private Date updatedAt;
   /**
-   * By design, an Item and ShoppingList are never deleted. They are just hidden to be re-used as
-   * history
+   * By design, an Item and ShoppingList are never deleted. They are just hidden to be re-used as history
    */
   private boolean isDeleted;
   /**
-   * Whether or not an Item or ShoppingList has been updated. An Item is updated when any of its
-   * properties changes. A Shopping list is updated when its name is changed or an item is added or
-   * deleted from it
+   * Whether or not an Item or ShoppingList has been updated. An Item is updated when any of its properties changes. A
+   * Shopping list is updated when its name is changed or an item is added or deleted from it
    */
   private boolean isUpdated;
 

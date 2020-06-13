@@ -14,21 +14,21 @@
     android:layout_height="match_parent"
     android:layout_margin="@dimen/spacing_16dp"
     tools:context=".fragment.UserProfileFragment">
-  <LinearLayout
-    android:layout_width="match_parent"
-    android:orientation="vertical"
-    android:layout_height="match_parent">
     <LinearLayout
-      android:id="@+id/ads_container"
       android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:layout_margin="@dimen/spacing_16dp"
-      android:orientation="vertical" />
-    <include
-      android:id="@+id/layout_user_profile"
-      layout="@layout/layout_user_profile"
-      bind:user="@{user}" />
-  </LinearLayout>
+      android:layout_height="match_parent"
+      android:orientation="vertical">
+      <LinearLayout
+        android:id="@+id/ads_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/spacing_16dp"
+        android:orientation="vertical" />
+      <include
+        android:id="@+id/layout_user_profile"
+        layout="@layout/layout_user_profile"
+        bind:user="@{user}" />
+    </LinearLayout>
 
 
   </FrameLayout>

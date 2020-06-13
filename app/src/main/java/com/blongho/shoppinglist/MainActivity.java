@@ -102,7 +102,7 @@ public class MainActivity extends AppCompatActivity {
         final MaterialTextView emailView = findViewById(R.id.user_email);
         final MaterialTextView displayNameView =
             findViewById(R.id.user_display_name);
-        final ImageView userImage = (ImageView)findViewById(R.id.user_image);
+        final ImageView userImage = (ImageView) findViewById(R.id.user_image);
         if (emailView != null) {
           emailView.setText(user.getEmail());
         }
@@ -145,8 +145,8 @@ public class MainActivity extends AppCompatActivity {
     FragmentManager fragmentManager = getSupportFragmentManager();
     Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
     if (fragment != null) {
-      if(NavHostFragment.findNavController(fragment).getCurrentDestination().getId()
-          == R.id.navigation_shoppinglist_gallery_details){
+      if (NavHostFragment.findNavController(fragment).getCurrentDestination().getId()
+          == R.id.navigation_shoppinglist_gallery_details) {
         new MaterialAlertDialogBuilder(this)
             .setTitle(getString(R.string.confirm_exit))
             .setMessage(getString(R.string.info_confirm_exit_app))
@@ -156,9 +156,10 @@ public class MainActivity extends AppCompatActivity {
               finish();
 
             })
-            .setNegativeButton(android.R.string.cancel, (d, w) ->{
+            .setNegativeButton(android.R.string.cancel, (d, w) -> {
               d.dismiss();
-              NavHostFragment.findNavController(fragment).navigate(R.id.action_global_navigation_shoppinglist_gallery_details);
+              NavHostFragment.findNavController(fragment)
+                  .navigate(R.id.action_global_navigation_shoppinglist_gallery_details);
             })
             .setCancelable(false)
             .create()

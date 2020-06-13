@@ -1,8 +1,6 @@
 package com.blongho.shoppinglist.fragment;
 
 import android.app.Activity;
-import android.content.SharedPreferences;
-import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Bundle;
@@ -19,7 +17,7 @@ import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import java.util.Locale;
 
-public class SettingsFragment extends PreferenceFragmentCompat  {
+public class SettingsFragment extends PreferenceFragmentCompat {
 
   private final String TAG = "SettingsFragment";
 
