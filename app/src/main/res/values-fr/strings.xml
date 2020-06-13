@@ -157,7 +157,7 @@
   <string name="app_author">Auteur</string>
   <string name="info_share_app">Je pense que vous pourriez trouver cela utile</string>
   <string name="rate_this_app">Évaluez cette application</string>
-  <string name="report_an_issue">Signaler un problème</string>
+  <string name="report_an_issue">Signaler une problème</string>
   <string name="share_with_friends_text_and_link">J\'aime partager avec vous %1$s appli  \n https://play.google.com/store/apps/details?id=</string>
   <string name="share_with_title">Partagez cette appli avec…</string>
   <string name="oss_libraries">Bibliothèques open source</string>

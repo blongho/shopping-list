@@ -2,6 +2,7 @@ package com.blongho.shoppinglist.fragment;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import androidx.core.content.ContextCompat;
 import com.blongho.shoppinglist.BuildConfig;
@@ -11,6 +12,7 @@ import com.danielstone.materialaboutlibrary.ConvenienceBuilder;
 import com.danielstone.materialaboutlibrary.MaterialAboutFragment;
 import com.danielstone.materialaboutlibrary.items.MaterialAboutActionItem;
 import com.danielstone.materialaboutlibrary.items.MaterialAboutTitleItem;
+import com.danielstone.materialaboutlibrary.model.MaterialAboutCard;
 import com.danielstone.materialaboutlibrary.model.MaterialAboutCard.Builder;
 import com.danielstone.materialaboutlibrary.model.MaterialAboutList;
 import com.google.android.gms.oss.licenses.OssLicensesMenuActivity;
@@ -52,6 +54,7 @@ public class AboutFragment extends MaterialAboutFragment {
         .subText(R.string.author_location)
         .icon(new IconicsDrawable(c)
             .sizeDp(18))
+        .icon(R.drawable.ic_person)
         .setOnClickAction(
             ConvenienceBuilder.createWebsiteOnClickAction(c,
                 Uri.parse(getString(R.string.author_website))))
@@ -87,66 +90,35 @@ public class AboutFragment extends MaterialAboutFragment {
         getString(R.string.app_send_author_email), false, getString(R.string.author_social_email),
         ""));
 
-    Builder communicationBuilder = new Builder();
-    communicationBuilder.title(getString(R.string.communication));
-    communicationBuilder.addItem(ConvenienceBuilder.createRateActionItem(c,
-        new IconicsDrawable(c)
-            .sizeDp(18),
-        getString(R.string.rate_this_app),
-        null
-    )
-        .setIconRes(R.drawable.ic_rate));
+    MaterialAboutCard.Builder otherCardBuilder = new MaterialAboutCard.Builder();
+    otherCardBuilder.title("Other contributors");
 
-    communicationBuilder.addItem(new MaterialAboutActionItem.Builder()
-        .text(getString(R.string.menu_share_app_extended, getString(R.string.app_name)))
-        .icon(R.drawable.ic_share)
-        .setOnClickAction(this::shareApp)
+   // otherCardBuilder.cardColor(getResources().getColor(R.color.infoColor));
+
+
+    otherCardBuilder.addItem(new MaterialAboutActionItem.Builder()
+        .icon(new IconicsDrawable(c)
+            .sizeDp(18))
+        .icon(R.drawable.ic_person)
+        .text("JP Kouma")
+        .subTextHtml("Helped translate to French")
+        .setIconGravity(MaterialAboutActionItem.GRAVITY_TOP)
+        .build()
+    );
+    otherCardBuilder.addItem(new MaterialAboutActionItem.Builder()
+        .icon(new IconicsDrawable(c)
+            .sizeDp(18))
+        .icon(R.drawable.ic_person)
+        .text("Anton W")
+        .subTextHtml("Helped translate to Swedish")
+        .setIconGravity(MaterialAboutActionItem.GRAVITY_TOP)
         .build()
     );
 
-    Builder info = new Builder();
-    info.title(getString(R.string.about_app));
-    info.addItem(ConvenienceBuilder.createWebsiteActionItem(c,
-        new IconicsDrawable(c)
-            .sizeDp(18),
-        getString(R.string.privacy_policy),
-        false,
-        Uri.parse(getString(R.string.url_privacy_policy)))
-        .setIconRes(R.drawable.ic_privacy));
-
-    info.addItem(ConvenienceBuilder.createWebsiteActionItem(c,
-        new IconicsDrawable(c)
-            .sizeDp(18),
-        getString(R.string.terms_of_service),
-        false,
-        Uri.parse(getString(R.string.app_tos_url)))
-        .setIconRes(R.drawable.ic_info));
-
-    info.addItem(new MaterialAboutActionItem.Builder()
-        .text(R.string.oss_libraries)
-        .setOnClickAction(this::openSources)
-        .build());
-    return new MaterialAboutList(appCardBuilder.build(), authorCardBuilder.build());
+    return new MaterialAboutList(appCardBuilder.build(), authorCardBuilder.build(),
+        otherCardBuilder.build());
   }
 
-  private void openSources() {
-    startActivity(new Intent(requireContext(), OssLicensesMenuActivity.class));
-  }
-
-  private void shareApp() {
-    try {
-      Intent shareIntent = new Intent(Intent.ACTION_SEND);
-      shareIntent.setType("text/plain");
-      shareIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name));
-      String shareString =
-          getString(R.string.share_with_friends_text_and_link, getString(R.string.app_name));
-      shareString += BuildConfig.APPLICATION_ID;
-      shareIntent.putExtra(Intent.EXTRA_TEXT, shareString);
-      startActivity(Intent.createChooser(shareIntent, getString(R.string.share_with_title)));
-    } catch (Exception e) {
-      AppLogger.error(TAG, e.getLocalizedMessage());
-    }
-  }
 
 
   @Override

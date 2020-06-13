@@ -168,9 +168,9 @@ public class AppUtils {
     Configuration configuration = resources.getConfiguration();
     configuration.setLocale(locale);
     resources.updateConfiguration(configuration, null);
-    AppLogger.info(TAG, "setLocale: current language is " + locale.getDisplayLanguage());
+    AppLogger.info(TAG, "setLocale: current language is " + locale.getLanguage());
     EntryPoint.PREFERENCE
-        .updateString(PreferenceUtil.CURRENT_LANGUAGE, locale.getDisplayLanguage());
+        .updateString(PreferenceUtil.CURRENT_LANGUAGE, lang);
   }
 
   public static void shareTextToOtherApps(@NonNull Context context, final String textToShare,

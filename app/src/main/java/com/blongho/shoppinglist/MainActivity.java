@@ -402,9 +402,9 @@ public class MainActivity extends AppCompatActivity {
       locale = resources.getConfiguration().locale;
     }
     AppLogger.info(TAG,
-        "Current local is " + locale + " display language is " + locale.getDisplayLanguage());
+        "Current local is " + locale + " display language is " + locale.getLanguage());
     EntryPoint.PREFERENCE
-        .updateString(PreferenceUtil.CURRENT_LANGUAGE, locale.getDisplayLanguage());
+        .updateString(PreferenceUtil.CURRENT_LANGUAGE, locale.getLanguage());
   }
 
 }
