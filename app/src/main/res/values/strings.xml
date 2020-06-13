@@ -216,7 +216,8 @@
   <string name="privacy_security">Privacy and Terms</string>
   <string name="error_loading_page">Error loading page</string>
   <string name="confirm_edit_profile">Confirm updating your profile</string>
-  <string name="update_user_profile_info">" By clicking OK, you will have the possibility to     change your profile image, email, username or real name. These information are saved in   your device only  and it is merely for you to get a real look and feel.   We do not take     responsibility if you let un authorized users gain access to such information. "</string>
+  <string name="update_user_profile_info">By clicking OK, you will have the possibility to
+    change your profile image, email, username or real name. These information are saved in your device only  and it is merely for you to get a real look and feel. We do not take responsibility if you let un authorized users gain access to such information.</string>
   <string name="enable_network">Enable network</string>
   <!-- END COMMUNICATION -->
   <string name="title_about_app">App information</string>
@@ -234,4 +235,9 @@
   <string name="title_current_lists">Current</string>
   <string name="hint_item_description">Description/Note</string>
   <string name="title_shopping_lists">Shopping Lists</string>
+  <string name="helped_translate">Translated %1$s</string>
+  <string name="other_contributors">Acknowledgment</string>
+  <string name="french">French</string>
+  <string name="swedish">Swedish</string>
+  <string name="english">English</string>
 </resources>

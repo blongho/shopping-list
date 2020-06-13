@@ -1,21 +1,15 @@
 package com.blongho.shoppinglist.fragment;
 
 import android.content.Context;
-import android.content.Intent;
-import android.graphics.Color;
 import android.net.Uri;
 import androidx.core.content.ContextCompat;
-import com.blongho.shoppinglist.BuildConfig;
 import com.blongho.shoppinglist.R;
-import com.blongho.shoppinglist.util.AppLogger;
 import com.danielstone.materialaboutlibrary.ConvenienceBuilder;
 import com.danielstone.materialaboutlibrary.MaterialAboutFragment;
 import com.danielstone.materialaboutlibrary.items.MaterialAboutActionItem;
 import com.danielstone.materialaboutlibrary.items.MaterialAboutTitleItem;
-import com.danielstone.materialaboutlibrary.model.MaterialAboutCard;
 import com.danielstone.materialaboutlibrary.model.MaterialAboutCard.Builder;
 import com.danielstone.materialaboutlibrary.model.MaterialAboutList;
-import com.google.android.gms.oss.licenses.OssLicensesMenuActivity;
 import com.mikepenz.iconics.IconicsDrawable;
 
 public class AboutFragment extends MaterialAboutFragment {
@@ -90,8 +84,8 @@ public class AboutFragment extends MaterialAboutFragment {
         getString(R.string.app_send_author_email), false, getString(R.string.author_social_email),
         ""));
 
-    MaterialAboutCard.Builder otherCardBuilder = new MaterialAboutCard.Builder();
-    otherCardBuilder.title("Other contributors");
+    Builder otherCardBuilder = new Builder();
+    otherCardBuilder.title(R.string.other_contributors);
 
    // otherCardBuilder.cardColor(getResources().getColor(R.color.infoColor));
 
@@ -101,7 +95,7 @@ public class AboutFragment extends MaterialAboutFragment {
             .sizeDp(18))
         .icon(R.drawable.ic_person)
         .text("JP Kouma")
-        .subTextHtml("Helped translate to French")
+        .subTextHtml(getString(R.string.helped_translate, getString(R.string.french)))
         .setIconGravity(MaterialAboutActionItem.GRAVITY_TOP)
         .build()
     );
@@ -110,7 +104,7 @@ public class AboutFragment extends MaterialAboutFragment {
             .sizeDp(18))
         .icon(R.drawable.ic_person)
         .text("Anton W")
-        .subTextHtml("Helped translate to Swedish")
+        .subTextHtml(getString(R.string.helped_translate, getString(R.string.swedish)))
         .setIconGravity(MaterialAboutActionItem.GRAVITY_TOP)
         .build()
     );

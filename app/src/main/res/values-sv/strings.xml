@@ -181,4 +181,9 @@
   <string name="info_cannot_sort_empty_list">Lista är tom!</string>
   <string name="title_current_lists">Actuell</string>
   <string name="title_shopping_lists">Inköpslistor</string>
+  <string name="helped_translate">Översatt till %1$s</string>
+  <string name="other_contributors">Erkännande</string>
+  <string name="french">Franska</string>
+  <string name="swedish">Svenska</string>
+  <string name="english">Engelska</string>
 </resources>

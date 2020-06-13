@@ -107,7 +107,9 @@
   <string name="contact_from_shopping_list">Contact depuis l\'application  %1$s</string>
   <string name="prompt_subject">Entrez votre sujet ici. Soyez aussi precis que possible</string>
   <string name="title_send_us_feed_back">Nous apprécions vos commentaires</string>
-  <string name="prompt_leave_device_info">Saisissez votre message ici. Veuillez saisir les informations de votre appareil ci-dessous. Nous les utilisons pour mieux comprendre nos utilisateurs. \\n\\n\\n___\\n %1$s\\n___</string>
+  <string name="prompt_leave_device_info">Saisissez votre message ici. Veuillez saisir les
+    informations de votre appareil ci-dessous. Nous les utilisons pour mieux comprendre nos
+    utilisateurs. \n\\n\\n___\\n %1$s \n___</string>
   <string name="error_sending_email">Une erreur inattendue est survenue lors de la tentative d\'ouverture de l\'application de messagerie</string>
   <string name="refresh">Réactualiser</string>
   <string name="title_shop_mode">Mode boutique</string>
@@ -180,4 +182,9 @@
   <string name="prompt_email">Email*</string>
   <string name="and">et</string>
   <string name="title_shopping_lists">Listes</string>
+  <string name="helped_translate">Traduit %1$s</string>
+  <string name="other_contributors">Reconnaître</string>
+  <string name="french">français</string>
+  <string name="swedish">Suédois</string>
+  <string name="english">Anglais</string>
 </resources>
