@@ -7,7 +7,7 @@
     <variable
       name="user"
       type="com.blongho.shoppinglist.model.User" />
-   <import type="com.blongho.shoppinglist.util.AppUtils"/>
+    <import type="com.blongho.shoppinglist.util.AppUtils" />
   </data>
 
   <androidx.core.widget.NestedScrollView
@@ -22,24 +22,32 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
-        <de.hdodenhof.circleimageview.CircleImageView
-          android:id="@+id/user_profile_image"
-          android:layout_width="72dp"
-          android:layout_height="72dp"
-          android:layout_margin="@dimen/spacing_16dp"
-          android:importantForAccessibility="auto"
-          android:src="@drawable/ic_person"
+        <com.google.android.material.card.MaterialCardView
           app:layout_constraintBottom_toTopOf="@+id/divider2"
           app:layout_constraintStart_toStartOf="parent"
           app:layout_constraintTop_toTopOf="parent"
-          tools:ignore="VectorDrawableCompat" />
+          tools:ignore="VectorDrawableCompat"
+          android:layout_width="@dimen/spacing_72dp"
+          android:layout_height="@dimen/spacing_72dp"
+          app:cardCornerRadius="50dp"
+          app:strokeWidth="1dp"
+          android:layout_margin="@dimen/spacing_16dp"
+          app:strokeColor="@color/round_image_border">
+          <ImageView
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:id="@+id/user_profile_image"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_person"
+            android:contentDescription="@string/empty" />
+        </com.google.android.material.card.MaterialCardView>
         <com.google.android.material.textview.MaterialTextView
           android:id="@+id/user_profile_greetings"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
           android:layout_gravity="center_vertical"
           android:layout_margin="@dimen/spacing_16dp"
-          android:text="@{AppUtils.makeGreeting() + ` `+  user.username + `!`}"
+          android:text="@{AppUtils.makeGreeting(context) + ` `+  user.username + `!`}"
           app:layout_constraintBottom_toTopOf="@+id/divider2"
           app:layout_constraintEnd_toEndOf="parent"
           app:layout_constraintStart_toEndOf="@+id/user_profile_image"
@@ -85,6 +93,7 @@
 
       <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/user_profile_phone_container"
+        android:visibility="gone"
         style="@style/MyTextInputLayout"
         android:hint="@string/hint_user_profile_phone"
         app:layout_constraintStart_toStartOf="parent"

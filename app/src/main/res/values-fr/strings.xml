@@ -184,7 +184,10 @@
   <string name="title_shopping_lists">Listes</string>
   <string name="helped_translate">Traduit %1$s</string>
   <string name="other_contributors">Reconnaître</string>
-  <string name="french">français</string>
+  <string name="french">Français</string>
   <string name="swedish">Suédois</string>
   <string name="english">Anglais</string>
+  <string name="good_morning">Bonjour</string>
+  <string name="good_afternoon">Bonne après-midi</string>
+  <string name="good_evening">Bon soir</string>
 </resources>

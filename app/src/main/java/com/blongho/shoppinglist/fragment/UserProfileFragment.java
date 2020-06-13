@@ -63,9 +63,11 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
   private OnBackPressedCallback callback = new OnBackPressedCallback(true) {
     @Override
     public void handleOnBackPressed() {
-      NavHostFragment.findNavController(requireParentFragment()).navigate(R.id.action_global_navigation_shoppinglist_gallery_details);
+      NavHostFragment.findNavController(requireParentFragment())
+          .navigate(R.id.action_global_navigation_shoppinglist_gallery_details);
     }
   };
+
   public UserProfileFragment() {
     // Required empty public constructor
   }
@@ -92,7 +94,7 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
     LoadingDialog dialog = LoadingDialog.getDefault(requireContext());
     AppLogger.info(TAG, "onActivityCreated: ");
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
-      if(user != null) {
+      if (user != null) {
         dialog.close();
         EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
         EntryPoint.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
@@ -118,7 +120,7 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
 
     binding.adsContainer.post(() -> adsUtil.loadBanner());
 
-    requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(),callback);
+    requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), callback);
   }
 
   private void openImageIntent() {
@@ -249,19 +251,25 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
 
   @Override
   public void onPause() {
-    adsUtil.pause();
+    if (adsUtil != null) {
+      adsUtil.pause();
+    }
     super.onPause();
   }
 
   @Override
   public void onResume() {
-    adsUtil.resume();
+    if (adsUtil != null) {
+      adsUtil.resume();
+    }
     super.onResume();
   }
 
   @Override
   public void onDestroy() {
-    adsUtil.destroy();
+    if (adsUtil != null) {
+      adsUtil.destroy();
+    }
     super.onDestroy();
   }
 

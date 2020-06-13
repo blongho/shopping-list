@@ -1,21 +1,17 @@
 package com.blongho.shoppinglist;
 
-import android.app.Application;
 import android.app.ProgressDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Build.VERSION;
 import android.os.Build.VERSION_CODES;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.view.MenuItem;
 import android.view.View;
 import android.webkit.URLUtil;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
+import android.widget.ImageView;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
@@ -27,8 +23,6 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
-import androidx.navigation.NavController.OnDestinationChangedListener;
-import androidx.navigation.NavDestination;
 import androidx.navigation.Navigation;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
@@ -48,9 +42,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textview.MaterialTextView;
-import de.hdodenhof.circleimageview.CircleImageView;
 import es.dmoral.toasty.Toasty;
-import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -61,6 +53,7 @@ public class MainActivity extends AppCompatActivity {
   private UserViewModel userViewModel;
   private InterstitialAd interstitialAd;
   private AdsUtil adsUtil;
+
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
@@ -84,7 +77,7 @@ public class MainActivity extends AppCompatActivity {
     adsUtil = new AdsUtil(mainBinding.adsContainer, this);
     initAds();
     loadingDialog.close();
-    setLocale();
+    //persistLocale();
   }
 
   private void applyThemeColors() {
@@ -109,7 +102,7 @@ public class MainActivity extends AppCompatActivity {
         final MaterialTextView emailView = findViewById(R.id.user_email);
         final MaterialTextView displayNameView =
             findViewById(R.id.user_display_name);
-        final CircleImageView userImage = findViewById(R.id.user_image);
+        final ImageView userImage = (ImageView)findViewById(R.id.user_image);
         if (emailView != null) {
           emailView.setText(user.getEmail());
         }
@@ -136,14 +129,6 @@ public class MainActivity extends AppCompatActivity {
     NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
     NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
     NavigationUI.setupWithNavController(navigationView, navController);
-
-    navController.addOnDestinationChangedListener(new OnDestinationChangedListener() {
-      @Override
-      public void onDestinationChanged(@NonNull final NavController controller,
-          @NonNull final NavDestination destination, @Nullable final Bundle arguments) {
-        AppLogger.info(TAG, "Destination -> " + (String)destination.getLabel());
-      }
-    });
   }
 
 
@@ -157,6 +142,30 @@ public class MainActivity extends AppCompatActivity {
 
   @Override
   public void onBackPressed() {
+    FragmentManager fragmentManager = getSupportFragmentManager();
+    Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
+    if (fragment != null) {
+      if(NavHostFragment.findNavController(fragment).getCurrentDestination().getId()
+          == R.id.navigation_shoppinglist_gallery_details){
+        new MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.confirm_exit))
+            .setMessage(getString(R.string.info_confirm_exit_app))
+            .setPositiveButton(android.R.string.ok, (d, w) -> {
+              d.dismiss();
+
+              finish();
+
+            })
+            .setNegativeButton(android.R.string.cancel, (d, w) ->{
+              d.dismiss();
+              NavHostFragment.findNavController(fragment).navigate(R.id.action_global_navigation_shoppinglist_gallery_details);
+            })
+            .setCancelable(false)
+            .create()
+            .show();
+        super.onBackPressed();
+      }
+    }
     if (drawer.isDrawerOpen(GravityCompat.START)) {
       drawer.closeDrawer(GravityCompat.START);
     } else {
@@ -242,7 +251,7 @@ public class MainActivity extends AppCompatActivity {
 
   @Override
   protected void onResume() {
-    EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
+    //persistLocale();
     super.onResume();
   }
 
@@ -286,6 +295,7 @@ public class MainActivity extends AppCompatActivity {
             profileSettings();
             EntryPoint.PREFERENCE.updateBoolean(PreferenceUtil.USER_CHANGED_PROFILE, true);
           })
+          .setCancelable(false)
           .create()
           .show();
     } else {
@@ -380,6 +390,7 @@ public class MainActivity extends AppCompatActivity {
   @Override
   protected void onPause() {
     super.onPause();
+    //persistLocale();
   }
 
 
@@ -392,20 +403,20 @@ public class MainActivity extends AppCompatActivity {
     }
   }
 
-
-  private void setLocale() {
-    Resources resources = getResources();
-    Locale locale;
-    if (VERSION.SDK_INT >= VERSION_CODES.N) {
-      locale = resources.getConfiguration().getLocales().get(0);
+ /* private void persistLocale() {
+    final boolean isFirstTime = EntryPoint.PREFERENCE.getBoolean(FRESH_INSTALL, true);
+    if (isFirstTime) {
+      AppLogger.info(TAG, "This is the very first run? " + isFirstTime);
+      AppUtils.setLocaleDefault(this);
+      EntryPoint.PREFERENCE.updateBoolean(FRESH_INSTALL, false);
     } else {
-      locale = resources.getConfiguration().locale;
+      AppUtils.getLocale(this);
+      final boolean fixed = EntryPoint.PREFERENCE.getBoolean("fixed", false);
+      if (!fixed) {
+        EntryPoint.PREFERENCE.updateBoolean("fixed", true);
+        recreate();
+      }
     }
-    AppLogger.info(TAG,
-        "Current local is " + locale + " display language is " + locale.getLanguage());
-    EntryPoint.PREFERENCE
-        .updateString(PreferenceUtil.CURRENT_LANGUAGE, locale.getLanguage());
-  }
-
+  }*/
 }
 

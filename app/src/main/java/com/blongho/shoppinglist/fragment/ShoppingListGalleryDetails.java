@@ -28,26 +28,7 @@ import java.util.List;
 public class ShoppingListGalleryDetails extends Fragment {
 
   private static final String TAG = "ShoppingListGalleryDetails";
-  private OnBackPressedCallback callback = new OnBackPressedCallback(true) {
-    @Override
-    public void handleOnBackPressed() {
-      new MaterialAlertDialogBuilder(requireContext())
-          .setTitle(getString(R.string.confirm_exit))
-          .setMessage(getString(R.string.info_confirm_exit_app))
-          .setPositiveButton(android.R.string.ok, (d, w) -> {
-            d.dismiss();
-            setEnabled(false);
-            requireActivity().finish();
 
-          })
-          .setNegativeButton(android.R.string.cancel, (d, w) ->{ d.dismiss();
-            requireActivity().onBackPressed();
-          })
-          .create()
-          .show();
-      AppLogger.info(TAG, "Back pressed");
-    }
-  };
 
   public ShoppingListGalleryDetails() {
     // Required empty public constructor
@@ -56,9 +37,7 @@ public class ShoppingListGalleryDetails extends Fragment {
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
     super.onActivityCreated(savedInstanceState);
-
     AppLogger.info(TAG, "Activity created");
-    requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), callback);
 
   }
 

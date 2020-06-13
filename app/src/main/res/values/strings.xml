@@ -240,4 +240,7 @@
   <string name="french">French</string>
   <string name="swedish">Swedish</string>
   <string name="english">English</string>
+  <string name="good_morning">Good morning</string>
+  <string name="good_afternoon">Good afternoon</string>
+  <string name="good_evening">Good evening</string>
 </resources>

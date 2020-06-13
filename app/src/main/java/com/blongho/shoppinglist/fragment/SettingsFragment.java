@@ -1,24 +1,27 @@
 package com.blongho.shoppinglist.fragment;
 
+import android.app.Activity;
+import android.content.SharedPreferences;
+import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.preference.ListPreference;
 import androidx.preference.PreferenceFragmentCompat;
-import com.annimon.stream.Stream;
+import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.util.AppUtils;
-import java.util.Arrays;
-import java.util.List;
+import com.blongho.shoppinglist.util.PreferenceUtil;
+import java.util.Locale;
 
-public class SettingsFragment extends PreferenceFragmentCompat {
+public class SettingsFragment extends PreferenceFragmentCompat  {
 
   private final String TAG = "SettingsFragment";
-  private final List<String> SV = Arrays.asList("Swedish", "Svenska", "Suédois");
-  private final List<String> EN = Arrays.asList("English", "Engelska", "Anglais");
-  private final List<String> FR = Arrays.asList("French", "Franska", "Français");
 
   private OnBackPressedCallback callback = new OnBackPressedCallback(true) {
     @Override
@@ -31,45 +34,63 @@ public class SettingsFragment extends PreferenceFragmentCompat {
   @Override
   public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
     setPreferencesFromResource(R.xml.root_preferences, rootKey);
-    final ListPreference languagePreference = findPreference("language");
+
+    final ListPreference languagePreference = getPreferenceScreen()
+        .findPreference(getString(R.string.pref_key_language));
+
     if (languagePreference != null) {
       languagePreference.setOnPreferenceChangeListener((preference, newValue) -> {
         final String language = newValue.toString();
-        AppLogger.info(TAG, "Choosen value " + language);
-        if (Stream.of(SV).anyMatch(s -> s.contentEquals(language))) {
-          preference.setKey(language);
+        // AppLogger.info(TAG, "Choosen value " + language);
+        if (language.equalsIgnoreCase(getString(R.string.swedish))) {
           AppLogger.info(TAG, "onPreferenceChange: in swedish language " + language);
-          AppUtils.setLocale(requireContext(), "sv");
-          requireActivity().runOnUiThread(() -> {
-            requireActivity().recreate();
-          });
+          update("sv");
           return true;
-        } else if (Stream.of(EN).anyMatch(s -> s.contentEquals(language))) {
-          preference.setKey(language);
+        } else if (language.equalsIgnoreCase(getString(R.string.english))) {
           AppLogger.info(TAG, "onPreferenceChange: in english language " + language);
-          AppUtils.setLocale(requireContext(), "en");
-          requireActivity().runOnUiThread(() -> {
-            requireActivity().recreate();
-          });
+          update("en");
           return true;
-        } else if (Stream.of(FR).anyMatch(s -> s.contentEquals(language))) {
-          preference.setKey(language);
+        } else if (language.equalsIgnoreCase(getString(R.string.french))) {
           AppLogger.info(TAG, "onPreferenceChange: in french language " + language);
-          AppUtils.setLocale(requireActivity(), "fr");
-          requireActivity().runOnUiThread(() -> {
-            requireActivity().recreate();
-          });
+          update("fr");
           return true;
         }
+        requireActivity().recreate();
         return false;
+
       });
+    } else {
+      AppLogger.warn(TAG, "Language preferences is null");
     }
+  }
+
+  private void update(final String lang) {
+    EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_LANGUAGE, lang);
+
+    Locale locale = new Locale(lang);
+    final Resources resources = getResources();
+    final Configuration configuration = resources.getConfiguration();
+    configuration.setLocale(locale);
+    resources.updateConfiguration(configuration, null);
+    Activity activity = requireActivity();
+    new Handler(Looper.getMainLooper()).post(activity::recreate);
   }
 
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
     super.onActivityCreated(savedInstanceState);
     requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), callback);
+  }
+
+  @Override
+  public void onCreate(@Nullable final Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+  }
+
+  @Override
+  public void onPause() {
+    super.onPause();
+
   }
 
 }

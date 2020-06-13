@@ -30,9 +30,9 @@ abstract class AppDatabase extends RoomDatabase {
       long start = System.currentTimeMillis();
       Executors.newCachedThreadPool().submit(() -> {
         if (instance != null) {
-          final String name = UUID.randomUUID().toString();
+          //final String name = UUID.randomUUID().toString();
           User user = new User();
-          user.setName(name);
+          //user.setName(name);
           instance.userDao().insert(user);
         }
         AppLogger.info(TAG, "onCreate: db created " + (System.currentTimeMillis() - start));

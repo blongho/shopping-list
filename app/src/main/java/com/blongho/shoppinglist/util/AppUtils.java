@@ -18,10 +18,10 @@ import android.os.LocaleList;
 import android.util.Base64;
 import android.widget.ImageView;
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 import com.blongho.shoppinglist.EntryPoint;
+import com.blongho.shoppinglist.R;
 import java.io.ByteArrayOutputStream;
 import java.lang.ref.WeakReference;
 import java.text.DateFormat;
@@ -157,20 +157,24 @@ public class AppUtils {
   }
 
 
-  public static void setLocale(Context context, @Nullable final String lang) {
-    Locale locale = null;
-    if (lang == null) {
-      locale = Locale.ENGLISH;
-    } else {
-      locale = new Locale(lang);
-    }
+  public static void getLocale(Context context) {
+    final String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
+    Locale locale = new Locale(lang);
+    final Resources resources = context.getResources();
+    final Configuration configuration = resources.getConfiguration();
+    configuration.setLocale(locale);
+    resources.updateConfiguration(configuration, null);
+  }
+
+  public static void setLocaleDefault(Context context) {
+    final Locale locale = context.getResources().getConfiguration().locale;
     Resources resources = context.getResources();
     Configuration configuration = resources.getConfiguration();
     configuration.setLocale(locale);
     resources.updateConfiguration(configuration, null);
     AppLogger.info(TAG, "setLocale: current language is " + locale.getLanguage());
     EntryPoint.PREFERENCE
-        .updateString(PreferenceUtil.CURRENT_LANGUAGE, lang);
+        .updateString(PreferenceUtil.CURRENT_LANGUAGE, locale.getLanguage());
   }
 
   public static void shareTextToOtherApps(@NonNull Context context, final String textToShare,
@@ -246,48 +250,15 @@ public class AppUtils {
     }
   }
 
-  public static String makeGreeting() {
+  public static String makeGreeting(Context context) {
     final int timeOfDay = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
-    final String language = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
-    String greeting = null;
-    if (timeOfDay >= 0 && timeOfDay < 12) {
-      switch (language.toLowerCase()) {
-        case "en":
-          greeting = "Good morning";
-          break;
-        case "fr":
-          greeting = "Bonjour";
-          break;
-        case "sv":
-          greeting = "Godmorgon";
-          break;
-      }
+    if (timeOfDay < 12) {
+      return context.getString(R.string.good_morning);
     } else if (timeOfDay > 12 && timeOfDay < 16) {
-      switch (language.toLowerCase()) {
-        case "en":
-          greeting = "Good afternoon";
-          break;
-        case "fr":
-          greeting = "Bonne après-midi";
-          break;
-        case "sv":
-          greeting = "God dag";
-          break;
-      }
-    } else if (timeOfDay > 16 && timeOfDay < 24) {
-      switch (language.toLowerCase()) {
-        case "en":
-          greeting = "Good evening";
-          break;
-        case "fr":
-          greeting = "Bonne soir";
-          break;
-        case "sv":
-          greeting = "God kväll";
-          break;
-      }
+      return context.getString(R.string.good_afternoon);
+    } else {
+      return context.getString(R.string.good_evening);
     }
-    return greeting;
   }
 
   /**
@@ -330,6 +301,7 @@ public class AppUtils {
    * Load the user profile image asynchronously
    */
   public static class LoadImageFromBitmapAsync extends AsyncTask<ImageView, Bitmap, Bitmap> {
+
     private WeakReference<ImageView> imageView; // Use WeakReference to prevent context leak
 
     public LoadImageFromBitmapAsync() {

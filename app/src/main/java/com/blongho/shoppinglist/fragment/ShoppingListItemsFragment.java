@@ -352,17 +352,20 @@ public class ShoppingListItemsFragment extends Fragment implements
         .setTitle(getString(R.string.sort_list))
 
         .setSingleChoiceItems(choices, sortType, (dialog, which) -> {
-          AppLogger.info(TAG, "performSort: item index is " + which + "->" + choices[which] + " "
-              + "items in list " + items.size());
+         /* AppLogger.info(TAG, "performSort: item index is " + which + "->" + choices[which] + " "
+              + "items in list " + items.size());*/
           EntryPoint.PREFERENCE.updateInteger(SORT_TYPE, which);
           updateList(items, which);
 
           dialog.dismiss();
         })
         .setNegativeButton(android.R.string.cancel, (dialog, which) -> {
+          AppLogger.info(TAG, "performSort: item index is " + which  + " "
+              + "items in list " + items.size());
           dialog.dismiss();
 
         })
+        .setCancelable(false)
         .create()
         .show();
   }

@@ -1,3 +1,22 @@
+----------------------------------------------------------------------------------------------------
+Release 1.1.0
+2020-06-13
+It is now possible
+- To re-use previous lists
+- To sort your lists in various ways
+- See your completed lists as well as current lists in one place
+
+The application is now in three languages. It will display in French or Swedish if your phone's
+display language (locale) is French or Swedish. Default is English.
+
+We also fixed some bugs that were making the application to crash
+
+We are committed to give you the best experience creating and managing your Shopping list.
+Your feedback is very valuable to us. Please keep them coming.
+Use the app's contact to send us personalized feedback.
+----------------------------------------------------------------------------------------------------
+
+====================About app =======================
 Do you still write your Shopping List on paper?
 Do you have to write down your shopping list each time you want to go shopping?
 Do still find it difficult tracking your monthly shopping expenses?
@@ -14,3 +33,4 @@ This version of the app comes with the following functionalities
 - A Shopping List should not have two items with same name
 - An item can belong to more than one Shopping List
 - A user can create more than one Shopping List
+

@@ -21,14 +21,24 @@
     android:paddingBottom="@dimen/activity_vertical_margin"
     android:theme="@style/ThemeOverlay.AppCompat.Dark">
 
-    <de.hdodenhof.circleimageview.CircleImageView
-      android:id="@+id/user_image"
+    <com.google.android.material.card.MaterialCardView
+      app:layout_constraintBottom_toTopOf="@+id/divider2"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
       android:layout_width="@dimen/spacing_64dp"
       android:layout_height="@dimen/spacing_64dp"
+      app:cardCornerRadius="50dp"
+      app:strokeWidth="1dp"
+      app:strokeColor="@color/round_image_border">
+    <ImageView
+      android:layout_width="fill_parent"
+      android:layout_height="fill_parent"
+      android:id="@+id/user_image"
       android:contentDescription="@string/nav_header_desc"
-      android:padding="@dimen/spacing_4dp"
+      android:scaleType="fitCenter"
       android:src="@mipmap/ic_launcher"
-      app:civ_border_width="2dp" />
+      />
+    </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.textview.MaterialTextView
       android:id="@+id/user_display_name"

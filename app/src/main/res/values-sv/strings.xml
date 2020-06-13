@@ -186,4 +186,7 @@
   <string name="french">Franska</string>
   <string name="swedish">Svenska</string>
   <string name="english">Engelska</string>
+  <string name="good_morning">Godmorgon</string>
+  <string name="good_afternoon">God dag</string>
+  <string name="good_evening">Godkväll</string>
 </resources>

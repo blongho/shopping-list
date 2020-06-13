@@ -25,5 +25,6 @@
   <color name="colorOnSurface">#1C1A1A</color>
   <color name="colorOnBackground">#FF6F00</color>
   <color name="inputBackground">#E3F2FD</color>
+  <color name="round_image_border">@color/colorSecondary</color>
 
 </resources>
