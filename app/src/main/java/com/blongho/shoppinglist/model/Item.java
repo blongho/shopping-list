@@ -60,6 +60,20 @@ public class Item extends BaseModel {
     this("", "", 0.0);
   }
 
+  @Ignore
+  public static Item clone(final Item item) {
+    Item other = new Item(item.name, item.category, item.isBought, item.cost);
+    if (item.description.isEmpty()) {
+      other.setDescription(item.description);
+    }
+    other.setUnitCost(item.unitCost);
+    other.setQuantity(item.quantity);
+    other.setUpdated(item.isUpdated());
+    other.setCreatedAt(item.getCreatedAt());
+    other.setDeleted(item.isDeleted());
+    return other;
+  }
+
   public long getId() {
     return id;
   }

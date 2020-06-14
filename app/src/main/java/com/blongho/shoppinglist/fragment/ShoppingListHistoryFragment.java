@@ -20,6 +20,7 @@ import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter.ShoppingListItemListener;
+import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListGalleryBinding;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
@@ -39,6 +40,7 @@ public class ShoppingListHistoryFragment extends Fragment implements
   private LayoutFragmentShoppingListGalleryBinding binding;
   private AdsUtil adsUtil;
   private ItemViewModel itemViewModel;
+  private ShoppingListController listController;
 
   public ShoppingListHistoryFragment() {
     // Required empty public constructor
@@ -50,6 +52,7 @@ public class ShoppingListHistoryFragment extends Fragment implements
     super.onCreate(savedInstanceState);
     listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
     itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
+    listController = new ShoppingListController(listViewModel);
 
   }
 
@@ -107,7 +110,7 @@ public class ShoppingListHistoryFragment extends Fragment implements
 
   @Override
   public void onMenuSelected(@NonNull final ShoppingList shoppingList, final MenuItem item) {
-    AppLogger.info(TAG, "onMenuSelected: shopping list is " + shoppingList);
+    AppLogger.info(TAG, "onMenuSelected: shopping list is " + shoppingList.getName());
     listViewModel.setCurrentList(shoppingList);
     switch (item.getItemId()) {
       case R.id.menu_shopping_list_reopen:
@@ -138,6 +141,98 @@ public class ShoppingListHistoryFragment extends Fragment implements
   }
 
   private void detailsMode(final ShoppingList shoppingList) {
+    /*
+    MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireContext());
+    builder.setTitle(getString(R.string.create_shopping_list));
+
+// Set up the input
+    final EditText input = new EditText(requireContext());
+// Specify the type of input expected; this, for example, sets the input as a password, and will mask the text
+    input.setInputType(InputType.TYPE_CLASS_TEXT);
+    builder.setView(input);
+    input.addTextChangedListener(new TextWatcher() {
+      @Override
+      public void beforeTextChanged(final CharSequence s, final int start, final int count, final int after) {
+
+      }
+
+      @Override
+      public void onTextChanged(final CharSequence s, final int start, final int before, final int count) {
+
+      }
+
+      @Override
+      public void afterTextChanged(final Editable s) {
+        if (s.toString().isEmpty()) {
+          input.setError(getString(R.string.error_empty_shopping_list));
+        }
+        if (s.length() > getResources().getInteger(R.integer.max_item_name_length)) {
+          input.setError(getString(R.string.error_shopping_list_name_too_long));
+        }
+        if (s.length() > 0 && s.length() <= getResources().getInteger(R.integer.max_item_name_length)) {
+          input.setError(null);
+        }
+      }
+    });
+
+    // Set up the buttons
+    builder.setPositiveButton(android.R.string.ok, (dialog, which) -> {
+      final String listName = input.getText().toString();
+      if (listName.isEmpty()) {
+        input.setError(getString(R.string.error_empty_shopping_list));
+      } else {
+        if (listController.isValid(listName)) {
+          AppLogger.info(TAG, "Creating a shopping list");
+          final long userId =
+              EntryPoint.PREFERENCE.getLong(PreferenceUtil.CURRENT_USER_ID, -1L);
+          final ShoppingList list = new ShoppingList(listName, userId);
+          listViewModel.insert(list);
+          EntryPoint.PREFERENCE
+              .updateString(PreferenceUtil.CURRENT_SHOPPING_LIST,
+                  list.getName());
+
+          ShoppingList created = listViewModel.selectByName(listName);
+          listViewModel.setCurrentList(created);
+          final List<Item> itemList = shoppingList.getItems();
+          List<Item> listItems = new ArrayList<>(itemList);
+
+
+          LoadingDialog loadingDialog = new LoadingDialog(requireContext());
+          loadingDialog.show();
+          loadingDialog.setCancelable(false);
+          Stream.of(listItems).forEach(item -> {
+            item.setId(0);
+            itemViewModel.insert(item);
+            final Item itemWithId = itemViewModel.getItemByName(item.getName());
+            DatabaseUpdateService
+                .insert(requireActivity().getApplication(),
+                    list.getName(),
+                    itemWithId.getName());
+          });
+
+          Bundle bundle = new Bundle();
+          bundle.putString("label", created.getName());
+          listViewModel.setCurrentList(created);
+          Navigation.findNavController(requireView())
+              .navigate(R.id.action_global_navigation_fragment_shopping_list_details, bundle);
+          AppLogger.info(TAG, "Going for details of " + created.getName());
+          loadingDialog.dismiss();
+
+        } else {
+          Toasty.info(requireContext(), getString(R.string.error_duplicate_shopping_list)).show();
+          input.setError(getString(R.string.error_duplicate_shopping_list));
+        }
+
+      }
+    });
+    builder.setNegativeButton(android.R.string.no, (dialog, which) -> dialog.cancel());
+
+    builder.setCancelable(false);
+    builder.create();
+    builder.show();
+
+     */
+
     Bundle bundle = new Bundle();
     bundle.putString("label", shoppingList.getName());
     final List<Item> itemList = shoppingList.getItems();

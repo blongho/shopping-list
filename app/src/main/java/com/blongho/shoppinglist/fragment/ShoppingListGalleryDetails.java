@@ -26,8 +26,9 @@ import java.util.List;
  * A simple {@link Fragment} subclass.
  */
 public class ShoppingListGalleryDetails extends Fragment {
-  private ShoppingListViewModel listViewModel;
+
   private static final String TAG = "ShoppingListGalleryDetails";
+  private ShoppingListViewModel listViewModel;
 
 
   public ShoppingListGalleryDetails() {

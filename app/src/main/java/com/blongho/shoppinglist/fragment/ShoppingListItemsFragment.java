@@ -353,7 +353,7 @@ public class ShoppingListItemsFragment extends Fragment implements
         .setTitle(getString(R.string.sort_list))
 
         .setSingleChoiceItems(choices, sortType, (dialog, which) -> {
-         AppLogger.info(TAG, "performSort: item index is " + which + "->" + choices[which] + " "
+          AppLogger.info(TAG, "performSort: item index is " + which + "->" + choices[which] + " "
               + "items in list " + items.size());
           EntryPoint.PREFERENCE.updateInteger(SORT_TYPE, which);
           updateList(items, which);
