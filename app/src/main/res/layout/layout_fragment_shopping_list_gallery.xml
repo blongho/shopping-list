@@ -65,14 +65,17 @@
         </LinearLayout>
 
       </androidx.core.widget.NestedScrollView>
-      <com.google.android.material.floatingactionbutton.FloatingActionButton
+      <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fab_add_list"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="46dp"
+        android:text="@string/add_list"
+        android:drawableEnd="@drawable/ic_add_shopping_list"
         android:layout_gravity="end|bottom"
         android:layout_margin="@dimen/spacing_16dp"
+        android:imeActionLabel="@string/add_list"
         android:onClick="@{()->fragment.addList()}"
-        app:srcCompat="@drawable/ic_add_shopping_list" />
+        />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
   </FrameLayout>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools">
+  <data>
+    <variable
+      name="fragment"
+      type="com.blongho.shoppinglist.fragment.ShoppingListFragment" />
+    <variable
+      name="history"
+      type="com.blongho.shoppinglist.fragment.ShoppingListHistoryFragment" />
+  </data>
+  <FrameLayout
+    android:id="@+id/navigation_shopping_list_gallery"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".fragment.ShoppingListFragment">
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent">
+      <LinearLayout
+        android:id="@+id/gallery_no_shopping_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="@dimen/spacing_16dp"
+        android:orientation="vertical">
+        <com.google.android.material.textview.MaterialTextView
+          android:id="@+id/gallery_no_shopping_list_text"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:padding="@dimen/spacing_8dp"
+          android:text="@string/no_shopping_lists"
+          android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+        <Button
+          android:id="@+id/button_create_list"
+          style="@style/Widget.AppCompat.Button.Borderless"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:onClick="@{()->fragment.addList()}"
+          android:padding="@dimen/spacing_8dp"
+          android:text="@string/create_shopping_list" />
+
+      </LinearLayout>
+
+      <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:orientation="vertical">
+          <LinearLayout
+            android:id="@+id/ads_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+          <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/gallery_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="horizontal"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/layout_shopping_list_gallery_item" />
+        </LinearLayout>
+
+      </androidx.core.widget.NestedScrollView>
+      <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_add_list"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|bottom"
+        android:layout_margin="@dimen/spacing_16dp"
+        android:onClick="@{()->fragment.addList()}"
+        app:srcCompat="@drawable/ic_add_shopping_list" />
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+  </FrameLayout>
+</layout>
