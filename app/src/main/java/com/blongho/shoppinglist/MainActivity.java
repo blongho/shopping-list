@@ -11,7 +11,6 @@ import android.os.CountDownTimer;
 import android.view.MenuItem;
 import android.view.View;
 import android.webkit.URLUtil;
-import android.widget.ImageView;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
@@ -28,7 +27,6 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import com.blongho.shoppinglist.databinding.ActivityMainBinding;
-import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
@@ -43,6 +41,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textview.MaterialTextView;
+import de.hdodenhof.circleimageview.CircleImageView;
 import es.dmoral.toasty.Toasty;
 
 public class MainActivity extends AppCompatActivity {
@@ -74,7 +73,6 @@ public class MainActivity extends AppCompatActivity {
 
     applyThemeColors();
 
-    userViewModel.insert(new User());
     updateUserProfile();
     adsUtil = new AdsUtil(mainBinding.adsContainer, this);
     initAds();
@@ -104,7 +102,7 @@ public class MainActivity extends AppCompatActivity {
         final MaterialTextView emailView = findViewById(R.id.user_email);
         final MaterialTextView displayNameView =
             findViewById(R.id.user_display_name);
-        final ImageView userImage = (ImageView) findViewById(R.id.user_image);
+        final CircleImageView userImage = (CircleImageView) findViewById(R.id.user_image);
         if (emailView != null) {
           emailView.setText(user.getEmail());
         }
@@ -166,6 +164,7 @@ public class MainActivity extends AppCompatActivity {
             .setCancelable(false)
             .create()
             .show();
+      }else{
         super.onBackPressed();
       }
     }

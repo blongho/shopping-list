@@ -135,6 +135,7 @@ public class ShoppingListItemsFragment extends Fragment implements
     final ShoppingList list = listViewModel.getCurrentList().getValue();
     final int sortType = EntryPoint.PREFERENCE.getInteger(SORT_TYPE, 0);
     if (list != null) {
+      requireActivity().setTitle(getString(R.string.title_shopping_list_details, list.getName()));
       listViewModel.getItemsWithShoppingListId(list.getId())
           .observe(getViewLifecycleOwner(), items -> {
             if (items.isEmpty()) {
@@ -352,16 +353,14 @@ public class ShoppingListItemsFragment extends Fragment implements
         .setTitle(getString(R.string.sort_list))
 
         .setSingleChoiceItems(choices, sortType, (dialog, which) -> {
-         /* AppLogger.info(TAG, "performSort: item index is " + which + "->" + choices[which] + " "
-              + "items in list " + items.size());*/
+         AppLogger.info(TAG, "performSort: item index is " + which + "->" + choices[which] + " "
+              + "items in list " + items.size());
           EntryPoint.PREFERENCE.updateInteger(SORT_TYPE, which);
           updateList(items, which);
 
           dialog.dismiss();
         })
         .setNegativeButton(android.R.string.cancel, (dialog, which) -> {
-          AppLogger.info(TAG, "performSort: item index is " + which + " "
-              + "items in list " + items.size());
           dialog.dismiss();
 
         })

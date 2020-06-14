@@ -22,6 +22,7 @@ import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
+import com.bumptech.glide.Glide;
 import java.io.ByteArrayOutputStream;
 import java.lang.ref.WeakReference;
 import java.text.DateFormat;
@@ -318,7 +319,9 @@ public class AppUtils {
     @Override
     protected void onPostExecute(final Bitmap bitmap) {
       if (bitmap != null) {
-        imageView.get().setImageBitmap(bitmap);
+        Glide.with(imageView.get().getContext())
+            .load(bitmap)
+            .into(imageView.get());
       }
     }
   }

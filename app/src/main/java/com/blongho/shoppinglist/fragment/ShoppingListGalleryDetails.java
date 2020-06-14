@@ -12,9 +12,11 @@ import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager.widget.ViewPager;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.util.AppLogger;
+import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.google.android.material.tabs.TabLayout;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +26,7 @@ import java.util.List;
  * A simple {@link Fragment} subclass.
  */
 public class ShoppingListGalleryDetails extends Fragment {
-
+  private ShoppingListViewModel listViewModel;
   private static final String TAG = "ShoppingListGalleryDetails";
 
 
@@ -42,7 +44,7 @@ public class ShoppingListGalleryDetails extends Fragment {
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-
+    listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
   }
 
   @Override
@@ -55,6 +57,8 @@ public class ShoppingListGalleryDetails extends Fragment {
   @Override
   public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
     super.onViewCreated(view, savedInstanceState);
+    listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
+        shoppingList -> requireActivity().setTitle(shoppingList.getName()));
     // find views by id
     ViewPager viewPager = view.findViewById(R.id.viewpager);
     TabLayout tabLayout = view.findViewById(R.id.tablayout);

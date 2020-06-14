@@ -22,25 +22,17 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
-        <com.google.android.material.card.MaterialCardView
-          android:layout_width="@dimen/spacing_72dp"
-          android:layout_height="@dimen/spacing_72dp"
+        <de.hdodenhof.circleimageview.CircleImageView
+          android:id="@+id/user_profile_image"
+          android:layout_width="72dp"
+          android:layout_height="72dp"
           android:layout_margin="@dimen/spacing_16dp"
-          app:cardCornerRadius="50dp"
+          android:importantForAccessibility="auto"
+          android:src="@drawable/ic_person"
           app:layout_constraintBottom_toTopOf="@+id/divider2"
           app:layout_constraintStart_toStartOf="parent"
           app:layout_constraintTop_toTopOf="parent"
-          app:strokeColor="@color/round_image_border"
-          app:strokeWidth="1dp"
-          tools:ignore="VectorDrawableCompat">
-          <ImageView
-            android:id="@+id/user_profile_image"
-            android:layout_width="fill_parent"
-            android:layout_height="fill_parent"
-            android:contentDescription="@string/empty"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_person" />
-        </com.google.android.material.card.MaterialCardView>
+          tools:ignore="VectorDrawableCompat" />
         <com.google.android.material.textview.MaterialTextView
           android:id="@+id/user_profile_greetings"
           android:layout_width="wrap_content"

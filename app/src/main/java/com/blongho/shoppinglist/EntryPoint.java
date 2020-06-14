@@ -16,7 +16,6 @@ public class EntryPoint extends MultiDexApplication {
   private static final String TAG = "App";
   public static PreferenceUtil PREFERENCE;
   private static FirebaseAnalytics ANALYTICS;
-  private static EntryPoint entryPoint;
 
   public static void logEvent(final String id, final String itemName, final String contentType) {
     Bundle bundle = new Bundle();
@@ -60,7 +59,6 @@ public class EntryPoint extends MultiDexApplication {
   @Override
   public void onCreate() {
     super.onCreate();
-    entryPoint = this;
     createNotificationChannel();
     PREFERENCE = PreferenceUtil.getInstance(getApplicationContext());
     ANALYTICS = FirebaseAnalytics.getInstance(getApplicationContext());

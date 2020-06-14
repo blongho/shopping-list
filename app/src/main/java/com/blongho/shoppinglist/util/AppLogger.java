@@ -7,25 +7,25 @@ public final class AppLogger {
 
   public static void error(final String TAG, final String message) {
     if (BuildConfig.DEBUG) {
-      Log.e(TAG, "SHL_BLONGHO " + message);
+      Log.e(TAG, "SHL_BLONGHO-> " + message);
     }
   }
 
   public static void info(final String TAG, final String message) {
     if (BuildConfig.DEBUG) {
-      Log.i(TAG, "SHL_BLONGHO " + message);
+      Log.i(TAG, "SHL_BLONGHO-> " + message);
     }
   }
 
   public static void debug(final String TAG, final String message) {
     if (BuildConfig.DEBUG) {
-      Log.d(TAG, "SHL_BLONGHO " + message);
+      Log.d(TAG, "SHL_BLONGHO-> " + message);
     }
   }
 
   public static void warn(final String TAG, final String message) {
     if (BuildConfig.DEBUG) {
-      Log.w(TAG, "SHL_BLONGHO " + message);
+      Log.w(TAG, "SHL_BLONGHO-> " + message);
     }
   }
 }

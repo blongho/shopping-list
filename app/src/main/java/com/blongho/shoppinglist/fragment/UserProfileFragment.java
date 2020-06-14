@@ -14,6 +14,8 @@ import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.Handler;
+import android.os.HandlerThread;
 import android.os.Parcelable;
 import android.provider.MediaStore;
 import android.view.LayoutInflater;
@@ -37,6 +39,7 @@ import com.blongho.shoppinglist.util.AppUtils.LoadImageFromBitmapAsync;
 import com.blongho.shoppinglist.util.LoadingDialog;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.bumptech.glide.Glide;
 import es.dmoral.toasty.Toasty;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -60,6 +63,8 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
   private Uri outputFileUri;
   private ImageView imageView;
   private AdsUtil adsUtil;
+  private HandlerThread handlerThread;
+  private Handler handler;
   private OnBackPressedCallback callback = new OnBackPressedCallback(true) {
     @Override
     public void handleOnBackPressed() {
@@ -85,6 +90,9 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
     // Inflate the layout for this fragment
     binding = LayoutFragmentUserProfileBinding.inflate(inflater, container, false);
     adsUtil = new AdsUtil(binding.adsContainer, requireContext());
+    handlerThread = new HandlerThread(TAG);
+    handlerThread.start();
+    handler = new Handler(handlerThread.getLooper());
     return binding.getRoot();
   }
 
@@ -124,11 +132,10 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
   }
 
   private void openImageIntent() {
-
     // Determine Uri of camera image to save.
     final File root =
         new File(
-            Environment.getExternalStorageDirectory() + File.separator + "shl" + File.separator);
+            Environment.getExternalStorageDirectory() + File.separator + getString(R.string.app_name) + File.separator);
     root.mkdir();
     final String fname = "img_" + System.currentTimeMillis() + ".jpg";
     final File sdImageMainDirectory = new File(root, fname);
@@ -159,7 +166,6 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
     // Add the camera options.
     chooserIntent.putExtra(Intent.EXTRA_INITIAL_INTENTS, cameraIntents.toArray(new Parcelable[]{}));
     startActivityForResult(chooserIntent, CAMERA_CAPTURE_IMAGE_REQUEST_CODE);
-
   }
 
 
@@ -189,8 +195,9 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
           // images
           options.inSampleSize = 8;
           final Bitmap bitmap = BitmapFactory.decodeFile(selectedImageUri.getPath(), options);
-          imageView.setImageBitmap(bitmap);
-          AppUtils.saveBitmap(bitmap);
+          //imageView.setImageBitmap(bitmap);
+          Glide.with(this).load(bitmap).into(imageView);
+          handler.post(() -> AppUtils.saveBitmap(bitmap));
         } else {
           selectedImageUri = data == null ? null : data.getData();
           AppLogger.debug(TAG, selectedImageUri.getLastPathSegment());
@@ -203,8 +210,8 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
             InputStream input =
                 requireContext().getContentResolver().openInputStream(selectedImageUri);
             final Bitmap bitmap = BitmapFactory.decodeStream(input);
-            imageView.setImageBitmap(bitmap);
-            AppUtils.saveBitmap(bitmap);
+            Glide.with(this).load(bitmap).into(imageView);
+            handler.post(() -> AppUtils.saveBitmap(bitmap));
           } catch (FileNotFoundException e) {
             e.printStackTrace();
           }
@@ -253,6 +260,9 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
   public void onPause() {
     if (adsUtil != null) {
       adsUtil.pause();
+    }
+    if (handlerThread != null) {
+      handlerThread.quitSafely();
     }
     super.onPause();
   }
