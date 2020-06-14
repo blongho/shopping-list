@@ -28,6 +28,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import com.blongho.shoppinglist.databinding.ActivityMainBinding;
+import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
@@ -73,6 +74,7 @@ public class MainActivity extends AppCompatActivity {
 
     applyThemeColors();
 
+    userViewModel.insert(new User());
     updateUserProfile();
     adsUtil = new AdsUtil(mainBinding.adsContainer, this);
     initAds();

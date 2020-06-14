@@ -12,7 +12,6 @@ import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.model.ShoppingListItemJointTable;
 import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AppLogger;
-import java.util.concurrent.Executors;
 
 @Database(entities = {User.class, Item.class, ShoppingList.class,
     ShoppingListItemJointTable.class}, version = 2, exportSchema = true)
@@ -26,16 +25,6 @@ abstract class AppDatabase extends RoomDatabase {
     @Override
     public void onCreate(@NonNull SupportSQLiteDatabase db) {
       super.onCreate(db);
-      long start = System.currentTimeMillis();
-      Executors.newCachedThreadPool().submit(() -> {
-        if (instance != null) {
-          //final String name = UUID.randomUUID().toString();
-          User user = new User();
-          //user.setName(name);
-          instance.userDao().insert(user);
-        }
-        AppLogger.info(TAG, "onCreate: db created " + (System.currentTimeMillis() - start));
-      }, null);
     }
 
     /**
