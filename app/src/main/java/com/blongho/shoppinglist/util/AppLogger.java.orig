@@ -1,0 +1,50 @@
+package com.blongho.shoppinglist.util;
+
+import android.util.Log;
+
+public final class AppLogger {
+    private static final boolean debug = true;
+  public static void error(final String TAG, final String message) {
+<<<<<<< HEAD
+    if (BuildConfig.DEBUG) {
+      Log.e(TAG, "SHL_BLONGHO-> " + message);
+=======
+    if (debug) {
+      Log.e(TAG, "SHL_BLONGHO " + message);
+>>>>>>> master
+    }
+  }
+
+  public static void info(final String TAG, final String message) {
+<<<<<<< HEAD
+    if (BuildConfig.DEBUG) {
+      Log.i(TAG, "SHL_BLONGHO-> " + message);
+=======
+    if (debug) {
+      Log.i(TAG, "SHL_BLONGHO " + message);
+>>>>>>> master
+    }
+  }
+
+  public static void debug(final String TAG, final String message) {
+<<<<<<< HEAD
+    if (BuildConfig.DEBUG) {
+      Log.d(TAG, "SHL_BLONGHO-> " + message);
+=======
+    if (debug) {
+      Log.d(TAG, "SHL_BLONGHO " + message);
+>>>>>>> master
+    }
+  }
+
+  public static void warn(final String TAG, final String message) {
+<<<<<<< HEAD
+    if (BuildConfig.DEBUG) {
+      Log.w(TAG, "SHL_BLONGHO-> " + message);
+=======
+    if (debug) {
+      Log.w(TAG, "SHL_BLONGHO " + message);
+>>>>>>> master
+    }
+  }
+}
