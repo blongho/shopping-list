@@ -135,7 +135,6 @@ public class ShoppingListItemsFragment extends Fragment implements
     final ShoppingList list = listViewModel.getCurrentList().getValue();
     final int sortType = EntryPoint.PREFERENCE.getInteger(SORT_TYPE, 0);
     if (list != null) {
-      requireActivity().setTitle(getString(R.string.title_shopping_list_details, list.getName()));
       listViewModel.getItemsWithShoppingListId(list.getId())
           .observe(getViewLifecycleOwner(), items -> {
             if (items.isEmpty()) {
@@ -143,12 +142,10 @@ public class ShoppingListItemsFragment extends Fragment implements
             } else {
               binding.recyclerEmptyNote.setVisibility(View.GONE);
             }
-            final List<Item> filtered = Stream.of(items)
+            updateList(Stream.of(items)
                 .filterNot(Item::isDeleted)
                 .filterNot(Item::isBought)
-                //.sorted((a, b) -> Long.compare(b.getId(), a.getId()))
-                .toList();
-            updateList(filtered, sortType);
+                .toList(), sortType);
           });
     }
 
