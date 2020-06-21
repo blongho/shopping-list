@@ -3,12 +3,12 @@
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools"
   android:id="@+id/mobile_navigation"
-  app:startDestination="@id/navigation_shoppinglist_gallery_details"
+  app:startDestination="@id/navigation_shopping_list_gallery"
   tools:ignore="PrivateResource">
 
   <fragment
     android:id="@+id/navigation_shopping_list_items"
-    android:name="com.blongho.shoppinglist.fragment.ShoppingListItemsFragment"
+    android:name="com.blongho.shoppinglist.fragment.ListItemsFragment"
     android:label="@string/title_item_list"
     tools:layout="@layout/layout_fragment_shopping_list_items">
 
@@ -79,7 +79,7 @@
   <fragment
     android:id="@+id/navigation_settings"
     android:name="com.blongho.shoppinglist.fragment.SettingsFragment"
-    android:label="@string/title_settings"></fragment>
+    android:label="@string/title_settings" />
   <action
     android:id="@+id/action_global_navigation_create_shopping_list"
     app:destination="@id/navigation_create_shopping_list" />
@@ -100,7 +100,7 @@
       app:exitAnim="@anim/fragment_close_exit"
       app:popEnterAnim="@anim/nav_default_pop_enter_anim"
       app:popExitAnim="@anim/fragment_open_exit" />
-    <!--
+
     <action
       android:id="@+id/action_navigation_shopping_list_gallery_pop"
       app:enterAnim="@anim/fragment_open_enter"
@@ -109,7 +109,7 @@
       app:popExitAnim="@anim/fragment_open_exit"
       app:popUpTo="@id/navigation_shoppinglist_gallery_details"
       app:popUpToInclusive="true" />
--->
+
     <action
       android:id="@+id/action_navigation_shopping_list_gallery_to_navigation_shopping_list_items"
       app:destination="@id/navigation_shopping_list_items" />
@@ -159,7 +159,7 @@
     app:popExitAnim="@anim/fragment_open_exit" />
   <fragment
     android:id="@+id/navigation_shopping_list_completed_items"
-    android:name="com.blongho.shoppinglist.fragment.ShoppingListCompletedItemsFragment"
+    android:name="com.blongho.shoppinglist.fragment.CompletedItemsFragment"
     android:label="@string/title_completed_items_in_list">
     <action
       android:id="@+id/action_shoppingListCompletedItemsFragment_to_navigation_create_shopping_list"
@@ -201,8 +201,8 @@
     app:destination="@id/navigation_about" />
   <fragment
     android:id="@+id/navigation_shopping_list_history"
-    android:name="com.blongho.shoppinglist.fragment.ShoppingListHistoryFragment"
-    android:label="@string/previous_shopping_lists" />
+    android:name="com.blongho.shoppinglist.fragment.CompetedListFragment"
+    android:label="@string/completed_list" />
   <action
     android:id="@+id/action_global_navigation_shopping_list_history"
     app:destination="@id/navigation_shopping_list_history" />

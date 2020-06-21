@@ -92,14 +92,14 @@
   <string name="estimated_cost">coût estimé</string>
   <string name="quantity">quantité</string>
   <string name="bought">acheté</string>
-  <string name="not_bought">pas acheté</string>
+  <string name="not_bought">Pas acheté</string>
   <string name="note">note</string>
   <string name="has">a</string>
   <string name="items">articles</string>
   <string name="unknown">inconnue</string>
   <string name="title_share_shopping_list">Partager</string>
   <string name="tos_and_pp">En poursuivant, vous vous engagez à respecter nos conditions d\'utilisation et nos clauses de confidentialité</string>
-  <string name="shopping_list_completed_on">Complet le %1$s</string>
+  <string name="shopping_list_completed_on">Complèt le %1$s</string>
   <string name="or">OU</string>
   <string name="action_sign_in_anonymous">Connectez-vous en tant qu\'utilisateur anonyme</string>
   <string name="deleted">supprimé</string>
@@ -117,11 +117,11 @@
   <string name="current_list">Listes détails</string>
   <string name="title_shopping_list_gallery">Galerie de listes de courses</string>
   <string name="delete">Supprimer</string>
-  <string name="complete">Complète</string>
+  <string name="complete">Complèt</string>
   <string name="undo">Annuler</string>
-  <string name="title_completed_items_in_list">Articles complète</string>
+  <string name="title_completed_items_in_list">Articles complèt</string>
   <string name="title_completed_items">Complèt</string>
-  <string name="no_completed_items">\'%1$s\' n\'a aucun article complet!</string>
+  <string name="no_completed_items">\'%1$s\' n\'a aucun article complèt!</string>
   <string name="all_items_bought">%1$s terminé!</string>
   <string name="menu_share_app_extended">Partager %1$s avec vos amis et famille</string>
   <string name="app_channel_description">Notifications pour %1$s</string>
@@ -191,4 +191,5 @@
   <string name="good_afternoon">Bonne après-midi</string>
   <string name="good_evening">Bon soir</string>
   <string name="add_list">Créer une liste</string>
+  <string name="completed_list">Listes Complèt</string>
 </resources>

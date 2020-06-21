@@ -25,7 +25,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     @Override
     public void handleOnBackPressed() {
       NavHostFragment.findNavController(requireParentFragment())
-          .navigate(R.id.action_global_navigation_shoppinglist_gallery_details);
+          .navigate(R.id.action_global_shoppingListGalleryFragment);
     }
   };
 

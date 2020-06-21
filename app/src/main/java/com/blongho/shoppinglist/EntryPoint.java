@@ -34,6 +34,12 @@ public class EntryPoint extends MultiDexApplication {
       );
       channel.setDescription(getString(R.string.app_channel_description,
           getString(R.string.app_name)));
+      channel.setShowBadge(true);
+      channel.canShowBadge();
+      channel.enableLights(true);
+      channel.setLightColor(getColor(R.color.colorPrimaryVariant));
+      channel.enableVibration(true);
+      channel.setVibrationPattern(new long[]{100, 200, 300, 400, 500});
       NotificationManager manager = getSystemService(NotificationManager.class);
       if (manager != null) {
         manager.createNotificationChannel(channel);

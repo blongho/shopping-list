@@ -4,10 +4,14 @@
   tools:showIn="navigation_view">
 
   <item
-    android:id="@+id/navigation_shoppinglist_gallery_details"
+    android:id="@+id/navigation_shopping_list_gallery"
     android:icon="@drawable/ic_shopping_cart"
     android:title="@string/title_shopping_list_gallery" />
-
+  <!--
+    <item
+      android:id="@+id/navigation_shopping_list_history"
+      android:icon="@drawable/ic_shopping_cart"
+      android:title="@string/completed_list" />-->
   <item android:title="@string/communicate">
     <menu>
       <item

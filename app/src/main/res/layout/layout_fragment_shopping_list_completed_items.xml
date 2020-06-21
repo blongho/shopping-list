@@ -19,7 +19,6 @@
     android:id="@+id/navigation_shopping_list_completed_items"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-
     android:orientation="vertical"
     tools:context=".ui.fragment.ShoppingListCompletedItems">
     <com.google.android.material.textview.MaterialTextView
@@ -28,33 +27,41 @@
       android:layout_height="wrap_content"
       android:layout_gravity="center"
       android:layout_margin="@dimen/spacing_16dp"
-
       android:gravity="center"
       android:text="@{@string/no_completed_items(shoppingList.name)}"
       android:textAppearance="@android:style/TextAppearance.Large" />
+
+
     <LinearLayout
       android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:layout_margin="@dimen/spacing_8dp"
+      android:layout_height="match_parent"
       android:orientation="vertical">
-
       <LinearLayout
         android:id="@+id/ads_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="top"
         android:orientation="vertical" />
+      <com.google.android.material.textview.MaterialTextView
+        style="@style/MyMaterialTextFull"
+        android:text="@{shoppingList.name}"
+        android:layout_marginLeft="@dimen/spacing_8dp"
+        android:layout_marginRight="@dimen/spacing_8dp"
+        android:textAlignment="center"
+        android:textAppearance="@android:style/TextAppearance.Large" />
       <include
         android:id="@+id/recycler_include"
-        layout="@layout/layout_item_recycler_view" />
+        layout="@layout/layout_item_recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="54dp" />
     </LinearLayout>
-
     <LinearLayout
       android:id="@+id/meta_container"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:layout_gravity="bottom|center_horizontal"
+      android:layout_gravity="bottom"
       android:background="@color/colorSecondaryVariant"
+      android:gravity="bottom"
       android:orientation="horizontal"
       android:padding="@dimen/spacing_8dp">
       <com.google.android.material.textview.MaterialTextView
@@ -70,6 +77,5 @@
         android:textAlignment="center"
         android:textAppearance="@style/TextAppearance.AppCompat.Large" />
     </LinearLayout>
-
   </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

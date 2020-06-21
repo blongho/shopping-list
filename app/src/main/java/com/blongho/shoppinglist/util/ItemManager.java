@@ -32,4 +32,9 @@ public class ItemManager {
     Navigation.findNavController(view)
         .navigate(R.id.action_global_navigation_edit_item);
   }
+
+  public void markItemUnComplete(final Item item) {
+    item.setBought(false);
+    itemViewModel.update(item);
+  }
 }

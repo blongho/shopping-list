@@ -15,6 +15,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.RecyclerView;
 import com.annimon.stream.Stream;
@@ -23,15 +24,20 @@ import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter.ShoppingListItemListener;
 import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListGalleryBinding;
+import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
+import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
+import com.blongho.shoppinglist.util.LoadingDialog;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.util.ShoppingListManager;
+import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 import es.dmoral.toasty.Toasty;
 import java.util.List;
 
@@ -45,6 +51,7 @@ public class ShoppingListFragment extends Fragment implements
   private LayoutFragmentShoppingListGalleryBinding binding;
   private ShoppingListManager listManager;
   private AdsUtil adsUtil;
+  private ItemViewModel itemViewModel;
 
   public ShoppingListFragment() {
     // Required empty public constructor
@@ -56,6 +63,7 @@ public class ShoppingListFragment extends Fragment implements
     super.onCreate(savedInstanceState);
     userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
     listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
+    itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
   }
 
   @Override
@@ -70,13 +78,24 @@ public class ShoppingListFragment extends Fragment implements
     adapter.setListener(this);
     final long userId =
         EntryPoint.PREFERENCE.getLong(PreferenceUtil.CURRENT_USER_ID, -1L);
+    if (userId == -1L) {
+      LoadingDialog loadingDialog = new LoadingDialog(requireContext());
+      loadingDialog.show();
+      userViewModel.insert(new User());
+      User user = userViewModel.selectUserByUserNameOrEmail("username");
+      userViewModel.setCurrentUser(user);
+      EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
+      EntryPoint.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
+      loadingDialog.cancel();
+    }
 
     final List<ShoppingList> shoppingLists = listViewModel
         .getShoppingListsByUserId(userId);
     final List<ShoppingList> notDeleted =
         Stream.of(shoppingLists).filterNot(ShoppingList::isDeleted)
-            .filterNot(ShoppingList::isCompleted)
+            .sorted((a, b) -> Boolean.compare(a.isCompleted(), b.isCompleted()))
             .toList();
+
     if (notDeleted.isEmpty()) {
       binding.galleryNoShoppingList.setVisibility(View.VISIBLE);
       binding.fabAddList.setVisibility(View.GONE);
@@ -157,9 +176,7 @@ public class ShoppingListFragment extends Fragment implements
         listManager.renameList(shoppingList);
         break;
       case R.id.menu_shopping_list_delete:
-        listManager.deleteList(shoppingList);
-        Navigation.findNavController(requireView())
-            .navigate(R.id.action_global_shoppingListGalleryFragment);
+        performDelete(shoppingList);
         break;
       case R.id.menu_shopping_list_share:
         AppUtils.shareTextToOtherApps(requireContext(), shoppingList.printable(requireContext()),
@@ -169,7 +186,37 @@ public class ShoppingListFragment extends Fragment implements
       case R.id.menu_shopping_list_details:
         detailsMode(shoppingList);
         break;
+      case R.id.menu_shopping_list_reopen:
+        reuse(shoppingList);
+        break;
     }
+  }
+
+  private void performDelete(final ShoppingList shoppingList) {
+    listManager.deleteList(shoppingList);
+    NavHostFragment.findNavController(requireParentFragment())
+        .navigate(R.id.action_global_shoppingListGalleryFragment);
+    Snackbar.make(binding.getRoot(), shoppingList.getName() + getString(R.string.delete), Snackbar.LENGTH_LONG)
+        .setAction(getString(R.string.undo), v -> {
+          shoppingList.setDeleted(false);
+          listViewModel.update(shoppingList);
+          NavHostFragment.findNavController(requireParentFragment())
+              .navigate(R.id.action_global_shoppingListGalleryFragment);
+        }).show();
+  }
+
+  private void reuse(final ShoppingList shoppingList) {
+    Bundle bundle = new Bundle();
+    bundle.putString("label", shoppingList.getName());
+    final List<Item> itemList = shoppingList.getItems();
+    final Item[] items = itemList.toArray(new Item[0]);
+    Stream.of(items).forEach(item -> item.setBought(false));
+    itemViewModel.update(items);
+
+    listViewModel.setCurrentList(shoppingList);
+    Navigation.findNavController(requireView())
+        .navigate(R.id.action_global_navigation_fragment_shopping_list_details, bundle);
+    AppLogger.info(TAG, "Going for details of " + shoppingList.getName());
   }
 
   /**

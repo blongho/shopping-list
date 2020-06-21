@@ -187,7 +187,7 @@ public class Item extends BaseModel {
   public String printable(Context context) {
     final Resources res = context.getResources();
     return name + (!description.isEmpty() ? " (" + description
-        + "), " : "") + res.getString(R.string.quantity) + "=" + quantity
+        + "), " : " ") + res.getString(R.string.quantity) + "=" + quantity
         + ", " + res.getString(R.string.estimated_cost) + "= "
         + (cost == 0 ? res.getString(R.string.unknown) : AppUtils.formatCurrency(context, cost))
         + ".";

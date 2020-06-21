@@ -72,7 +72,7 @@ public class ShoppingListGalleryDetails extends Fragment {
     // add your fragments
     adapter.addFrag(new ShoppingListFragment(), getString(R.string.title_current_lists));
     //adapter.addFrag(new ShoppingListShopMode(), getString(R.string.title_shop_mode));
-    adapter.addFrag(new ShoppingListHistoryFragment(),
+    adapter.addFrag(new CompetedListFragment(),
         getString(R.string.title_completed_items));
 
     // set adapter on viewpager

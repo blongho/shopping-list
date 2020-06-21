@@ -1,8 +1,6 @@
 package com.blongho.shoppinglist.database.local;
 
 import android.content.Context;
-import android.os.Handler;
-import android.os.HandlerThread;
 import androidx.annotation.NonNull;
 import androidx.room.Database;
 import androidx.room.Room;
@@ -22,23 +20,10 @@ abstract class AppDatabase extends RoomDatabase {
 
   private static final String TAG = "AppDatabase";
   private final static String dbname = "com.blongho.shoppinglist_db";
-  private static AppDatabase instance;
   private final static RoomDatabase.Callback ROOM_CALLBACK = new RoomDatabase.Callback() {
     @Override
     public void onCreate(@NonNull SupportSQLiteDatabase db) {
       super.onCreate(db);
-      final HandlerThread handlerThread = new HandlerThread("InitDbThread");
-      handlerThread.start();
-      final Handler handler = new Handler(handlerThread.getLooper());
-      if (instance != null) {
-        handler.post(() -> {
-          final long users = instance.userDao().count();
-          if (users == 0) {
-            instance.userDao().insert(new User());
-          }
-        });
-        handlerThread.quitSafely();
-      }
     }
 
     /**
@@ -52,7 +37,7 @@ abstract class AppDatabase extends RoomDatabase {
       AppLogger.info(TAG, "onDestructiveMigration: db destroyed");
     }
   };
-
+  private static AppDatabase instance;
 
   static AppDatabase getInstance(final Context context) {
     if (instance == null) {

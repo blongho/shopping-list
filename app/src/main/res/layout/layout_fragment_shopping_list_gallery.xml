@@ -8,7 +8,7 @@
       type="com.blongho.shoppinglist.fragment.ShoppingListFragment" />
     <variable
       name="history"
-      type="com.blongho.shoppinglist.fragment.ShoppingListHistoryFragment" />
+      type="com.blongho.shoppinglist.fragment.CompetedListFragment" />
   </data>
   <FrameLayout
     android:id="@+id/navigation_shopping_list_gallery"

@@ -48,11 +48,12 @@ import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 import es.dmoral.toasty.Toasty;
 import java.util.Date;
 import java.util.List;
 
-public class ShoppingListItemsFragment extends Fragment implements
+public class ListItemsFragment extends Fragment implements
     OnItemMenuClickListener,
     OnEditorActionListener {
 
@@ -146,6 +147,7 @@ public class ShoppingListItemsFragment extends Fragment implements
                 .filterNot(Item::isDeleted)
                 .filterNot(Item::isBought)
                 .toList(), sortType);
+
           });
     }
 
@@ -208,7 +210,7 @@ public class ShoppingListItemsFragment extends Fragment implements
           @Override
           public void handleOnBackPressed() {
             Navigation.findNavController(binding.getRoot()).navigate(
-                R.id.action_global_navigation_shoppinglist_gallery_details);
+                R.id.action_global_shoppingListGalleryFragment);
           }
         });
   }
@@ -272,7 +274,7 @@ public class ShoppingListItemsFragment extends Fragment implements
         itemManager.editItem(item);
         break;
       case R.id.menu_shop_item_delete:
-        itemManager.deleteItem(item);
+        deleteItem(item);
         break;
       case R.id.menu_shop_item_done:
         itemManager.markItemComplete(item);
@@ -284,6 +286,15 @@ public class ShoppingListItemsFragment extends Fragment implements
         break;
     }
 
+  }
+
+  private void deleteItem(final Item item) {
+    itemManager.deleteItem(item);
+    Snackbar.make(binding.getRoot(), item.getName() + " " + getString(R.string.deleted), Snackbar.LENGTH_LONG)
+        .setAction(getString(R.string.undo), v -> {
+          item.setDeleted(false);
+          itemViewModel.update(item);
+        }).show();
   }
 
 
@@ -391,6 +402,9 @@ public class ShoppingListItemsFragment extends Fragment implements
   }
 
   private void updateList(final List<Item> items, final int sortType) {
+    if (items.size() == 0) {
+      binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
+    }
     switch (sortType) {
       case 0: // a-z name
         adapterItem.setItems(

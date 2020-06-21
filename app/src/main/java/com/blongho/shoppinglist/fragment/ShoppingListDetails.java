@@ -55,9 +55,9 @@ public class ShoppingListDetails extends Fragment {
     ViewPagerAdapter adapter = new ViewPagerAdapter(getChildFragmentManager());
 
     // add your fragments
-    adapter.addFrag(new ShoppingListItemsFragment(), getString(R.string.title_item_list));
+    adapter.addFrag(new ListItemsFragment(), getString(R.string.title_item_list));
     //adapter.addFrag(new ShoppingListShopMode(), getString(R.string.title_shop_mode));
-    adapter.addFrag(new ShoppingListCompletedItemsFragment(),
+    adapter.addFrag(new CompletedItemsFragment(),
         getString(R.string.title_completed_items_in_list));
 
     // set adapter on viewpager

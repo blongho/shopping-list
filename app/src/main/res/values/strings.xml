@@ -113,7 +113,7 @@
   <string name="estimated_cost">Estimated cost</string>
   <string name="quantity">quantity</string>
   <string name="bought">bought</string>
-  <string name="not_bought">not bought</string>
+  <string name="not_bought">Not bought</string>
   <string name="note">note</string>
   <string name="has">has</string>
   <string name="items">items</string>
@@ -244,4 +244,5 @@
   <string name="good_afternoon">Good afternoon</string>
   <string name="good_evening">Good evening</string>
   <string name="add_list">Create list</string>
+  <string name="completed_list">Completed Lists</string>
 </resources>

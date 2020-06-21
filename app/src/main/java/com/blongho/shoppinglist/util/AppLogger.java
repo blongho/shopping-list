@@ -3,7 +3,9 @@ package com.blongho.shoppinglist.util;
 import android.util.Log;
 
 public final class AppLogger {
-    private static final boolean debug = true;
+
+  private static final boolean debug = true;
+
   public static void error(final String TAG, final String message) {
     if (debug) {
       Log.e(TAG, "SHL_BLONGHO-> " + message);

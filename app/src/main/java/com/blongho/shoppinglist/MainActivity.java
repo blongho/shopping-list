@@ -92,11 +92,8 @@ public class MainActivity extends AppCompatActivity {
   }
 
   private void updateUserProfile() {
-    final LoadingDialog dialog = LoadingDialog.getDefault(this);
     userViewModel.getCurrentUser().observe(MainActivity.this, user -> {
-      dialog.show();
       if (user != null) {
-        dialog.close();
         EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
         EntryPoint.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
         final MaterialTextView emailView = findViewById(R.id.user_email);
@@ -121,8 +118,10 @@ public class MainActivity extends AppCompatActivity {
     // Passing each menu ID as a set of Ids because each
     // menu should be considered as top level destinations.
     mAppBarConfiguration = new AppBarConfiguration.Builder(
-        R.id.navigation_fragment_shopping_list_details, R.id.navigation_settings,
-        R.id.navigation_user_profile, R.id.navigation_shoppinglist_gallery_details)
+        R.id.navigation_shopping_list_gallery, R.id.navigation_settings,
+        R.id.navigation_user_profile, R.id.navigation_shopping_list_history,
+        R.id.navigation_fragment_shopping_list_details,
+        R.id.navigation_about)
         .setDrawerLayout(drawer)
         .build();
     NavigationView navigationView = mainBinding.navView;
@@ -142,7 +141,7 @@ public class MainActivity extends AppCompatActivity {
 
   @Override
   public void onBackPressed() {
-    FragmentManager fragmentManager = getSupportFragmentManager();
+    /*FragmentManager fragmentManager = getSupportFragmentManager();
     Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
     if (fragment != null) {
       if (NavHostFragment.findNavController(fragment).getCurrentDestination().getId()
@@ -167,7 +166,7 @@ public class MainActivity extends AppCompatActivity {
       } else {
         super.onBackPressed();
       }
-    }
+    }*/
     if (drawer.isDrawerOpen(GravityCompat.START)) {
       drawer.closeDrawer(GravityCompat.START);
     } else {

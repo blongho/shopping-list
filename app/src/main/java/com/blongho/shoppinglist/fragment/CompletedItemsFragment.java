@@ -36,7 +36,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import es.dmoral.toasty.Toasty;
 import java.util.List;
 
-public class ShoppingListCompletedItemsFragment extends Fragment implements
+public class CompletedItemsFragment extends Fragment implements
     OnItemMenuClickListener {
 
   private static final String TAG = "FragmentHome";
@@ -202,6 +202,8 @@ public class ShoppingListCompletedItemsFragment extends Fragment implements
   public void OnItemMenuClicked(final Item item, final MenuItem menuItem) {
     if (menuItem.getItemId() == R.id.menu_shop_item_edit) {
       itemManager.editItem(item);
+    }else if(menuItem.getItemId() == R.id.menu_shop_item_not_bought){
+      itemManager.markItemUnComplete(item);
     }
   }
 

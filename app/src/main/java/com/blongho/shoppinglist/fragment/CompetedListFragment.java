@@ -32,7 +32,7 @@ import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import java.util.List;
 
-public class ShoppingListHistoryFragment extends Fragment implements
+public class CompetedListFragment extends Fragment implements
     ShoppingListItemListener {
 
   private static final String TAG = "ShoppingListGalleryFrag";
@@ -42,7 +42,7 @@ public class ShoppingListHistoryFragment extends Fragment implements
   private ItemViewModel itemViewModel;
   private ShoppingListController listController;
 
-  public ShoppingListHistoryFragment() {
+  public CompetedListFragment() {
     // Required empty public constructor
   }
 
