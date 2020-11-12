@@ -11,11 +11,12 @@
   <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
+    android:layout_marginTop="@dimen/spacing_4dp"
     android:layout_height="wrap_content"
     android:layout_marginLeft="@dimen/spacing_8dp"
     android:layout_marginRight="@dimen/spacing_8dp"
     app:strokeWidth="@dimen/spacing_1dp"
-    app:strokeColor="@color/colorSecondaryVariant">
+    app:strokeColor="@color/colorBackground">
     <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent"
