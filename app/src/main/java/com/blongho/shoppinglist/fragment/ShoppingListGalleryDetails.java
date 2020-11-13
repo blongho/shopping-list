@@ -12,11 +12,15 @@ import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
+import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 import androidx.viewpager.widget.ViewPager;
 import com.blongho.shoppinglist.R;
+import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
+import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.tabs.TabLayout;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,23 +33,17 @@ public class ShoppingListGalleryDetails extends Fragment {
 
   private static final String TAG = "ShoppingListGalleryDetails";
   private ShoppingListViewModel listViewModel;
-
+  private UserViewModel userViewModel;
 
   public ShoppingListGalleryDetails() {
     // Required empty public constructor
   }
 
   @Override
-  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
-    super.onActivityCreated(savedInstanceState);
-    AppLogger.info(TAG, "Activity created");
-
-  }
-
-  @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
+    userViewModel = new ViewModelProvider(getActivity()).get(UserViewModel.class);
   }
 
   @Override
@@ -58,37 +56,39 @@ public class ShoppingListGalleryDetails extends Fragment {
   @Override
   public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
     super.onViewCreated(view, savedInstanceState);
-    listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
-        shoppingList -> requireActivity().setTitle(shoppingList.getName()));
-    // find views by id
-    ViewPager viewPager = view.findViewById(R.id.viewpager);
-    TabLayout tabLayout = view.findViewById(R.id.tablayout);
+    LiveData<User> userLiveData = userViewModel.getCurrentUser();
+    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
+      if (user != null) {
+        AppLogger.info(TAG, "Current user is " + user);
+        listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
+            shoppingList -> requireActivity().setTitle(shoppingList.getName()));
+        // find views by id
+        ViewPager viewPager = view.findViewById(R.id.viewpager);
+        TabLayout tabLayout = view.findViewById(R.id.tablayout);
 
-    // attach tablayout with viewpager
-    tabLayout.setupWithViewPager(viewPager);
+        // attach tablayout with viewpager
+        tabLayout.setupWithViewPager(viewPager);
 
-    ViewPagerAdapter adapter = new ViewPagerAdapter(getChildFragmentManager());
+        ViewPagerAdapter adapter = new ViewPagerAdapter(getChildFragmentManager());
 
-    // add your fragments
-    adapter.addFrag(new ShoppingListFragment(), getString(R.string.title_current_lists));
-    //adapter.addFrag(new ShoppingListShopMode(), getString(R.string.title_shop_mode));
-    adapter.addFrag(new CompetedListFragment(),
-        getString(R.string.title_completed_items));
+        // add your fragments
+        adapter.addFrag(new ShoppingListFragment(), getString(R.string.title_current_lists));
+        //adapter.addFrag(new ShoppingListShopMode(), getString(R.string.title_shop_mode));
+        adapter.addFrag(new CompetedListFragment(),
+            getString(R.string.title_completed_items));
 
-    // set adapter on viewpager
-    viewPager.setAdapter(adapter);
-    if (VERSION.SDK_INT >= VERSION_CODES.LOLLIPOP) {
-      viewPager.setPageTransformer(true, new DepthPageTransformer());
-    } else {
-      viewPager.setPageTransformer(true, new ZoomOutPageTransformer());
-    }
-
-
-    /*String title = ShoppingListDetailsArgs.fromBundle(getArguments()).getLabel();
-    Navigation.findNavController(requireView())
-        .getCurrentDestination()
-        .setLabel(getString(R.string.title_shopping_list_details, title));*/
-
+        // set adapter on viewpager
+        viewPager.setAdapter(adapter);
+        if (VERSION.SDK_INT >= VERSION_CODES.LOLLIPOP) {
+          viewPager.setPageTransformer(true, new DepthPageTransformer());
+        } else {
+          viewPager.setPageTransformer(true, new ZoomOutPageTransformer());
+        }
+      }else{
+        Navigation.findNavController(requireView()).navigate(R.id.action_global_authFragment);
+        AppLogger.error(TAG, "Current user is " + user);
+      }
+    });
   }
 
 

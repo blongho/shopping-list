@@ -13,6 +13,7 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import androidx.navigation.fragment.NavHostFragment;
@@ -30,8 +31,6 @@ import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
-import com.blongho.shoppinglist.util.LoadingDialog;
-import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
@@ -52,6 +51,7 @@ public class ShoppingListFragment extends Fragment implements
   private ShoppingListManager listManager;
   private AdsUtil adsUtil;
   private ItemViewModel itemViewModel;
+  private ShoppingListGalleryAdapter adapter;
 
   public ShoppingListFragment() {
     // Required empty public constructor
@@ -73,45 +73,46 @@ public class ShoppingListFragment extends Fragment implements
     binding = LayoutFragmentShoppingListGalleryBinding.inflate(inflater, container, false);
     final RecyclerView recyclerView = binding.galleryRecycler;
     recyclerView.setItemAnimator(new DefaultItemAnimator());
-    final ShoppingListGalleryAdapter adapter = new ShoppingListGalleryAdapter();
+    adapter = new ShoppingListGalleryAdapter();
     recyclerView.setAdapter(adapter);
     adapter.setListener(this);
-    final long userId =
-        EntryPoint.PREFERENCE.getLong(PreferenceUtil.CURRENT_USER_ID, -1L);
-    if (userId == -1L) {
-      LoadingDialog loadingDialog = new LoadingDialog(requireContext());
-      loadingDialog.show();
-      userViewModel.insert(new User());
-      User user = userViewModel.selectUserByUserNameOrEmail("username");
-      userViewModel.setCurrentUser(user);
-      EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
-      EntryPoint.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
-      loadingDialog.cancel();
-    }
-
-    final List<ShoppingList> shoppingLists = listViewModel
-        .getShoppingListsByUserId(userId);
-    final List<ShoppingList> notDeleted =
-        Stream.of(shoppingLists).filterNot(ShoppingList::isDeleted)
-            .sorted((a, b) -> Boolean.compare(a.isCompleted(), b.isCompleted()))
-            .toList();
-
-    if (notDeleted.isEmpty()) {
-      binding.galleryNoShoppingList.setVisibility(View.VISIBLE);
-      binding.fabAddList.setVisibility(View.GONE);
-      binding.galleryNoShoppingList.setOnClickListener(v -> addList());
-    } else {
-      binding.galleryNoShoppingList.setVisibility(View.GONE);
-      binding.fabAddList.setVisibility(View.VISIBLE);
-      EntryPoint.PREFERENCE.updateBoolean(USER_HAS_MORE_THAN_ONE_LIST, true);
-    }
-    adapter.submitList(notDeleted);
-
-    binding.setFragment(this);
-    binding.setLifecycleOwner(requireActivity());
-    setHasOptionsMenu(true);
-    adsUtil = new AdsUtil(binding.adsContainer, requireContext());
     return binding.getRoot();
+  }
+
+  @Override
+  public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
+    super.onViewCreated(view, savedInstanceState);
+    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
+      if (user == null) {
+        Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_authFragment);
+        AppLogger.error(TAG, "onChanged: Current user is null");
+      } else {
+        AppLogger.info(TAG, "Current user " + user);
+        binding.setUser(user);
+        final List<ShoppingList> shoppingLists = listViewModel
+            .getShoppingListsByUserId(user.getId());
+        final List<ShoppingList> notDeleted =
+            Stream.of(shoppingLists).filterNot(ShoppingList::isDeleted)
+                .sorted((a, b) -> Boolean.compare(a.isCompleted(), b.isCompleted()))
+                .toList();
+
+        if (notDeleted.isEmpty()) {
+          binding.galleryNoShoppingList.setVisibility(View.VISIBLE);
+          binding.fabAddList.setVisibility(View.GONE);
+          binding.galleryNoShoppingList.setOnClickListener(v -> addList());
+        } else {
+          binding.galleryNoShoppingList.setVisibility(View.GONE);
+          binding.fabAddList.setVisibility(View.VISIBLE);
+          EntryPoint.PREFERENCE.updateBoolean(USER_HAS_MORE_THAN_ONE_LIST, true);
+        }
+        adapter.submitList(notDeleted);
+
+        binding.setFragment(this);
+        binding.setLifecycleOwner(requireActivity());
+        setHasOptionsMenu(true);
+      }
+    });
+    adsUtil = new AdsUtil(binding.adsContainer, requireContext());
   }
 
   @Override
@@ -152,9 +153,10 @@ public class ShoppingListFragment extends Fragment implements
       addList();
       return true;
     } else if (item.getItemId() == R.id.menu_gallery_delete_all) {
-      long userid = EntryPoint.PREFERENCE.getLong(PreferenceUtil.CURRENT_USER_ID, 0L);
+      LiveData<User> userLiveData = userViewModel.getCurrentUser();
+      //long userid = EntryPoint.PREFERENCE.getLong(PreferenceUtil.CURRENT_USER_ID, 0L);
       final List<ShoppingList> listsByUser =
-          userViewModel.getShoppingLists((int) userid);
+          userViewModel.getShoppingLists((int) userLiveData.getValue().getId());
       if (listsByUser != null && !listsByUser.isEmpty()) {
         Stream.of(listsByUser).forEach(listViewModel::delete);
         Navigation.findNavController(requireView())
@@ -230,13 +232,20 @@ public class ShoppingListFragment extends Fragment implements
   }
 
   private void showDetails(final ShoppingList shoppingList) {
+    userViewModel.setCurrentUser(binding.getUser());
     listViewModel.setCurrentList(shoppingList);
     detailsMode(shoppingList);
     AppLogger.info(TAG, "Going for details of " + shoppingList.getName());
   }
 
   public void addList() {
-    redirectToCreateMoreList();
+    AppLogger.info(TAG, "Current user is from binder " + binding.getUser());
+    userViewModel.setCurrentUser(binding.getUser());
+    final Bundle createBundle = new Bundle();
+    createBundle.putString("command", "create");
+    Navigation.findNavController(binding.getRoot())
+        .navigate(R.id.action_global_navigation_create_shopping_list, createBundle);
+    AppLogger.info(TAG, "Adding a new list item");
 
   }
 
@@ -244,17 +253,10 @@ public class ShoppingListFragment extends Fragment implements
   private void detailsMode(final ShoppingList shoppingList) {
     Bundle bundle = new Bundle();
     bundle.putString("label", shoppingList.getName());
+    userViewModel.setCurrentUser(binding.getUser());
     listViewModel.setCurrentList(shoppingList);
     Navigation.findNavController(requireView())
         .navigate(R.id.action_global_navigation_fragment_shopping_list_details, bundle);
-  }
-
-  private void redirectToCreateMoreList() {
-    final Bundle createBundle = new Bundle();
-    createBundle.putString("command", "create");
-    Navigation.findNavController(binding.getRoot())
-        .navigate(R.id.action_global_navigation_create_shopping_list, createBundle);
-    AppLogger.info(TAG, "Adding a new list item");
   }
 
   @Override

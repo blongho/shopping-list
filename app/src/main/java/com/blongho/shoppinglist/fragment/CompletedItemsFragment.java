@@ -15,6 +15,7 @@ import androidx.appcompat.widget.SearchView;
 import androidx.appcompat.widget.SearchView.OnQueryTextListener;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.annimon.stream.Stream;
@@ -73,11 +74,11 @@ public class CompletedItemsFragment extends Fragment implements
         .observe(getViewLifecycleOwner(), items -> {
           final int sortType = EntryPoint.PREFERENCE.getInteger(SORT_TYPE, 0);
 
-          final List<Item> notBought = Stream.of(items)
+          final List<Item> inCompletedItems = Stream.of(items)
               .filter(Item::isBought)
               .filterNot(Item::isDeleted)
               .toList();
-          if (notBought.isEmpty()) {
+          if (inCompletedItems.isEmpty()) {
             binding.recyclerEmptyNote.setText(getString(R.string.no_completed_items,
                 binding.getShoppingList().getName()));
             binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
@@ -85,9 +86,9 @@ public class CompletedItemsFragment extends Fragment implements
           } else {
             binding.recyclerEmptyNote.setVisibility(View.GONE);
             binding.metaContainer.setVisibility(View.VISIBLE);
-            updateList(notBought, sortType);
+            updateList(inCompletedItems, sortType);
             final double completedItemsCost =
-                Stream.of(notBought).mapToDouble(Item::getCost).sum();
+                Stream.of(inCompletedItems).mapToDouble(Item::getCost).sum();
             if (completedItemsCost == 0) {
               binding.completedItemCost.setText("0");
               binding.metaContainer.setVisibility(View.GONE);
@@ -106,20 +107,21 @@ public class CompletedItemsFragment extends Fragment implements
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
     super.onActivityCreated(savedInstanceState);
-    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
+    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user ->{
       if (user == null) {
-        // todo send user to authentication
+        Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_authFragment);
         AppLogger.error(TAG, "onChanged: Current user is null");
-        //Toasty.info(requireContext(), "Exiting because of authentication").show();
+      } else {
+        AppLogger.info(TAG, "Current user " + user);
+        binding.setUser(user);
+        listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
+            shoppingList -> binding.setShoppingList(shoppingList));
+        itemManager = new ItemManager(itemViewModel, binding.getRoot());
+        listManager = new ShoppingListManager(listViewModel, binding.getRoot());
+        binding.setLifecycleOwner(requireActivity());
+        binding.adsContainer.post(() -> adsUtil.loadBanner());
       }
-      binding.setUser(user);
     });
-    listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
-        shoppingList -> binding.setShoppingList(shoppingList));
-    itemManager = new ItemManager(itemViewModel, binding.getRoot());
-    listManager = new ShoppingListManager(listViewModel, binding.getRoot());
-    binding.setLifecycleOwner(requireActivity());
-    binding.adsContainer.post(() -> adsUtil.loadBanner());
   }
 
 
@@ -202,7 +204,7 @@ public class CompletedItemsFragment extends Fragment implements
   public void OnItemMenuClicked(final Item item, final MenuItem menuItem) {
     if (menuItem.getItemId() == R.id.menu_shop_item_edit) {
       itemManager.editItem(item);
-    }else if(menuItem.getItemId() == R.id.menu_shop_item_not_bought){
+    } else if (menuItem.getItemId() == R.id.menu_shop_item_not_bought) {
       itemManager.markItemUnComplete(item);
     }
   }

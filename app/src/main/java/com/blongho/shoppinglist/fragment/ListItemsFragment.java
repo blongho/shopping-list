@@ -165,38 +165,37 @@ public class ListItemsFragment extends Fragment implements
     binding.itemName.requestFocus();
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
-        // todo send user to authentication
+        Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_authFragment);
         AppLogger.error(TAG, "onChanged: Current user is null");
         //Toasty.info(requireContext(), "Exiting because of authentication").show();
+      } else {
+        binding.setUser(user);
+        AppLogger.info(TAG, "onChanged: Current user is " + user);
+        listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
+            shoppingList -> binding.setShoppingList(shoppingList));
+        binding.itemName.setOnEditorActionListener(this);
+        binding.itemDescription.setOnEditorActionListener(this);
+        binding.itemName.addTextChangedListener(inputWatcher);
+
+        binding.itemAddButton.setOnClickListener(v -> {
+          final Item item = binding.getItem();
+          addItem(item.getName(), item.getDescription());
+        });
+
+        binding.itemGoButton.setOnClickListener(v -> {
+          final Item item = binding.getItem();
+          addItem(item.getName(), item.getDescription());
+        });
+        itemManager = new ItemManager(itemViewModel, binding.getRoot());
+        listManager = new ShoppingListManager(listViewModel, binding.getRoot());
+        listManager.setItemViewModel(itemViewModel);
+
+        setHasOptionsMenu(true);
+        adsUtil = new AdsUtil(binding.adsContainer, requireContext());
+        binding.adsContainer.post(() -> adsUtil.loadBanner());
       }
-      binding.setUser(user);
     });
-    listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
-        shoppingList -> binding.setShoppingList(shoppingList));
-    binding.itemName.setOnEditorActionListener(this);
-    binding.itemDescription.setOnEditorActionListener(this);
-    binding.itemName.addTextChangedListener(inputWatcher);
 
-    binding.itemAddButton.setOnClickListener(
-        v -> {
-          final Item item = binding.getItem();
-          addItem(item.getName(),
-              item.getDescription());
-        });
-
-    binding.itemGoButton.setOnClickListener(
-        v -> {
-          final Item item = binding.getItem();
-          addItem(item.getName(),
-              item.getDescription());
-        });
-    itemManager = new ItemManager(itemViewModel, binding.getRoot());
-    listManager = new ShoppingListManager(listViewModel, binding.getRoot());
-    listManager.setItemViewModel(itemViewModel);
-
-    setHasOptionsMenu(true);
-    adsUtil = new AdsUtil(binding.adsContainer, requireContext());
-    binding.adsContainer.post(() -> adsUtil.loadBanner());
   }
 
   @Override

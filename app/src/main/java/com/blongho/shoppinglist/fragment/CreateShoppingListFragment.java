@@ -40,7 +40,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
   private ShoppingListController listController;
   private String action;
   private AdsUtil adsUtil;
-  private TextWatcher listNameWatcher = new TextWatcher() {
+  private final TextWatcher listNameWatcher = new TextWatcher() {
     @Override
     public void beforeTextChanged(final CharSequence s, final int start, final int count,
         final int after) {
@@ -110,23 +110,24 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
       binding.editTextDialogInputValue.addTextChangedListener(listNameWatcher);
     }
     adsUtil = new AdsUtil(binding.adsContainer, requireContext());
+    AppLogger.info(TAG, "onCreateView()");
     return binding.getRoot();
   }
 
   @Override
-  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
-    super.onActivityCreated(savedInstanceState);
-
-    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
-      binding.setUser(user);
-      AppLogger.info(TAG, "onCreate: Current user " + user);
-      if (user != null) {
-        EntryPoint.PREFERENCE
-            .updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
+  public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
+    super.onViewCreated(view, savedInstanceState);
+    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user ->{
+      if (user == null) {
+        Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_authFragment);
+        AppLogger.error(TAG, "onChanged: Current user is null");
+      } else {
+        AppLogger.info(TAG, "Current user " + user);
+        binding.setUser(user);
+        binding.adsContainer.post(() -> adsUtil.loadBanner());
+        binding.setLifecycleOwner(requireActivity());
       }
     });
-    binding.adsContainer.post(() -> adsUtil.loadBanner());
-    binding.setLifecycleOwner(requireActivity());
   }
 
   public void proceedFurther() {
@@ -158,29 +159,22 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
   }
 
   private void createList(final String value) {
-    new Handler(Looper.getMainLooper()).post(() -> {
-      if (listController.isValid(value)) {
-        AppLogger.info(TAG, "Creating a shopping list");
-        final ShoppingList list = new ShoppingList(value, binding.getUser().getId());
-        listViewModel.insert(list);
-        EntryPoint.PREFERENCE
-            .updateString(PreferenceUtil.CURRENT_SHOPPING_LIST,
-                list.getName());
-        //listViewModel.setCurrentList(listViewModel.getCurrentShoppingList());
-     /*   Toasty
-            .success(requireContext(),
-                list.getName() + " " + getString(R.string.info_list_created))
-            .show();*/
-        listViewModel.setCurrentList(listViewModel.selectByName(value));
-        Navigation.findNavController(binding.getRoot())
-            .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
-        setAction(null);
-      } else {
-        binding.listNameContainer
-            .setError(getString(R.string.error_duplicate_shopping_list));
-      }
-    });
+    if (listController.isValid(value)) {
+      AppLogger.info(TAG, "Creating a shopping list");
+      final ShoppingList list = new ShoppingList(value, binding.getUser().getId());
+      listViewModel.insert(list);
+      EntryPoint.PREFERENCE
+          .updateString(PreferenceUtil.CURRENT_SHOPPING_LIST,
+              list.getName());
 
+      listViewModel.setCurrentList(listViewModel.selectByName(value));
+      Navigation.findNavController(binding.getRoot())
+          .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
+      setAction(null);
+    } else {
+      binding.listNameContainer
+          .setError(getString(R.string.error_duplicate_shopping_list));
+    }
   }
 
   /**

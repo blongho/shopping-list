@@ -27,7 +27,6 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import androidx.navigation.fragment.NavHostFragment;
-import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.databinding.LayoutFragmentUserProfileBinding;
 import com.blongho.shoppinglist.util.AdsUtil;
@@ -35,7 +34,6 @@ import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.AppUtils.LoadImageFromBitmapAsync;
 import com.blongho.shoppinglist.util.LoadingDialog;
-import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.bumptech.glide.Glide;
 import es.dmoral.toasty.Toasty;
@@ -97,8 +95,6 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user != null) {
         dialog.close();
-        EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
-        EntryPoint.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
         AppLogger.info(TAG, "onChanged: Current user " + user);
         binding.setUser(user);
         userViewModel.setCurrentUser(user);

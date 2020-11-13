@@ -9,6 +9,9 @@
     <variable
       name="history"
       type="com.blongho.shoppinglist.fragment.CompetedListFragment" />
+    <variable
+      name="user"
+      type="com.blongho.shoppinglist.model.User" />
   </data>
   <FrameLayout
     android:id="@+id/navigation_shopping_list_gallery"
