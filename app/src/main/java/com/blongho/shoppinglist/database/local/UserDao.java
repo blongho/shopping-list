@@ -15,10 +15,10 @@ import java.util.List;
 @Dao
 interface UserDao {
 
-  @Insert(onConflict = OnConflictStrategy.REPLACE)
+  @Insert(onConflict = OnConflictStrategy.IGNORE)
   void insert(final User... users);
 
-  @Update(onConflict = OnConflictStrategy.REPLACE)
+  @Update(onConflict = OnConflictStrategy.IGNORE)
   void update(final User... users);
 
   @Delete

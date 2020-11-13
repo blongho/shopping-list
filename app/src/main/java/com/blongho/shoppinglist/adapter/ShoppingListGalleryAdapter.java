@@ -64,14 +64,6 @@ public class ShoppingListGalleryAdapter extends ListAdapter<ShoppingList, Shoppi
       });
       popupMenu.show();
     });
-    holder.itemView.setOnClickListener(v -> listener.onCardClicked(list));
-   /* if (list.isCompleted()) {
-      holder.itemBinding.getRoot().setBackgroundColor(
-          holder.itemBinding.getRoot().getContext().getResources().getColor(R.color.completed_list));
-    } else {
-      holder.itemBinding.getRoot().setBackgroundColor(
-          holder.itemBinding.getRoot().getContext().getResources().getColor(R.color.uncompleted_list));
-    }*/
   }
 
   public void setListener(

@@ -36,10 +36,7 @@ public class UserRepository {
     long id = 0;
     try {
       id = new GetUserIdAsync(dao).execute(usernameOrEmail).get();
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "getUserId: not good");
-    } catch (InterruptedException e) {
+    } catch (ExecutionException | InterruptedException e) {
       e.printStackTrace();
       AppLogger.error(TAG, "getUserId: not good");
     }
@@ -50,10 +47,7 @@ public class UserRepository {
     User user = null;
     try {
       user = new SelectUserByIdAsyncTask(dao).execute(id).get();
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "selectItemById: not good");
-    } catch (InterruptedException e) {
+    } catch (ExecutionException | InterruptedException e) {
       e.printStackTrace();
       AppLogger.error(TAG, "selectItemById: not good");
     }
@@ -68,10 +62,7 @@ public class UserRepository {
     User user = null;
     try {
       user = new SelectUserByUserNameAsyncTask(dao).execute(attribute).get();
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "getItemsWithAttribute: not good");
-    } catch (InterruptedException e) {
+    } catch (ExecutionException | InterruptedException e) {
       e.printStackTrace();
       AppLogger.error(TAG, "getItemsWithAttribute: not good");
     }
@@ -87,10 +78,7 @@ public class UserRepository {
     List<ShoppingList> shoppingLists = null;
     try {
       shoppingLists = new GetShoppingListsAsync(dao).execute(correct).get();
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "getShoppingLists: not good");
-    } catch (InterruptedException e) {
+    } catch (ExecutionException | InterruptedException e) {
       e.printStackTrace();
       AppLogger.error(TAG, "getShoppingLists: not good");
     }

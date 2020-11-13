@@ -93,9 +93,7 @@ public class MainActivity extends AppCompatActivity {
 
   private void updateUserProfile() {
     userViewModel.getCurrentUser().observe(MainActivity.this, user -> {
-      if (user != null) {
-        EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_NAME, user.getUsername());
-        EntryPoint.PREFERENCE.updateLong(PreferenceUtil.CURRENT_USER_ID, user.getId());
+      if (user == null) {
         final MaterialTextView emailView = findViewById(R.id.user_email);
         final MaterialTextView displayNameView =
             findViewById(R.id.user_display_name);
@@ -110,6 +108,11 @@ public class MainActivity extends AppCompatActivity {
         if (userImage != null) {
           new LoadImageFromBitmapAsync().execute(userImage);
         }
+      } else { // what happens when user is null?
+        redirectToAuth();
+          /*userViewModel.insert(new User());
+          User u = userViewModel.selectUserByUserNameOrEmail("username");
+          userViewModel.setCurrentUser(u);*/
       }
     });
   }
@@ -141,32 +144,6 @@ public class MainActivity extends AppCompatActivity {
 
   @Override
   public void onBackPressed() {
-    /*FragmentManager fragmentManager = getSupportFragmentManager();
-    Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
-    if (fragment != null) {
-      if (NavHostFragment.findNavController(fragment).getCurrentDestination().getId()
-          == R.id.navigation_shoppinglist_gallery_details) {
-        new MaterialAlertDialogBuilder(this)
-            .setTitle(getString(R.string.confirm_exit))
-            .setMessage(getString(R.string.info_confirm_exit_app))
-            .setPositiveButton(android.R.string.ok, (d, w) -> {
-              d.dismiss();
-
-              finish();
-
-            })
-            .setNegativeButton(android.R.string.cancel, (d, w) -> {
-              d.dismiss();
-              NavHostFragment.findNavController(fragment)
-                  .navigate(R.id.action_global_navigation_shoppinglist_gallery_details);
-            })
-            .setCancelable(false)
-            .create()
-            .show();
-      } else {
-        super.onBackPressed();
-      }
-    }*/
     if (drawer.isDrawerOpen(GravityCompat.START)) {
       drawer.closeDrawer(GravityCompat.START);
     } else {
@@ -404,20 +381,13 @@ public class MainActivity extends AppCompatActivity {
     }
   }
 
- /* private void persistLocale() {
-    final boolean isFirstTime = EntryPoint.PREFERENCE.getBoolean(FRESH_INSTALL, true);
-    if (isFirstTime) {
-      AppLogger.info(TAG, "This is the very first run? " + isFirstTime);
-      AppUtils.setLocaleDefault(this);
-      EntryPoint.PREFERENCE.updateBoolean(FRESH_INSTALL, false);
-    } else {
-      AppUtils.getLocale(this);
-      final boolean fixed = EntryPoint.PREFERENCE.getBoolean("fixed", false);
-      if (!fixed) {
-        EntryPoint.PREFERENCE.updateBoolean("fixed", true);
-        recreate();
-      }
+  private void redirectToAuth() {
+    FragmentManager fragmentManager = getSupportFragmentManager();
+    Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
+    if (fragment != null) {
+      NavHostFragment.findNavController(fragment)
+          .navigate(R.id.action_global_authFragment);
     }
-  }*/
+  }
 }
 
