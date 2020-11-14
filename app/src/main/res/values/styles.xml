@@ -72,6 +72,7 @@
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="errorEnabled">true</item>
+    <item name="errorTextColor">@color/colorError</item>
     <item name="errorTextAppearance">@style/ErrorText</item>
     <item name="android:hapticFeedbackEnabled">true</item>
     <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>>
@@ -83,6 +84,8 @@
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:hint">@string/empty</item>
+    <item name="android:selectAllOnFocus">true</item>
+    <item name="enableCopying">true</item>
     <item name="android:hapticFeedbackEnabled">true</item>
     <item name="android:imeOptions">actionNext</item>
   </style>

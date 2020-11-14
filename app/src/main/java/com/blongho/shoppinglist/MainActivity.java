@@ -41,6 +41,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textview.MaterialTextView;
+import com.google.firebase.auth.FirebaseAuth;
 import de.hdodenhof.circleimageview.CircleImageView;
 import es.dmoral.toasty.Toasty;
 
@@ -53,6 +54,7 @@ public class MainActivity extends AppCompatActivity {
   private UserViewModel userViewModel;
   private InterstitialAd interstitialAd;
   private AdsUtil adsUtil;
+  private FirebaseAuth firebaseAuth;
 
 
   @Override
@@ -61,6 +63,7 @@ public class MainActivity extends AppCompatActivity {
     //etContentView(R.layout.activity_main);
     mainBinding = ActivityMainBinding.inflate(getLayoutInflater());
     final LoadingDialog loadingDialog = LoadingDialog.getDefault(this);
+    firebaseAuth = FirebaseAuth.getInstance();
     loadingDialog.show();
     setContentView(mainBinding.getRoot());
     Toolbar toolbar =
