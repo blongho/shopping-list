@@ -37,7 +37,7 @@
           android:textAppearance="@style/TextAppearance.AppCompat.Large" />
         <Button
           android:id="@+id/button_create_list"
-          style="@style/Widget.AppCompat.Button.Borderless"
+          style="@style/MyButtonFullWidth"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
           android:onClick="@{()->fragment.addList()}"

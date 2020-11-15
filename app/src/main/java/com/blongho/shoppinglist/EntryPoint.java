@@ -7,6 +7,7 @@ import android.content.res.Configuration;
 import android.os.Build.VERSION_CODES;
 import android.os.Bundle;
 import androidx.multidex.MultiDexApplication;
+import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.google.firebase.analytics.FirebaseAnalytics;
 
@@ -68,6 +69,7 @@ public class EntryPoint extends MultiDexApplication {
     createNotificationChannel();
     PREFERENCE = PreferenceUtil.getInstance(getApplicationContext());
     ANALYTICS = FirebaseAnalytics.getInstance(getApplicationContext());
+    AppUtils.setLocaleDefault(this);
   }
 
   @Override

@@ -40,7 +40,7 @@ import java.util.List;
 public class CompletedItemsFragment extends Fragment implements
     OnItemMenuClickListener {
 
-  private static final String TAG = "FragmentHome";
+  private static final String TAG = Class.class.getSimpleName().toUpperCase();
   private AdapterListItems adapterItems;
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;

@@ -192,4 +192,8 @@
   <string name="add_list">Skapa inköpslista</string>
   <string name="completed_list">Avklarade listor</string>
   <string name="logo_text">Logo</string>
+  <string name="welcome">Bien venu</string>
+  <string name="invalid_email">Ogiltig e-postadress</string>
+  <string name="app_send_author_email">Skicka mig ett mail</string>
+  <string name="delete_shopping_lists_prompt">Detta tar bort alla dina listor och objekt. Det är inte möjligt att hämta detta i ett senare skede!</string>
 </resources>

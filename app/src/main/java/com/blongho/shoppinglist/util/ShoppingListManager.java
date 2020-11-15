@@ -7,8 +7,10 @@ import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
+import com.blongho.shoppinglist.service.DatabaseUpdateService;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
+import com.google.android.material.snackbar.Snackbar;
 import java.util.List;
 
 public class ShoppingListManager {
@@ -18,8 +20,7 @@ public class ShoppingListManager {
   private final View view;
   private ItemViewModel itemViewModel;
 
-  public ShoppingListManager(
-      final ShoppingListViewModel listViewModel, final View view) {
+  public ShoppingListManager(final ShoppingListViewModel listViewModel, final View view) {
     this.listViewModel = listViewModel;
     this.view = view;
   }
@@ -39,7 +40,7 @@ public class ShoppingListManager {
   }
 
 
-  public void deleteAllItemsInList(ShoppingList shoppingList) {
+  public void deleteAllItemsInList(final ShoppingList shoppingList) {
     List<Item> items = shoppingList.getItems();
     Stream.of(items).forEach(
         item -> {
@@ -49,7 +50,7 @@ public class ShoppingListManager {
     );
   }
 
-  public void markAllItemsInListAsComplete(ShoppingList shoppingList) {
+  public void markAllItemsInListAsComplete(final ShoppingList shoppingList) {
     List<Item> items = shoppingList.getItems();
     Stream.of(items).forEach(
         item -> {
@@ -59,9 +60,36 @@ public class ShoppingListManager {
     );
   }
 
-  public void deleteList(ShoppingList shoppingList) {
+  public void deleteList(final ShoppingList shoppingList) {
     shoppingList.setDeleted(true);
     listViewModel.update(shoppingList);
+    Snackbar.make(view, shoppingList.getName() + " deleted", Snackbar.LENGTH_LONG)
+        .setAction(view.getContext().getString(R.string.undo), v -> {
+          shoppingList.setDeleted(false);
+          listViewModel.update(shoppingList);
+        });
     AppLogger.info(TAG, shoppingList.getName() + " deleted ");
+
+  }
+
+  public void reuse(final ShoppingList shoppingList) {
+    final ShoppingList copy = new ShoppingList(shoppingList.getName() +"_"+ listViewModel.count(),
+        shoppingList.getUserId());
+    listViewModel.insert(copy);
+    final List<Item> items = shoppingList.getItems();
+    for (final Item item : items) {
+      Item it = new Item(item.getName(), item.getCategory(), false, item.getCost());
+      it.setDescription(item.getDescription());
+      itemViewModel.insert(it);
+      DatabaseUpdateService
+          .insert(itemViewModel.getApplication(), copy.getName(), itemViewModel.getItemByName(it.getName()).getName());
+    }
+    listViewModel.update(copy);
+    listViewModel.setCurrentList(copy);
+    Bundle bundle = new Bundle();
+    bundle.putString("label", copy.getName());
+    Navigation.findNavController(view)
+        .navigate(R.id.action_global_navigation_shoppinglist_gallery_details, bundle);
+    AppLogger.info(TAG, "Going for details of " + shoppingList.getName());
   }
 }

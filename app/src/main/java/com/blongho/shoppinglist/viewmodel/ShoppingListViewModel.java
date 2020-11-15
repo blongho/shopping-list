@@ -9,6 +9,7 @@ import androidx.lifecycle.MutableLiveData;
 import com.blongho.shoppinglist.database.local.ShoppingListRepository;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
+import java.util.Date;
 import java.util.List;
 
 public class ShoppingListViewModel extends AndroidViewModel {
@@ -34,6 +35,10 @@ public class ShoppingListViewModel extends AndroidViewModel {
   }
 
   public void update(final ShoppingList... shoppingLists) {
+    for (final ShoppingList shoppingList : shoppingLists) {
+      shoppingList.setUpdated(true);
+      shoppingList.setUpdatedAt(new Date());
+    }
     repository.update(shoppingLists);
   }
 

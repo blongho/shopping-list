@@ -34,6 +34,14 @@ public class Item extends BaseModel {
   private double quantity;
   private double unitCost;
 
+  /**
+   * Instantiates a new Item.
+   *
+   * @param name the name
+   * @param category the category
+   * @param isBought the is bought
+   * @param cost the cost
+   */
   @Ignore
   public Item(final String name, final String category, final boolean isBought, final double cost) {
     super();
@@ -46,20 +54,41 @@ public class Item extends BaseModel {
   }
 
 
+  /**
+   * Instantiates a new Item.
+   *
+   * @param name the name
+   * @param category the category
+   * @param cost the cost
+   */
   @Ignore
   public Item(final String name, final String category, final double cost) {
     this(name, category, false, cost);
   }
 
+  /**
+   * Instantiates a new Item.
+   *
+   * @param name the name
+   */
   @Ignore
   public Item(final String name) {
     this(name, "undefined", 0);
   }
 
+  /**
+   * Instantiates a new Item.
+   */
   public Item() {
     this("", "", 0.0);
   }
 
+  /**
+   * Clone item.
+   *
+   * @param item the item
+   * @return the item
+   */
   @Ignore
   public static Item clone(final Item item) {
     Item other = new Item(item.name, item.category, item.isBought, item.cost);
@@ -74,68 +103,148 @@ public class Item extends BaseModel {
     return other;
   }
 
+  /**
+   * Gets id.
+   *
+   * @return the id
+   */
   public long getId() {
     return id;
   }
 
+  /**
+   * Sets id.
+   *
+   * @param id the id
+   */
   public void setId(final long id) {
     this.id = id;
   }
 
+  /**
+   * Gets name.
+   *
+   * @return the name
+   */
   public String getName() {
     return name;
   }
 
+  /**
+   * Sets name.
+   *
+   * @param name the name
+   */
   public void setName(final String name) {
     this.name = (name.isEmpty() ? name : name.trim());
   }
 
+  /**
+   * Gets category.
+   *
+   * @return the category
+   */
   public String getCategory() {
     return category;
   }
 
+  /**
+   * Sets category.
+   *
+   * @param category the category
+   */
   public void setCategory(final String category) {
     this.category = (category.isEmpty() ? category : category.trim());
   }
 
+  /**
+   * Is bought boolean.
+   *
+   * @return the boolean
+   */
   public boolean isBought() {
     return isBought;
   }
 
+  /**
+   * Sets bought.
+   *
+   * @param bought the bought
+   */
   public void setBought(final boolean bought) {
     isBought = bought;
   }
 
+  /**
+   * Gets cost.
+   *
+   * @return the cost
+   */
   @Bindable
   public double getCost() {
     return cost;
   }
 
+  /**
+   * Sets cost.
+   *
+   * @param cost the cost
+   */
   public void setCost(final double cost) {
     this.cost = cost;
     notifyPropertyChanged(BR.cost);
   }
 
+  /**
+   * Gets description.
+   *
+   * @return the description
+   */
   public String getDescription() {
     return description;
   }
 
+  /**
+   * Sets description.
+   *
+   * @param description the description
+   */
   public void setDescription(final String description) {
     this.description = (description.isEmpty() ? description : description.trim());
   }
 
+  /**
+   * Gets quantity.
+   *
+   * @return the quantity
+   */
   public double getQuantity() {
     return quantity;
   }
 
+  /**
+   * Sets quantity.
+   *
+   * @param quantity the quantity
+   */
   public void setQuantity(final double quantity) {
     this.quantity = quantity;
   }
 
+  /**
+   * Gets unit cost.
+   *
+   * @return the unit cost
+   */
   public double getUnitCost() {
     return unitCost;
   }
 
+  /**
+   * Sets unit cost.
+   *
+   * @param unitCost the unit cost
+   */
   public void setUnitCost(final double unitCost) {
     this.unitCost = unitCost;
   }

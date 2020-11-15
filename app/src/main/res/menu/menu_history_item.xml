@@ -12,7 +12,7 @@
     android:icon="@android:drawable/ic_menu_share"
     android:orderInCategory="101"
     android:title="@string/title_share_shopping_list" />
-  <!--
+
   <item
     android:id="@+id/menu_shopping_list_edit_name"
     android:icon="@android:drawable/edit_text"
@@ -23,5 +23,5 @@
     android:id="@+id/menu_shopping_list_delete"
     android:icon="@android:drawable/ic_delete"
     android:orderInCategory="103"
-    android:title="@string/title_delete_shopping_list" />-->
+    android:title="@string/title_delete_shopping_list" />
 </menu>

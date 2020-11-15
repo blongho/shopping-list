@@ -77,7 +77,7 @@ public class MainActivity extends AppCompatActivity {
     adsUtil = new AdsUtil(mainBinding.adsContainer, this);
     initAds();
     loadingDialog.close();
-    //persistLocale();
+    updateLocal();
   }
 
   private void applyThemeColors() {
@@ -93,7 +93,7 @@ public class MainActivity extends AppCompatActivity {
 
   private void updateUserProfile() {
     userViewModel.getCurrentUser().observe(MainActivity.this, user -> {
-      if (user == null) {
+      if (user != null) {
         final MaterialTextView emailView = findViewById(R.id.user_email);
         final MaterialTextView displayNameView =
             findViewById(R.id.user_display_name);
@@ -110,9 +110,6 @@ public class MainActivity extends AppCompatActivity {
         }
       } else { // what happens when user is null?
         redirectToAuth();
-          /*userViewModel.insert(new User());
-          User u = userViewModel.selectUserByUserNameOrEmail("username");
-          userViewModel.setCurrentUser(u);*/
       }
     });
   }
@@ -231,6 +228,7 @@ public class MainActivity extends AppCompatActivity {
   protected void onResume() {
     //persistLocale();
     super.onResume();
+    updateLocal();
   }
 
   public void termsOfService(MenuItem item) {
@@ -368,7 +366,12 @@ public class MainActivity extends AppCompatActivity {
   @Override
   protected void onPause() {
     super.onPause();
-    //persistLocale();
+    persistLocale();
+  }
+
+  private void persistLocale() {
+    final String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
+    EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_LANGUAGE, lang);
   }
 
 
@@ -388,6 +391,23 @@ public class MainActivity extends AppCompatActivity {
       NavHostFragment.findNavController(fragment)
           .navigate(R.id.action_global_authFragment);
     }
+  }
+
+  private void updateLocal() {
+    /*final String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
+    String tag = "en_US";
+    if (lang.equalsIgnoreCase("fr")) {
+      tag = "fr_BE";
+    } else if (lang.equalsIgnoreCase("sv")) {
+      tag = "sv_SE";
+    }
+    Locale locale = Locale.forLanguageTag(tag);
+    final Resources resources = getResources();
+    final Configuration configuration = resources.getConfiguration();
+    configuration.setLocale(locale);
+    resources.updateConfiguration(configuration, null);*/
+    AppUtils.setLocaleDefault(this);
+    //AppLogger.info(TAG, locale.toLanguageTag());
   }
 }
 

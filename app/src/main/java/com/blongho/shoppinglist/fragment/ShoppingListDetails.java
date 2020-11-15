@@ -24,7 +24,7 @@ import java.util.List;
  */
 public class ShoppingListDetails extends Fragment {
 
-  private static final String TAG = "ShoppingListDetails";
+  private static final String TAG = Class.class.getSimpleName().toUpperCase();
 
   public ShoppingListDetails() {
     // Required empty public constructor

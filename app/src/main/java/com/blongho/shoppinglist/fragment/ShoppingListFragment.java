@@ -13,7 +13,6 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import androidx.navigation.fragment.NavHostFragment;
@@ -25,9 +24,7 @@ import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter.ShoppingListItemListener;
 import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListGalleryBinding;
-import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
-import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
@@ -44,7 +41,7 @@ import java.util.List;
 public class ShoppingListFragment extends Fragment implements
     ShoppingListItemListener {
 
-  private static final String TAG = "ShoppingListGalleryFrag";
+  private static final String TAG = Class.class.getSimpleName().toUpperCase();
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
   private LayoutFragmentShoppingListGalleryBinding binding;
@@ -87,7 +84,7 @@ public class ShoppingListFragment extends Fragment implements
         Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_authFragment);
         AppLogger.error(TAG, "onChanged: Current user is null");
       } else {
-        AppLogger.info(TAG, "Current user " + user);
+        AppLogger.info(TAG, "Current user " + user.getId());
         binding.setUser(user);
         final List<ShoppingList> shoppingLists = listViewModel
             .getShoppingListsByUserId(user.getId());
@@ -96,15 +93,14 @@ public class ShoppingListFragment extends Fragment implements
                 .sorted((a, b) -> Boolean.compare(a.isCompleted(), b.isCompleted()))
                 .toList();
 
-        if (notDeleted.isEmpty()) {
-          binding.galleryNoShoppingList.setVisibility(View.VISIBLE);
-          binding.fabAddList.setVisibility(View.GONE);
-          binding.galleryNoShoppingList.setOnClickListener(v -> addList());
-        } else {
-          binding.galleryNoShoppingList.setVisibility(View.GONE);
-          binding.fabAddList.setVisibility(View.VISIBLE);
-          EntryPoint.PREFERENCE.updateBoolean(USER_HAS_MORE_THAN_ONE_LIST, true);
+        boolean allComplete = Stream.of(notDeleted).allMatch(ShoppingList::isCompleted);
+        if (allComplete) {
+          Snackbar.make(binding.getRoot(), "All list complete", Snackbar.LENGTH_INDEFINITE).setAction("close",
+              v -> {
+                v.setVisibility(View.GONE);
+              });
         }
+
         adapter.submitList(notDeleted);
 
         binding.setFragment(this);
@@ -113,6 +109,18 @@ public class ShoppingListFragment extends Fragment implements
       }
     });
     adsUtil = new AdsUtil(binding.adsContainer, requireContext());
+
+    listViewModel.count().observe(getViewLifecycleOwner(), count->{
+      if(count < 1){
+          binding.galleryNoShoppingList.setVisibility(View.VISIBLE);
+          binding.fabAddList.setVisibility(View.GONE);
+          binding.galleryNoShoppingList.setOnClickListener(v -> addList());
+        } else {
+          binding.galleryNoShoppingList.setVisibility(View.GONE);
+          binding.fabAddList.setVisibility(View.VISIBLE);
+          EntryPoint.PREFERENCE.updateBoolean(USER_HAS_MORE_THAN_ONE_LIST, true);
+        }
+    });
   }
 
   @Override
@@ -153,17 +161,23 @@ public class ShoppingListFragment extends Fragment implements
       addList();
       return true;
     } else if (item.getItemId() == R.id.menu_gallery_delete_all) {
-      LiveData<User> userLiveData = userViewModel.getCurrentUser();
-      //long userid = EntryPoint.PREFERENCE.getLong(PreferenceUtil.CURRENT_USER_ID, 0L);
-      final List<ShoppingList> listsByUser =
-          userViewModel.getShoppingLists((int) userLiveData.getValue().getId());
-      if (listsByUser != null && !listsByUser.isEmpty()) {
-        Stream.of(listsByUser).forEach(listViewModel::delete);
-        Navigation.findNavController(requireView())
-            .navigate(R.id.action_global_shoppingListGalleryFragment);
-      } else {
-        Toasty.warning(requireContext(), getString(R.string.shopping_list_empty)).show();
-      }
+      listViewModel.count().observe(getViewLifecycleOwner(), count -> {
+        if (count > 0) {
+          new MaterialAlertDialogBuilder(requireContext())
+              .setTitle(getString(R.string.confirm))
+              .setMessage(getString(R.string.delete_shopping_lists_prompt))
+              .setNegativeButton(android.R.string.no, (d, w) -> d.dismiss())
+              .setPositiveButton(android.R.string.ok, (v, w) -> {
+                listViewModel.deleteAll();
+                Navigation.findNavController(requireView())
+                    .navigate(R.id.action_global_shoppingListGalleryFragment);
+              })
+              .create()
+              .show();
+        } else {
+          Toasty.warning(requireContext(), getString(R.string.no_shopping_lists)).show();
+        }
+      });
       return true;
     }
     return super.onOptionsItemSelected(item);
@@ -208,17 +222,7 @@ public class ShoppingListFragment extends Fragment implements
   }
 
   private void reuse(final ShoppingList shoppingList) {
-    Bundle bundle = new Bundle();
-    bundle.putString("label", shoppingList.getName());
-    final List<Item> itemList = shoppingList.getItems();
-    final Item[] items = itemList.toArray(new Item[0]);
-    Stream.of(items).forEach(item -> item.setBought(false));
-    itemViewModel.update(items);
-
-    listViewModel.setCurrentList(shoppingList);
-    Navigation.findNavController(requireView())
-        .navigate(R.id.action_global_navigation_fragment_shopping_list_details, bundle);
-    AppLogger.info(TAG, "Going for details of " + shoppingList.getName());
+    listManager.reuse(shoppingList);
   }
 
   /**

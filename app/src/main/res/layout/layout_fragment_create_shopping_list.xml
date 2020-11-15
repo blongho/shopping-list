@@ -61,7 +61,7 @@
 
       <Button
         android:id="@+id/button_create_list"
-        style="?android:attr/borderlessButtonStyle"
+        style="@style/MyButtonFullWidth"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="end"

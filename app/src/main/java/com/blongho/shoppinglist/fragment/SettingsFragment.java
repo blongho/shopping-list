@@ -1,8 +1,6 @@
 package com.blongho.shoppinglist.fragment;
 
 import android.app.Activity;
-import android.content.res.Configuration;
-import android.content.res.Resources;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -14,14 +12,14 @@ import androidx.preference.PreferenceFragmentCompat;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.util.AppLogger;
+import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.PreferenceUtil;
-import java.util.Locale;
 
 public class SettingsFragment extends PreferenceFragmentCompat {
 
-  private final String TAG = "SettingsFragment";
+  private static final String TAG = Class.class.getSimpleName().toUpperCase();
 
-  private OnBackPressedCallback callback = new OnBackPressedCallback(true) {
+  private final OnBackPressedCallback callback = new OnBackPressedCallback(true) {
     @Override
     public void handleOnBackPressed() {
       NavHostFragment.findNavController(requireParentFragment())
@@ -64,12 +62,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
   private void update(final String lang) {
     EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_LANGUAGE, lang);
-
-    Locale locale = new Locale(lang);
-    final Resources resources = getResources();
-    final Configuration configuration = resources.getConfiguration();
-    configuration.setLocale(locale);
-    resources.updateConfiguration(configuration, null);
+    AppUtils.setLocaleDefault(requireContext());
     Activity activity = requireActivity();
     new Handler(Looper.getMainLooper()).post(activity::recreate);
   }

@@ -7,11 +7,10 @@
     android:id="@+id/navigation_shopping_list_gallery"
     android:icon="@drawable/ic_shopping_cart"
     android:title="@string/title_shopping_list_gallery" />
-  <!--
     <item
       android:id="@+id/navigation_shopping_list_history"
       android:icon="@drawable/ic_shopping_cart"
-      android:title="@string/completed_list" />-->
+      android:title="@string/completed_list" />
   <item android:title="@string/communicate">
     <menu>
       <item
@@ -34,15 +33,20 @@
 
   <item android:title="@string/title_settings">
     <menu>
-      <item
+      <!--<item
         android:id="@+id/navigation_settings"
         android:icon="@drawable/ic_settings"
-        android:title="@string/title_settings" />
+        android:title="@string/title_settings" />-->
+      <item
+        android:id="@+id/navigation_settings"
+        android:icon="@drawable/ic_language"
+        android:title="@string/settings_title_language" />
       <item
         android:id="@+id/navigation_profile"
         android:icon="@drawable/ic_person"
         android:onClick="editProfile"
         android:title="@string/pref_title_user_profile" />
+
     </menu>
   </item>
   <item android:title="@string/privacy_security">
@@ -64,7 +68,7 @@
     <menu>
       <item
         android:id="@+id/navigation_about"
-        android:icon="@drawable/ic_info"
+        android:icon="@drawable/ic_about"
         android:title="@string/menu_about_shopping_list" />
     </menu>
   </item>

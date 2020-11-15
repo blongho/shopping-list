@@ -37,8 +37,7 @@ import java.util.regex.Pattern;
 
 public class AppUtils {
 
-  private static final String TAG = "com.blongho.shoppinglist.AppUtils";
-
+  private final static String TAG = Class.class.getSimpleName().toUpperCase();
   /**
    * Validate a password. Conditions for valid password <br>
    * <ul>
@@ -151,7 +150,13 @@ public class AppUtils {
     if (number == 0) {
       return "";
     }
-    final Locale current = context.getResources().getConfiguration().locale;
+    String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
+    if (!(lang.equalsIgnoreCase("en") || lang.equalsIgnoreCase("fr") || lang.equalsIgnoreCase("sv"))) {
+      lang = "en";
+    }
+    final Locale current = new Locale(lang);
+    Locale.setDefault(current);
+    AppLogger.info(TAG, current.toLanguageTag());
     NumberFormat numberFormat = NumberFormat.getCurrencyInstance(current);
     numberFormat.setMaximumFractionDigits(2);
     return numberFormat.format(number);
@@ -160,6 +165,7 @@ public class AppUtils {
 
   public static void getLocale(Context context) {
     final String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
+
     Locale locale = new Locale(lang);
     final Resources resources = context.getResources();
     final Configuration configuration = resources.getConfiguration();
@@ -168,14 +174,20 @@ public class AppUtils {
   }
 
   public static void setLocaleDefault(Context context) {
-    final Locale locale = context.getResources().getConfiguration().locale;
+    String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
+    if (!(lang.equalsIgnoreCase("en") || lang.equalsIgnoreCase("fr") || lang.equalsIgnoreCase("sv"))) {
+      lang = "en";
+    }
+    final Locale locale = new Locale(lang);
+    Locale.setDefault(locale);
     Resources resources = context.getResources();
     Configuration configuration = resources.getConfiguration();
     configuration.setLocale(locale);
     resources.updateConfiguration(configuration, null);
-    AppLogger.info(TAG, "setLocale: current language is " + locale.getLanguage());
     EntryPoint.PREFERENCE
-        .updateString(PreferenceUtil.CURRENT_LANGUAGE, locale.getLanguage());
+        .updateString(PreferenceUtil.CURRENT_LANGUAGE, lang);
+    AppLogger.info(TAG, "setLocale: current language is " + locale.getDisplayName());
+
   }
 
   public static void shareTextToOtherApps(@NonNull Context context, final String textToShare,
@@ -364,4 +376,5 @@ public class AppUtils {
       return null;
     }
   }
+
 }

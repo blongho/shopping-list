@@ -57,7 +57,7 @@ public class ListItemsFragment extends Fragment implements
     OnItemMenuClickListener,
     OnEditorActionListener {
 
-  private static final String TAG = "ShoppingListItemsFragme";
+  private static final String TAG = Class.class.getSimpleName().toUpperCase();
   private ItemViewModel itemViewModel;
   private AdapterListItems adapterItem;
   private ShoppingListViewModel listViewModel;

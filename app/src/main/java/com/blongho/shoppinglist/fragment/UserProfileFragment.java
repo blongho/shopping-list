@@ -51,7 +51,7 @@ import pub.devrel.easypermissions.EasyPermissions;
  */
 public class UserProfileFragment extends Fragment implements EasyPermissions.PermissionCallbacks {
 
-  private static final String TAG = "UserProfileFragment";
+  private static final String TAG = Class.class.getSimpleName().toUpperCase();
   private static final int CAMERA_CAPTURE_IMAGE_REQUEST_CODE = 100;
   private static final int RC_CAMERA_AND_LOCATION = 101;
   private LayoutFragmentUserProfileBinding binding;
@@ -59,7 +59,7 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
   private Uri outputFileUri;
   private ImageView imageView;
   private AdsUtil adsUtil;
-  private OnBackPressedCallback callback = new OnBackPressedCallback(true) {
+  private final OnBackPressedCallback callback = new OnBackPressedCallback(true) {
     @Override
     public void handleOnBackPressed() {
       NavHostFragment.findNavController(requireParentFragment())

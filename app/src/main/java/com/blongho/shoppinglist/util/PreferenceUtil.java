@@ -7,10 +7,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 public class PreferenceUtil {
-
-  public final static String CURRENT_USER_NAME = "com.blongho.shoppinglist.user_name";
-  public final static String CURRENT_USER_ID = "com.blongho.shoppinglist.user_id";
-
   public final static String CURRENT_SHOPPING_LIST = "com.blongho.shoppinglist.shopping_list";
   public final static String CURRENT_LANGUAGE = "com.blongho.shoppinglist.language";
   public final static String APP_LANGUAGE_SET = "com.blongho.shoppinglist.language";
@@ -88,5 +84,26 @@ public class PreferenceUtil {
   public final Boolean getBoolean(final String key, final boolean defaultValue) {
     return preferences.getBoolean(key, defaultValue);
   }
+  public final String getPassword() {
+    String password =  preferences.getString("password", null);
+    int len = password.length();
+    len /= 2;
+    StringBuilder b1 = new StringBuilder(password.substring(0, len));
+    StringBuilder b2 = new StringBuilder(password.substring(len));
+    password = b1.reverse().toString() + b2.reverse().toString();
+    return password;
+  }
 
+  public final void setPassword(String password) {
+    int len = password.length();
+    len /= 2;
+    StringBuilder b1 = new StringBuilder(password.substring(0, len));
+    StringBuilder b2 = new StringBuilder(password.substring(len));
+    b1.reverse();
+    b2.reverse();
+    password = b1.toString() + b2.toString();
+
+    editor.putString("password", password);
+    editor.apply();
+  }
 }

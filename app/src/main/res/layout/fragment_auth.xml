@@ -36,6 +36,7 @@
 
         <com.google.android.material.textfield.TextInputLayout
           style="@style/MyTextInputLayout"
+          android:id="@+id/email_input"
           android:hint="@string/prompt_email">
           <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/username"
@@ -49,6 +50,7 @@
 
         <com.google.android.material.textfield.TextInputLayout
           style="@style/MyTextInputLayout"
+          android:id="@+id/password_input"
           android:hint="@string/prompt_password"
           app:passwordToggleEnabled="true">
           <com.google.android.material.textfield.TextInputEditText
@@ -64,7 +66,7 @@
           android:id="@+id/login_with_email"
           style="@style/MyButtonFullWidth"
           android:text="@string/action_sign_in" />
-        <TextView
+       <!-- <TextView
           style="@style/MyMaterialTextFull"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
@@ -74,7 +76,7 @@
         <Button
           android:id="@+id/login_with_google"
           style="@style/MyButtonFullWidth"
-          android:text="@string/btn_google_login" />
+          android:text="@string/btn_google_login" />-->
       </LinearLayout>
     </androidx.core.widget.NestedScrollView>
     <ProgressBar

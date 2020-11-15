@@ -33,7 +33,7 @@ import java.util.Date;
 public class CreateShoppingListFragment extends Fragment implements OnEditorActionListener {
 
   public static final String EDITABLE_LIST = "list_to_edit";
-  private static final String TAG = "CreateShoppingListFragm";
+  private static final String TAG = Class.class.getSimpleName().toUpperCase();
   private LayoutFragmentCreateShoppingListBinding binding;
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;

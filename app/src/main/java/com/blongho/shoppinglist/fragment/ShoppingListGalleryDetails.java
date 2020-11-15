@@ -31,7 +31,7 @@ import java.util.List;
  */
 public class ShoppingListGalleryDetails extends Fragment {
 
-  private static final String TAG = "ShoppingListGalleryDetails";
+  private static final String TAG = Class.class.getSimpleName().toUpperCase();
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
 

@@ -20,6 +20,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:layout_margin="@dimen/spacing_16dp"
     tools:context=".ui.fragment.ShoppingListCompletedItems">
     <com.google.android.material.textview.MaterialTextView
       android:id="@+id/recycler_empty_note"

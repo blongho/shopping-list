@@ -17,7 +17,7 @@ public class RemoteAuthRepository {
 
   private final Context ctx;
   private static final String TAG = "RemoteAuthRepository";
-  private FirebaseAuth auth;
+  private final FirebaseAuth auth;
   private static volatile RemoteAuthRepository instance;
   final ProgressBar loading;
 

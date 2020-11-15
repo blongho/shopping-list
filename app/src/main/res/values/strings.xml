@@ -47,7 +47,7 @@
   <string name="prompt_password">Password*</string>
   <string name="action_sign_in">Sign in or register</string>
   <string name="action_sign_in_short">Sign in</string>
-  <string name="welcome" translatable="false">%1$s, %2$s!</string>
+  <string name="welcome">%1$s, %2$s!</string>
   <string name="invalid_username">Not a valid username</string>
   <string name="invalid_password">Password must be >8 characters</string>
   <string name="login_failed">Login failed</string>
@@ -74,7 +74,7 @@
   <string name="hint_add_item">Add an item</string>
   <string name="title_app_settings">Preferences</string>
   <string name="pref_title_user_profile">Profile</string>
-  <string name="profile_user_email" translatable="false">email@example.com</string>
+  <string name="profile_user_email" translatable="false">@string/empty</string>
   <string name="profile_user_name">anonymous</string>
   <string name="btn_google_login">Continue with Google</string>
   <string name="hint_user_profile_username">Display name</string>
@@ -196,7 +196,6 @@
   <string name="author_social_url_linkedIn" translatable="false">https://www.linkedin.com/in/blongho</string>
   <string name="app_author">Author</string>
   <string name="app_version" translatable="false">Version</string>
-  <string name="app_send_author_email" translatable="false">Send me an email</string>
   <string name="author_social_handle_twitter" translatable="false">&#64;blongho</string>
   <string name="author_social_handle_github" translatable="false">&#64;blongho</string>
   <string name="author_social_handle_linkedIn" translatable="false">&#64;blongho</string>
@@ -247,4 +246,6 @@
   <string name="completed_list">Completed Lists</string>
   <string name="logo_text">Logo</string>
   <string name="invalid_email">Invalid email</string>
+  <string name="app_send_author_email">Send me an email</string>
+  <string name="delete_shopping_lists_prompt">This will delete all your lists and items. It is not possible to retrieve this at a later stage!</string>
 </resources>

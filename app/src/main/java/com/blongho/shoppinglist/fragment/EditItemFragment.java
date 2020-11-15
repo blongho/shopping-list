@@ -33,7 +33,7 @@ public class EditItemFragment extends Fragment implements
     OnEditorActionListener {
 
   public static final String CURRENT_ITEM = "current_item";
-  private static final String TAG = "EditItemFragment";
+  private static final String TAG = Class.class.getSimpleName().toUpperCase();
   private LayoutFragmentEditItemBinding binding;
   private ItemViewModel itemViewModel;
   private ShoppingListViewModel listViewModel;
