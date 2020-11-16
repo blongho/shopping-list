@@ -26,6 +26,7 @@ import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
+import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.EntryPoint;
@@ -42,7 +43,6 @@ import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.ItemManager;
-import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
@@ -437,7 +437,8 @@ public class ListItemsFragment extends Fragment implements
   }
 
   private void promptForCurrency() {
-    boolean showCurrency = EntryPoint.PREFERENCE.getBoolean(PreferenceUtil.SHOW_CURRENCY, false);
+    boolean showCurrency =
+        PreferenceManager.getDefaultSharedPreferences(requireContext()).getBoolean(getString(R.string.pref_key_show_currency), false);
     if (!showCurrency) {
       new MaterialAlertDialogBuilder(requireContext())
           .setTitle(getString(R.string.pref_title_show_currency))

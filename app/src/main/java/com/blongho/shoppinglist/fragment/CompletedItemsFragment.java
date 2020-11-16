@@ -70,6 +70,13 @@ public class CompletedItemsFragment extends Fragment implements
     adapterItems.setListener(this);
     recyclerView.setAdapter(adapterItems);
     recyclerView.setPreserveFocusAfterLayout(true);
+
+    return binding.getRoot();
+  }
+
+  @Override
+  public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
+    super.onViewCreated(view, savedInstanceState);
     listViewModel.getItemsWithShoppingListId(listViewModel.getCurrentList().getValue().getId())
         .observe(getViewLifecycleOwner(), items -> {
           final int sortType = EntryPoint.PREFERENCE.getInteger(SORT_TYPE, 0);
@@ -79,10 +86,13 @@ public class CompletedItemsFragment extends Fragment implements
               .filterNot(Item::isDeleted)
               .toList();
           if (inCompletedItems.isEmpty()) {
-            binding.recyclerEmptyNote.setText(getString(R.string.no_completed_items,
-                binding.getShoppingList().getName()));
+            if (binding.getShoppingList() != null) {
+              binding.recyclerEmptyNote.setText(getString(R.string.no_completed_items,
+                  binding.getShoppingList().getName()));
+            }
             binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
             binding.metaContainer.setVisibility(View.GONE);
+
           } else {
             binding.recyclerEmptyNote.setVisibility(View.GONE);
             binding.metaContainer.setVisibility(View.VISIBLE);
@@ -101,7 +111,6 @@ public class CompletedItemsFragment extends Fragment implements
         });
     setHasOptionsMenu(true);
     adsUtil = new AdsUtil(binding.adsContainer, requireContext());
-    return binding.getRoot();
   }
 
   @Override

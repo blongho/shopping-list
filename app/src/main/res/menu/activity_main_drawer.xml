@@ -42,9 +42,8 @@
         android:icon="@drawable/ic_language"
         android:title="@string/action_settings" />
       <item
-        android:id="@+id/navigation_profile"
+        android:id="@+id/navigation_user_profile"
         android:icon="@drawable/ic_person"
-        android:onClick="editProfile"
         android:title="@string/pref_title_user_profile" />
 
     </menu>
