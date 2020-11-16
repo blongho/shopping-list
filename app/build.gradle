@@ -10,8 +10,8 @@ android {
         applicationId "com.blongho.shoppinglist"
         minSdkVersion 21
         targetSdkVersion 30
-        versionCode 11
-        versionName "1.2.8"
+        versionCode 12
+        versionName "1.2.9"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         javaCompileOptions {
@@ -20,7 +20,7 @@ android {
             }
         }
         vectorDrawables.useSupportLibrary = true
-        //resConfigs "en", "fr", "sv"
+        resConfigs "en", "fr", "sv"
     }
 
     buildTypes {
