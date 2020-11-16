@@ -270,21 +270,13 @@ public class ListItemsFragment extends Fragment implements
 
   @Override
   public void OnItemMenuClicked(final Item item, final MenuItem menuItem) {
-    switch (menuItem.getItemId()) {
-      case R.id.menu_shop_item_edit:
-        itemManager.editItem(item);
-        break;
-      case R.id.menu_shop_item_delete:
-        deleteItem(item);
-        break;
-      case R.id.menu_shop_item_done:
-        itemManager.markItemComplete(item);
-        /*
-        Navigation.findNavController(requireView())
-            .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
-
-         */
-        break;
+    int id = menuItem.getItemId();
+    if (id == R.id.menu_shop_item_edit) {
+      itemManager.editItem(item);
+    } else if (id == R.id.menu_shop_item_done) {
+      itemManager.markItemComplete(item);
+    } else if (id == R.id.menu_shop_item_delete) {
+      deleteItem(item);
     }
 
   }
@@ -320,30 +312,28 @@ public class ListItemsFragment extends Fragment implements
 
   @Override
   public boolean onOptionsItemSelected(@NonNull final MenuItem item) {
-    switch (item.getItemId()) {
-      case R.id.menu_shopping_list_share:
-        AppUtils.shareTextToOtherApps(requireContext(),
-            binding.getShoppingList().printable(requireContext()),
-            requireContext().getString(R.string.title_share_shopping_list_with_friends,
-                binding.getShoppingList().getName()));
-        return true;
-      case R.id.menu_shopping_list_edit_name:
-        listManager.renameList(binding.getShoppingList());
-        return true;
-        /*
-      case R.id.menu_shopping_complete_all:
-        listManager.markAllItemsInListAsComplete(binding.getShoppingList());
-        return true;*/
-      case R.id.menu_shopping_delete_all:
-        listManager.deleteAllItemsInList(binding.getShoppingList());
-        return true;
+    final int id = item.getItemId();
+    if (id == R.id.menu_shopping_list_share) {
+      AppUtils.shareTextToOtherApps(requireContext(),
+          binding.getShoppingList().printable(requireContext()),
+          requireContext().getString(R.string.title_share_shopping_list_with_friends,
+              binding.getShoppingList().getName()));
+      return true;
+    } else if (id == R.id.menu_shopping_list_edit_name) {
+      listManager.renameList(binding.getShoppingList());
+      return true;
+    } else if (id == R.id.menu_shopping_delete_all) {
+      listManager.deleteAllItemsInList(binding.getShoppingList());
+      return true;
+    } else if (id == R.id.menu_shopping_list_sort) {
+      performSort();
+      return true;
 
-      case R.id.menu_shopping_list_sort:
-        performSort();
-        return true;
-      default:
-        return super.onOptionsItemSelected(item);
-    }
+    } /*else if (id == R.id.show_cost_currency) {
+      EntryPoint.PREFERENCE.updateBoolean(SHOW_CURRENCY, true);
+      return true;
+    }*/
+    return super.onOptionsItemSelected(item);
   }
 
   private void performSort() {

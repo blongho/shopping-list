@@ -18,6 +18,7 @@ public class PreferenceUtil {
   public static final String APP_OPENED = "com.blongho.shoppinglist.app_opened";
   public static final String DISPLAY_CURRENCY = "com.blongho.shoppinglist.display_currency";
   public static final String REVIEW_APP ="com.blongho.shoppinglist.review_app";
+  public static final String SHOW_CURRENCY = "com.blongho.shoppinglist.show_currency";
   private static volatile PreferenceUtil instance = null;
   private final SharedPreferences.Editor editor;
   private final SharedPreferences preferences;

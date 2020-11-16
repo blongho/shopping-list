@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.preference.ListPreference;
 import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.SwitchPreference;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.util.AppLogger;
@@ -83,6 +84,27 @@ public class SettingsFragment extends PreferenceFragmentCompat {
       AppLogger.warn(TAG, "Language preferences is null");
     }
     // Navigation.findNavController(requireView()).navigateUp();
+    final SwitchPreference showCurrency =
+        getPreferenceScreen().findPreference(getString(R.string.pref_key_show_currency));
+    if (showCurrency != null) {
+      boolean current = EntryPoint.PREFERENCE.getBoolean(PreferenceUtil.SHOW_CURRENCY, false);
+      if (current) {
+        showCurrency.setSummary(getString(R.string.pref_summary_currencies_shown));
+      } else {
+        showCurrency.setSummary(getString(R.string.pref_summary_currencies_not_shown));
+      }
+      showCurrency.setOnPreferenceChangeListener((preference, value) -> {
+        final boolean checked = Boolean.parseBoolean(value.toString());
+        if (checked) {
+          showCurrency.setSummary(getString(R.string.pref_summary_currencies_shown));
+        } else {
+          showCurrency.setSummary(getString(R.string.pref_summary_currencies_not_shown));
+        }
+        EntryPoint.PREFERENCE.updateBoolean(PreferenceUtil.SHOW_CURRENCY, checked);
+        return true;
+      });
+
+    }
   }
 
   private void update(final String lang) {

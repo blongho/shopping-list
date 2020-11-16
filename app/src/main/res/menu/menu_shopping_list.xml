@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto">
+  <!--<item
+    android:id="@+id/show_cost_currency"
+    android:icon="@android:drawable/ic_dialog_info"
+    android:orderInCategory="105"
+    android:title="@string/pref_summary_show_currency" />-->
   <item
     android:id="@+id/action_search"
     android:icon="@drawable/ic_search"
     android:orderInCategory="99"
     android:title="@string/search"
     app:actionViewClass="androidx.appcompat.widget.SearchView"
-    app:showAsAction="ifRoom|collapseActionView" />
+    app:showAsAction="always" />
   <item
     android:id="@+id/menu_shopping_list_sort"
     android:icon="@android:drawable/ic_menu_sort_alphabetically"

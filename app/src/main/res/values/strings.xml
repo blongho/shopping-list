@@ -251,4 +251,9 @@
   <string name="currency">Currency</string>
   <string name="pref_key_currency">currency</string>
   <string name="thanks">Thanks</string>
+  <string name="pref_summary_show_currency">Show currency</string>
+  <string name="pref_summary_currencies_not_shown">Currency not  shown</string>
+  <string name="pref_key_show_currency" translatable="false">show_currency</string>
+  <string name="pref_title_show_currency">Show cost with currency</string>
+  <string name="pref_summary_currencies_shown">Cost will be shown with currency</string>
 </resources>

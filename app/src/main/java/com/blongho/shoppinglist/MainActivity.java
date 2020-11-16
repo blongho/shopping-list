@@ -211,7 +211,7 @@ public class MainActivity extends AppCompatActivity {
 
   public void privacyPolicy(MenuItem item) {
 
-    if (!AppUtils.isNetworkAvailable(getApplicationContext())) {
+    if (AppUtils.isNetworkAvailable(getApplicationContext())) {
       setUpNetwork();
       // Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT).show();
     } else {
@@ -241,7 +241,7 @@ public class MainActivity extends AppCompatActivity {
   }
 
   public void termsOfService(MenuItem item) {
-    if (!AppUtils.isNetworkAvailable(getApplicationContext())) {
+    if (AppUtils.isNetworkAvailable(getApplicationContext())) {
       setUpNetwork();
       //Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT).show();
     } else {

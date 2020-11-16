@@ -126,6 +126,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
         binding.setUser(user);
         binding.adsContainer.post(() -> adsUtil.loadBanner());
         binding.setLifecycleOwner(requireActivity());
+        binding.editTextDialogInputValue.requestFocus();
       }
     });
   }

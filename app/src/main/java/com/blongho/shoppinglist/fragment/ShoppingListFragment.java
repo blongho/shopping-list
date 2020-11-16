@@ -157,10 +157,11 @@ public class ShoppingListFragment extends Fragment implements
 
   @Override
   public boolean onOptionsItemSelected(@NonNull final MenuItem item) {
-    if (item.getItemId() == R.id.menu_gallery_add_list) {
+    final int itemId = item.getItemId();
+    if (itemId == R.id.menu_gallery_add_list) {
       addList();
       return true;
-    } else if (item.getItemId() == R.id.menu_gallery_delete_all) {
+    } else if (itemId == R.id.menu_gallery_delete_all) {
       listViewModel.count().observe(getViewLifecycleOwner(), count -> {
         if (count > 0) {
           new MaterialAlertDialogBuilder(requireContext())

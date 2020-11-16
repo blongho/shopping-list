@@ -161,18 +161,25 @@ public class AppUtils {
     if (number == 0) {
       return "";
     }
-    String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
-    if (!(lang.equalsIgnoreCase("en") || lang.equalsIgnoreCase("fr") || lang.equalsIgnoreCase("sv"))) {
-      lang = "en";
+    boolean showCurrency = EntryPoint.PREFERENCE.getBoolean(PreferenceUtil.SHOW_CURRENCY, false);
+    if (showCurrency) {
+      String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
+      if (!(lang.equalsIgnoreCase("en") || lang.equalsIgnoreCase("fr") || lang.equalsIgnoreCase("sv"))) {
+        lang = "en";
+      }
+      final Locale current = new Locale(lang);
+      Locale.setDefault(current);
+      AppLogger.info(TAG, current.toLanguageTag());
+      NumberFormat numberFormat = NumberFormat.getCurrencyInstance(current);
+      final String currency = EntryPoint.PREFERENCE.getString(PreferenceUtil.DISPLAY_CURRENCY, "USD");
+      numberFormat.setCurrency(Currency.getInstance(currency));
+      numberFormat.setMaximumFractionDigits(2);
+      return numberFormat.format(number);
+    } else {
+      final NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.getDefault());
+      numberFormat.setMaximumFractionDigits(2);
+      return numberFormat.format(number);
     }
-    final Locale current = new Locale(lang);
-    Locale.setDefault(current);
-    AppLogger.info(TAG, current.toLanguageTag());
-    NumberFormat numberFormat = NumberFormat.getCurrencyInstance();
-    final String currency = EntryPoint.PREFERENCE.getString(PreferenceUtil.DISPLAY_CURRENCY, "USD");
-    numberFormat.setCurrency(Currency.getInstance(currency));
-    numberFormat.setMaximumFractionDigits(2);
-    return numberFormat.format(number);
   }
 
   public static String toTitleCase(String str) {
@@ -250,7 +257,7 @@ public class AppUtils {
     ConnectivityManager connectivityManager
         = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
     NetworkInfo activeNetworkInfo = connectivityManager.getActiveNetworkInfo();
-    return activeNetworkInfo != null && activeNetworkInfo.isConnected();
+    return activeNetworkInfo == null || !activeNetworkInfo.isConnected();
   }
 
 

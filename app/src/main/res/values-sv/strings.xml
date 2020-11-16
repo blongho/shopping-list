@@ -199,4 +199,8 @@
   <string name="currency">Valuta</string>
   <string name="pref_key_currency">currency</string>
   <string name="thanks">Tack</string>
+  <string name="pref_summary_show_currency">Visa valuta</string>
+  <string name="pref_summary_currencies_shown">Kostnaden visas med valuta</string>
+  <string name="pref_summary_currencies_not_shown">Valuta visas inte</string>
+  <string name="pref_title_show_currency">Visa kostnad med valuta</string>
 </resources>
