@@ -66,10 +66,7 @@ public class ShoppingListRepository {
     try {
       shoppingList = new SelectShoppingListByIdAsync(dao).execute(id).get();
       getItemsAndCost(shoppingList);
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "selectById: not good");
-    } catch (InterruptedException e) {
+    } catch (ExecutionException | InterruptedException e) {
       e.printStackTrace();
       AppLogger.error(TAG, "selectById: not good");
     }
@@ -81,10 +78,7 @@ public class ShoppingListRepository {
     try {
       shoppingList = new SelectShoppingListByName(dao).execute(name).get();
       getItemsAndCost(shoppingList);
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "selectByName: not good");
-    } catch (InterruptedException e) {
+    } catch (ExecutionException | InterruptedException e) {
       e.printStackTrace();
       AppLogger.error(TAG, "selectByName: not good");
     }
@@ -95,10 +89,7 @@ public class ShoppingListRepository {
     List<Item> items = null;
     try {
       items = new ItemsInShoppingListAsync(dao).execute(id).get();
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "getItemsInShoppingList: not good");
-    } catch (InterruptedException e) {
+    } catch (ExecutionException | InterruptedException e) {
       e.printStackTrace();
       AppLogger.error(TAG, "getItemsInShoppingList: not good");
     }
@@ -109,10 +100,7 @@ public class ShoppingListRepository {
     long id = 0;
     try {
       id = new ShoppingListIdFromName(dao).execute(listName).get();
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "getShoppingListId: not good");
-    } catch (InterruptedException e) {
+    } catch (ExecutionException | InterruptedException e) {
       e.printStackTrace();
       AppLogger.error(TAG, "getShoppingListId: not good");
     }
@@ -124,10 +112,7 @@ public class ShoppingListRepository {
     List<ShoppingList> list = null;
     try {
       list = new ShoppingListByUserId(dao).execute(userId).get();
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "getShoppingListsByUserId: not good");
-    } catch (InterruptedException e) {
+    } catch (ExecutionException | InterruptedException e) {
       e.printStackTrace();
       AppLogger.error(TAG, "getShoppingListsByUserId: not good");
     }
