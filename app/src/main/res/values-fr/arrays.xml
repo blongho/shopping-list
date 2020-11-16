@@ -11,310 +11,262 @@
     <item>Par coût (0–10)</item>
     <item>Par coût (10–0)</item>
   </string-array>
-
-  <string-array name="currency_list">
-    <item>dollar du Guyana (GYD)</item>
-    <item>dollar des Etats-Unis (jour même) (USS)</item>
-    <item>couronne islandaise (ISK)</item>
-    <item>franc CFA (BCEAO) (XOF)</item>
-    <item>kwanza angolais réajusté (1995–1999) (AOR)</item>
-    <item>dinar bahreïni (BHD)</item>
-    <item>dinar yougoslave convertible (YUN)</item>
-    <item>cruzado brésilien (1986–1989) (BRC)</item>
-    <item>euro WIR (CHE)</item>
-    <item>shilling tanzanien (TZS)</item>
-    <item>zloty polonais (PLN)</item>
-    <item>ISJ (ISJ)</item>
-    <item>leone sierra-léonais (SLL)</item>
-    <item>platine (XPT)</item>
-    <item>kwacha zambien (ZMW)</item>
-    <item>nouveau zaïre zaïrien (ZRN)</item>
-    <item>or (XAU)</item>
-    <item>balboa panaméen (PAB)</item>
-    <item>mark finlandais (FIM)</item>
-    <item>dinar algérien (DZD)</item>
-    <item>nouveau shekel israélien (ILS)</item>
-    <item>CLE (CLE)</item>
-    <item>riyal omanais (OMR)</item>
-    <item>dollar des îles Caïmans (KYD)</item>
-    <item>unité de valeur réelle colombienne (COU)</item>
-    <item>peso cubain convertible (CUC)</item>
-    <item>afghani (1927–2002) (AFA)</item>
-    <item>peseta andorrane (ADP)</item>
-    <item>peseta espagnole (compte convertible) (ESB)</item>
-    <item>pula botswanais (BWP)</item>
-    <item>taka bangladeshi (BDT)</item>
-    <item>leu moldave (MDL)</item>
-    <item>florin néerlandais (NLG)</item>
-    <item>tenge kazakh (KZT)</item>
-    <item>nouveau kwanza angolais (1990–2000) (AON)</item>
-    <item>ariary malgache (MGA)</item>
-    <item>hryvnia ukrainienne (UAH)</item>
-    <item>franc luxembourgeois (LUF)</item>
-    <item>ancien leu roumain (ROL)</item>
-    <item>KRO (KRO)</item>
-    <item>córdoba oro nicaraguayen (NIO)</item>
-    <item>sol péruvien (PEN)</item>
-    <item>livre libanaise (LBP)</item>
-    <item>yuan renminbi chinois (CNY)</item>
-    <item>livre maltaise (MTP)</item>
-    <item>livre égyptienne (EGP)</item>
-    <item>bolivar vénézuélien (VES)</item>
-    <item>mark est-allemand (DDM)</item>
-    <item>BGM (BGM)</item>
-    <item>som kirghize (KGS)</item>
-    <item>nouveau rouble biélorusse (1994–1999) (BYB)</item>
-    <item>escudo mozambicain (MZE)</item>
-    <item>kyat birman (BUK)</item>
-    <item>unité de compte européenne (XBC) (XBC)</item>
-    <item>unité de conversion mexicaine (UDI) (MXV)</item>
-    <item>roupie népalaise (NPR)</item>
-    <item>bolivar vénézuélien (2008–2018) (VEF)</item>
-    <item>franc WIR (CHW)</item>
-    <item>loti lesothan (LSL)</item>
-    <item>colón costaricain (CRC)</item>
-    <item>franc UIC (XFU)</item>
-    <item>dinar serbo-monténégrin (CSD)</item>
-    <item>dollar libérien (LRD)</item>
-    <item>peso colombien (COP)</item>
-    <item>baht thaïlandais (THB)</item>
-    <item>dông vietnamien (VND)</item>
-    <item>cédi ghanéen (GHS)</item>
-    <item>peso argentin (1983–1985) (ARP)</item>
-    <item>livre sud-soudanaise (SSP)</item>
-    <item>franc belge (BEF)</item>
-    <item>livre irlandaise (IEP)</item>
-    <item>dinar libyen (LYD)</item>
-    <item>dollar zimbabwéen (2009) (ZWL)</item>
-    <item>dobra santoméen (STN)</item>
-    <item>quetzal guatémaltèque (GTQ)</item>
-    <item>peso philippin (PHP)</item>
-    <item>riyal saoudien (SAR)</item>
-    <item>livre des îles Malouines (FKP)</item>
-    <item>nouveau manat turkmène (TMT)</item>
-    <item>peseta espagnole (ESP)</item>
-    <item>dinar bosniaque (BAD)</item>
-    <item>yuan chinois (zone extracôtière) (CNH)</item>
-    <item>tugrik mongol (MNT)</item>
-    <item>metical mozambicain (MZN)</item>
-    <item>dinar jordanien (JOD)</item>
-    <item>litas lituanien (LTL)</item>
-    <item>métical (MZM)</item>
-    <item>roupie indienne (INR)</item>
-    <item>kyat myanmarais (MMK)</item>
-    <item>kuna croate (HRK)</item>
-    <item>livre sterling (GBP)</item>
-    <item>dollar barbadien (BBD)</item>
-    <item>unité de compte européenne (ECU) (XEU)</item>
-    <item>nouveau cruzado (BRN)</item>
-    <item>ARL (ARL)</item>
-    <item>XUA (XUA)</item>
-    <item>livre israélienne (ILP)</item>
-    <item>rufiyaa maldivien (MVR)</item>
-    <item>peso d’argent mexicain (1861–1992) (MXP)</item>
-    <item>franc or (XFO)</item>
-    <item>dram arménien (AMD)</item>
-    <item>roupie des Seychelles (SCR)</item>
-    <item>peso uruguayen (UYU)</item>
-    <item>lev bulgare (1962–1999) (BGL)</item>
-    <item>dollar bermudien (BMD)</item>
-    <item>franc marocain (MAF)</item>
-    <item>kwacha malawite (MWK)</item>
-    <item>livre de Gibraltar (GIP)</item>
-    <item>dalasi gambien (GMD)</item>
-    <item>peso bolivien (BOP)</item>
-    <item>livre syrienne (SYP)</item>
-    <item>euro (EUR)</item>
-    <item>denar macédonien (MKD)</item>
-    <item>MCF (MCF)</item>
-    <item>rouble soviétique (SUR)</item>
-    <item>roupie indonésienne (IDR)</item>
-    <item>rouble russe (1991–1998) (RUR)</item>
-    <item>UYW (UYW)</item>
-    <item>dollar zimbabwéen (ZWD)</item>
-    <item>YUR (YUR)</item>
-    <item>franc rwandais (RWF)</item>
-    <item>couronne norvégienne (NOK)</item>
-    <item>vatu vanuatuan (VUV)</item>
-    <item>shilling kényan (KES)</item>
-    <item>dollar bélizéen (BZD)</item>
-    <item>franc belge (financier) (BEL)</item>
-    <item>riyal yéménite (YER)</item>
-    <item>drachme grecque (GRD)</item>
-    <item>kina papouan-néo-guinéen (PGK)</item>
-    <item>shilling ougandais (1966–1987) (UGS)</item>
-    <item>won nord-coréen (KPW)</item>
-    <item>dollar zimbabwéen (2008) (ZWR)</item>
-    <item>dinar tunisien (TND)</item>
-    <item>gourde haïtienne (HTG)</item>
-    <item>rouble biélorusse (BYN)</item>
-    <item>dirham marocain (MAD)</item>
-    <item>dollar des Etats-Unis (jour suivant) (USN)</item>
-    <item>dobra santoméen (1977–2017) (STD)</item>
-    <item>livre soudanaise (SDG)</item>
-    <item>dollar bahaméen (BSD)</item>
-    <item>dinar croate (HRD)</item>
-    <item>lek albanais (ALL)</item>
-    <item>ngultrum bouthanais (BTN)</item>
-    <item>escudo de Guinée portugaise (GWE)</item>
-    <item>dollar jamaïcain (JMD)</item>
-    <item>dollar canadien (CAD)</item>
-    <item>dollar néo-zélandais (NZD)</item>
-    <item>droit de tirage spécial (XDR)</item>
-    <item>unité d’investissement chilienne (CLF)</item>
-    <item>dollar australien (AUD)</item>
-    <item>livre turque (TRY)</item>
-    <item>franc belge (convertible) (BEC)</item>
-    <item>escudo capverdien (CVE)</item>
-    <item>manat turkmène (TMM)</item>
-    <item>couronne slovaque (SKK)</item>
-    <item>livre de Sainte-Hélène (SHP)</item>
-    <item>rouble biélorusse (2000–2016) (BYR)</item>
-    <item>unité européenne composée (XBA)</item>
-    <item>kwanza angolais (1977–1990) (AOK)</item>
-    <item>austral argentin (ARA)</item>
-    <item>dinar irakien (IQD)</item>
-    <item>franc malien (MLF)</item>
-    <item>peso dominicain (DOP)</item>
-    <item>rand sud-africain (financier) (ZAL)</item>
-    <item>franc djiboutien (DJF)</item>
-    <item>peso uruguayen (unités indexées) (UYI)</item>
-    <item>syli guinéen (GNS)</item>
-    <item>riel cambodgien (KHR)</item>
-    <item>dollar fidjien (FJD)</item>
-    <item>couronne estonienne (EEK)</item>
-    <item>lilangeni swazi (SZL)</item>
-    <item>dollar rhodésien (RHD)</item>
-    <item>devise inconnue ou non valide (XXX)</item>
-    <item>mvdol bolivien (BOV)</item>
-    <item>MDC (MDC)</item>
-    <item>couronne danoise (DKK)</item>
-    <item>pa’anga tongan (TOP)</item>
-    <item>peso cubain (CUP)</item>
-    <item>roupie srilankaise (LKR)</item>
-    <item>unité de valeur constante équatoriale (UVC) (ECV)</item>
-    <item>roupie mauricienne (MUR)</item>
-    <item>ARM (ARM)</item>
-    <item>franc comorien (KMF)</item>
-    <item>escudo timorais (TPE)</item>
-    <item>dinar serbe (RSD)</item>
-    <item>palladium (XPD)</item>
-    <item>franc CFA (BEAC) (XAF)</item>
-    <item>rouble tadjik (TJR)</item>
-    <item>dinar soudanais (SDD)</item>
-    <item>cruzeiro (BRR)</item>
-    <item>nouveau cruzeiro brésilien (1967–1986) (BRB)</item>
-    <item>peso uruguayen (1975–1993) (UYP)</item>
-    <item>bolivar vénézuélien (1871–2008) (VEB)</item>
-    <item>rouble letton (LVR)</item>
-    <item>coupon de lari géorgien (GEK)</item>
-    <item>sol péruvien (1863–1985) (PES)</item>
-    <item>leu roumain (RON)</item>
-    <item>forint hongrois (HUF)</item>
-    <item>lek albanais (1947–1961) (ALK)</item>
-    <item>franc malgache (MGF)</item>
-    <item>ouguiya mauritanien (1973–2017) (MRO)</item>
-    <item>cordoba (NIC)</item>
-    <item>lats letton (LVL)</item>
-    <item>zloty (1950–1995) (PLZ)</item>
-    <item>dinar du Yémen (YDD)</item>
-    <item>dollar surinamais (SRD)</item>
-    <item>inti péruvien (PEI)</item>
-    <item>BGO (BGO)</item>
-    <item>ouguiya mauritanien (MRU)</item>
-    <item>schilling autrichien (ATS)</item>
-    <item>nouveau dinar yougoslave (YUD)</item>
-    <item>dollar brunéien (BND)</item>
-    <item>peso mexicain (MXN)</item>
-    <item>MKN (MKN)</item>
-    <item>talonas lituanien (LTT)</item>
-    <item>franc suisse (CHF)</item>
-    <item>cruzeiro brésilien (1990–1993) (BRE)</item>
-    <item>lire italienne (ITL)</item>
-    <item>kwanza angolais (AOA)</item>
-    <item>franc français (FRF)</item>
-    <item>dinar koweïtien (KWD)</item>
-    <item>won sud-coréen (KRW)</item>
-    <item>dollar trinidadien (TTD)</item>
-    <item>(devise de test) (XTS)</item>
-    <item>rand sud-africain (ZAR)</item>
-    <item>manat azéri (1993–2006) (AZM)</item>
-    <item>florin surinamais (SRG)</item>
-    <item>cédi (GHC)</item>
-    <item>franc financier luxembourgeois (LUL)</item>
-    <item>somoni tadjik (TJS)</item>
-    <item>nouveau dollar taïwanais (TWD)</item>
-    <item>livre chypriote (CYP)</item>
-    <item>franc burundais (BIF)</item>
-    <item>type de fonds RINET (XRE)</item>
-    <item>peseta espagnole (compte A) (ESA)</item>
-    <item>peso argentin (ARS)</item>
-    <item>unité de compte européenne (XBD) (XBD)</item>
-    <item>dollar de Hong Kong (HKD)</item>
-    <item>boliviano bolivien (BOB)</item>
-    <item>BOL (BOL)</item>
-    <item>shilling somalien (SOS)</item>
-    <item>tala samoan (WST)</item>
-    <item>naira nigérian (NGN)</item>
-    <item>manat azéri (AZN)</item>
-    <item>ILR (ILR)</item>
-    <item>dollar de Singapour (SGD)</item>
-    <item>yen japonais (JPY)</item>
-    <item>tolar slovène (SIT)</item>
-    <item>réal brésilien (BRL)</item>
-    <item>unité monétaire européenne (XBB)</item>
-    <item>couronne forte tchécoslovaque (CSK)</item>
-    <item>florin antillais (ANG)</item>
-    <item>zaïre zaïrois (ZRZ)</item>
-    <item>karbovanetz (UAK)</item>
-    <item>sucre équatorien (ECS)</item>
-    <item>mark allemand (DEM)</item>
-    <item>dirham des Émirats arabes unis (AED)</item>
-    <item>riyal iranien (IRR)</item>
-    <item>franc CFP (XPF)</item>
-    <item>couronne suédoise (SEK)</item>
-    <item>dinar yougoslave Noviy (YUM)</item>
-    <item>couronne tchèque (CZK)</item>
-    <item>riyal qatari (QAR)</item>
-    <item>birr éthiopien (ETB)</item>
-    <item>XSU (XSU)</item>
-    <item>lire maltaise (MTL)</item>
-    <item>guaraní paraguayen (PYG)</item>
-    <item>kip loatien (LAK)</item>
-    <item>franc guinéen (GNF)</item>
-    <item>kwacha zambien (1968–2012) (ZMK)</item>
-    <item>sum ouzbek (UZS)</item>
-    <item>shilling ougandais (UGX)</item>
-    <item>peso bissau-guinéen (GWP)</item>
-    <item>lev bulgare (BGN)</item>
-    <item>florin arubais (AWG)</item>
-    <item>franc convertible luxembourgeois (LUC)</item>
-    <item>lempira hondurien (HNL)</item>
-    <item>rouble russe (RUB)</item>
-    <item>livre turque (1844–2005) (TRL)</item>
-    <item>CNX (CNX)</item>
-    <item>argent (XAG)</item>
-    <item>roupie pakistanaise (PKR)</item>
-    <item>mark convertible bosniaque (BAM)</item>
-    <item>livre soudanaise (1956–2007) (SDP)</item>
-    <item>nafka érythréen (ERN)</item>
-    <item>dollar namibien (NAD)</item>
-    <item>dollar des îles Salomon (SBD)</item>
-    <item>dollar des Caraïbes orientales (XCD)</item>
-    <item>lari géorgien (GEL)</item>
-    <item>MVP (MVP)</item>
-    <item>afghani afghan (AFN)</item>
-    <item>KRH (KRH)</item>
-    <item>VNN (VNN)</item>
-    <item>peso chilien (CLP)</item>
-    <item>ringgit malais (MYR)</item>
-    <item>BAN (BAN)</item>
-    <item>ekwélé équatoguinéen (GQE)</item>
-    <item>colón salvadorien (SVC)</item>
-    <item>BRZ (BRZ)</item>
-    <item>pataca macanaise (MOP)</item>
-    <item>franc congolais (CDF)</item>
-    <item>dollar des États-Unis (USD)</item>
-    <item>escudo portugais (PTE)</item>
+  <string-array name="currency_list"><item>ADP - Peseta Andorrane</item>
+    <item>AED - Dirham Des Émirats Arabes Unis</item>
+    <item>AFN - Afghani Afghan</item>
+    <item>ALL - Lek Albanais</item>
+    <item>AMD - Dram Arménien</item>
+    <item>ANG - Florin Antillais</item>
+    <item>AOA - Kwanza Angolais</item>
+    <item>ARA - Austral Argentin</item>
+    <item>ARL - Arl</item>
+    <item>ARM - Arm</item>
+    <item>ARS - Peso Argentin</item>
+    <item>ATS - Schilling Autrichien</item>
+    <item>AUD - Dollar Australien</item>
+    <item>AWG - Florin Arubais</item>
+    <item>AZN - Manat Azéri</item>
+    <item>BAD - Dinar Bosniaque</item>
+    <item>BAM - Mark Convertible Bosniaque</item>
+    <item>BAN - Ban</item>
+    <item>BBD - Dollar Barbadien</item>
+    <item>BDT - Taka Bangladeshi</item>
+    <item>BEF - Franc Belge</item>
+    <item>BGM - Bgm</item>
+    <item>BGN - Lev Bulgare</item>
+    <item>BGO - Bgo</item>
+    <item>BHD - Dinar Bahreïni</item>
+    <item>BIF - Franc Burundais</item>
+    <item>BMD - Dollar Bermudien</item>
+    <item>BND - Dollar Brunéien</item>
+    <item>BOB - Boliviano Bolivien</item>
+    <item>BOL - Bol</item>
+    <item>BOP - Peso Bolivien</item>
+    <item>BOV - Mvdol Bolivien</item>
+    <item>BRL - Réal Brésilien</item>
+    <item>BRN - Nouveau Cruzado</item>
+    <item>BRR - Cruzeiro</item>
+    <item>BRZ - Brz</item>
+    <item>BSD - Dollar Bahaméen</item>
+    <item>BTN - Ngultrum Bouthanais</item>
+    <item>BUK - Kyat Birman</item>
+    <item>BWP - Pula Botswanais</item>
+    <item>BYN - Rouble Biélorusse</item>
+    <item>BZD - Dollar Bélizéen</item>
+    <item>CAD - Dollar Canadien</item>
+    <item>CDF - Franc Congolais</item>
+    <item>CHE - Euro Wir</item>
+    <item>CHF - Franc Suisse</item>
+    <item>CHW - Franc Wir</item>
+    <item>CLE - Cle</item>
+    <item>CLF - Unité D’investissement Chilienne</item>
+    <item>CLP - Peso Chilien</item>
+    <item>CNX - Cnx</item>
+    <item>CNY - Yuan Renminbi Chinois</item>
+    <item>COP - Peso Colombien</item>
+    <item>COU - Unité De Valeur Réelle Colombienne</item>
+    <item>CRC - Colón Costaricain</item>
+    <item>CSD - Dinar Serbo-monténégrin</item>
+    <item>CSK - Couronne Forte Tchécoslovaque</item>
+    <item>CUC - Peso Cubain Convertible</item>
+    <item>CUP - Peso Cubain</item>
+    <item>CVE - Escudo Capverdien</item>
+    <item>CYP - Livre Chypriote</item>
+    <item>CZK - Couronne Tchèque</item>
+    <item>DDM - Mark Est-allemand</item>
+    <item>DEM - Mark Allemand</item>
+    <item>DJF - Franc Djiboutien</item>
+    <item>DKK - Couronne Danoise</item>
+    <item>DOP - Peso Dominicain</item>
+    <item>DZD - Dinar Algérien</item>
+    <item>ECS - Sucre Équatorien</item>
+    <item>EEK - Couronne Estonienne</item>
+    <item>EGP - Livre Égyptienne</item>
+    <item>ERN - Nafka Érythréen</item>
+    <item>ESP - Peseta Espagnole</item>
+    <item>ETB - Birr Éthiopien</item>
+    <item>EUR - Euro</item>
+    <item>FIM - Mark Finlandais</item>
+    <item>FJD - Dollar Fidjien</item>
+    <item>FKP - Livre Des Îles Malouines</item>
+    <item>FRF - Franc Français</item>
+    <item>GBP - Livre Sterling</item>
+    <item>GEK - Coupon De Lari Géorgien</item>
+    <item>GEL - Lari Géorgien</item>
+    <item>GHC - Cédi</item>
+    <item>GHS - Cédi Ghanéen</item>
+    <item>GIP - Livre De Gibraltar</item>
+    <item>GMD - Dalasi Gambien</item>
+    <item>GNF - Franc Guinéen</item>
+    <item>GNS - Syli Guinéen</item>
+    <item>GQE - Ekwélé Équatoguinéen</item>
+    <item>GRD - Drachme Grecque</item>
+    <item>GTQ - Quetzal Guatémaltèque</item>
+    <item>GWE - Escudo De Guinée Portugaise</item>
+    <item>GWP - Peso Bissau-guinéen</item>
+    <item>GYD - Dollar Du Guyana</item>
+    <item>HKD - Dollar De Hong Kong</item>
+    <item>HNL - Lempira Hondurien</item>
+    <item>HRD - Dinar Croate</item>
+    <item>HRK - Kuna Croate</item>
+    <item>HTG - Gourde Haïtienne</item>
+    <item>HUF - Forint Hongrois</item>
+    <item>IDR - Roupie Indonésienne</item>
+    <item>IEP - Livre Irlandaise</item>
+    <item>ILP - Livre Israélienne</item>
+    <item>ILR - Ilr</item>
+    <item>ILS - Nouveau Shekel Israélien</item>
+    <item>INR - Roupie Indienne</item>
+    <item>IQD - Dinar Irakien</item>
+    <item>IRR - Riyal Iranien</item>
+    <item>ISJ - Isj</item>
+    <item>ISK - Couronne Islandaise</item>
+    <item>ITL - Lire Italienne</item>
+    <item>JMD - Dollar Jamaïcain</item>
+    <item>JOD - Dinar Jordanien</item>
+    <item>JPY - Yen Japonais</item>
+    <item>KES - Shilling Kényan</item>
+    <item>KGS - Som Kirghize</item>
+    <item>KHR - Riel Cambodgien</item>
+    <item>KMF - Franc Comorien</item>
+    <item>KPW - Won Nord-coréen</item>
+    <item>KRH - Krh</item>
+    <item>KRO - Kro</item>
+    <item>KRW - Won Sud-coréen</item>
+    <item>KWD - Dinar Koweïtien</item>
+    <item>KYD - Dollar Des Îles Caïmans</item>
+    <item>KZT - Tenge Kazakh</item>
+    <item>LAK - Kip Loatien</item>
+    <item>LBP - Livre Libanaise</item>
+    <item>LKR - Roupie Srilankaise</item>
+    <item>LRD - Dollar Libérien</item>
+    <item>LSL - Loti Lesothan</item>
+    <item>LTL - Litas Lituanien</item>
+    <item>LTT - Talonas Lituanien</item>
+    <item>LUC - Franc Convertible Luxembourgeois</item>
+    <item>LUF - Franc Luxembourgeois</item>
+    <item>LUL - Franc Financier Luxembourgeois</item>
+    <item>LVL - Lats Letton</item>
+    <item>LVR - Rouble Letton</item>
+    <item>LYD - Dinar Libyen</item>
+    <item>MAD - Dirham Marocain</item>
+    <item>MAF - Franc Marocain</item>
+    <item>MCF - Mcf</item>
+    <item>MDC - Mdc</item>
+    <item>MDL - Leu Moldave</item>
+    <item>MGA - Ariary Malgache</item>
+    <item>MGF - Franc Malgache</item>
+    <item>MKD - Denar Macédonien</item>
+    <item>MKN - Mkn</item>
+    <item>MLF - Franc Malien</item>
+    <item>MMK - Kyat Myanmarais</item>
+    <item>MNT - Tugrik Mongol</item>
+    <item>MOP - Pataca Macanaise</item>
+    <item>MRU - Ouguiya Mauritanien</item>
+    <item>MTL - Lire Maltaise</item>
+    <item>MTP - Livre Maltaise</item>
+    <item>MUR - Roupie Mauricienne</item>
+    <item>MVP - Mvp</item>
+    <item>MVR - Rufiyaa Maldivien</item>
+    <item>MWK - Kwacha Malawite</item>
+    <item>MXN - Peso Mexicain</item>
+    <item>MYR - Ringgit Malais</item>
+    <item>MZE - Escudo Mozambicain</item>
+    <item>MZM - Métical</item>
+    <item>MZN - Metical Mozambicain</item>
+    <item>NAD - Dollar Namibien</item>
+    <item>NGN - Naira Nigérian</item>
+    <item>NIC - Cordoba</item>
+    <item>NIO - Córdoba Oro Nicaraguayen</item>
+    <item>NLG - Florin Néerlandais</item>
+    <item>NOK - Couronne Norvégienne</item>
+    <item>NPR - Roupie Népalaise</item>
+    <item>NZD - Dollar Néo-zélandais</item>
+    <item>OMR - Riyal Omanais</item>
+    <item>PAB - Balboa Panaméen</item>
+    <item>PEI - Inti Péruvien</item>
+    <item>PEN - Sol Péruvien</item>
+    <item>PGK - Kina Papouan-néo-guinéen</item>
+    <item>PHP - Peso Philippin</item>
+    <item>PKR - Roupie Pakistanaise</item>
+    <item>PLN - Zloty Polonais</item>
+    <item>PTE - Escudo Portugais</item>
+    <item>PYG - Guaraní Paraguayen</item>
+    <item>QAR - Riyal Qatari</item>
+    <item>RHD - Dollar Rhodésien</item>
+    <item>ROL - Ancien Leu Roumain</item>
+    <item>RON - Leu Roumain</item>
+    <item>RSD - Dinar Serbe</item>
+    <item>RUB - Rouble Russe</item>
+    <item>RWF - Franc Rwandais</item>
+    <item>SAR - Riyal Saoudien</item>
+    <item>SBD - Dollar Des Îles Salomon</item>
+    <item>SCR - Roupie Des Seychelles</item>
+    <item>SDD - Dinar Soudanais</item>
+    <item>SDG - Livre Soudanaise</item>
+    <item>SEK - Couronne Suédoise</item>
+    <item>SGD - Dollar De Singapour</item>
+    <item>SHP - Livre De Sainte-hélène</item>
+    <item>SIT - Tolar Slovène</item>
+    <item>SKK - Couronne Slovaque</item>
+    <item>SLL - Leone Sierra-léonais</item>
+    <item>SOS - Shilling Somalien</item>
+    <item>SRD - Dollar Surinamais</item>
+    <item>SRG - Florin Surinamais</item>
+    <item>SSP - Livre Sud-soudanaise</item>
+    <item>STN - Dobra Santoméen</item>
+    <item>SUR - Rouble Soviétique</item>
+    <item>SVC - Colón Salvadorien</item>
+    <item>SYP - Livre Syrienne</item>
+    <item>SZL - Lilangeni Swazi</item>
+    <item>THB - Baht Thaïlandais</item>
+    <item>TJR - Rouble Tadjik</item>
+    <item>TJS - Somoni Tadjik</item>
+    <item>TMM - Manat Turkmène</item>
+    <item>TMT - Nouveau Manat Turkmène</item>
+    <item>TND - Dinar Tunisien</item>
+    <item>TOP - Pa’anga Tongan</item>
+    <item>TPE - Escudo Timorais</item>
+    <item>TRY - Livre Turque</item>
+    <item>TTD - Dollar Trinidadien</item>
+    <item>TWD - Nouveau Dollar Taïwanais</item>
+    <item>TZS - Shilling Tanzanien</item>
+    <item>UAH - Hryvnia Ukrainienne</item>
+    <item>UAK - Karbovanetz</item>
+    <item>UGX - Shilling Ougandais</item>
+    <item>USD - Dollar Des États-unis</item>
+    <item>UYU - Peso Uruguayen</item>
+    <item>UYW - Uyw</item>
+    <item>UZS - Sum Ouzbek</item>
+    <item>VES - Bolivar Vénézuélien</item>
+    <item>VND - Dông Vietnamien</item>
+    <item>VNN - Vnn</item>
+    <item>VUV - Vatu Vanuatuan</item>
+    <item>WST - Tala Samoan</item>
+    <item>XAG - Argent</item>
+    <item>XAU - Or</item>
+    <item>XBA - Unité Européenne Composée</item>
+    <item>XBB - Unité Monétaire Européenne</item>
+    <item>XCD - Dollar Des Caraïbes Orientales</item>
+    <item>XDR - Droit De Tirage Spécial</item>
+    <item>XFO - Franc Or</item>
+    <item>XFU - Franc Uic</item>
+    <item>XPD - Palladium</item>
+    <item>XPF - Franc Cfp</item>
+    <item>XPT - Platine</item>
+    <item>XRE - Type De Fonds Rinet</item>
+    <item>XSU - Xsu</item>
+    <item>XUA - Xua</item>
+    <item>YDD - Dinar Du Yémen</item>
+    <item>YER - Riyal Yéménite</item>
+    <item>YUD - Nouveau Dinar Yougoslave</item>
+    <item>YUM - Dinar Yougoslave Noviy</item>
+    <item>YUN - Dinar Yougoslave Convertible</item>
+    <item>YUR - Yur</item>
+    <item>ZAR - Rand Sud-africain</item>
+    <item>ZMW - Kwacha Zambien</item>
+    <item>ZRN - Nouveau Zaïre Zaïrien</item>
+    <item>ZRZ - Zaïre Zaïrois</item>
+    <item>ZWD - Dollar Zimbabwéen</item>
   </string-array>
 </resources>

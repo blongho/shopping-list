@@ -195,7 +195,7 @@ public class MainActivity extends AppCompatActivity {
         getString(R.string.prompt_leave_device_info, AppUtils.getDeviceInfo()));
     try {
       startActivity(intent);
-    }catch (Exception exception){
+    } catch (Exception exception) {
       Toasty.error(getApplicationContext(), getString(R.string.error_sending_email)).show();
       AppLogger.error(TAG, getString(R.string.error_sending_email));
     }
@@ -396,25 +396,22 @@ public class MainActivity extends AppCompatActivity {
 
   private void updateLocal() {
     /*Set<Currency> currencies = Currency.getAvailableCurrencies();
-    StringBuffer buffer = new StringBuffer();
-    for (final Currency currency : currencies) {
-      buffer.append(String.format("<item>%s (%s)</item>\n", currency.getDisplayName(), currency.getCurrencyCode()));
+    List<Currency> currencyList =
+        Stream.of(currencies).distinctBy(Currency::getDisplayName).sortBy(Currency::getCurrencyCode).toList();
+    StringBuilder buffer = new StringBuilder();
+    buffer.append("<string-array name=\"currency_list\">");
+    for (final Currency currency : currencyList) {
+      if (!currency.getDisplayName().contains("(")) {
+        buffer.append(String.format("<item>%s - %s</item>\n", currency.getCurrencyCode(),
+            AppUtils.toTitleCase(currency.getDisplayName())));
+      }
     }
-    System.out.println(buffer.toString());
-    *//*final String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
-    String tag = "en_US";
-    if (lang.equalsIgnoreCase("fr")) {
-      tag = "fr_BE";
-    } else if (lang.equalsIgnoreCase("sv")) {
-      tag = "sv_SE";
-    }
-    Locale locale = Locale.forLanguageTag(tag);
-    final Resources resources = getResources();
-    final Configuration configuration = resources.getConfiguration();
-    configuration.setLocale(locale);
-    resources.updateConfiguration(configuration, null);*/
+    buffer.append(" </string-array>");
+    AppUtils.writeToFile(buffer.toString(), "currencies.xml", this);
+    System.out.println(buffer.toString());*/
     AppUtils.setLocaleDefault(this);
     //AppLogger.info(TAG, locale.toLanguageTag());
   }
+
 }
 

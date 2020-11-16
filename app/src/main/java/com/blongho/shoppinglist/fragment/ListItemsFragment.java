@@ -33,6 +33,7 @@ import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterListItems;
 import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListItemsBinding;
+import com.blongho.shoppinglist.interfaces.ItemClickListener;
 import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
@@ -55,7 +56,7 @@ import java.util.List;
 
 public class ListItemsFragment extends Fragment implements
     OnItemMenuClickListener,
-    OnEditorActionListener {
+    OnEditorActionListener, ItemClickListener {
 
   private static final String TAG = ListItemsFragment.class.getSimpleName().toUpperCase();
   private ItemViewModel itemViewModel;
@@ -131,6 +132,7 @@ public class ListItemsFragment extends Fragment implements
     final RecyclerView recyclerView = binding.recyclerInclude.recyclerView;
     adapterItem = new AdapterListItems();
     adapterItem.setListener(this);
+    adapterItem.setItemClickListener(this);
     recyclerView.setAdapter(adapterItem);
     //recyclerView.setPreserveFocusAfterLayout(true);
     final ShoppingList list = listViewModel.getCurrentList().getValue();
@@ -433,5 +435,10 @@ public class ListItemsFragment extends Fragment implements
         break;
 
     }
+  }
+
+  @Override
+  public void onItemClicked(final Item item) {
+    itemManager.editItem(item);
   }
 }

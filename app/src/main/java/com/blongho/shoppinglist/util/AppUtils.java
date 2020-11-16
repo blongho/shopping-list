@@ -16,6 +16,7 @@ import android.os.Build.VERSION;
 import android.os.Build.VERSION_CODES;
 import android.os.LocaleList;
 import android.util.Base64;
+import android.util.Log;
 import android.widget.ImageView;
 import androidx.annotation.NonNull;
 import androidx.work.Worker;
@@ -24,6 +25,8 @@ import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.bumptech.glide.Glide;
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
 import java.lang.ref.WeakReference;
 import java.text.DateFormat;
 import java.text.NumberFormat;
@@ -165,6 +168,33 @@ public class AppUtils {
     return numberFormat.format(number);
   }
 
+  public static String toTitleCase(String str) {
+
+    if (str == null) {
+      return null;
+    }
+
+    boolean space = true;
+    StringBuilder builder = new StringBuilder(str);
+    final int len = builder.length();
+
+    for (int i = 0; i < len; ++i) {
+      char c = Character.toLowerCase(builder.charAt(i));
+      if (space) {
+        if (!Character.isWhitespace(c)) {
+          // Convert to title case and switch out of whitespace mode.
+          builder.setCharAt(i, Character.toTitleCase(c));
+          space = false;
+        }
+      } else if (Character.isWhitespace(c)) {
+        space = true;
+      } else {
+        builder.setCharAt(i, Character.toLowerCase(c));
+      }
+    }
+
+    return builder.toString();
+  }
 
   /*public static void getLocale(Context context) {
     final String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
@@ -380,4 +410,21 @@ public class AppUtils {
     }
   }
 
+  /**
+   * Write some content to file
+   *
+   * @param data the data
+   * @param filename the file name and extension
+   * @param context the context
+   */
+  public static void writeToFile(final String data, final String filename, Context context) {
+    try {
+      OutputStreamWriter outputStreamWriter = new OutputStreamWriter(
+          context.openFileOutput(filename, Context.MODE_PRIVATE));
+      outputStreamWriter.write(data);
+      outputStreamWriter.close();
+    } catch (IOException e) {
+      Log.e("Exception", "File write failed: " + e.toString());
+    }
+  }
 }

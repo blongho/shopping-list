@@ -18,6 +18,7 @@ import com.blongho.shoppinglist.BR;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterListItems.ItemHolder;
 import com.blongho.shoppinglist.databinding.LayoutItemViewBinding;
+import com.blongho.shoppinglist.interfaces.ItemClickListener;
 import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.util.AppLogger;
@@ -77,9 +78,10 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
   };
 
   private OnItemMenuClickListener listener;
+  private ItemClickListener itemClickListener;
 
   private List<Item> items = new ArrayList<>();
-  private Filter filter = new Filter() {
+  private final Filter filter = new Filter() {
     @Override
     protected FilterResults performFiltering(final CharSequence constraint) {
       List<Item> filteredList = new ArrayList<>();
@@ -155,6 +157,10 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
     this.listener = listener;
   }
 
+  public void setItemClickListener(final ItemClickListener itemClickListener) {
+    this.itemClickListener = itemClickListener;
+  }
+
   /**
    * Get an item at a position in the list
    *
@@ -174,6 +180,10 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
   public void onBindViewHolder(@NonNull final ItemHolder holder, final int position) {
     final Item item = getItem(position);
     holder.bind(item);
+    if (itemClickListener != null) {
+      holder.itemView.setOnClickListener(v -> itemClickListener.onItemClicked(item));
+    }
+
     holder.itemViewBinding.itemMenu.setOnClickListener(
         v -> {
           final PopupMenu popupMenu = new PopupMenu(holder.itemView.getContext(), v);

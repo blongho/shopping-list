@@ -1,11 +1,10 @@
 package com.blongho.shoppinglist.util;
 
 import android.util.Log;
-import com.blongho.shoppinglist.BuildConfig;
 
 public final class AppLogger {
 
-  private static final boolean debug = BuildConfig.DEBUG;
+  private static final boolean debug = false;
 
   public static void error(final String TAG, final String message) {
     if (debug) {

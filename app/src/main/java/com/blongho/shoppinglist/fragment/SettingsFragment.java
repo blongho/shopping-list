@@ -40,7 +40,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
       currencyPreferences.setOnPreferenceChangeListener((preference, newValue) -> {
         AppLogger.info(TAG, "onPrefernche anchaged to " + newValue);
         final String choice = newValue.toString();
-        final String curr = choice.substring(choice.lastIndexOf("(") + 1, choice.lastIndexOf(")"));
+        final String curr = choice.split("-")[0].trim();
         AppLogger.info(TAG, "Current currency symbol " + curr);
         EntryPoint.PREFERENCE.updateString(PreferenceUtil.DISPLAY_CURRENCY, curr);
         Activity activity = requireActivity();
