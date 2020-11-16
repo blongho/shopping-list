@@ -60,7 +60,13 @@ public class MainActivity extends AppCompatActivity {
     super.onCreate(savedInstanceState);
     //etContentView(R.layout.activity_main);
     updateLocal();
-
+    int openings = EntryPoint.PREFERENCE.getInteger(PreferenceUtil.APP_OPENED, 0);
+    if (openings == 0) {
+      EntryPoint.PREFERENCE.updateInteger(PreferenceUtil.APP_OPENED, 1);
+    } else {
+      openings += 1;
+      EntryPoint.PREFERENCE.updateInteger(PreferenceUtil.APP_OPENED, openings);
+    }
     mainBinding = ActivityMainBinding.inflate(getLayoutInflater());
     final LoadingDialog loadingDialog = LoadingDialog.getDefault(this);
     loadingDialog.show();
@@ -79,6 +85,8 @@ public class MainActivity extends AppCompatActivity {
     adsUtil = new AdsUtil(mainBinding.adsContainer, this);
     initAds();
     loadingDialog.close();
+    AppUtils.requestReview(MainActivity.this);
+
   }
 
   private void applyThemeColors() {
@@ -412,6 +420,7 @@ public class MainActivity extends AppCompatActivity {
     AppUtils.setLocaleDefault(this);
     //AppLogger.info(TAG, locale.toLanguageTag());
   }
+
 
 }
 

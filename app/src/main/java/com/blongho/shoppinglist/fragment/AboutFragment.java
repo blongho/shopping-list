@@ -19,10 +19,17 @@ public class AboutFragment extends MaterialAboutFragment {
 
   private MaterialAboutList createMaterialAboutList(final Context c) {
     Builder appCardBuilder = new Builder();
-
+    final int beginning = 2020;
+    final int now = Integer.parseInt(AppUtils.currentYear().trim());
+    String year = "";
+    if (now > beginning) {
+      year += beginning + " - " + now;
+    } else {
+      year += beginning;
+    }
     appCardBuilder.addItem(new MaterialAboutTitleItem.Builder()
         .text(getString(R.string.app_name))
-        .desc("© " + AppUtils.currentYear() + " " + getString(R.string.author_name))
+        .desc("© " + year + " " + getString(R.string.author_name))
         .icon(R.mipmap.ic_launcher)
         .build());
 

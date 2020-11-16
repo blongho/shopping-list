@@ -1,6 +1,7 @@
 package com.blongho.shoppinglist.util;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
@@ -18,12 +19,18 @@ import android.os.LocaleList;
 import android.util.Base64;
 import android.util.Log;
 import android.widget.ImageView;
+import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.bumptech.glide.Glide;
+import com.google.android.play.core.review.ReviewInfo;
+import com.google.android.play.core.review.ReviewManager;
+import com.google.android.play.core.review.ReviewManagerFactory;
+import com.google.android.play.core.tasks.Task;
+import es.dmoral.toasty.Toasty;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
@@ -425,6 +432,31 @@ public class AppUtils {
       outputStreamWriter.close();
     } catch (IOException e) {
       Log.e("Exception", "File write failed: " + e.toString());
+    }
+  }
+
+  public static void requestReview(Activity activity) {
+    boolean userReview = EntryPoint.PREFERENCE.getBoolean(PreferenceUtil.REVIEW_APP, false);
+    AppLogger.info(TAG, "Has user reviewed the app? " + userReview);
+    if (!userReview) {
+      int openings = EntryPoint.PREFERENCE.getInteger(PreferenceUtil.APP_OPENED, 0);
+      if (openings > 1) {
+        ReviewManager manager = ReviewManagerFactory.create(activity);
+        Task<ReviewInfo> request = manager.requestReviewFlow();
+        request.addOnCompleteListener(task -> {
+          if (task.isSuccessful()) {
+            // We can get the ReviewInfo object
+            ReviewInfo reviewInfo = task.getResult();
+            Task<Void> flow = manager.launchReviewFlow(activity, reviewInfo);
+            flow.addOnCompleteListener(task1 -> AppLogger.info(TAG, "Review completed"));
+            EntryPoint.PREFERENCE.updateBoolean(PreferenceUtil.REVIEW_APP, true);
+          } else {
+            // There was some problem, continue regardless of the result.
+            Toasty.error(activity, R.string.error_sign_in_unknown, Toast.LENGTH_SHORT).show();
+          }
+        });
+      }
+      AppLogger.info(TAG, "Number of openings " + openings);
     }
   }
 }

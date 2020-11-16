@@ -15,8 +15,9 @@ public class PreferenceUtil {
   public static final String USER_CHANGED_PROFILE = "com.blongho.shoppinglist.user_profile_changed";
   public static final String USER_HAS_MORE_THAN_ONE_LIST = "com.blongho.shoppinglist.user_lists_more_than_one";
   public static final String SORT_TYPE = "com.blongho.shoppinglist.sort_type";
-  public static final String FRESH_INSTALL = "com.blongho.shoppinglist.fresh_install";
+  public static final String APP_OPENED = "com.blongho.shoppinglist.app_opened";
   public static final String DISPLAY_CURRENCY = "com.blongho.shoppinglist.display_currency";
+  public static final String REVIEW_APP ="com.blongho.shoppinglist.review_app";
   private static volatile PreferenceUtil instance = null;
   private final SharedPreferences.Editor editor;
   private final SharedPreferences preferences;
