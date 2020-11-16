@@ -42,6 +42,7 @@ import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.ItemManager;
+import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
@@ -149,6 +150,9 @@ public class ListItemsFragment extends Fragment implements
                 .filterNot(Item::isDeleted)
                 .filterNot(Item::isBought)
                 .toList(), sortType);
+            if (items.size() > 0) {
+              promptForCurrency();
+            }
 
           });
     }
@@ -430,5 +434,23 @@ public class ListItemsFragment extends Fragment implements
   @Override
   public void onItemClicked(final Item item) {
     itemManager.editItem(item);
+  }
+
+  private void promptForCurrency() {
+    boolean showCurrency = EntryPoint.PREFERENCE.getBoolean(PreferenceUtil.SHOW_CURRENCY, false);
+    if (!showCurrency) {
+      new MaterialAlertDialogBuilder(requireContext())
+          .setTitle(getString(R.string.pref_title_show_currency))
+          .setMessage(getString(R.string.prompt_enable_currency))
+          .setPositiveButton(android.R.string.ok, (dialog, v) -> {
+            Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_navigation_settings);
+            dialog.dismiss();
+          })
+          .setNegativeButton(R.string.cancel, (dialog, v) -> {
+            dialog.dismiss();
+          })
+          .create()
+          .show();
+    }
   }
 }

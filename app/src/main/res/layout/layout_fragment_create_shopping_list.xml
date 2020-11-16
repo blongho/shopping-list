@@ -31,32 +31,28 @@
 
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/edit_text_dialog_input_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        style="@style/MyMaterialTextFull"
         android:layout_margin="@dimen/spacing_8dp"
         android:text="@string/hint_shopping_list_title"
         android:textAppearance="?android:attr/textAppearanceLarge" />
 
       <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/list_name_container"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        style="@style/MyTextInputLayout"
         android:layout_margin="@dimen/spacing_8dp"
         android:hint="@string/hint_shopping_list_name"
         app:counterEnabled="true"
         app:counterMaxLength="@integer/max_item_name_length"
         app:counterTextColor="@color/colorGood"
-        app:errorEnabled="true"
         app:errorTextAppearance="@style/ErrorText"
         app:errorTextColor="@color/errorColor">
         <com.google.android.material.textfield.TextInputEditText
           android:id="@+id/edit_text_dialog_input_value"
-          android:layout_width="match_parent"
-          android:layout_height="wrap_content"
+          style="@style/MyTextInputEditText"
           android:imeOptions="actionDone|actionGo"
           android:inputType="textAutoComplete"
           android:text="@={shoppingList.name}"
-          android:textAppearance="?android:attr/textAppearanceMedium" />
+           />
       </com.google.android.material.textfield.TextInputLayout>
 
       <Button

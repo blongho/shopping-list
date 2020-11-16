@@ -87,7 +87,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     final SwitchPreference showCurrency =
         getPreferenceScreen().findPreference(getString(R.string.pref_key_show_currency));
     if (showCurrency != null) {
-      boolean current = EntryPoint.PREFERENCE.getBoolean(PreferenceUtil.SHOW_CURRENCY, false);
+      boolean current = EntryPoint.PREFERENCE.getBoolean(PreferenceUtil.SHOW_CURRENCY, true);
       if (current) {
         showCurrency.setSummary(getString(R.string.pref_summary_currencies_shown));
       } else {

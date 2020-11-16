@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <resources>
-  <string name="app_name">Shopping List</string>
+  <string name="app_name">Freemium Shopping List</string>
   <string name="nav_header_title" translatable="false">Android Studio</string>
   <string name="nav_header_desc" translatable="false">Navigation header</string>
   <string name="action_settings">Settings</string>
@@ -256,4 +256,5 @@
   <string name="pref_key_show_currency" translatable="false">show_currency</string>
   <string name="pref_title_show_currency">Show cost with currency</string>
   <string name="pref_summary_currencies_shown">Cost will be shown with currency</string>
+  <string name="prompt_enable_currency">"You can enable the currency to make a personalized look and feel. "</string>
 </resources>

@@ -111,12 +111,6 @@ public class AppUtils {
         .format(Calendar.getInstance().getTime());
   }
 
-  /*
-  public static String dateTime(final Date date) {
-    SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", new Locale(getCurrentLocaleLanguage()));
-    return formatter.format(date.getTime());
-  }
-   */
   public static String dateTimeFormatter(final Date date) {
     final DateFormat formatter =
         DateFormat.getDateTimeInstance(DateFormat.SHORT,
@@ -129,17 +123,6 @@ public class AppUtils {
     return Calendar.getInstance().get(Calendar.YEAR) + "";
   }
 
-  /* public static String toSentenceCase(final String input) {
-     StringBuffer stringBuffer = new StringBuffer(input.replace("_", " "));
-     Pattern pattern = Pattern.compile("(^|\\.)\\s*(\\w)");
-     Matcher matcher = pattern.matcher(stringBuffer);
-     while (matcher.find()) {
-       stringBuffer.replace(matcher.end() - 1, matcher.end(), matcher.group(2).toUpperCase());
-     }
-
-     return stringBuffer.toString();
-   }
- */
   public static String getCurrentLocaleLanguage() {
     if (VERSION.SDK_INT >= Build.VERSION_CODES.N) {
       return LocaleList.getDefault().get(0).getLanguage();
@@ -161,7 +144,7 @@ public class AppUtils {
     if (number == 0) {
       return "";
     }
-    boolean showCurrency = EntryPoint.PREFERENCE.getBoolean(PreferenceUtil.SHOW_CURRENCY, false);
+    boolean showCurrency = EntryPoint.PREFERENCE.getBoolean(PreferenceUtil.SHOW_CURRENCY, true);
     if (showCurrency) {
       String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
       if (!(lang.equalsIgnoreCase("en") || lang.equalsIgnoreCase("fr") || lang.equalsIgnoreCase("sv"))) {

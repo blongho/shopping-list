@@ -11,6 +11,7 @@ import android.media.RingtoneManager;
 import android.net.Uri;
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
+import androidx.preference.PreferenceManager;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.MainActivity;
 import com.blongho.shoppinglist.R;
@@ -40,15 +41,18 @@ public class AppFirebaseMessagingService extends FirebaseMessagingService {
 
   @Override
   public void onMessageReceived(RemoteMessage remoteMessage) {
-
-    // TODO(developer): Handle FCM messages here.
     // Not getting messages here? See why this may be: https://goo.gl/39bRNJ
     AppLogger.debug(TAG, "From: " + remoteMessage.getFrom());
     // Check if message contains a notification payload.
     if (remoteMessage.getNotification() != null) {
-      AppLogger.debug(TAG,
-          "Message Notification Body: " + remoteMessage.getNotification().getBody());
-      sendNotification(remoteMessage);
+      final boolean shouldBeNotified =
+          PreferenceManager.getDefaultSharedPreferences(this).getBoolean(getString(R.string.pref_key_notification),
+              false);
+      if (shouldBeNotified) {
+        AppLogger.debug(TAG,
+            "Message Notification Body: " + remoteMessage.getNotification().getBody());
+        sendNotification(remoteMessage);
+      }
     }
 
     if (/* Check if data needs to be processed by long running job */ true) {
