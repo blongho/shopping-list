@@ -1,6 +1,8 @@
 package com.blongho.shoppinglist.fragment;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.content.Intent;
 import android.net.Uri;
 import androidx.core.content.ContextCompat;
 import com.blongho.shoppinglist.R;
@@ -11,6 +13,9 @@ import com.danielstone.materialaboutlibrary.items.MaterialAboutActionItem;
 import com.danielstone.materialaboutlibrary.items.MaterialAboutTitleItem;
 import com.danielstone.materialaboutlibrary.model.MaterialAboutCard.Builder;
 import com.danielstone.materialaboutlibrary.model.MaterialAboutList;
+import com.github.javiersantos.appupdater.AppUpdater;
+import com.github.javiersantos.appupdater.enums.Display;
+import com.github.javiersantos.appupdater.enums.UpdateFrom;
 import com.mikepenz.iconics.IconicsDrawable;
 
 public class AboutFragment extends MaterialAboutFragment {
@@ -31,14 +36,35 @@ public class AboutFragment extends MaterialAboutFragment {
         .text(getString(R.string.app_name))
         .desc("© " + year + " " + getString(R.string.author_name))
         .icon(R.mipmap.ic_launcher)
-        .build());
+        .build()
+        .setOnClickAction(() -> {
+          Uri uri = Uri.parse("market://details?id=" + requireContext().getPackageName());
+          Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+          intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY
+              | Intent.FLAG_ACTIVITY_NEW_DOCUMENT // requires android 5+
+              | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
+          try {
+            startActivity(Intent.createChooser(intent, getString(R.string.menu_rate_app)));
+          } catch (ActivityNotFoundException e) {
+            startActivity(new Intent(Intent.ACTION_VIEW,
+                Uri.parse(
+                    "https://play.google.com/store/apps/details?id=" + requireContext()
+                        .getPackageName())));
+          }
+        })
+    );
 
     appCardBuilder.addItem(ConvenienceBuilder.createVersionActionItem(c,
         new IconicsDrawable(c)
             .sizeDp(18),
         getString(R.string.app_version),
         false)
-        .setIconRes(R.drawable.ic_info));
+        .setIconRes(R.drawable.ic_info).setOnClickAction(() -> new AppUpdater(requireActivity())
+            .setUpdateFrom(UpdateFrom.GOOGLE_PLAY)
+            .setDisplay(Display.DIALOG)
+            .showAppUpdated(true)
+            .start())
+    );
 
     appCardBuilder.addItem(ConvenienceBuilder.createWebsiteActionItem(c,
         new IconicsDrawable(c)

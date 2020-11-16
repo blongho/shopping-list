@@ -10,8 +10,8 @@ android {
         applicationId "com.blongho.shoppinglist"
         minSdkVersion 21
         targetSdkVersion 30
-        versionCode 12
-        versionName "1.2.9"
+        versionCode 13
+        versionName "1.3.0"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         javaCompileOptions {
@@ -100,7 +100,7 @@ dependencies {
     implementation 'com.google.android.ads.consent:consent-library:1.0.8'
     // https://mvnrepository.com/artifact/commons-codec/commons-codec
     implementation group: 'commons-codec', name: 'commons-codec', version: '1.10'
-
+    implementation 'com.github.javiersantos:AppUpdater:2.7'
 }
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.firebase-perf' // performance plugin

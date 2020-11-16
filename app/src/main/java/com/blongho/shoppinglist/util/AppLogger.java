@@ -4,7 +4,7 @@ import android.util.Log;
 
 public final class AppLogger {
 
-  private static final boolean debug = true;
+  private static final boolean debug = false;
 
   public static void error(final String TAG, final String message) {
     if (debug) {

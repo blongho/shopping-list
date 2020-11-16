@@ -150,9 +150,9 @@ public class ListItemsFragment extends Fragment implements
                 .filterNot(Item::isDeleted)
                 .filterNot(Item::isBought)
                 .toList(), sortType);
-            if (items.size() > 0) {
+            /*if (items.size() > 0) {
               promptForCurrency();
-            }
+            }*/
 
           });
     }

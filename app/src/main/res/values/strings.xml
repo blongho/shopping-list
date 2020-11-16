@@ -186,7 +186,7 @@
   <string name="search">Search</string>
   <string name="info_share_app">I think you might find this useful</string>
   <!-- AUTHOR DATA-->
-  <string name="author_name" translatable="false">Bernard Che Longho</string>
+  <string name="author_name" translatable="false">Bernard Longho</string>
   <string name="author_social_email" translatable="false">shoppinglist.blongho@gmail.com</string>
   <string name="author_website" translatable="false">https://blongho.github.io/</string>
   <string name="author_location" translatable="false">Stockholm, Sweden</string>

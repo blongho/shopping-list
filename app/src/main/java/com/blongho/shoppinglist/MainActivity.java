@@ -86,7 +86,6 @@ public class MainActivity extends AppCompatActivity {
     initAds();
     loadingDialog.close();
     AppUtils.requestReview(MainActivity.this);
-
   }
 
   private void applyThemeColors() {

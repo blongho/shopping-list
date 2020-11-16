@@ -96,7 +96,7 @@ public class CompletedItemsFragment extends Fragment implements
           } else {
             binding.recyclerEmptyNote.setVisibility(View.GONE);
             binding.metaContainer.setVisibility(View.VISIBLE);
-            updateList(inCompletedItems, sortType);
+
             final double completedItemsCost =
                 Stream.of(inCompletedItems).mapToDouble(Item::getCost).sum();
             if (completedItemsCost == 0) {
@@ -108,6 +108,7 @@ public class CompletedItemsFragment extends Fragment implements
               binding.metaContainer.setVisibility(View.VISIBLE);
             }
           }
+          updateList(inCompletedItems, sortType);
         });
     setHasOptionsMenu(true);
     adsUtil = new AdsUtil(binding.adsContainer, requireContext());

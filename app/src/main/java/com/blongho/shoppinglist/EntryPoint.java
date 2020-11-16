@@ -31,7 +31,7 @@ public class EntryPoint extends MultiDexApplication {
       NotificationChannel channel = new NotificationChannel(
           NOTIFICATION_CHANNEL,
           getResources().getString(R.string.app_name),
-          NotificationManager.IMPORTANCE_DEFAULT
+          NotificationManager.IMPORTANCE_HIGH
       );
       channel.setDescription(getString(R.string.app_channel_description,
           getString(R.string.app_name)));
