@@ -39,7 +39,7 @@ import java.util.List;
 public class CompetedListFragment extends Fragment implements
     ShoppingListItemListener {
 
-  private static final String TAG = "ShoppingListGalleryFrag";
+  private static final String TAG = CompetedListFragment.class.getSimpleName().toUpperCase();
   private ShoppingListViewModel listViewModel;
   private LayoutFragmentShoppingListGalleryBinding binding;
   private AdsUtil adsUtil;
@@ -87,7 +87,7 @@ public class CompetedListFragment extends Fragment implements
         Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_authFragment);
         AppLogger.error(TAG, "onChanged: Current user is null");
       } else {
-        AppLogger.info(TAG, "Current user " + user);
+        AppLogger.info(TAG, "Current user " + user.getId());
         final List<ShoppingList> shoppingLists = listViewModel.getShoppingListsByUserId(user.getId());
         final List<ShoppingList> completed =
             Stream.of(shoppingLists)
@@ -168,16 +168,16 @@ public class CompetedListFragment extends Fragment implements
 
     new Handler(Looper.getMainLooper()).post(() -> {
       AppLogger.info(TAG, "ProcessItem Current list is " + list);
-        itemViewModel.insert(item);
-        list.setUpdatedAt(new Date());
-        listViewModel.update(list);
+      itemViewModel.insert(item);
+      list.setUpdatedAt(new Date());
+      listViewModel.update(list);
 
-        listViewModel.setCurrentList(list);
-        final Item itemWithId = itemViewModel.getItemByName(item.getName());
-        DatabaseUpdateService
-            .insert(requireActivity().getApplication(),
-                list.getName(),
-                itemWithId.getName());
+      listViewModel.setCurrentList(list);
+      final Item itemWithId = itemViewModel.getItemByName(item.getName());
+      DatabaseUpdateService
+          .insert(requireActivity().getApplication(),
+              list.getName(),
+              itemWithId.getName());
     });
   }
 

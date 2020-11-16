@@ -10,16 +10,27 @@
     app:persistent="true"
     app:summary="@string/pref_summary_language"
     app:title="@string/settings_title_language"
-    app:useSimpleSummaryProvider="true" />
+    />
   <SwitchPreference
     android:summary="@string/pref_summary_notification"
     android:switchTextOff="@string/pref_summary_notification_disabled"
     android:switchTextOn="@string/pref_summary_notification_enabled"
+    app:allowDividerAbove="true"
     app:defaultValue="true"
     app:key="@string/pref_key_notification"
+    app:persistent="true"
     app:title="@string/pref_title_notification"
     app:useSimpleSummaryProvider="true" />
 
+  <ListPreference
+    app:allowDividerAbove="true"
+    app:defaultValue="USD"
+    app:entries="@array/currency_list"
+    app:entryValues="@array/currency_list"
+    app:key="@string/pref_key_currency"
+    app:persistent="true"
+    app:title="@string/currency"
+    />
   <!--
   <PreferenceCategory app:title="@string/messages_header">
     <EditTextPreference

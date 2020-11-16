@@ -4,6 +4,7 @@ import android.content.Context;
 import android.net.Uri;
 import androidx.core.content.ContextCompat;
 import com.blongho.shoppinglist.R;
+import com.blongho.shoppinglist.util.AppUtils;
 import com.danielstone.materialaboutlibrary.ConvenienceBuilder;
 import com.danielstone.materialaboutlibrary.MaterialAboutFragment;
 import com.danielstone.materialaboutlibrary.items.MaterialAboutActionItem;
@@ -21,7 +22,7 @@ public class AboutFragment extends MaterialAboutFragment {
 
     appCardBuilder.addItem(new MaterialAboutTitleItem.Builder()
         .text(getString(R.string.app_name))
-        .desc("© 2020 " + getString(R.string.author_name))
+        .desc("© " + AppUtils.currentYear() + " " + getString(R.string.author_name))
         .icon(R.mipmap.ic_launcher)
         .build());
 

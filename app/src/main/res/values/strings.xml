@@ -248,4 +248,6 @@
   <string name="invalid_email">Invalid email</string>
   <string name="app_send_author_email">Send me an email</string>
   <string name="delete_shopping_lists_prompt">This will delete all your lists and items. It is not possible to retrieve this at a later stage!</string>
+  <string name="currency">Currency</string>
+  <string name="pref_key_currency">currency</string>
 </resources>

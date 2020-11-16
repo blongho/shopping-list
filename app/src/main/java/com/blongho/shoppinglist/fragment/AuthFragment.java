@@ -24,7 +24,7 @@ import com.google.android.material.snackbar.Snackbar;
 
 public class AuthFragment extends Fragment {
 
-  private static final String TAG = Class.class.getSimpleName().toUpperCase();
+  private static final String TAG = AuthFragment.class.getSimpleName().toUpperCase();
   private FragmentAuthBinding binding;
   private UserViewModel userViewModel;
 

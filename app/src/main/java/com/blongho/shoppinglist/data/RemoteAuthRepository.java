@@ -15,12 +15,11 @@ import es.dmoral.toasty.Toasty;
  */
 public class RemoteAuthRepository {
 
-  private final Context ctx;
   private static final String TAG = "RemoteAuthRepository";
-  private final FirebaseAuth auth;
   private static volatile RemoteAuthRepository instance;
   final ProgressBar loading;
-
+  private final Context ctx;
+  private final FirebaseAuth auth;
   // If user credentials will be cached in local storage, it is recommended it be encrypted
   // @see https://developer.android.com/training/articles/keystore
   private User user = null;

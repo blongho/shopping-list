@@ -59,6 +59,8 @@ public class MainActivity extends AppCompatActivity {
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     //etContentView(R.layout.activity_main);
+    updateLocal();
+
     mainBinding = ActivityMainBinding.inflate(getLayoutInflater());
     final LoadingDialog loadingDialog = LoadingDialog.getDefault(this);
     loadingDialog.show();
@@ -77,7 +79,6 @@ public class MainActivity extends AppCompatActivity {
     adsUtil = new AdsUtil(mainBinding.adsContainer, this);
     initAds();
     loadingDialog.close();
-    updateLocal();
   }
 
   private void applyThemeColors() {
@@ -192,6 +193,7 @@ public class MainActivity extends AppCompatActivity {
     intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.contact_from_shopping_list, appName));
     intent.putExtra(Intent.EXTRA_TEXT,
         getString(R.string.prompt_leave_device_info, AppUtils.getDeviceInfo()));
+    startActivity(intent);
     if (intent.resolveActivity(getPackageManager()) != null) {
       startActivity(intent);
     } else {
@@ -394,7 +396,13 @@ public class MainActivity extends AppCompatActivity {
   }
 
   private void updateLocal() {
-    /*final String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
+    /*Set<Currency> currencies = Currency.getAvailableCurrencies();
+    StringBuffer buffer = new StringBuffer();
+    for (final Currency currency : currencies) {
+      buffer.append(String.format("<item>%s (%s)</item>\n", currency.getDisplayName(), currency.getCurrencyCode()));
+    }
+    System.out.println(buffer.toString());
+    *//*final String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
     String tag = "en_US";
     if (lang.equalsIgnoreCase("fr")) {
       tag = "fr_BE";

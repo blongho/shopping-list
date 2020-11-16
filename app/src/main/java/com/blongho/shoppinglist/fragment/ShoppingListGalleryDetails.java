@@ -31,7 +31,7 @@ import java.util.List;
  */
 public class ShoppingListGalleryDetails extends Fragment {
 
-  private static final String TAG = Class.class.getSimpleName().toUpperCase();
+  private static final String TAG = ShoppingListGalleryDetails.class.getSimpleName().toUpperCase();
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
 
@@ -59,7 +59,7 @@ public class ShoppingListGalleryDetails extends Fragment {
     LiveData<User> userLiveData = userViewModel.getCurrentUser();
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user != null) {
-        AppLogger.info(TAG, "Current user is " + user);
+        AppLogger.info(TAG, "Current user is " + user.getId());
         listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
             shoppingList -> requireActivity().setTitle(shoppingList.getName()));
         // find views by id
@@ -84,9 +84,9 @@ public class ShoppingListGalleryDetails extends Fragment {
         } else {
           viewPager.setPageTransformer(true, new ZoomOutPageTransformer());
         }
-      }else{
+      } else {
         Navigation.findNavController(requireView()).navigate(R.id.action_global_authFragment);
-        AppLogger.error(TAG, "Current user is " + user);
+        AppLogger.error(TAG, "Current user is " + user.getId());
       }
     });
   }

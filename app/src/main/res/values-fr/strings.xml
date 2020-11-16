@@ -197,4 +197,6 @@
   <string name="invalid_email">Email invalide</string>
   <string name="app_send_author_email">Envoie-moi un email</string>
   <string name="delete_shopping_lists_prompt">"Cela supprimera toutes vos listes et éléments. Il n'est pas possible de le récupérer ultérieurement! "</string>
+  <string name="currency">Devise</string>
+  <string name="pref_key_currency">currency</string>
 </resources>

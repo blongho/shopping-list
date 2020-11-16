@@ -17,8 +17,7 @@ import com.blongho.shoppinglist.util.PreferenceUtil;
 
 public class SettingsFragment extends PreferenceFragmentCompat {
 
-  private static final String TAG = Class.class.getSimpleName().toUpperCase();
-
+  private static final String TAG = SettingsFragment.class.getSimpleName().toUpperCase();
   private final OnBackPressedCallback callback = new OnBackPressedCallback(true) {
     @Override
     public void handleOnBackPressed() {
@@ -33,8 +32,32 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
     final ListPreference languagePreference = getPreferenceScreen()
         .findPreference(getString(R.string.pref_key_language));
+    final ListPreference currencyPreferences =
+        getPreferenceScreen().findPreference(getString(R.string.pref_key_currency));
 
+    if (currencyPreferences != null) {
+      currencyPreferences.setSummary(EntryPoint.PREFERENCE.getString(PreferenceUtil.DISPLAY_CURRENCY, "USD"));
+      currencyPreferences.setOnPreferenceChangeListener((preference, newValue) -> {
+        AppLogger.info(TAG, "onPrefernche anchaged to " + newValue);
+        final String choice = newValue.toString();
+        final String curr = choice.substring(choice.lastIndexOf("(") + 1, choice.lastIndexOf(")"));
+        AppLogger.info(TAG, "Current currency symbol " + curr);
+        EntryPoint.PREFERENCE.updateString(PreferenceUtil.DISPLAY_CURRENCY, curr);
+        Activity activity = requireActivity();
+        new Handler(Looper.getMainLooper()).post(activity::recreate);
+        return true;
+      });
+    }
     if (languagePreference != null) {
+      final String l = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
+      if (l.equalsIgnoreCase("sv")) {
+        languagePreference.setSummary(R.string.swedish);
+      } else if (l.equalsIgnoreCase("fr")) {
+        languagePreference.setSummary(R.string.french);
+      } else {
+        languagePreference.setSummary(R.string.english);
+      }
+
       languagePreference.setOnPreferenceChangeListener((preference, newValue) -> {
         final String language = newValue.toString();
         // AppLogger.info(TAG, "Choosen value " + language);
@@ -51,6 +74,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
           update("fr");
           return true;
         }
+
         requireActivity().recreate();
         return false;
 
@@ -58,6 +82,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     } else {
       AppLogger.warn(TAG, "Language preferences is null");
     }
+    // Navigation.findNavController(requireView()).navigateUp();
   }
 
   private void update(final String lang) {

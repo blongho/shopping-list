@@ -33,13 +33,8 @@ import java.util.Date;
 public class CreateShoppingListFragment extends Fragment implements OnEditorActionListener {
 
   public static final String EDITABLE_LIST = "list_to_edit";
-  private static final String TAG = Class.class.getSimpleName().toUpperCase();
+  private static final String TAG = CreateShoppingListFragment.class.getSimpleName().toUpperCase();
   private LayoutFragmentCreateShoppingListBinding binding;
-  private ShoppingListViewModel listViewModel;
-  private UserViewModel userViewModel;
-  private ShoppingListController listController;
-  private String action;
-  private AdsUtil adsUtil;
   private final TextWatcher listNameWatcher = new TextWatcher() {
     @Override
     public void beforeTextChanged(final CharSequence s, final int start, final int count,
@@ -69,6 +64,11 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
       }
     }
   };
+  private ShoppingListViewModel listViewModel;
+  private UserViewModel userViewModel;
+  private ShoppingListController listController;
+  private String action;
+  private AdsUtil adsUtil;
 
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
@@ -117,12 +117,12 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
   @Override
   public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
     super.onViewCreated(view, savedInstanceState);
-    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user ->{
+    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
         Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_authFragment);
         AppLogger.error(TAG, "onChanged: Current user is null");
       } else {
-        AppLogger.info(TAG, "Current user " + user);
+        AppLogger.info(TAG, "Current user " + user.getId());
         binding.setUser(user);
         binding.adsContainer.post(() -> adsUtil.loadBanner());
         binding.setLifecycleOwner(requireActivity());
@@ -138,7 +138,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
           .setError(getString(R.string.error_empty_shopping_list));
       return;
     }
-    AppLogger.info(TAG, "proceedFurther: current user from binder " + binding.getUser());
+    AppLogger.info(TAG, "proceedFurther: current user from binder " + binding.getUser().getId());
 
     switch (getAction().toLowerCase()) {
       case "create":

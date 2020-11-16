@@ -223,7 +223,7 @@
     android:id="@+id/authFragment"
     android:name="com.blongho.shoppinglist.fragment.AuthFragment"
     android:label="@string/action_sign_in"
-    tools:layout="@layout/fragment_auth" >
+    tools:layout="@layout/fragment_auth">
     <action
       android:id="@+id/action_authFragment_to_mainActivity"
       app:destination="@id/mainActivity" />
@@ -236,5 +236,8 @@
     <action
       android:id="@+id/action_authFragment_self"
       app:destination="@id/authFragment" />
-  </fragment><action android:id="@+id/action_global_authFragment" app:destination="@id/authFragment"/>
+  </fragment>
+  <action
+    android:id="@+id/action_global_authFragment"
+    app:destination="@id/authFragment" />
 </navigation>

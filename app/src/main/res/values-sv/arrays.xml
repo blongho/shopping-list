@@ -11,4 +11,309 @@
     <item>Efter kostnad (0–10)</item>
     <item>Efter kostnad (10–0)</item>
   </string-array>
+  <string-array name="currency_list">
+    <item>svensk krona (SEK)</item>
+    <item>Guyanadollar (GYD)</item>
+    <item>US-dollar (samma dag) (USS)</item>
+    <item>isländsk krona (ISK)</item>
+    <item>västafrikansk franc (XOF)</item>
+    <item>angolansk kwanza reajustado (1995–1999) (AOR)</item>
+    <item>bahrainsk dinar (BHD)</item>
+    <item>jugoslavisk dinar (1990–1992) (YUN)</item>
+    <item>brasiliansk cruzado (BRC)</item>
+    <item>euro (konvertibelt konto, WIR Bank, Schweiz) (CHE)</item>
+    <item>tanzanisk shilling (TZS)</item>
+    <item>polsk zloty (PLN)</item>
+    <item>isländsk gammal krona (ISJ)</item>
+    <item>sierraleonsk leone (SLL)</item>
+    <item>platina (XPT)</item>
+    <item>zambisk kwacha (ZMW)</item>
+    <item>zairisk ny zaire (ZRN)</item>
+    <item>guld (XAU)</item>
+    <item>panamansk balboa (PAB)</item>
+    <item>finsk mark (FIM)</item>
+    <item>algerisk dinar (DZD)</item>
+    <item>israelisk ny shekel (ILS)</item>
+    <item>chilensk escudo (1960–1975) (CLE)</item>
+    <item>omansk rial (OMR)</item>
+    <item>Cayman-dollar (KYD)</item>
+    <item>colombiansk unidad de valor real (COU)</item>
+    <item>kubansk peso (konvertibel) (CUC)</item>
+    <item>afghani (1927–2002) (AFA)</item>
+    <item>andorransk peseta (ADP)</item>
+    <item>spansk peseta (konvertibelt konto) (ESB)</item>
+    <item>botswansk pula (BWP)</item>
+    <item>bangladeshisk taka (BDT)</item>
+    <item>moldavisk leu (MDL)</item>
+    <item>nederländsk gulden (NLG)</item>
+    <item>kazakisk tenge (KZT)</item>
+    <item>angolansk ny kwanza (1990–2000) (AON)</item>
+    <item>madagaskisk ariary (MGA)</item>
+    <item>ukrainsk hryvnia (UAH)</item>
+    <item>luxemburgsk franc (LUF)</item>
+    <item>rumänsk leu (1952–2005) (ROL)</item>
+    <item>sydkoreansk won (1945–1953) (KRO)</item>
+    <item>nicaraguansk córdoba (NIO)</item>
+    <item>peruansk sol (PEN)</item>
+    <item>libanesiskt pund (LBP)</item>
+    <item>kinesisk yuan (CNY)</item>
+    <item>maltesiskt pund (MTP)</item>
+    <item>egyptiskt pund (EGP)</item>
+    <item>venezuelansk bolívar (VES)</item>
+    <item>östtysk mark (DDM)</item>
+    <item>bulgarisk lev (1952–1962) (BGM)</item>
+    <item>kirgizisk som (KGS)</item>
+    <item>vitrysk ny rubel (1994–1999) (BYB)</item>
+    <item>moçambikisk escudo (MZE)</item>
+    <item>burmesisk kyat (BUK)</item>
+    <item>europeisk kontoenhet (XBC) (XBC)</item>
+    <item>mexikansk unidad de inversion (MXV)</item>
+    <item>nepalesisk rupie (NPR)</item>
+    <item>venezuelansk bolívar (2008–2018) (VEF)</item>
+    <item>franc (konvertibelt konto, WIR Bank, Schweiz) (CHW)</item>
+    <item>lesothisk loti (LSL)</item>
+    <item>costarikansk colón (CRC)</item>
+    <item>internationella järnvägsunionens franc (XFU)</item>
+    <item>serbisk dinar (2002–2006) (CSD)</item>
+    <item>liberiansk dollar (LRD)</item>
+    <item>colombiansk peso (COP)</item>
+    <item>thailändsk baht (THB)</item>
+    <item>vietnamesisk dong (VND)</item>
+    <item>ghanansk cedi (GHS)</item>
+    <item>argentinsk peso (1983–1985) (ARP)</item>
+    <item>sydsudanesiskt pund (SSP)</item>
+    <item>belgisk franc (BEF)</item>
+    <item>irländskt pund (IEP)</item>
+    <item>libysk dinar (LYD)</item>
+    <item>Zimbabwe-dollar (2009) (ZWL)</item>
+    <item>saotomeansk dobra (STN)</item>
+    <item>guatemalansk quetzal (GTQ)</item>
+    <item>filippinsk peso (PHP)</item>
+    <item>saudisk riyal (SAR)</item>
+    <item>Falklandspund (FKP)</item>
+    <item>turkmenistansk manat (TMT)</item>
+    <item>spansk peseta (ESP)</item>
+    <item>bosnisk-hercegovinsk dinar (1992–1994) (BAD)</item>
+    <item>kinesisk yuan (offshore) (CNH)</item>
+    <item>mongolisk tögrög (MNT)</item>
+    <item>moçambikisk metical (MZN)</item>
+    <item>jordansk dinar (JOD)</item>
+    <item>litauisk litas (LTL)</item>
+    <item>gammal moçambikisk metical (MZM)</item>
+    <item>indisk rupie (INR)</item>
+    <item>myanmarisk kyat (MMK)</item>
+    <item>kroatisk kuna (HRK)</item>
+    <item>brittiskt pund (GBP)</item>
+    <item>Barbados-dollar (BBD)</item>
+    <item>europeisk valutaenhet (XEU)</item>
+    <item>brasiliansk cruzado novo (BRN)</item>
+    <item>argentisk peso (1970–1983) (ARL)</item>
+    <item>afrikansk kontoenhet (XUA)</item>
+    <item>israeliskt pund (ILP)</item>
+    <item>maldivisk rufiyaa (MVR)</item>
+    <item>mexikansk silverpeso (1861–1992) (MXP)</item>
+    <item>fransk guldfranc (XFO)</item>
+    <item>armenisk dram (AMD)</item>
+    <item>seychellisk rupie (SCR)</item>
+    <item>uruguayansk peso (UYU)</item>
+    <item>bulgarisk hård lev (1962–1999) (BGL)</item>
+    <item>Bermuda-dollar (BMD)</item>
+    <item>marockansk franc (MAF)</item>
+    <item>malawisk kwacha (MWK)</item>
+    <item>gibraltiskt pund (GIP)</item>
+    <item>gambisk dalasi (GMD)</item>
+    <item>boliviansk peso (BOP)</item>
+    <item>syriskt pund (SYP)</item>
+    <item>euro (EUR)</item>
+    <item>makedonisk denar (MKD)</item>
+    <item>monegaskisk franc (–2001) (MCF)</item>
+    <item>sovjetisk rubel (SUR)</item>
+    <item>indonesisk rupie (IDR)</item>
+    <item>rysk rubel (1991–1998) (RUR)</item>
+    <item>UYW (UYW)</item>
+    <item>Zimbabwe-dollar (ZWD)</item>
+    <item>jugoslavisk dinar (1992–1993) (YUR)</item>
+    <item>rwandisk franc (RWF)</item>
+    <item>norsk krona (NOK)</item>
+    <item>vanuatisk vatu (VUV)</item>
+    <item>kenyansk shilling (KES)</item>
+    <item>belizisk dollar (BZD)</item>
+    <item>belgisk franc (finansiell) (BEL)</item>
+    <item>jemenitisk rial (YER)</item>
+    <item>grekisk drachma (GRD)</item>
+    <item>papuansk kina (PGK)</item>
+    <item>ugandisk shilling (1966–1987) (UGS)</item>
+    <item>nordkoreansk won (KPW)</item>
+    <item>Zimbabwe-dollar (2008) (ZWR)</item>
+    <item>tunisisk dinar (TND)</item>
+    <item>haitisk gourde (HTG)</item>
+    <item>vitrysk rubel (BYN)</item>
+    <item>marockansk dirham (MAD)</item>
+    <item>US-dollar (nästa dag) (USN)</item>
+    <item>saotomeansk dobra (1977–2017) (STD)</item>
+    <item>sudanesiskt pund (SDG)</item>
+    <item>bahamansk dollar (BSD)</item>
+    <item>kroatisk dinar (HRD)</item>
+    <item>albansk lek (ALL)</item>
+    <item>bhutanesisk ngultrum (BTN)</item>
+    <item>Portugisiska Guinea-escudo (GWE)</item>
+    <item>Jamaica-dollar (JMD)</item>
+    <item>kanadensisk dollar (CAD)</item>
+    <item>nyzeeländsk dollar (NZD)</item>
+    <item>IMF särskild dragningsrätt (XDR)</item>
+    <item>chilensk unidad de fomento (CLF)</item>
+    <item>australisk dollar (AUD)</item>
+    <item>turkisk lira (TRY)</item>
+    <item>belgisk franc (konvertibel) (BEC)</item>
+    <item>kapverdisk escudo (CVE)</item>
+    <item>turkmenistansk manat (1993–2009) (TMM)</item>
+    <item>slovakisk koruna (SKK)</item>
+    <item>S:t Helena-pund (SHP)</item>
+    <item>vitrysk rubel (2000–2016) (BYR)</item>
+    <item>europeisk kompositenhet (XBA)</item>
+    <item>angolansk kwanza (1977–1990) (AOK)</item>
+    <item>argentinsk austral (ARA)</item>
+    <item>irakisk dinar (IQD)</item>
+    <item>malisk franc (MLF)</item>
+    <item>dominikansk peso (DOP)</item>
+    <item>sydafrikansk rand (finansiell) (ZAL)</item>
+    <item>djiboutisk franc (DJF)</item>
+    <item>uruguayansk peso en unidades indexadas (UYI)</item>
+    <item>guineansk syli (GNS)</item>
+    <item>kambodjansk riel (KHR)</item>
+    <item>Fijidollar (FJD)</item>
+    <item>estnisk krona (EEK)</item>
+    <item>swaziländsk lilangeni (SZL)</item>
+    <item>rhodesisk dollar (RHD)</item>
+    <item>okänd valuta (XXX)</item>
+    <item>boliviansk mvdol (BOV)</item>
+    <item>moldavisk cupon (1992–1993) (MDC)</item>
+    <item>dansk krona (DKK)</item>
+    <item>tongansk paʻanga (TOP)</item>
+    <item>kubansk peso (CUP)</item>
+    <item>srilankesisk rupie (LKR)</item>
+    <item>ecuadoriansk unidad de valor constante (ECV)</item>
+    <item>mauritisk rupie (MUR)</item>
+    <item>argentisk peso (1881–1969) (ARM)</item>
+    <item>komorisk franc (KMF)</item>
+    <item>östtimoresisk escudo (TPE)</item>
+    <item>serbisk dinar (RSD)</item>
+    <item>palladium (XPD)</item>
+    <item>centralafrikansk franc (XAF)</item>
+    <item>tadzjikisk rubel (TJR)</item>
+    <item>sudansk dinar (1992–2007) (SDD)</item>
+    <item>brasiliansk cruzeiro (BRR)</item>
+    <item>brasiliansk cruzeiro novo (1967–1986) (BRB)</item>
+    <item>uruguayansk peso (1975–1993) (UYP)</item>
+    <item>venezuelansk bolivar (1871–2008) (VEB)</item>
+    <item>lettisk rubel (LVR)</item>
+    <item>georgisk kupon larit (GEK)</item>
+    <item>peruansk sol (1863–1965) (PES)</item>
+    <item>rumänsk leu (RON)</item>
+    <item>ungersk forint (HUF)</item>
+    <item>albansk lek (1946–1965) (ALK)</item>
+    <item>madagaskisk franc (MGF)</item>
+    <item>mauretansk ouguiya (1973–2017) (MRO)</item>
+    <item>nicaraguansk córdoba (1998–1991) (NIC)</item>
+    <item>lettisk lats (LVL)</item>
+    <item>polsk zloty (1950–1995) (PLZ)</item>
+    <item>jemenitisk dinar (YDD)</item>
+    <item>surinamesisk dollar (SRD)</item>
+    <item>peruansk inti (PEI)</item>
+    <item>bulgarisk lev (1881–1952) (BGO)</item>
+    <item>mauretansk ouguiya (MRU)</item>
+    <item>österrikisk schilling (ATS)</item>
+    <item>jugoslavisk dinar (1966–1990) (YUD)</item>
+    <item>bruneisk dollar (BND)</item>
+    <item>mexikansk peso (MXN)</item>
+    <item>makedonisk denar (1992–1993) (MKN)</item>
+    <item>litauisk talonas (LTT)</item>
+    <item>schweizisk franc (CHF)</item>
+    <item>brasiliansk cruzeiro (1990–1993) (BRE)</item>
+    <item>italiensk lire (ITL)</item>
+    <item>angolansk kwanza (AOA)</item>
+    <item>fransk franc (FRF)</item>
+    <item>kuwaitisk dinar (KWD)</item>
+    <item>sydkoreansk won (KRW)</item>
+    <item>Trinidad och Tobago-dollar (TTD)</item>
+    <item>testvalutaenhet (XTS)</item>
+    <item>sydafrikansk rand (ZAR)</item>
+    <item>azerbajdzjansk manat (1993–2006) (AZM)</item>
+    <item>surinamesisk gulden (SRG)</item>
+    <item>ghanansk cedi (1979–2007) (GHC)</item>
+    <item>luxemburgsk franc (finansiell) (LUL)</item>
+    <item>tadzjikisk somoni (TJS)</item>
+    <item>Taiwandollar (TWD)</item>
+    <item>cypriotiskt pund (CYP)</item>
+    <item>burundisk franc (BIF)</item>
+    <item>RINET-fond (XRE)</item>
+    <item>spansk peseta (konto) (ESA)</item>
+    <item>argentinsk peso (ARS)</item>
+    <item>europeisk kontoenhet (XBD) (XBD)</item>
+    <item>Hongkongdollar (HKD)</item>
+    <item>boliviansk boliviano (BOB)</item>
+    <item>boliviansk boliviano (1864–1963) (BOL)</item>
+    <item>somalisk shilling (SOS)</item>
+    <item>västsamoansk tala (WST)</item>
+    <item>nigeriansk naira (NGN)</item>
+    <item>azerbajdzjansk manat (AZN)</item>
+    <item>israelisk shekel (1980–1985) (ILR)</item>
+    <item>singaporiansk dollar (SGD)</item>
+    <item>japansk yen (JPY)</item>
+    <item>slovensk tolar (SIT)</item>
+    <item>brasiliansk real (BRL)</item>
+    <item>europeisk monetär enhet (XBB)</item>
+    <item>tjeckoslovakisk krona (–1993) (CSK)</item>
+    <item>Nederländska Antillernas gulden (ANG)</item>
+    <item>zairisk zaire (ZRZ)</item>
+    <item>ukrainsk karbovanetz (UAK)</item>
+    <item>ecuadoriansk sucre (ECS)</item>
+    <item>tysk mark (DEM)</item>
+    <item>Förenade Arabemiratens dirham (AED)</item>
+    <item>iransk rial (IRR)</item>
+    <item>CFP-franc (XPF)</item>
+    <item>jugoslavisk dinar (1994–2002) (YUM)</item>
+    <item>tjeckisk koruna (CZK)</item>
+    <item>qatarisk rial (QAR)</item>
+    <item>etiopisk birr (ETB)</item>
+    <item>latinamerikansk sucre (XSU)</item>
+    <item>maltesisk lire (MTL)</item>
+    <item>paraguayansk guarani (PYG)</item>
+    <item>laotisk kip (LAK)</item>
+    <item>guineansk franc (GNF)</item>
+    <item>zambisk kwacha (1968–2012) (ZMK)</item>
+    <item>uzbekisk sum (UZS)</item>
+    <item>ugandisk shilling (UGX)</item>
+    <item>Guinea-Bissau-peso (GWP)</item>
+    <item>bulgarisk lev (BGN)</item>
+    <item>arubansk florin (AWG)</item>
+    <item>luxemburgsk franc (konvertibel) (LUC)</item>
+    <item>honduransk lempira (HNL)</item>
+    <item>rysk rubel (RUB)</item>
+    <item>turkisk lire (1922–2005) (TRL)</item>
+    <item>kinesisk dollar (CNX)</item>
+    <item>silver (XAG)</item>
+    <item>pakistansk rupie (PKR)</item>
+    <item>bosnisk-hercegovinsk mark (konvertibel) (BAM)</item>
+    <item>sudanskt pund (1916–1992) (SDP)</item>
+    <item>eritreansk nakfa (ERN)</item>
+    <item>namibisk dollar (NAD)</item>
+    <item>Salomondollar (SBD)</item>
+    <item>östkaribisk dollar (XCD)</item>
+    <item>georgisk lari (GEL)</item>
+    <item>maldivisk rupie (MVP)</item>
+    <item>afghansk afghani (AFN)</item>
+    <item>sydkoreansk hwan (1953–1962) (KRH)</item>
+    <item>vietnamesisk dong (1978–1985) (VNN)</item>
+    <item>chilensk peso (CLP)</item>
+    <item>malaysisk ringgit (MYR)</item>
+    <item>bosnisk-hercegovinsk dinar (1994–1998) (BAN)</item>
+    <item>ekvatorialguineansk ekwele (GQE)</item>
+    <item>salvadoransk colón (SVC)</item>
+    <item>brasiliansk cruzeiro (1942–1967) (BRZ)</item>
+    <item>makanesisk pataca (MOP)</item>
+    <item>kongolesisk franc (CDF)</item>
+    <item>US-dollar (USD)</item>
+    <item>portugisisk escudo (PTE)</item>
+  </string-array>
 </resources>

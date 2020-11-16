@@ -41,7 +41,7 @@ import java.util.List;
 public class ShoppingListFragment extends Fragment implements
     ShoppingListItemListener {
 
-  private static final String TAG = Class.class.getSimpleName().toUpperCase();
+  private static final String TAG = ShoppingListFragment.class.getSimpleName().toUpperCase();
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
   private LayoutFragmentShoppingListGalleryBinding binding;
@@ -110,16 +110,16 @@ public class ShoppingListFragment extends Fragment implements
     });
     adsUtil = new AdsUtil(binding.adsContainer, requireContext());
 
-    listViewModel.count().observe(getViewLifecycleOwner(), count->{
-      if(count < 1){
-          binding.galleryNoShoppingList.setVisibility(View.VISIBLE);
-          binding.fabAddList.setVisibility(View.GONE);
-          binding.galleryNoShoppingList.setOnClickListener(v -> addList());
-        } else {
-          binding.galleryNoShoppingList.setVisibility(View.GONE);
-          binding.fabAddList.setVisibility(View.VISIBLE);
-          EntryPoint.PREFERENCE.updateBoolean(USER_HAS_MORE_THAN_ONE_LIST, true);
-        }
+    listViewModel.count().observe(getViewLifecycleOwner(), count -> {
+      if (count < 1) {
+        binding.galleryNoShoppingList.setVisibility(View.VISIBLE);
+        binding.fabAddList.setVisibility(View.GONE);
+        binding.galleryNoShoppingList.setOnClickListener(v -> addList());
+      } else {
+        binding.galleryNoShoppingList.setVisibility(View.GONE);
+        binding.fabAddList.setVisibility(View.VISIBLE);
+        EntryPoint.PREFERENCE.updateBoolean(USER_HAS_MORE_THAN_ONE_LIST, true);
+      }
     });
   }
 
@@ -243,7 +243,7 @@ public class ShoppingListFragment extends Fragment implements
   }
 
   public void addList() {
-    AppLogger.info(TAG, "Current user is from binder " + binding.getUser());
+    AppLogger.info(TAG, "Current user is from binder " + binding.getUser().getId());
     userViewModel.setCurrentUser(binding.getUser());
     final Bundle createBundle = new Bundle();
     createBundle.putString("command", "create");

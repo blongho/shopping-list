@@ -51,14 +51,9 @@ import pub.devrel.easypermissions.EasyPermissions;
  */
 public class UserProfileFragment extends Fragment implements EasyPermissions.PermissionCallbacks {
 
-  private static final String TAG = Class.class.getSimpleName().toUpperCase();
+  private static final String TAG = UserProfileFragment.class.getSimpleName().toUpperCase();
   private static final int CAMERA_CAPTURE_IMAGE_REQUEST_CODE = 100;
   private static final int RC_CAMERA_AND_LOCATION = 101;
-  private LayoutFragmentUserProfileBinding binding;
-  private UserViewModel userViewModel;
-  private Uri outputFileUri;
-  private ImageView imageView;
-  private AdsUtil adsUtil;
   private final OnBackPressedCallback callback = new OnBackPressedCallback(true) {
     @Override
     public void handleOnBackPressed() {
@@ -66,6 +61,11 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
           .navigate(R.id.action_global_shoppingListGalleryFragment);
     }
   };
+  private LayoutFragmentUserProfileBinding binding;
+  private UserViewModel userViewModel;
+  private Uri outputFileUri;
+  private ImageView imageView;
+  private AdsUtil adsUtil;
 
   public UserProfileFragment() {
     // Required empty public constructor
@@ -95,7 +95,7 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user != null) {
         dialog.close();
-        AppLogger.info(TAG, "onChanged: Current user " + user);
+        AppLogger.info(TAG, "onChanged: Current user " + user.getId());
         binding.setUser(user);
         userViewModel.setCurrentUser(user);
       }

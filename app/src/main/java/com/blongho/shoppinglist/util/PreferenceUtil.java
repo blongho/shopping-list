@@ -7,6 +7,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 public class PreferenceUtil {
+
   public final static String CURRENT_SHOPPING_LIST = "com.blongho.shoppinglist.shopping_list";
   public final static String CURRENT_LANGUAGE = "com.blongho.shoppinglist.language";
   public final static String APP_LANGUAGE_SET = "com.blongho.shoppinglist.language";
@@ -15,6 +16,7 @@ public class PreferenceUtil {
   public static final String USER_HAS_MORE_THAN_ONE_LIST = "com.blongho.shoppinglist.user_lists_more_than_one";
   public static final String SORT_TYPE = "com.blongho.shoppinglist.sort_type";
   public static final String FRESH_INSTALL = "com.blongho.shoppinglist.fresh_install";
+  public static final String DISPLAY_CURRENCY = "com.blongho.shoppinglist.display_currency";
   private static volatile PreferenceUtil instance = null;
   private final SharedPreferences.Editor editor;
   private final SharedPreferences preferences;
@@ -84,8 +86,9 @@ public class PreferenceUtil {
   public final Boolean getBoolean(final String key, final boolean defaultValue) {
     return preferences.getBoolean(key, defaultValue);
   }
+
   public final String getPassword() {
-    String password =  preferences.getString("password", null);
+    String password = preferences.getString("password", null);
     int len = password.length();
     len /= 2;
     StringBuilder b1 = new StringBuilder(password.substring(0, len));

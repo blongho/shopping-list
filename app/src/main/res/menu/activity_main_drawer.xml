@@ -7,10 +7,10 @@
     android:id="@+id/navigation_shopping_list_gallery"
     android:icon="@drawable/ic_shopping_cart"
     android:title="@string/title_shopping_list_gallery" />
-    <item
-      android:id="@+id/navigation_shopping_list_history"
-      android:icon="@drawable/ic_shopping_cart"
-      android:title="@string/completed_list" />
+  <item
+    android:id="@+id/navigation_shopping_list_history"
+    android:icon="@drawable/ic_shopping_cart"
+    android:title="@string/completed_list" />
   <item android:title="@string/communicate">
     <menu>
       <item
@@ -40,7 +40,7 @@
       <item
         android:id="@+id/navigation_settings"
         android:icon="@drawable/ic_language"
-        android:title="@string/settings_title_language" />
+        android:title="@string/action_settings" />
       <item
         android:id="@+id/navigation_profile"
         android:icon="@drawable/ic_person"

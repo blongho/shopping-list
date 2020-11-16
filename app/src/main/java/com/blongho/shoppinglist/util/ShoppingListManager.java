@@ -73,7 +73,7 @@ public class ShoppingListManager {
   }
 
   public void reuse(final ShoppingList shoppingList) {
-    final ShoppingList copy = new ShoppingList(shoppingList.getName() +"_"+ listViewModel.count(),
+    final ShoppingList copy = new ShoppingList(shoppingList.getName() + "_" + listViewModel.count(),
         shoppingList.getUserId());
     listViewModel.insert(copy);
     final List<Item> items = shoppingList.getItems();

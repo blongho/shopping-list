@@ -64,7 +64,7 @@ public class ShoppingListGalleryAdapter extends ListAdapter<ShoppingList, Shoppi
       });
       popupMenu.show();
     });
-    holder.itemView.setOnClickListener(v->{
+    holder.itemView.setOnClickListener(v -> {
       listener.onCardClicked(list);
     });
   }

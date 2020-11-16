@@ -19,8 +19,8 @@
     android:id="@+id/navigation_shopping_list_completed_items"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:layout_margin="@dimen/spacing_16dp"
+    android:orientation="vertical"
     tools:context=".ui.fragment.ShoppingListCompletedItems">
     <com.google.android.material.textview.MaterialTextView
       android:id="@+id/recycler_empty_note"
@@ -44,10 +44,10 @@
         android:orientation="vertical" />
       <com.google.android.material.textview.MaterialTextView
         style="@style/MyMaterialTextFull"
-        android:text="@{shoppingList.name}"
         android:layout_marginLeft="@dimen/spacing_8dp"
         android:layout_marginRight="@dimen/spacing_8dp"
         android:background="@drawable/title_background"
+        android:text="@{shoppingList.name}"
         android:textAlignment="center"
         android:textAppearance="@android:style/TextAppearance.Large" />
       <include

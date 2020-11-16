@@ -29,15 +29,16 @@ import java.text.DateFormat;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Currency;
 import java.util.Date;
 import java.util.Locale;
-import java.util.Random;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class AppUtils {
 
-  private final static String TAG = Class.class.getSimpleName().toUpperCase();
+  private final static String TAG = AppUtils.class.getSimpleName().toUpperCase();
+
   /**
    * Validate a password. Conditions for valid password <br>
    * <ul>
@@ -71,29 +72,29 @@ public class AppUtils {
     return matcher.matches();
   }
 
-  public static String generateKey(final String key, final int length) {
-    final String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
-    StringBuilder salt = new StringBuilder();
-    Random rnd = new Random();
-    while (salt.length() < length) { // length of the random string.
-      int index = (int) (rnd.nextFloat() * chars.length());
-      salt.append(chars.charAt(index));
-    }
-    return key + salt.toString();
-  }
+  /* public static String generateKey(final String key, final int length) {
+     final String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+     StringBuilder salt = new StringBuilder();
+     Random rnd = new Random();
+     while (salt.length() < length) { // length of the random string.
+       int index = (int) (rnd.nextFloat() * chars.length());
+       salt.append(chars.charAt(index));
+     }
+     return key + salt.toString();
+   }
 
-  public static String generateItemId(final String prefix, final String owner) {
-    StringBuilder salt = new StringBuilder();
-    Random rnd = new Random();
-    final String ownerWithoutSpace = owner.replaceAll(" ", "");
-    final int length = 3;
-    while (salt.length() < length) { // length of the random string.
-      int index = (int) (rnd.nextFloat() * ownerWithoutSpace.length());
-      salt.append(ownerWithoutSpace.charAt(index));
-    }
-    return (prefix + salt.toString()).toUpperCase();
-  }
-
+   public static String generateItemId(final String prefix, final String owner) {
+     StringBuilder salt = new StringBuilder();
+     Random rnd = new Random();
+     final String ownerWithoutSpace = owner.replaceAll(" ", "");
+     final int length = 3;
+     while (salt.length() < length) { // length of the random string.
+       int index = (int) (rnd.nextFloat() * ownerWithoutSpace.length());
+       salt.append(ownerWithoutSpace.charAt(index));
+     }
+     return (prefix + salt.toString()).toUpperCase();
+   }
+ */
   @SuppressLint("SimpleDateFormat")
   public static String currentDateTime() {
     return new SimpleDateFormat("yyyyMMdd_HHmmss")
@@ -118,17 +119,17 @@ public class AppUtils {
     return Calendar.getInstance().get(Calendar.YEAR) + "";
   }
 
-  public static String toSentenceCase(final String input) {
-    StringBuffer stringBuffer = new StringBuffer(input.replace("_", " "));
-    Pattern pattern = Pattern.compile("(^|\\.)\\s*(\\w)");
-    Matcher matcher = pattern.matcher(stringBuffer);
-    while (matcher.find()) {
-      stringBuffer.replace(matcher.end() - 1, matcher.end(), matcher.group(2).toUpperCase());
-    }
+  /* public static String toSentenceCase(final String input) {
+     StringBuffer stringBuffer = new StringBuffer(input.replace("_", " "));
+     Pattern pattern = Pattern.compile("(^|\\.)\\s*(\\w)");
+     Matcher matcher = pattern.matcher(stringBuffer);
+     while (matcher.find()) {
+       stringBuffer.replace(matcher.end() - 1, matcher.end(), matcher.group(2).toUpperCase());
+     }
 
-    return stringBuffer.toString();
-  }
-
+     return stringBuffer.toString();
+   }
+ */
   public static String getCurrentLocaleLanguage() {
     if (VERSION.SDK_INT >= Build.VERSION_CODES.N) {
       return LocaleList.getDefault().get(0).getLanguage();
@@ -137,13 +138,13 @@ public class AppUtils {
     }
   }
 
-  public static String formattedDouble(final double value) {
+  /*public static String formattedDouble(final double value) {
     final NumberFormat numberFormat = NumberFormat
         .getNumberInstance(new Locale(getCurrentLocaleLanguage()));
     numberFormat.setGroupingUsed(true);
     numberFormat.setMaximumFractionDigits(2);
     return numberFormat.format(value);
-  }
+  }*/
 
 
   public static String formatCurrency(Context context, final double number) {
@@ -157,13 +158,15 @@ public class AppUtils {
     final Locale current = new Locale(lang);
     Locale.setDefault(current);
     AppLogger.info(TAG, current.toLanguageTag());
-    NumberFormat numberFormat = NumberFormat.getCurrencyInstance(current);
+    NumberFormat numberFormat = NumberFormat.getCurrencyInstance();
+    final String currency = EntryPoint.PREFERENCE.getString(PreferenceUtil.DISPLAY_CURRENCY, "USD");
+    numberFormat.setCurrency(Currency.getInstance(currency));
     numberFormat.setMaximumFractionDigits(2);
     return numberFormat.format(number);
   }
 
 
-  public static void getLocale(Context context) {
+  /*public static void getLocale(Context context) {
     final String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
 
     Locale locale = new Locale(lang);
@@ -172,7 +175,7 @@ public class AppUtils {
     configuration.setLocale(locale);
     resources.updateConfiguration(configuration, null);
   }
-
+*/
   public static void setLocaleDefault(Context context) {
     String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
     if (!(lang.equalsIgnoreCase("en") || lang.equalsIgnoreCase("fr") || lang.equalsIgnoreCase("sv"))) {
@@ -183,7 +186,7 @@ public class AppUtils {
     Resources resources = context.getResources();
     Configuration configuration = resources.getConfiguration();
     configuration.setLocale(locale);
-    resources.updateConfiguration(configuration, null);
+    resources.updateConfiguration(configuration, context.getResources().getDisplayMetrics());
     EntryPoint.PREFERENCE
         .updateString(PreferenceUtil.CURRENT_LANGUAGE, lang);
     AppLogger.info(TAG, "setLocale: current language is " + locale.getDisplayName());

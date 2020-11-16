@@ -40,7 +40,7 @@ import java.util.List;
 public class CompletedItemsFragment extends Fragment implements
     OnItemMenuClickListener {
 
-  private static final String TAG = Class.class.getSimpleName().toUpperCase();
+  private static final String TAG = CompletedItemsFragment.class.getSimpleName().toUpperCase();
   private AdapterListItems adapterItems;
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
@@ -107,12 +107,12 @@ public class CompletedItemsFragment extends Fragment implements
   @Override
   public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
     super.onActivityCreated(savedInstanceState);
-    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user ->{
+    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
         Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_authFragment);
         AppLogger.error(TAG, "onChanged: Current user is null");
       } else {
-        AppLogger.info(TAG, "Current user " + user);
+        AppLogger.info(TAG, "Current user " + user.getId());
         binding.setUser(user);
         listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
             shoppingList -> binding.setShoppingList(shoppingList));
@@ -147,22 +147,21 @@ public class CompletedItemsFragment extends Fragment implements
 
   @Override
   public boolean onOptionsItemSelected(@NonNull final MenuItem item) {
-    switch (item.getItemId()) {
-      case R.id.menu_shopping_list_share:
-        AppUtils.shareTextToOtherApps(requireContext(),
-            binding.getShoppingList().printable(requireContext()),
-            requireContext().getString(R.string.title_share_shopping_list_with_friends,
-                binding.getShoppingList().getName()));
-        return true;
-      case R.id.menu_shopping_list_edit_name:
-        listManager.renameList(binding.getShoppingList());
-        return true;
-      case R.id.menu_shopping_list_sort:
-        performSort();
-        return true;
-      default:
-        return super.onOptionsItemSelected(item);
+    final int id = item.getItemId();
+    if (id == R.id.menu_shopping_list_share) {
+      AppUtils.shareTextToOtherApps(requireContext(),
+          binding.getShoppingList().printable(requireContext()),
+          requireContext().getString(R.string.title_share_shopping_list_with_friends,
+              binding.getShoppingList().getName()));
+      return true;
+    } else if (id == R.id.menu_shopping_list_edit_name) {
+      listManager.renameList(binding.getShoppingList());
+      return true;
+    } else if (id == R.id.menu_shopping_list_sort) {
+      performSort();
+      return true;
     }
+    return onOptionsItemSelected(item);
   }
 
   /**

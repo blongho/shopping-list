@@ -57,7 +57,7 @@ public class ListItemsFragment extends Fragment implements
     OnItemMenuClickListener,
     OnEditorActionListener {
 
-  private static final String TAG = Class.class.getSimpleName().toUpperCase();
+  private static final String TAG = ListItemsFragment.class.getSimpleName().toUpperCase();
   private ItemViewModel itemViewModel;
   private AdapterListItems adapterItem;
   private ShoppingListViewModel listViewModel;
@@ -170,7 +170,7 @@ public class ListItemsFragment extends Fragment implements
         //Toasty.info(requireContext(), "Exiting because of authentication").show();
       } else {
         binding.setUser(user);
-        AppLogger.info(TAG, "onChanged: Current user is " + user);
+        AppLogger.info(TAG, "onChanged: Current user is " + user.getId());
         listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
             shoppingList -> binding.setShoppingList(shoppingList));
         binding.itemName.setOnEditorActionListener(this);
