@@ -9,8 +9,7 @@
     app:key="@string/pref_key_language"
     app:persistent="true"
     app:summary="@string/pref_summary_language"
-    app:title="@string/settings_title_language"
-    />
+    app:title="@string/settings_title_language" />
   <SwitchPreference
     android:summary="@string/pref_summary_notification"
     android:switchTextOff="@string/pref_summary_notification_disabled"
@@ -29,8 +28,7 @@
     app:entryValues="@array/currency_list"
     app:key="@string/pref_key_currency"
     app:persistent="true"
-    app:title="@string/currency"
-    />
+    app:title="@string/currency" />
   <!--
   <PreferenceCategory app:title="@string/messages_header">
     <EditTextPreference

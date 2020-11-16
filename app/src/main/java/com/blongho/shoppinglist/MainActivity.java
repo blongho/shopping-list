@@ -193,10 +193,9 @@ public class MainActivity extends AppCompatActivity {
     intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.contact_from_shopping_list, appName));
     intent.putExtra(Intent.EXTRA_TEXT,
         getString(R.string.prompt_leave_device_info, AppUtils.getDeviceInfo()));
-    startActivity(intent);
-    if (intent.resolveActivity(getPackageManager()) != null) {
+    try {
       startActivity(intent);
-    } else {
+    }catch (Exception exception){
       Toasty.error(getApplicationContext(), getString(R.string.error_sending_email)).show();
       AppLogger.error(TAG, getString(R.string.error_sending_email));
     }
