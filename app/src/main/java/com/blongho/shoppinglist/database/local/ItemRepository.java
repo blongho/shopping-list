@@ -39,10 +39,7 @@ public class ItemRepository {
     Item item = null;
     try {
       item = new SelectAsyncById(itemDao).execute(itemId).get();
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "selectById: not good");
-    } catch (InterruptedException e) {
+    } catch (ExecutionException | InterruptedException e) {
       e.printStackTrace();
       AppLogger.error(TAG, "selectById: not good");
     }
@@ -57,17 +54,14 @@ public class ItemRepository {
     Item item = null;
     try {
       item = new SelectAsyncByName(itemDao).execute(itemName).get();
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "selectByName: not good");
-    } catch (InterruptedException e) {
+    } catch (ExecutionException | InterruptedException e) {
       e.printStackTrace();
       AppLogger.error(TAG, "selectByName: not good");
     }
     return item;
   }
 
-  public void deleteAllNotes() {
+  public void deleteAllItems() {
     new DeleteAllItemAsyncTask(itemDao).execute();
   }
 
@@ -79,10 +73,7 @@ public class ItemRepository {
     List<String> names = null;
     try {
       names = new SelectItemNamesInCategoryAsyncTask(itemDao).execute(category).get();
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "selectItemNamesInCategory: not good");
-    } catch (InterruptedException e) {
+    } catch (ExecutionException | InterruptedException e) {
       e.printStackTrace();
       AppLogger.error(TAG, "selectItemNamesInCategory: not good");
     }
@@ -93,10 +84,7 @@ public class ItemRepository {
     long counter = 0;
     try {
       counter = new CountItemsAsync(itemDao).execute().get();
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "count: not good");
-    } catch (InterruptedException e) {
+    } catch (ExecutionException | InterruptedException e) {
       e.printStackTrace();
       AppLogger.error(TAG, "count: not good");
     }
@@ -107,10 +95,7 @@ public class ItemRepository {
     List<Item> items = null;
     try {
       items = new SelectItemByCategoryAsyncTask(itemDao).execute(category).get();
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "selectByCategory: not good");
-    } catch (InterruptedException e) {
+    } catch (ExecutionException | InterruptedException e) {
       e.printStackTrace();
       AppLogger.error(TAG, "selectByCategory: not good");
     }
@@ -121,10 +106,7 @@ public class ItemRepository {
     long id = 0;
     try {
       id = new GetItemIdAsync(itemDao).execute(itemName).get();
-    } catch (ExecutionException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "getItemId: not good");
-    } catch (InterruptedException e) {
+    } catch (ExecutionException | InterruptedException e) {
       e.printStackTrace();
       AppLogger.error(TAG, "getItemId: not good");
     }

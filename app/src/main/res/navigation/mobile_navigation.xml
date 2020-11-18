@@ -240,4 +240,13 @@
   <action
     android:id="@+id/action_global_authFragment"
     app:destination="@id/authFragment" />
+  <fragment
+      android:id="@+id/notificationFragment"
+      android:name="com.blongho.shoppinglist.fragment.NotificationFragment"
+      android:label="fragment_notification_list"
+      tools:layout="@layout/fragment_notification_list" >
+    <action
+        android:id="@+id/action_notificationFragment_self"
+        app:destination="@id/notificationFragment" />
+  </fragment><action android:id="@+id/action_global_notificationFragment" app:destination="@id/notificationFragment"/>
 </navigation>

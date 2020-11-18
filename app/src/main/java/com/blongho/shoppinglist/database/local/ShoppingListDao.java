@@ -15,10 +15,10 @@ import java.util.List;
 @Dao
 interface ShoppingListDao {
 
-  @Insert(onConflict = OnConflictStrategy.REPLACE)
+  @Insert(onConflict = OnConflictStrategy.IGNORE)
   void insert(final ShoppingList... ShoppingLists);
 
-  @Update(onConflict = OnConflictStrategy.REPLACE)
+  @Update(onConflict = OnConflictStrategy.IGNORE)
   void update(final ShoppingList... ShoppingLists);
 
   @Delete

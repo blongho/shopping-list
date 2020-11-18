@@ -6,15 +6,19 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
+import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 import com.blongho.shoppinglist.model.Item;
+import com.blongho.shoppinglist.model.Notification;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.model.ShoppingListItemJointTable;
 import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AppLogger;
 
+import java.util.concurrent.Executors;
+
 @Database(entities = {User.class, Item.class, ShoppingList.class,
-    ShoppingListItemJointTable.class}, version = 2, exportSchema = true)
+    ShoppingListItemJointTable.class, Notification.class}, version = 3, exportSchema = true)
 @TypeConverters({Converters.class})
 abstract class AppDatabase extends RoomDatabase {
 
@@ -37,6 +41,38 @@ abstract class AppDatabase extends RoomDatabase {
       AppLogger.info(TAG, "onDestructiveMigration: db destroyed");
     }
   };
+  /*
+   private long id;
+    private String topic;
+    private String body;
+    private boolean read;
+    private final Date deliveryDate;
+    private Date readDate;
+   */
+  private static final Migration MIGRATION_2_3 = new Migration(2, 3) {
+    /**
+     * Should run the necessary migrations.
+     * <p>
+     * This class cannot access any generated Dao in this method.
+     * <p>
+     * This method is already called inside a transaction and that transaction might actually be a
+     * composite transaction of all necessary {@code Migration}s.
+     *
+     * @param database The database instance
+     */
+    @Override
+    public void migrate(@NonNull SupportSQLiteDatabase database) {
+      database.execSQL("CREATE TABLE IF NOT EXISTS `notifications`" +
+              " (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+              "`topic` TEXT, " +
+              "`body` TEXT, " +
+              "`read` INTEGER NOT NULL, " +
+              "`deliveryDate` INTEGER," +
+              " `readDate` INTEGER" +
+              ");");
+      AppLogger.info(TAG, "notifications table created");
+    }
+  };
   private static AppDatabase instance;
 
   static AppDatabase getInstance(final Context context) {
@@ -46,6 +82,7 @@ abstract class AppDatabase extends RoomDatabase {
           instance = Room.databaseBuilder(context, AppDatabase.class, dbname)
               .fallbackToDestructiveMigration()
               .addCallback(ROOM_CALLBACK)
+                  .addMigrations(MIGRATION_2_3)
               .build();
         }
       }
@@ -68,6 +105,8 @@ abstract class AppDatabase extends RoomDatabase {
   abstract ShoppingListDao shoppingListDao();
 
   abstract ShoppingListItemDao shoppingListCrossReferenceDao();
+
+  abstract NotificationDao notificationDao();
 
 
 }

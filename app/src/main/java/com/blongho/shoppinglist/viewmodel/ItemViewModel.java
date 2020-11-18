@@ -41,7 +41,7 @@ public class ItemViewModel extends AndroidViewModel {
   }
 
   public void deleteAll() {
-    repository.deleteAllNotes();
+    repository.deleteAllItems();
   }
 
   public void insert(final Item... item) {
