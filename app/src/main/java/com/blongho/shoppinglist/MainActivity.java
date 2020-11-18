@@ -86,6 +86,7 @@ public class MainActivity extends AppCompatActivity {
     initAds();
     loadingDialog.close();
     AppUtils.requestReview(MainActivity.this);
+    showIntestitial();
   }
 
   private void applyThemeColors() {
@@ -297,6 +298,68 @@ public class MainActivity extends AppCompatActivity {
   }
 
   private void profileSettings() {
+    if (interstitialAd == null) {
+      interstitialAd = adsUtil.initInterstitialAd();
+    }
+    adsUtil.loadInterstitialAd();
+    final ProgressDialog progressDialog = LoadingDialog.getDefault(this);
+    progressDialog.show();
+    new CountDownTimer(0, 3000) {
+      @Override
+      public void onTick(final long millisUntilFinished) {
+
+      }
+
+      @Override
+      public void onFinish() {
+        progressDialog.cancel();
+        redirectToProfile();
+      }
+    }.start();
+
+    interstitialAd.setAdListener(new AdListener() {
+      @Override
+      public void onAdClosed() {
+        super.onAdClosed();
+        redirectToProfile();
+        if (progressDialog.isShowing()) {
+          progressDialog.cancel();
+        }
+
+      }
+
+      @Override
+      public void onAdFailedToLoad(final int i) {
+        redirectToProfile();
+      }
+
+      @Override
+      public void onAdLeftApplication() {
+      }
+
+      @Override
+      public void onAdOpened() {
+        super.onAdOpened();
+      }
+
+      @Override
+      public void onAdLoaded() {
+        interstitialAd.show();
+        progressDialog.cancel();
+      }
+
+      @Override
+      public void onAdClicked() {
+      }
+
+      @Override
+      public void onAdImpression() {
+      }
+    });
+
+  }
+
+  private void showIntestitial() {
     if (interstitialAd == null) {
       interstitialAd = adsUtil.initInterstitialAd();
     }
