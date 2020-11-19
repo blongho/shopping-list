@@ -9,16 +9,14 @@ import androidx.room.TypeConverters;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 import com.blongho.shoppinglist.model.Item;
-import com.blongho.shoppinglist.model.Notification;
+import com.blongho.shoppinglist.model.AppNotification;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.model.ShoppingListItemJointTable;
 import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AppLogger;
 
-import java.util.concurrent.Executors;
-
 @Database(entities = {User.class, Item.class, ShoppingList.class,
-    ShoppingListItemJointTable.class, Notification.class}, version = 3, exportSchema = true)
+    ShoppingListItemJointTable.class, AppNotification.class}, version = 3, exportSchema = true)
 @TypeConverters({Converters.class})
 abstract class AppDatabase extends RoomDatabase {
 

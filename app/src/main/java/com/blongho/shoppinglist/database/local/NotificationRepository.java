@@ -1,17 +1,14 @@
 package com.blongho.shoppinglist.database.local;
 
 import android.app.Application;
-import android.os.AsyncTask;
 
 import androidx.lifecycle.LiveData;
 
-import com.blongho.shoppinglist.model.Notification;
+import com.blongho.shoppinglist.model.AppNotification;
 
 import java.util.List;
 import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorCompletionService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
 
 /**
  * The type Notification repository.
@@ -19,7 +16,7 @@ import java.util.concurrent.ThreadFactory;
 public class NotificationRepository {
     private final NotificationDao dao;
     private final Executor executor;
-    private final LiveData<List<Notification>> all;
+    private final LiveData<List<AppNotification>> all;
 
     /**
      * Instantiates a new Notification repository.
@@ -38,34 +35,34 @@ public class NotificationRepository {
      *
      * @return the all
      */
-    public LiveData<List<Notification>> getAll() {
+    public LiveData<List<AppNotification>> getAll() {
         return all;
     }
 
     /**
      * Insert.
      *
-     * @param notification the notification
+     * @param appNotification the notification
      */
-    public void insert(final Notification notification) {
-        executor.execute(() -> dao.insert(notification));
+    public void insert(final AppNotification appNotification) {
+        executor.execute(() -> dao.insert(appNotification));
     }
 
     /**
      * Update.
      *
-     * @param notification the notification
+     * @param appNotification the notification
      */
-    public void update(final Notification notification) {
-        executor.execute(() -> dao.update(notification));
+    public void update(final AppNotification appNotification) {
+        executor.execute(() -> dao.update(appNotification));
     }
 
     /**
      * Delete.
      *
-     * @param notification the notification
+     * @param appNotification the notification
      */
-    public void delete(final Notification notification) {
-        executor.execute(() -> dao.delete(notification));
+    public void delete(final AppNotification appNotification) {
+        executor.execute(() -> dao.delete(appNotification));
     }
 }

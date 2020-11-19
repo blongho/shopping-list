@@ -8,7 +8,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.blongho.shoppinglist.database.local.NotificationRepository;
-import com.blongho.shoppinglist.model.Notification;
+import com.blongho.shoppinglist.model.AppNotification;
 
 import java.util.List;
 
@@ -17,8 +17,8 @@ import java.util.List;
  */
 public class NotificationViewModel extends AndroidViewModel {
     private final NotificationRepository repository;
-    private final MutableLiveData<Notification> current = new MutableLiveData<>();
-    private final LiveData<List<Notification>> all;
+    private final MutableLiveData<AppNotification> current = new MutableLiveData<>();
+    private final LiveData<List<AppNotification>> all;
 
     /**
      * Instantiates a new Notification view model.
@@ -37,17 +37,17 @@ public class NotificationViewModel extends AndroidViewModel {
      *
      * @return the all
      */
-    public LiveData<List<Notification>> getAll() {
+    public LiveData<List<AppNotification>> getAll() {
         return all;
     }
 
     /**
      * Sets current.
      *
-     * @param notification the notification
+     * @param appNotification the notification
      */
-    public void setCurrent(final Notification notification) {
-        current.setValue(notification);
+    public void setCurrent(final AppNotification appNotification) {
+        current.setValue(appNotification);
     }
 
     /**
@@ -55,34 +55,34 @@ public class NotificationViewModel extends AndroidViewModel {
      *
      * @return the current
      */
-    public LiveData<Notification> getCurrent() {
+    public LiveData<AppNotification> getCurrent() {
         return current;
     }
 
     /**
      * Insert a notification
      *
-     * @param notification the notification
+     * @param appNotification the notification
      */
-    public void insert(final Notification notification){
-        repository.insert(notification);
+    public void insert(final AppNotification appNotification){
+        repository.insert(appNotification);
     }
 
     /**
      * Update a notification
      *
-     * @param notification the notification
+     * @param appNotification the notification
      */
-    public  void update(final Notification notification){
-        repository.update(notification);
+    public  void update(final AppNotification appNotification){
+        repository.update(appNotification);
     }
 
     /**
      * Delete a notification
      *
-     * @param notification the notification
+     * @param appNotification the notification
      */
-    public void delete(final Notification notification){
-        repository.delete(notification);
+    public void delete(final AppNotification appNotification){
+        repository.delete(appNotification);
     }
 }

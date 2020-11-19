@@ -4,8 +4,8 @@
     <data>
 
         <variable
-            name="notification"
-            type="com.blongho.shoppinglist.model.Notification" />
+            name="appNotification"
+            type="com.blongho.shoppinglist.model.AppNotification" />
     </data>
 
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -25,7 +25,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@{notification.topic}"
+            android:text="@{appNotification.topic}"
             android:textAppearance="?attr/textAppearanceListItem" />
         <LinearLayout
             android:layout_width="match_parent"
@@ -38,7 +38,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/text_margin"
-                android:text="@{notification.body}"
+                android:text="@{appNotification.body}"
                 android:textAppearance="?attr/textAppearanceListItem" />
         </LinearLayout>
     </LinearLayout>

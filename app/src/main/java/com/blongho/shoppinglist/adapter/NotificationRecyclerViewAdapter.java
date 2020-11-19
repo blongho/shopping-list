@@ -8,19 +8,19 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import com.blongho.shoppinglist.R;
-import com.blongho.shoppinglist.model.Notification;
+import com.blongho.shoppinglist.model.AppNotification;
 
 import java.util.List;
 
 /**
- * {@link RecyclerView.Adapter} that can display a {@link com.blongho.shoppinglist.model.Notification}.
+ * {@link RecyclerView.Adapter} that can display a {@link AppNotification}.
  * TODO: Replace the implementation with code for your data type.
  */
 public class NotificationRecyclerViewAdapter extends RecyclerView.Adapter<NotificationRecyclerViewAdapter.ViewHolder> {
 
-    private final List<Notification> mValues;
+    private final List<AppNotification> mValues;
 
-    public NotificationRecyclerViewAdapter(List<Notification> items) {
+    public NotificationRecyclerViewAdapter(List<AppNotification> items) {
         mValues = items;
     }
 
@@ -34,7 +34,7 @@ public class NotificationRecyclerViewAdapter extends RecyclerView.Adapter<Notifi
     @Override
     public void onBindViewHolder(final ViewHolder holder, int position) {
         holder.mItem = mValues.get(position);
-        holder.mIdView.setText((int) mValues.get(position).getId());
+        holder.mIdView.setText(mValues.get(position).getTopic());
         holder.mContentView.setText(mValues.get(position).getBody());
     }
 
@@ -47,7 +47,7 @@ public class NotificationRecyclerViewAdapter extends RecyclerView.Adapter<Notifi
         public final View mView;
         public final TextView mIdView;
         public final TextView mContentView;
-        public Notification mItem;
+        public AppNotification mItem;
 
         public ViewHolder(View view) {
             super(view);

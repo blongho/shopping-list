@@ -139,12 +139,12 @@
   <string name="delete_shopping_lists">Effacer toutes les listes</string>
   <string name="create_shopping_list">Créer une nouvelle liste</string>
   <string name="pref_key_language">Langue</string>
-  <string name="pref_key_notification">notification</string>
-  <string name="pref_title_notification">Réglages notification</string>
+  <string name="pref_key_notification">appNotification</string>
+  <string name="pref_title_notification">Réglages appNotification</string>
   <string name="pref_summary_language">Votre langue d\'affichage</string>
-  <string name="pref_summary_notification">Recevez des notifications à partir de cette appli</string>
-  <string name="pref_summary_notification_disabled">Notification désactivée</string>
-  <string name="pref_summary_notification_enabled">Notification activée</string>
+  <string name="pref_summary_notification">Recevez des appNotifications à partir de cette appli</string>
+  <string name="pref_summary_notification_disabled">AppNotification désactivée</string>
+  <string name="pref_summary_notification_enabled">AppNotification activée</string>
   <string name="error_user_cancelled_image">Selection d\'image annulée</string>
   <string name="rationale_camera_and_file_storage">Accordez l\'autorisation à cette application d\'ouvrir votre appareil photo et / ou de lire un fichie</string>
   <string name="prompt_select_image_source">Selectionner une source d\'image</string>

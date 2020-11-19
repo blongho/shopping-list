@@ -24,7 +24,7 @@
       app:destination="@id/navigation_edit_item" />
     <action
       android:id="@+id/action_navigation_shopping_list_items_to_authFragment"
-      app:destination="@id/authFragment" />
+      app:destination="@id/navigation_auth" />
   </fragment>
 
 
@@ -79,7 +79,7 @@
       app:destination="@id/navigation_shopping_list_completed_items" />
     <action
       android:id="@+id/action_navigation_create_shopping_list_to_authFragment"
-      app:destination="@id/authFragment" />
+      app:destination="@id/navigation_auth" />
 
   </fragment>
   <fragment
@@ -175,7 +175,7 @@
       app:destination="@id/navigation_edit_item" />
   </fragment>
   <action
-    android:id="@+id/action_global_shoppingListCompletedItemsFragment"
+    android:id="@+id/action_global_completed_shopping_list_fragment"
     app:destination="@id/navigation_shopping_list_completed_items" />
   <fragment
     android:id="@+id/navigation_user_profile"
@@ -220,7 +220,7 @@
     android:id="@+id/action_global_navigation_shoppinglist_gallery_details"
     app:destination="@id/navigation_shoppinglist_gallery_details" />
   <fragment
-    android:id="@+id/authFragment"
+    android:id="@+id/navigation_auth"
     android:name="com.blongho.shoppinglist.fragment.AuthFragment"
     android:label="@string/action_sign_in"
     tools:layout="@layout/fragment_auth">
@@ -235,18 +235,18 @@
       app:destination="@id/navigation_create_shopping_list" />
     <action
       android:id="@+id/action_authFragment_self"
-      app:destination="@id/authFragment" />
+      app:destination="@id/navigation_auth" />
   </fragment>
   <action
     android:id="@+id/action_global_authFragment"
-    app:destination="@id/authFragment" />
+    app:destination="@id/navigation_auth" />
   <fragment
-      android:id="@+id/notificationFragment"
+      android:id="@+id/navigation_notification"
       android:name="com.blongho.shoppinglist.fragment.NotificationFragment"
-      android:label="fragment_notification_list"
+      android:label="@string/title_notifications"
       tools:layout="@layout/fragment_notification_list" >
     <action
         android:id="@+id/action_notificationFragment_self"
-        app:destination="@id/notificationFragment" />
-  </fragment><action android:id="@+id/action_global_notificationFragment" app:destination="@id/notificationFragment"/>
+        app:destination="@id/navigation_notification" />
+  </fragment><action android:id="@+id/action_global_notification" app:destination="@id/navigation_notification"/>
 </navigation>

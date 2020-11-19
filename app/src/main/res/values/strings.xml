@@ -165,12 +165,12 @@
   <string name="delete_shopping_lists">Delete all lists</string>
   <string name="create_shopping_list">Create a new list</string>
   <string name="pref_key_language">language</string>
-  <string name="pref_key_notification">notification</string>
-  <string name="pref_title_notification">Notification setting</string>
+  <string name="pref_key_notification">appNotification</string>
+  <string name="pref_title_notification">AppNotification setting</string>
   <string name="pref_summary_language">Your display language</string>
-  <string name="pref_summary_notification">Receive notifications from this app</string>
-  <string name="pref_summary_notification_disabled">Notification disabled</string>
-  <string name="pref_summary_notification_enabled">Notification enabled</string>
+  <string name="pref_summary_notification">Receive appNotifications from this app</string>
+  <string name="pref_summary_notification_disabled">AppNotification disabled</string>
+  <string name="pref_summary_notification_enabled">AppNotification enabled</string>
   <string name="error_user_cancelled_image">Picture selection cancelled</string>
   <string name="rationale_camera_and_file_storage">Grant permission for this app to open your camera and/or read from file</string>
   <string name="prompt_select_image_source">Select image source</string>

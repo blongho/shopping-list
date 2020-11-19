@@ -157,7 +157,7 @@ public class CompetedListFragment extends Fragment implements
   private void showDetails(final ShoppingList shoppingList) {
     listViewModel.setCurrentList(shoppingList);
     Navigation.findNavController(binding.getRoot())
-        .navigate(R.id.action_global_shoppingListCompletedItemsFragment);
+        .navigate(R.id.action_global_completed_shopping_list_fragment);
   }
 
   private void resuse(final ShoppingList shoppingList) {

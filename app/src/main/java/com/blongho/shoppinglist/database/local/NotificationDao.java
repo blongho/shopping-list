@@ -5,8 +5,9 @@ import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Delete;
 
-import com.blongho.shoppinglist.model.Notification;
+import com.blongho.shoppinglist.model.AppNotification;
 
 import java.util.List;
 
@@ -14,14 +15,15 @@ import java.util.List;
 public interface NotificationDao {
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    void insert(Notification notification);
+    void insert(AppNotification appNotification);
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    void update(Notification notification);
+    void update(AppNotification appNotification);
+    
+   @Delete
+    void delete(AppNotification appNotification);
 
-    void delete(Notification notification);
-
-    @Query("SELECT * FROM NOTIFICATIONS ORDER BY id")
-    LiveData<List<Notification>> getAll();
+    @Query("SELECT * FROM notifications ORDER BY id")
+    LiveData<List<AppNotification>> getAll();
 
 }

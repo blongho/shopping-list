@@ -81,12 +81,11 @@ public class MainActivity extends AppCompatActivity {
 
     applyThemeColors();
 
-    updateUserProfile();
     adsUtil = new AdsUtil(mainBinding.adsContainer, this);
     initAds();
     loadingDialog.close();
     AppUtils.requestReview(MainActivity.this);
-    showIntestitial();
+    showInterstitial();
   }
 
   private void applyThemeColors() {
@@ -359,7 +358,7 @@ public class MainActivity extends AppCompatActivity {
 
   }
 
-  private void showIntestitial() {
+  private void showInterstitial() {
     if (interstitialAd == null) {
       interstitialAd = adsUtil.initInterstitialAd();
     }
@@ -375,7 +374,6 @@ public class MainActivity extends AppCompatActivity {
       @Override
       public void onFinish() {
         progressDialog.cancel();
-        redirectToProfile();
       }
     }.start();
 
@@ -383,7 +381,6 @@ public class MainActivity extends AppCompatActivity {
       @Override
       public void onAdClosed() {
         super.onAdClosed();
-        redirectToProfile();
         if (progressDialog.isShowing()) {
           progressDialog.cancel();
         }
@@ -392,7 +389,7 @@ public class MainActivity extends AppCompatActivity {
 
       @Override
       public void onAdFailedToLoad(final int i) {
-        redirectToProfile();
+        //redirectToProfile();
       }
 
       @Override
