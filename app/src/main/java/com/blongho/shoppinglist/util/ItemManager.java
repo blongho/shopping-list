@@ -32,8 +32,7 @@ public class ItemManager {
    * @param item the item
    */
   public void deleteItem(Item item) {
-    item.setDeleted(true);
-    itemViewModel.update(item);
+    itemViewModel.delete(item);
   }
 
   /**
@@ -44,7 +43,7 @@ public class ItemManager {
   public void markItemComplete(Item item) {
     item.setBought(true);
     itemViewModel.update(item);
-   // Navigation.findNavController(view).navigate(R.id.action_navigation_shopping_list_items_self);
+    // Navigation.findNavController(view).navigate(R.id.action_navigation_shopping_list_items_self);
   }
 
   /**

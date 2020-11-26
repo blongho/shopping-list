@@ -29,6 +29,7 @@ public class ItemViewModel extends AndroidViewModel {
   }
 
   public void delete(final Item item) {
+    item.setDeleted(true);
     repository.delete(item);
   }
 
