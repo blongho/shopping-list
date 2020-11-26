@@ -35,7 +35,6 @@ public class ItemViewModel extends AndroidViewModel {
   public void update(final Item... items) {
     for (final Item item : items) {
       item.setUpdatedAt(new Date());
-      item.setUpdated(true);
     }
     repository.update(items);
   }

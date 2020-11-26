@@ -151,6 +151,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="0.9"
+            app:counterMaxLength="@integer/max_item_description_length"
+            app:counterEnabled="true"
             android:background="@color/colorBackground"
             android:hint="@string/hint_item_description"
             app:counterTextColor="@color/colorGood"

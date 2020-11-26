@@ -129,7 +129,8 @@ public class ShoppingList extends BaseModel {
 
   @Bindable
   public int getItemCount() {
-    return itemCount;
+    final int cnt = (int)Stream.of(items).filter(Item::isDeleted).count();
+    return itemCount -  cnt;
   }
 
   public void setItemCount(final int itemCount) {

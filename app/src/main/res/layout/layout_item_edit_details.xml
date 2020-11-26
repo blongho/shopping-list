@@ -22,7 +22,6 @@
   <androidx.coordinatorlayout.widget.CoordinatorLayout
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-
     android:layout_margin="@dimen/spacing_16dp">
 
     <androidx.core.widget.NestedScrollView
@@ -45,22 +44,13 @@
 
           <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/item_edit_name_field"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_8dp"
-            android:layout_marginBottom="@dimen/spacing_8dp"
+            style="@style/MyTextInputLayout"
             android:hint="@string/hint_item_name"
-            app:counterEnabled="true"
-            app:counterMaxLength="@integer/max_item_name_length"
-            app:counterTextColor="@color/colorGood"
-            app:errorEnabled="true"
-            app:errorTextAppearance="@style/ErrorText"
-            app:errorTextColor="@color/colorError">
+            app:counterMaxLength="@integer/max_item_name_length">
 
             <com.google.android.material.textfield.TextInputEditText
               android:id="@+id/item_edit_name"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
+              style="@style/MyTextInputEditText"
               android:inputType="textShortMessage"
               android:text="@={item.name}" />
           </com.google.android.material.textfield.TextInputLayout>
@@ -69,19 +59,15 @@
 
         <com.google.android.material.textfield.TextInputLayout
           android:id="@+id/item_edit_description_text"
-          android:layout_width="match_parent"
-          android:layout_height="wrap_content"
-          android:layout_marginTop="@dimen/spacing_8dp"
-          android:layout_marginBottom="@dimen/spacing_8dp"
-          android:hint="@string/hint_item_description"
-          app:errorEnabled="true"
-          app:errorTextAppearance="@style/ErrorText">
+          style="@style/MyTextInputLayout"
+          app:counterMaxLength="@integer/max_item_description_length"
+          android:hint="@string/hint_item_description">
 
           <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/item_edit_description"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/MyTextInputEditText"
             android:imeOptions="actionDone"
+            app:counterMaxLength="@integer/max_item_description_length"
             android:inputType="textMultiLine|textAutoComplete"
             android:text="@={item.description}" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -113,6 +99,7 @@
 
           <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/item_edit_quantity_hint"
+            app:counterEnabled="false"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_8dp"
@@ -141,6 +128,7 @@
             android:layout_marginTop="@dimen/spacing_8dp"
             android:layout_marginBottom="@dimen/spacing_8dp"
             android:layout_weight="1"
+            app:counterEnabled="false"
             android:hint="@string/hint_item_unit_cost"
             app:errorEnabled="true"
             app:errorTextColor="@color/colorError">
@@ -177,6 +165,7 @@
           <com.google.android.material.textview.MaterialTextView
             android:id="@+id/item_edit_cost"
             android:layout_width="0dp"
+
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:focusable="false"

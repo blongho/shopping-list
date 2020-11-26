@@ -94,7 +94,7 @@ public class ListItemsFragment extends Fragment implements
   private ShoppingListController listController;
   private ItemManager itemManager;
   private ShoppingListManager listManager;
-  private TextWatcher inputWatcher = new TextWatcher() {
+  private final TextWatcher inputWatcher = new TextWatcher() {
     @Override
     public void beforeTextChanged(final CharSequence s, final int start, final int count,
         final int after) {
@@ -141,7 +141,7 @@ public class ListItemsFragment extends Fragment implements
     if (list != null) {
       listViewModel.getItemsWithShoppingListId(list.getId())
           .observe(getViewLifecycleOwner(), items -> {
-            if (items.isEmpty()) {
+            if (list.getItemCount() == 0) {
               binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
             } else {
               binding.recyclerEmptyNote.setVisibility(View.GONE);

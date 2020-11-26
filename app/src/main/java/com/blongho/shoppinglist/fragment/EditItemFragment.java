@@ -27,7 +27,6 @@ import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
-import java.util.Date;
 
 public class EditItemFragment extends Fragment implements
     OnEditorActionListener {
@@ -38,7 +37,7 @@ public class EditItemFragment extends Fragment implements
   private ItemViewModel itemViewModel;
   private ShoppingListViewModel listViewModel;
   private AdsUtil adsUtil;
-  private TextWatcher costWatcher = new TextWatcher() {
+  private final TextWatcher costWatcher = new TextWatcher() {
     @Override
     public void beforeTextChanged(final CharSequence s, final int start, final int count,
         final int after) {
@@ -111,6 +110,7 @@ public class EditItemFragment extends Fragment implements
     binding.navigationEditItem.itemEditUnitCost.addTextChangedListener(costWatcher);
     binding.navigationEditItem.itemEditQuantity.addTextChangedListener(costWatcher);
     binding.navigationEditItem.itemEditDescription.requestFocus();
+
     itemNameWatcher();
     binding.adsContainer.post(() -> adsUtil.loadBanner());
   }
@@ -203,8 +203,13 @@ public class EditItemFragment extends Fragment implements
       if (binding.navigationEditItem.itemEditNameField.getError() != null) {
         return;
       }
+      if (binding.navigationEditItem.itemEditDescription.getText().length()
+          > getResources().getInteger(R.integer.max_item_description_length)) {
+        binding.navigationEditItem.itemEditDescription.setError(getString(R.string.error_item_description_too_long));
+        return;
+      }
 
-      binding.getItem().setUpdatedAt(new Date());
+     // binding.getItem().setUpdatedAt(new Date());
       itemViewModel.update(binding.getItem());
       Navigation.findNavController(requireView()).navigateUp();
     });
