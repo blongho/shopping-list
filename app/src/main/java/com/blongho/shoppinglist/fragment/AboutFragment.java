@@ -22,6 +22,12 @@ public class AboutFragment extends MaterialAboutFragment {
 
   private static final String TAG = "AboutFragment";
 
+  @Override
+  protected MaterialAboutList getMaterialAboutList(final Context activityContext) {
+
+    return createMaterialAboutList(activityContext);
+  }
+
   private MaterialAboutList createMaterialAboutList(final Context c) {
     Builder appCardBuilder = new Builder();
     final int beginning = 2020;
@@ -145,13 +151,6 @@ public class AboutFragment extends MaterialAboutFragment {
 
     return new MaterialAboutList(appCardBuilder.build(), authorCardBuilder.build(),
         otherCardBuilder.build());
-  }
-
-
-  @Override
-  protected MaterialAboutList getMaterialAboutList(final Context activityContext) {
-
-    return createMaterialAboutList(activityContext);
   }
 
 

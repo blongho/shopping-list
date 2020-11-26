@@ -88,7 +88,8 @@ public class CompetedListFragment extends Fragment implements
         AppLogger.error(TAG, "onChanged: Current user is null");
       } else {
         AppLogger.info(TAG, "Current user " + user.getId());
-        final List<ShoppingList> shoppingLists = listViewModel.getShoppingListsByUserId(user.getId());
+        final List<ShoppingList> shoppingLists = listViewModel
+            .getShoppingListsByUserId(user.getId());
         final List<ShoppingList> completed =
             Stream.of(shoppingLists)
                 .filterNot(ShoppingList::isDeleted)
@@ -125,6 +126,29 @@ public class CompetedListFragment extends Fragment implements
 
   }
 
+  @Override
+  public void onResume() {
+    if (adsUtil != null) {
+      adsUtil.resume();
+    }
+    super.onResume();
+  }
+
+  @Override
+  public void onPause() {
+    if (adsUtil != null) {
+      adsUtil.pause();
+    }
+    super.onPause();
+  }
+
+  @Override
+  public void onDestroy() {
+    if (adsUtil != null) {
+      adsUtil.destroy();
+    }
+    super.onDestroy();
+  }
 
   @Override
   public void onMenuSelected(@NonNull final ShoppingList shoppingList, final MenuItem item) {
@@ -179,29 +203,5 @@ public class CompetedListFragment extends Fragment implements
               list.getName(),
               itemWithId.getName());
     });
-  }
-
-  @Override
-  public void onPause() {
-    if (adsUtil != null) {
-      adsUtil.pause();
-    }
-    super.onPause();
-  }
-
-  @Override
-  public void onResume() {
-    if (adsUtil != null) {
-      adsUtil.resume();
-    }
-    super.onResume();
-  }
-
-  @Override
-  public void onDestroy() {
-    if (adsUtil != null) {
-      adsUtil.destroy();
-    }
-    super.onDestroy();
   }
 }

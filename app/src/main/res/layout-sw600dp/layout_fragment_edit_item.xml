@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:bind="http://schemas.android.com/apk/res-auto">
+
   <data>
+
     <variable
       name="currentList"
       type="com.blongho.shoppinglist.model.ShoppingList" />
+
     <variable
       name="item"
       type="com.blongho.shoppinglist.model.Item" />
   </data>
+
   <FrameLayout xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -18,6 +22,7 @@
       android:layout_width="match_parent"
       android:layout_height="match_parent"
       android:orientation="vertical">
+
       <LinearLayout
         android:id="@+id/ads_container"
         android:layout_width="match_parent"
@@ -25,6 +30,7 @@
         android:layout_gravity="top"
         android:layout_margin="@dimen/spacing_16dp"
         android:orientation="vertical" />
+
       <include
         android:id="@+id/navigation_edit_item"
         layout="@layout/layout_item_edit_details"

@@ -17,7 +17,7 @@ public class PreferenceUtil {
   public static final String SORT_TYPE = "com.blongho.shoppinglist.sort_type";
   public static final String APP_OPENED = "com.blongho.shoppinglist.app_opened";
   public static final String DISPLAY_CURRENCY = "com.blongho.shoppinglist.display_currency";
-  public static final String REVIEW_APP ="com.blongho.shoppinglist.review_app";
+  public static final String REVIEW_APP = "com.blongho.shoppinglist.review_app";
   public static final String SHOW_CURRENCY = "com.blongho.shoppinglist.show_currency";
   private static volatile PreferenceUtil instance = null;
   private final SharedPreferences.Editor editor;
@@ -48,7 +48,7 @@ public class PreferenceUtil {
   /**
    * Update A string value in
    *
-   * @param key the key
+   * @param key   the key
    * @param value the value to be updated
    */
   public void updateString(@NonNull final String key, @Nullable final String value) {
@@ -58,7 +58,7 @@ public class PreferenceUtil {
   /**
    * Updates a long value
    *
-   * @param key the key
+   * @param key   the key
    * @param value the value
    */
   public void updateLong(final String key, @NonNull final Long value) {

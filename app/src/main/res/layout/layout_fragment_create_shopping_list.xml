@@ -4,12 +4,15 @@
   xmlns:tools="http://schemas.android.com/tools">
 
   <data>
+
     <variable
       name="user"
       type="com.blongho.shoppinglist.model.User" />
+
     <variable
       name="fragment"
       type="com.blongho.shoppinglist.fragment.CreateShoppingListFragment" />
+
     <variable
       name="shoppingList"
       type="com.blongho.shoppinglist.model.ShoppingList" />
@@ -21,6 +24,7 @@
     android:layout_height="match_parent"
     android:hapticFeedbackEnabled="true"
     tools:context=".fragment.CreateShoppingListFragment">
+
     <androidx.appcompat.widget.LinearLayoutCompat
       android:id="@+id/layout_root"
       android:layout_width="match_parent"
@@ -46,13 +50,13 @@
         app:counterTextColor="@color/colorGood"
         app:errorTextAppearance="@style/ErrorText"
         app:errorTextColor="@color/errorColor">
+
         <com.google.android.material.textfield.TextInputEditText
           android:id="@+id/edit_text_dialog_input_value"
           style="@style/MyTextInputEditText"
           android:imeOptions="actionDone|actionGo"
           android:inputType="textAutoComplete"
-          android:text="@={shoppingList.name}"
-           />
+          android:text="@={shoppingList.name}" />
       </com.google.android.material.textfield.TextInputLayout>
 
       <Button
@@ -64,6 +68,7 @@
         android:onClick="@{()->fragment.proceedFurther()}"
         android:text="@string/create" />
     </androidx.appcompat.widget.LinearLayoutCompat>
+
     <LinearLayout
       android:id="@+id/ads_container"
       android:layout_width="match_parent"

@@ -105,10 +105,6 @@ public class ShoppingListViewModel extends AndroidViewModel {
     return repository.getShoppingListsByUserId(userId);
   }
 
-  public LiveData<List<Item>> getItemsWithShoppingListId(final long listId) {
-    return repository.itemsInCurrentList(listId);
-  }
-
   public LiveData<List<Item>> getItemsWithShoppingListName(final String listName) {
     if (listName == null || listName.isEmpty()) {
       throw new IllegalArgumentException(getApplication().getApplicationContext().toString() +
@@ -116,5 +112,9 @@ public class ShoppingListViewModel extends AndroidViewModel {
     }
     final long id = repository.getShoppingListId(listName);
     return getItemsWithShoppingListId(id);
+  }
+
+  public LiveData<List<Item>> getItemsWithShoppingListId(final long listId) {
+    return repository.itemsInCurrentList(listId);
   }
 }

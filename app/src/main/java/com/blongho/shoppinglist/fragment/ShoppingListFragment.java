@@ -95,10 +95,11 @@ public class ShoppingListFragment extends Fragment implements
 
         boolean allComplete = Stream.of(notDeleted).allMatch(ShoppingList::isCompleted);
         if (allComplete) {
-          Snackbar.make(binding.getRoot(), "All list complete", Snackbar.LENGTH_INDEFINITE).setAction("close",
-              v -> {
-                v.setVisibility(View.GONE);
-              });
+          Snackbar.make(binding.getRoot(), "All list complete", Snackbar.LENGTH_INDEFINITE)
+              .setAction("close",
+                  v -> {
+                    v.setVisibility(View.GONE);
+                  });
         }
 
         adapter.submitList(notDeleted);
@@ -150,6 +151,30 @@ public class ShoppingListFragment extends Fragment implements
   }
 
   @Override
+  public void onResume() {
+    if (adsUtil != null) {
+      adsUtil.resume();
+    }
+    super.onResume();
+  }
+
+  @Override
+  public void onPause() {
+    if (adsUtil != null) {
+      adsUtil.pause();
+    }
+    super.onPause();
+  }
+
+  @Override
+  public void onDestroy() {
+    if (adsUtil != null) {
+      adsUtil.destroy();
+    }
+    super.onDestroy();
+  }
+
+  @Override
   public void onCreateOptionsMenu(@NonNull final Menu menu, @NonNull final MenuInflater inflater) {
     inflater.inflate(R.menu.menu_gallery, menu);
     super.onCreateOptionsMenu(menu, inflater);
@@ -184,6 +209,17 @@ public class ShoppingListFragment extends Fragment implements
     return super.onOptionsItemSelected(item);
   }
 
+  public void addList() {
+    AppLogger.info(TAG, "Current user is from binder " + binding.getUser().getId());
+    userViewModel.setCurrentUser(binding.getUser());
+    final Bundle createBundle = new Bundle();
+    createBundle.putString("command", "create");
+    Navigation.findNavController(binding.getRoot())
+        .navigate(R.id.action_global_navigation_create_shopping_list, createBundle);
+    AppLogger.info(TAG, "Adding a new list item");
+
+  }
+
   @Override
   public void onMenuSelected(@NonNull final ShoppingList shoppingList, final MenuItem item) {
     AppLogger.info(TAG, "onMenuSelected: shopping list is " + shoppingList);
@@ -213,13 +249,23 @@ public class ShoppingListFragment extends Fragment implements
     listManager.deleteList(shoppingList);
     NavHostFragment.findNavController(requireParentFragment())
         .navigate(R.id.action_global_shoppingListGalleryFragment);
-    Snackbar.make(binding.getRoot(), shoppingList.getName() + getString(R.string.delete), Snackbar.LENGTH_LONG)
+    Snackbar.make(binding.getRoot(), shoppingList.getName() + getString(R.string.delete),
+        Snackbar.LENGTH_LONG)
         .setAction(getString(R.string.undo), v -> {
           shoppingList.setDeleted(false);
           listViewModel.update(shoppingList);
           NavHostFragment.findNavController(requireParentFragment())
               .navigate(R.id.action_global_shoppingListGalleryFragment);
         }).show();
+  }
+
+  private void detailsMode(final ShoppingList shoppingList) {
+    Bundle bundle = new Bundle();
+    bundle.putString("label", shoppingList.getName());
+    userViewModel.setCurrentUser(binding.getUser());
+    listViewModel.setCurrentList(shoppingList);
+    Navigation.findNavController(requireView())
+        .navigate(R.id.action_global_navigation_fragment_shopping_list_details, bundle);
   }
 
   private void reuse(final ShoppingList shoppingList) {
@@ -241,50 +287,5 @@ public class ShoppingListFragment extends Fragment implements
     listViewModel.setCurrentList(shoppingList);
     detailsMode(shoppingList);
     AppLogger.info(TAG, "Going for details of " + shoppingList.getName());
-  }
-
-  public void addList() {
-    AppLogger.info(TAG, "Current user is from binder " + binding.getUser().getId());
-    userViewModel.setCurrentUser(binding.getUser());
-    final Bundle createBundle = new Bundle();
-    createBundle.putString("command", "create");
-    Navigation.findNavController(binding.getRoot())
-        .navigate(R.id.action_global_navigation_create_shopping_list, createBundle);
-    AppLogger.info(TAG, "Adding a new list item");
-
-  }
-
-
-  private void detailsMode(final ShoppingList shoppingList) {
-    Bundle bundle = new Bundle();
-    bundle.putString("label", shoppingList.getName());
-    userViewModel.setCurrentUser(binding.getUser());
-    listViewModel.setCurrentList(shoppingList);
-    Navigation.findNavController(requireView())
-        .navigate(R.id.action_global_navigation_fragment_shopping_list_details, bundle);
-  }
-
-  @Override
-  public void onPause() {
-    if (adsUtil != null) {
-      adsUtil.pause();
-    }
-    super.onPause();
-  }
-
-  @Override
-  public void onResume() {
-    if (adsUtil != null) {
-      adsUtil.resume();
-    }
-    super.onResume();
-  }
-
-  @Override
-  public void onDestroy() {
-    if (adsUtil != null) {
-      adsUtil.destroy();
-    }
-    super.onDestroy();
   }
 }

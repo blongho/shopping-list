@@ -72,93 +72,6 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
   }
 
   @Override
-  public void onCreate(@Nullable final Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
-    userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
-    AppLogger.info(TAG, "onCreate: ");
-  }
-
-  @Override
-  public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
-      Bundle savedInstanceState) {
-    // Inflate the layout for this fragment
-    binding = LayoutFragmentUserProfileBinding.inflate(inflater, container, false);
-    adsUtil = new AdsUtil(binding.adsContainer, requireContext());
-    return binding.getRoot();
-  }
-
-  @Override
-  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
-    super.onActivityCreated(savedInstanceState);
-    LoadingDialog dialog = LoadingDialog.getDefault(requireContext());
-    AppLogger.info(TAG, "onActivityCreated: ");
-    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
-      if (user != null) {
-        dialog.close();
-        AppLogger.info(TAG, "onChanged: Current user " + user.getId());
-        binding.setUser(user);
-        userViewModel.setCurrentUser(user);
-      }
-    });
-
-    binding.setLifecycleOwner(requireActivity());
-
-    binding.layoutUserProfile.userProfileButtonSave.setOnClickListener(v -> {
-          userViewModel.update(binding.getUser());
-          Navigation.findNavController(v).navigateUp();
-          userViewModel.setCurrentUser(binding.getUser());
-        }
-    );
-    imageView = binding.layoutUserProfile.userProfileImage;
-
-    new LoadImageFromBitmapAsync().execute(imageView);
-
-    imageView.setOnClickListener(v -> getPicture());
-
-    binding.adsContainer.post(() -> adsUtil.loadBanner());
-
-    requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), callback);
-  }
-
-  private void openImageIntent() {
-    // Determine Uri of camera image to save.
-    final File root =
-        new File(
-            Environment.getExternalStorageDirectory() + File.separator + getString(R.string.app_name) + File.separator);
-    root.mkdir();
-    final String fname = "img_" + System.currentTimeMillis() + ".jpg";
-    final File sdImageMainDirectory = new File(root, fname);
-    outputFileUri = Uri.fromFile(sdImageMainDirectory);
-
-    // Camera.
-    final List<Intent> cameraIntents = new ArrayList<Intent>();
-    final Intent captureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-    final PackageManager packageManager = requireContext().getPackageManager();
-    final List<ResolveInfo> listCam = packageManager.queryIntentActivities(captureIntent, 0);
-    for (ResolveInfo res : listCam) {
-      final String packageName = res.activityInfo.packageName;
-      final Intent intent = new Intent(captureIntent);
-      intent.setComponent(new ComponentName(res.activityInfo.packageName, res.activityInfo.name));
-      intent.setPackage(packageName);
-      intent.putExtra(MediaStore.EXTRA_OUTPUT, outputFileUri);
-      cameraIntents.add(intent);
-    }
-
-    //FileSystem
-    final Intent galleryIntent = new Intent();
-    galleryIntent.setType("image/");
-    galleryIntent.setAction(Intent.ACTION_PICK);
-
-    // Chooser of filesystem options.
-    final Intent chooserIntent = Intent.createChooser(galleryIntent,
-        getString(R.string.prompt_select_image_source));
-    // Add the camera options.
-    chooserIntent.putExtra(Intent.EXTRA_INITIAL_INTENTS, cameraIntents.toArray(new Parcelable[]{}));
-    startActivityForResult(chooserIntent, CAMERA_CAPTURE_IMAGE_REQUEST_CODE);
-  }
-
-
-  @Override
   public void onActivityResult(int requestCode, int resultCode, Intent data) {
     //super.onActivityResult(requestCode, resultCode, data);
     if (resultCode == RESULT_OK) {
@@ -221,6 +134,55 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
 
   }
 
+  @Override
+  public void onCreate(@Nullable final Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
+    AppLogger.info(TAG, "onCreate: ");
+  }
+
+  @Override
+  public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
+      Bundle savedInstanceState) {
+    // Inflate the layout for this fragment
+    binding = LayoutFragmentUserProfileBinding.inflate(inflater, container, false);
+    adsUtil = new AdsUtil(binding.adsContainer, requireContext());
+    return binding.getRoot();
+  }
+
+  @Override
+  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
+    super.onActivityCreated(savedInstanceState);
+    LoadingDialog dialog = LoadingDialog.getDefault(requireContext());
+    AppLogger.info(TAG, "onActivityCreated: ");
+    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
+      if (user != null) {
+        dialog.close();
+        AppLogger.info(TAG, "onChanged: Current user " + user.getId());
+        binding.setUser(user);
+        userViewModel.setCurrentUser(user);
+      }
+    });
+
+    binding.setLifecycleOwner(requireActivity());
+
+    binding.layoutUserProfile.userProfileButtonSave.setOnClickListener(v -> {
+          userViewModel.update(binding.getUser());
+          Navigation.findNavController(v).navigateUp();
+          userViewModel.setCurrentUser(binding.getUser());
+        }
+    );
+    imageView = binding.layoutUserProfile.userProfileImage;
+
+    new LoadImageFromBitmapAsync().execute(imageView);
+
+    imageView.setOnClickListener(v -> getPicture());
+
+    binding.adsContainer.post(() -> adsUtil.loadBanner());
+
+    requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), callback);
+  }
+
   @AfterPermissionGranted(RC_CAMERA_AND_LOCATION)
   private void getPicture() {
     String[] perms = {Manifest.permission.CAMERA, permission.WRITE_EXTERNAL_STORAGE};
@@ -234,23 +196,42 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
     }
   }
 
+  private void openImageIntent() {
+    // Determine Uri of camera image to save.
+    final File root =
+        new File(
+            Environment.getExternalStorageDirectory() + File.separator + getString(
+                R.string.app_name) + File.separator);
+    root.mkdir();
+    final String fname = "img_" + System.currentTimeMillis() + ".jpg";
+    final File sdImageMainDirectory = new File(root, fname);
+    outputFileUri = Uri.fromFile(sdImageMainDirectory);
 
-  @Override
-  public void onPermissionsGranted(final int requestCode, @NonNull final List<String> perms) {
-    openImageIntent();
-  }
-
-  @Override
-  public void onPermissionsDenied(final int requestCode, @NonNull final List<String> perms) {
-
-  }
-
-  @Override
-  public void onPause() {
-    if (adsUtil != null) {
-      adsUtil.pause();
+    // Camera.
+    final List<Intent> cameraIntents = new ArrayList<Intent>();
+    final Intent captureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+    final PackageManager packageManager = requireContext().getPackageManager();
+    final List<ResolveInfo> listCam = packageManager.queryIntentActivities(captureIntent, 0);
+    for (ResolveInfo res : listCam) {
+      final String packageName = res.activityInfo.packageName;
+      final Intent intent = new Intent(captureIntent);
+      intent.setComponent(new ComponentName(res.activityInfo.packageName, res.activityInfo.name));
+      intent.setPackage(packageName);
+      intent.putExtra(MediaStore.EXTRA_OUTPUT, outputFileUri);
+      cameraIntents.add(intent);
     }
-    super.onPause();
+
+    //FileSystem
+    final Intent galleryIntent = new Intent();
+    galleryIntent.setType("image/");
+    galleryIntent.setAction(Intent.ACTION_PICK);
+
+    // Chooser of filesystem options.
+    final Intent chooserIntent = Intent.createChooser(galleryIntent,
+        getString(R.string.prompt_select_image_source));
+    // Add the camera options.
+    chooserIntent.putExtra(Intent.EXTRA_INITIAL_INTENTS, cameraIntents.toArray(new Parcelable[]{}));
+    startActivityForResult(chooserIntent, CAMERA_CAPTURE_IMAGE_REQUEST_CODE);
   }
 
   @Override
@@ -262,6 +243,19 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
   }
 
   @Override
+  public void onPause() {
+    if (adsUtil != null) {
+      adsUtil.pause();
+    }
+    super.onPause();
+  }
+
+  @Override
+  public void onDestroyView() {
+    super.onDestroyView();
+  }
+
+  @Override
   public void onDestroy() {
     if (adsUtil != null) {
       adsUtil.destroy();
@@ -270,7 +264,12 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
   }
 
   @Override
-  public void onDestroyView() {
-    super.onDestroyView();
+  public void onPermissionsGranted(final int requestCode, @NonNull final List<String> perms) {
+    openImageIntent();
+  }
+
+  @Override
+  public void onPermissionsDenied(final int requestCode, @NonNull final List<String> perms) {
+
   }
 }

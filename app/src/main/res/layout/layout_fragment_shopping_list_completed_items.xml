@@ -2,19 +2,26 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
 
   xmlns:tools="http://schemas.android.com/tools">
+
   <data>
+
     <import type="android.view.View" />
+
     <import type="com.blongho.shoppinglist.util.AppUtils" />
+
     <variable
       name="shoppingList"
       type="com.blongho.shoppinglist.model.ShoppingList" />
+
     <variable
       name="user"
       type="com.blongho.shoppinglist.model.User" />
+
     <variable
       name="item"
       type="com.blongho.shoppinglist.model.Item" />
   </data>
+
   <androidx.coordinatorlayout.widget.CoordinatorLayout
     android:id="@+id/navigation_shopping_list_completed_items"
     android:layout_width="match_parent"
@@ -22,6 +29,7 @@
     android:layout_margin="@dimen/spacing_16dp"
     android:orientation="vertical"
     tools:context=".ui.fragment.ShoppingListCompletedItems">
+
     <com.google.android.material.textview.MaterialTextView
       android:id="@+id/recycler_empty_note"
       android:layout_width="match_parent"
@@ -37,11 +45,13 @@
       android:layout_width="match_parent"
       android:layout_height="match_parent"
       android:orientation="vertical">
+
       <LinearLayout
         android:id="@+id/ads_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical" />
+
       <com.google.android.material.textview.MaterialTextView
         style="@style/MyMaterialTextFull"
         android:layout_marginLeft="@dimen/spacing_8dp"
@@ -50,6 +60,7 @@
         android:text="@{shoppingList.name}"
         android:textAlignment="center"
         android:textAppearance="@android:style/TextAppearance.Large" />
+
       <include
         android:id="@+id/recycler_include"
         layout="@layout/layout_item_recycler_view"
@@ -57,6 +68,7 @@
         android:layout_height="match_parent"
         android:layout_marginBottom="54dp" />
     </LinearLayout>
+
     <LinearLayout
       android:id="@+id/meta_container"
       android:layout_width="match_parent"
@@ -66,12 +78,14 @@
       android:gravity="bottom"
       android:orientation="horizontal"
       android:padding="@dimen/spacing_8dp">
+
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/completed_item_cost_text"
         style="@style/MyTextViewHalf"
         android:text="@string/estimated_cost"
         android:textAlignment="viewStart"
         android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/completed_item_cost"
         style="@style/MyTextViewHalf"

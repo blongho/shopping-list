@@ -29,25 +29,15 @@ public class AppFirebaseMessagingService extends FirebaseMessagingService {
   }
 
   @Override
-  public void onNewToken(@NonNull final String token) {
-    AppLogger.info(TAG, "Refreshed token: " + token);
-
-    sendRegistrationToken(token);
-  }
-
-  private void sendRegistrationToken(final String token) {
-//Todo implement this
-  }
-
-  @Override
   public void onMessageReceived(RemoteMessage remoteMessage) {
     // Not getting messages here? See why this may be: https://goo.gl/39bRNJ
     AppLogger.debug(TAG, "From: " + remoteMessage.getFrom());
     // Check if message contains a notification payload.
     if (remoteMessage.getNotification() != null) {
       final boolean shouldBeNotified =
-          PreferenceManager.getDefaultSharedPreferences(this).getBoolean(getString(R.string.pref_key_notification),
-              false);
+          PreferenceManager.getDefaultSharedPreferences(this)
+              .getBoolean(getString(R.string.pref_key_notification),
+                  false);
       if (shouldBeNotified) {
         AppLogger.debug(TAG,
             "Message Notification Body: " + remoteMessage.getNotification().getBody());
@@ -65,17 +55,6 @@ public class AppFirebaseMessagingService extends FirebaseMessagingService {
 
   }
 
-  // Also if you intend on generating your own notifications as a result of a received FCM
-  // message, here is where that should be initiated. See sendNotification method below.
-
-  private void handleNow() {
-    // todo implement me
-  }
-
-  private void scheduleJob() {
-    // todo implement me
-  }
-
   @Override
   public void onDeletedMessages() {
     super.onDeletedMessages();
@@ -86,9 +65,23 @@ public class AppFirebaseMessagingService extends FirebaseMessagingService {
     super.onMessageSent(s);
   }
 
+  // Also if you intend on generating your own notifications as a result of a received FCM
+  // message, here is where that should be initiated. See sendNotification method below.
+
   @Override
   public void onSendError(@NonNull final String s, @NonNull final Exception e) {
     super.onSendError(s, e);
+  }
+
+  @Override
+  public void onNewToken(@NonNull final String token) {
+    AppLogger.info(TAG, "Refreshed token: " + token);
+
+    sendRegistrationToken(token);
+  }
+
+  private void sendRegistrationToken(final String token) {
+//Todo implement this
   }
 
   private void sendNotification(RemoteMessage remoteMessage) {
@@ -123,7 +116,8 @@ public class AppFirebaseMessagingService extends FirebaseMessagingService {
           URL url = new URL(picture_url);
           Bitmap bigPicture = BitmapFactory.decodeStream(url.openConnection().getInputStream());
           notificationBuilder.setStyle(
-              new NotificationCompat.BigPictureStyle().bigPicture(bigPicture).setSummaryText(messageBody)
+              new NotificationCompat.BigPictureStyle().bigPicture(bigPicture)
+                  .setSummaryText(messageBody)
           );
         }
       } catch (IOException e) {
@@ -136,5 +130,13 @@ public class AppFirebaseMessagingService extends FirebaseMessagingService {
       notificationManager.notify(0 /* ID of notification */, notificationBuilder.build());
     }
 
+  }
+
+  private void scheduleJob() {
+    // todo implement me
+  }
+
+  private void handleNow() {
+    // todo implement me
   }
 }

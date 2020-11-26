@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 3,
-    "identityHash": "e4e56db22cde3005c061a5eea0aae198",
+    "identityHash": "c09fd108fb9f2cda886af64d00d2bd9d",
     "entities": [
       {
         "tableName": "users",
@@ -204,7 +204,7 @@
       },
       {
         "tableName": "shopping_list",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `userId` INTEGER NOT NULL, `name` TEXT, `completedAt` INTEGER, `cost` REAL NOT NULL, `itemCount` INTEGER NOT NULL, `completedItems` INTEGER NOT NULL, `createdAt` INTEGER, `updatedAt` INTEGER, `isDeleted` INTEGER NOT NULL, `isUpdated` INTEGER NOT NULL, FOREIGN KEY(`userId`) REFERENCES `users`(`id`) ON UPDATE CASCADE ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `userId` INTEGER NOT NULL, `name` TEXT, `completedAt` INTEGER, `cost` REAL NOT NULL, `itemCount` INTEGER NOT NULL, `completedItems` INTEGER NOT NULL, `budget` REAL NOT NULL, `createdAt` INTEGER, `updatedAt` INTEGER, `isDeleted` INTEGER NOT NULL, `isUpdated` INTEGER NOT NULL, FOREIGN KEY(`userId`) REFERENCES `users`(`id`) ON UPDATE CASCADE ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -246,6 +246,12 @@
             "fieldPath": "completedItems",
             "columnName": "completedItems",
             "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "budget",
+            "columnName": "budget",
+            "affinity": "REAL",
             "notNull": true
           },
           {
@@ -462,7 +468,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'e4e56db22cde3005c061a5eea0aae198')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c09fd108fb9f2cda886af64d00d2bd9d')"
     ]
   }
 }

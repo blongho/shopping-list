@@ -21,19 +21,24 @@ import androidx.navigation.Navigation;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.controller.ShoppingListController;
+import com.blongho.shoppinglist.database.remote.RemoteShoppingListRepository;
 import com.blongho.shoppinglist.databinding.LayoutFragmentCreateShoppingListBinding;
+import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import es.dmoral.toasty.Toasty;
 import java.util.Date;
 
-public class CreateShoppingListFragment extends Fragment implements OnEditorActionListener {
+public class CreateShoppingListFragment extends Fragment implements OnEditorActionListener,
+    RemoteDatabaseListener<ShoppingList> {
 
   public static final String EDITABLE_LIST = "list_to_edit";
   private static final String TAG = CreateShoppingListFragment.class.getSimpleName().toUpperCase();
+  private RemoteShoppingListRepository remoteShoppingListRepository;
   private LayoutFragmentCreateShoppingListBinding binding;
   private final TextWatcher listNameWatcher = new TextWatcher() {
     @Override
@@ -79,6 +84,8 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
         .get(ShoppingListViewModel.class);
     userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
     listController = new ShoppingListController(listViewModel);
+    remoteShoppingListRepository = new RemoteShoppingListRepository();
+    remoteShoppingListRepository.setListener(this);
   }
 
   @Nullable
@@ -131,6 +138,50 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     });
   }
 
+  @Override
+  public void onResume() {
+    if (adsUtil != null) {
+      adsUtil.resume();
+    }
+    super.onResume();
+  }
+
+  @Override
+  public void onPause() {
+    if (adsUtil != null) {
+      adsUtil.pause();
+    }
+    super.onPause();
+  }
+
+  @Override
+  public void onDestroy() {
+    if (adsUtil != null) {
+      adsUtil.destroy();
+    }
+    super.onDestroy();
+  }
+
+  /**
+   * Called when an action is being performed.
+   *
+   * @param v        The view that was clicked.
+   * @param actionId Identifier of the action.  This will be either the identifier you supplied, or
+   *                 {@link EditorInfo#IME_NULL EditorInfo.IME_NULL} if being called due to the
+   *                 enter key being pressed.
+   * @param event    If triggered by an enter key, this is the event; otherwise, this is null.
+   * @return Return true if you have consumed the action, else false.
+   */
+  @Override
+  public boolean onEditorAction(final TextView v, final int actionId, final KeyEvent event) {
+    if (actionId == EditorInfo.IME_ACTION_DONE
+        || actionId == EditorInfo.IME_ACTION_GO) {
+      proceedFurther();
+      return true;
+    }
+    return false;
+  }
+
   public void proceedFurther() {
     final String value =
         binding.editTextDialogInputValue.getText().toString();
@@ -163,6 +214,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     if (listController.isValid(value)) {
       AppLogger.info(TAG, "Creating a shopping list");
       final ShoppingList list = new ShoppingList(value, binding.getUser().getId());
+      remoteShoppingListRepository.insert(list);
       listViewModel.insert(list);
       EntryPoint.PREFERENCE
           .updateString(PreferenceUtil.CURRENT_SHOPPING_LIST,
@@ -210,45 +262,30 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
   }
 
   /**
-   * Called when an action is being performed.
+   * On success.
    *
-   * @param v The view that was clicked.
-   * @param actionId Identifier of the action.  This will be either the identifier you supplied, or {@link
-   * EditorInfo#IME_NULL EditorInfo.IME_NULL} if being called due to the enter key being pressed.
-   * @param event If triggered by an enter key, this is the event; otherwise, this is null.
-   * @return Return true if you have consumed the action, else false.
+   * @param shoppingList the t
    */
   @Override
-  public boolean onEditorAction(final TextView v, final int actionId, final KeyEvent event) {
-    if (actionId == EditorInfo.IME_ACTION_DONE
-        || actionId == EditorInfo.IME_ACTION_GO) {
-      proceedFurther();
-      return true;
-    }
-    return false;
+  public void onSuccess(Object shoppingList) {
+    Toasty.success(requireContext(), shoppingList + " added").show();
   }
 
+  /**
+   * On failure.
+   *
+   * @param error the error
+   */
   @Override
-  public void onPause() {
-    if (adsUtil != null) {
-      adsUtil.pause();
-    }
-    super.onPause();
+  public void onFailure(String error) {
+    Toasty.error(requireContext(), error).show();
   }
 
+  /**
+   * On completion.
+   */
   @Override
-  public void onResume() {
-    if (adsUtil != null) {
-      adsUtil.resume();
-    }
-    super.onResume();
-  }
-
-  @Override
-  public void onDestroy() {
-    if (adsUtil != null) {
-      adsUtil.destroy();
-    }
-    super.onDestroy();
+  public void onCompletion() {
+    Toasty.success(requireContext(), "Operation completed").show();
   }
 }

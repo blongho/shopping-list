@@ -8,8 +8,8 @@ import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
-import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.AppNotification;
+import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.model.ShoppingListItemJointTable;
 import com.blongho.shoppinglist.model.User;
@@ -61,13 +61,14 @@ abstract class AppDatabase extends RoomDatabase {
     @Override
     public void migrate(@NonNull SupportSQLiteDatabase database) {
       database.execSQL("CREATE TABLE IF NOT EXISTS `notifications`" +
-              " (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
-              "`topic` TEXT, " +
-              "`body` TEXT, " +
-              "`read` INTEGER NOT NULL, " +
-              "`deliveryDate` INTEGER," +
-              " `readDate` INTEGER" +
-              ");");
+          " (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+          "`topic` TEXT, " +
+          "`body` TEXT, " +
+          "`read` INTEGER NOT NULL, " +
+          "`deliveryDate` INTEGER," +
+          " `readDate` INTEGER" +
+          ");");
+      database.execSQL("ALTER TABLE `shopping_list` ADD COLUMN budget REAL;");
       AppLogger.info(TAG, "notifications table created");
     }
   };
@@ -80,7 +81,7 @@ abstract class AppDatabase extends RoomDatabase {
           instance = Room.databaseBuilder(context, AppDatabase.class, dbname)
               .fallbackToDestructiveMigration()
               .addCallback(ROOM_CALLBACK)
-                  .addMigrations(MIGRATION_2_3)
+              .addMigrations(MIGRATION_2_3)
               .build();
         }
       }

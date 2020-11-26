@@ -147,6 +147,37 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
     return new ItemHolder(binding);
   }
 
+  @Override
+  public void onBindViewHolder(@NonNull final ItemHolder holder, final int position) {
+    final Item item = getItem(position);
+    holder.bind(item);
+    if (itemClickListener != null) {
+      holder.itemView.setOnClickListener(v -> itemClickListener.onItemClicked(item));
+    }
+
+    holder.itemViewBinding.doneButton.setOnClickListener(v -> {
+     itemClickListener.onCheckBoxClicked(item);
+    });
+
+    holder.itemViewBinding.itemMenu.setOnClickListener(
+        v -> {
+          final PopupMenu popupMenu = new PopupMenu(holder.itemView.getContext(), v);
+          MenuInflater inflater = popupMenu.getMenuInflater();
+          if (item.isBought()) {
+            inflater.inflate(R.menu.menu_completed_item, popupMenu.getMenu());
+          } else {
+            popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_item, popupMenu.getMenu());
+          }
+          popupMenu.setOnMenuItemClickListener(menu -> {
+            listener.OnItemMenuClicked(item, menu);
+
+            return true;
+          });
+          popupMenu.show();
+        }
+    );
+  }
+
   /**
    * Set the ItemClickListener
    *
@@ -174,33 +205,6 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
   @Override
   public int getItemCount() {
     return super.getItemCount();
-  }
-
-  @Override
-  public void onBindViewHolder(@NonNull final ItemHolder holder, final int position) {
-    final Item item = getItem(position);
-    holder.bind(item);
-    if (itemClickListener != null) {
-      holder.itemView.setOnClickListener(v -> itemClickListener.onItemClicked(item));
-    }
-
-    holder.itemViewBinding.itemMenu.setOnClickListener(
-        v -> {
-          final PopupMenu popupMenu = new PopupMenu(holder.itemView.getContext(), v);
-          MenuInflater inflater = popupMenu.getMenuInflater();
-          if (item.isBought()) {
-            inflater.inflate(R.menu.menu_completed_item, popupMenu.getMenu());
-          } else {
-            popupMenu.getMenuInflater().inflate(R.menu.menu_shopping_item, popupMenu.getMenu());
-          }
-          popupMenu.setOnMenuItemClickListener(menu -> {
-            listener.OnItemMenuClicked(item, menu);
-
-            return true;
-          });
-          popupMenu.show();
-        }
-    );
   }
 
   /**

@@ -146,6 +146,30 @@ public class EditItemFragment extends Fragment implements
   }
 
   @Override
+  public void onResume() {
+    if (adsUtil != null) {
+      adsUtil.resume();
+    }
+    super.onResume();
+  }
+
+  @Override
+  public void onPause() {
+    if (adsUtil != null) {
+      adsUtil.pause();
+    }
+    super.onPause();
+  }
+
+  @Override
+  public void onDestroy() {
+    if (adsUtil != null) {
+      adsUtil.destroy();
+    }
+    super.onDestroy();
+  }
+
+  @Override
   public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
     inflater.inflate(R.menu.menu_edit_item, menu);
     super.onCreateOptionsMenu(menu, inflater);
@@ -194,29 +218,5 @@ public class EditItemFragment extends Fragment implements
       return true;
     }
     return false;
-  }
-
-  @Override
-  public void onPause() {
-    if (adsUtil != null) {
-      adsUtil.pause();
-    }
-    super.onPause();
-  }
-
-  @Override
-  public void onResume() {
-    if (adsUtil != null) {
-      adsUtil.resume();
-    }
-    super.onResume();
-  }
-
-  @Override
-  public void onDestroy() {
-    if (adsUtil != null) {
-      adsUtil.destroy();
-    }
-    super.onDestroy();
   }
 }

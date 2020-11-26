@@ -10,8 +10,10 @@
     <item>Par nom (z–a)</item>
     <item>Par coût (0–10)</item>
     <item>Par coût (10–0)</item>
+    <item>Par temps</item>
   </string-array>
-  <string-array name="currency_list"><item>ADP - Peseta Andorrane</item>
+  <string-array name="currency_list">
+    <item>ADP - Peseta Andorrane</item>
     <item>AED - Dirham Des Émirats Arabes Unis</item>
     <item>AFN - Afghani Afghan</item>
     <item>ALL - Lek Albanais</item>
@@ -58,7 +60,6 @@
     <item>CHE - Euro Wir</item>
     <item>CHF - Franc Suisse</item>
     <item>CHW - Franc Wir</item>
-    <item>CLE - Cle</item>
     <item>CLF - Unité D’investissement Chilienne</item>
     <item>CLP - Peso Chilien</item>
     <item>CNX - Cnx</item>
@@ -243,13 +244,6 @@
     <item>VNN - Vnn</item>
     <item>VUV - Vatu Vanuatuan</item>
     <item>WST - Tala Samoan</item>
-    <item>XAG - Argent</item>
-    <item>XAU - Or</item>
-    <item>XBA - Unité Européenne Composée</item>
-    <item>XBB - Unité Monétaire Européenne</item>
-    <item>XCD - Dollar Des Caraïbes Orientales</item>
-    <item>XDR - Droit De Tirage Spécial</item>
-    <item>XFO - Franc Or</item>
     <item>XFU - Franc Uic</item>
     <item>XPD - Palladium</item>
     <item>XPF - Franc Cfp</item>

@@ -121,10 +121,11 @@ public class ShoppingListDetails extends Fragment {
     /**
      * Apply a property transformation to the given page.
      *
-     * @param view Apply the transformation to this page
-     * @param position Position of page relative to the current front-and-center position of the pager. 0 is front and
-     * center. 1 is one full page position to the right, and -2 is two pages to the left. Minimum / maximum observed
-     * values depend on how many pages we keep attached, which depends on offscreenPageLimit.
+     * @param view     Apply the transformation to this page
+     * @param position Position of page relative to the current front-and-center position of the
+     *                 pager. 0 is front and center. 1 is one full page position to the right, and
+     *                 -2 is two pages to the left. Minimum / maximum observed values depend on how
+     *                 many pages we keep attached, which depends on offscreenPageLimit.
      */
     @Override
     public void transformPage(@NonNull final View view, final float position) {

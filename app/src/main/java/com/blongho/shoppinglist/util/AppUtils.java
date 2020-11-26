@@ -119,16 +119,16 @@ public class AppUtils {
     return formatter.format(date);
   }
 
-  public static String currentYear() {
-    return Calendar.getInstance().get(Calendar.YEAR) + "";
-  }
-
   public static String getCurrentLocaleLanguage() {
     if (VERSION.SDK_INT >= Build.VERSION_CODES.N) {
       return LocaleList.getDefault().get(0).getLanguage();
     } else {
       return Locale.getDefault().getLanguage();
     }
+  }
+
+  public static String currentYear() {
+    return Calendar.getInstance().get(Calendar.YEAR) + "";
   }
 
   /*public static String formattedDouble(final double value) {
@@ -139,7 +139,6 @@ public class AppUtils {
     return numberFormat.format(value);
   }*/
 
-
   public static String formatCurrency(Context context, final double number) {
     if (number == 0) {
       return "";
@@ -147,14 +146,16 @@ public class AppUtils {
     boolean showCurrency = EntryPoint.PREFERENCE.getBoolean(PreferenceUtil.SHOW_CURRENCY, true);
     if (showCurrency) {
       String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
-      if (!(lang.equalsIgnoreCase("en") || lang.equalsIgnoreCase("fr") || lang.equalsIgnoreCase("sv"))) {
+      if (!(lang.equalsIgnoreCase("en") || lang.equalsIgnoreCase("fr") || lang
+          .equalsIgnoreCase("sv"))) {
         lang = "en";
       }
       final Locale current = new Locale(lang);
       Locale.setDefault(current);
       AppLogger.info(TAG, current.toLanguageTag());
       NumberFormat numberFormat = NumberFormat.getCurrencyInstance(current);
-      final String currency = EntryPoint.PREFERENCE.getString(PreferenceUtil.DISPLAY_CURRENCY, "USD");
+      final String currency = EntryPoint.PREFERENCE
+          .getString(PreferenceUtil.DISPLAY_CURRENCY, "USD");
       numberFormat.setCurrency(Currency.getInstance(currency));
       numberFormat.setMaximumFractionDigits(2);
       return numberFormat.format(number);
@@ -205,7 +206,8 @@ public class AppUtils {
 */
   public static void setLocaleDefault(Context context) {
     String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
-    if (!(lang.equalsIgnoreCase("en") || lang.equalsIgnoreCase("fr") || lang.equalsIgnoreCase("sv"))) {
+    if (!(lang.equalsIgnoreCase("en") || lang.equalsIgnoreCase("fr") || lang
+        .equalsIgnoreCase("sv"))) {
       lang = "en";
     }
     final Locale locale = new Locale(lang);
@@ -331,6 +333,48 @@ public class AppUtils {
     return null;
   }
 
+  /**
+   * Write some content to file
+   *
+   * @param data     the data
+   * @param filename the file name and extension
+   * @param context  the context
+   */
+  public static void writeToFile(final String data, final String filename, Context context) {
+    try {
+      OutputStreamWriter outputStreamWriter = new OutputStreamWriter(
+          context.openFileOutput(filename, Context.MODE_PRIVATE));
+      outputStreamWriter.write(data);
+      outputStreamWriter.close();
+    } catch (IOException e) {
+      Log.e("Exception", "File write failed: " + e.toString());
+    }
+  }
+
+  public static void requestReview(Activity activity) {
+    boolean userReview = EntryPoint.PREFERENCE.getBoolean(PreferenceUtil.REVIEW_APP, false);
+    AppLogger.info(TAG, "Has user reviewed the app? " + userReview);
+    if (!userReview) {
+      int openings = EntryPoint.PREFERENCE.getInteger(PreferenceUtil.APP_OPENED, 0);
+      if (openings > 1) {
+        ReviewManager manager = ReviewManagerFactory.create(activity);
+        Task<ReviewInfo> request = manager.requestReviewFlow();
+        request.addOnCompleteListener(task -> {
+          if (task.isSuccessful()) {
+            // We can get the ReviewInfo object
+            ReviewInfo reviewInfo = task.getResult();
+            Task<Void> flow = manager.launchReviewFlow(activity, reviewInfo);
+            flow.addOnCompleteListener(task1 -> AppLogger.info(TAG, "Review completed"));
+            //EntryPoint.PREFERENCE.updateBoolean(PreferenceUtil.REVIEW_APP, true);
+          } else {
+            // There was some problem, continue regardless of the result.
+            Toasty.error(activity, R.string.error_sign_in_unknown, Toast.LENGTH_SHORT).show();
+          }
+        });
+      }
+      AppLogger.info(TAG, "Number of openings " + openings);
+    }
+  }
 
   private Bitmap decode(final String base64encodedData) {
     if (!base64encodedData.isEmpty()) {
@@ -404,49 +448,6 @@ public class AppUtils {
         AppUtils.saveBitmap(bitmaps[0]);
       }
       return null;
-    }
-  }
-
-  /**
-   * Write some content to file
-   *
-   * @param data the data
-   * @param filename the file name and extension
-   * @param context the context
-   */
-  public static void writeToFile(final String data, final String filename, Context context) {
-    try {
-      OutputStreamWriter outputStreamWriter = new OutputStreamWriter(
-          context.openFileOutput(filename, Context.MODE_PRIVATE));
-      outputStreamWriter.write(data);
-      outputStreamWriter.close();
-    } catch (IOException e) {
-      Log.e("Exception", "File write failed: " + e.toString());
-    }
-  }
-
-  public static void requestReview(Activity activity) {
-    boolean userReview = EntryPoint.PREFERENCE.getBoolean(PreferenceUtil.REVIEW_APP, false);
-    AppLogger.info(TAG, "Has user reviewed the app? " + userReview);
-    if (!userReview) {
-      int openings = EntryPoint.PREFERENCE.getInteger(PreferenceUtil.APP_OPENED, 0);
-      if (openings > 1) {
-        ReviewManager manager = ReviewManagerFactory.create(activity);
-        Task<ReviewInfo> request = manager.requestReviewFlow();
-        request.addOnCompleteListener(task -> {
-          if (task.isSuccessful()) {
-            // We can get the ReviewInfo object
-            ReviewInfo reviewInfo = task.getResult();
-            Task<Void> flow = manager.launchReviewFlow(activity, reviewInfo);
-            flow.addOnCompleteListener(task1 -> AppLogger.info(TAG, "Review completed"));
-            EntryPoint.PREFERENCE.updateBoolean(PreferenceUtil.REVIEW_APP, true);
-          } else {
-            // There was some problem, continue regardless of the result.
-            Toasty.error(activity, R.string.error_sign_in_unknown, Toast.LENGTH_SHORT).show();
-          }
-        });
-      }
-      AppLogger.info(TAG, "Number of openings " + openings);
     }
   }
 }

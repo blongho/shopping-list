@@ -16,7 +16,8 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * A shopping list is made by a user, it has a name and contains items Deleting a user, deletes all the shopping lists
+ * A shopping list is made by a user, it has a name and contains items Deleting a user, deletes all
+ * the shopping lists
  */
 @Entity(tableName = "shopping_list",
     foreignKeys = {
@@ -44,6 +45,7 @@ public class ShoppingList extends BaseModel {
   private double cost;
   private int itemCount;
   private int completedItems;
+  private double budget;
 
   @Ignore
   private List<Item> items;
@@ -55,15 +57,15 @@ public class ShoppingList extends BaseModel {
 
   }
 
-  @Ignore
-  public ShoppingList(final String name) {
-    this.name = (name.isEmpty() ? name : name.trim());
-  }
-
   public ShoppingList() {
     this("");
     itemCount = 0;
     cost = 0.0;
+  }
+
+  @Ignore
+  public ShoppingList(final String name) {
+    this.name = (name.isEmpty() ? name : name.trim());
   }
 
   public String getName() {
@@ -146,6 +148,14 @@ public class ShoppingList extends BaseModel {
   }
 
   @Override
+  public int hashCode() {
+    int result = (int) (id ^ (id >>> 32));
+    result = 31 * result + (int) (userId ^ (userId >>> 32));
+    result = 31 * result + name.hashCode();
+    return result;
+  }
+
+  @Override
   public boolean equals(final Object o) {
     if (this == o) {
       return true;
@@ -165,12 +175,14 @@ public class ShoppingList extends BaseModel {
     return name.equals(that.name);
   }
 
-  @Override
-  public int hashCode() {
-    int result = (int) (id ^ (id >>> 32));
-    result = 31 * result + (int) (userId ^ (userId >>> 32));
-    result = 31 * result + name.hashCode();
-    return result;
+  @Bindable
+  public double getBudget() {
+    return budget;
+  }
+
+  public void setBudget(final double budget) {
+    this.budget = budget;
+    notifyPropertyChanged(BR.budget);
   }
 
   @Override
@@ -204,8 +216,10 @@ public class ShoppingList extends BaseModel {
     final Resources resources = context.getResources();
     StringBuilder builder = new StringBuilder();
     builder.append(name);
+    builder.append(", ");
+    builder.append(resources
+        .getString(R.string.shopping_list_budget, AppUtils.formatCurrency(context, budget)));
     builder.append(" ");
-
     if (items.isEmpty()) {
       builder.append(", ").append(resources.getString(R.string.shopping_list_empty, ""))
           .append(".");
@@ -236,4 +250,6 @@ public class ShoppingList extends BaseModel {
     builder.append("");
     return builder.toString();
   }
+
+
 }

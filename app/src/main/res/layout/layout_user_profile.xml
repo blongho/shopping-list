@@ -2,11 +2,13 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools">
+
   <data>
 
     <variable
       name="user"
       type="com.blongho.shoppinglist.model.User" />
+
     <import type="com.blongho.shoppinglist.util.AppUtils" />
   </data>
 
@@ -14,14 +16,17 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_margin="@dimen/spacing_16dp">
+
     <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent"
       android:orientation="vertical">
+
       <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
+
         <de.hdodenhof.circleimageview.CircleImageView
           android:id="@+id/user_profile_image"
           android:layout_width="72dp"
@@ -33,6 +38,7 @@
           app:layout_constraintStart_toStartOf="parent"
           app:layout_constraintTop_toTopOf="parent"
           tools:ignore="VectorDrawableCompat" />
+
         <com.google.android.material.textview.MaterialTextView
           android:id="@+id/user_profile_greetings"
           android:layout_width="wrap_content"
@@ -53,6 +59,7 @@
         android:background="?android:attr/listDivider"
         app:layout_constraintTop_toBottomOf="@id/user_profile_image"
         tools:layout_editor_absoluteX="1dp" />
+
       <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/user_profile_username_container"
         style="@style/MyTextInputLayout"
@@ -61,6 +68,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/divider2">
+
         <com.google.android.material.textfield.TextInputEditText
           android:id="@+id/user_profile_username"
           style="@style/MyTextInputEditText"
@@ -76,6 +84,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/user_profile_username_container">
+
         <com.google.android.material.textfield.TextInputEditText
           android:id="@+id/user_profile_email"
           style="@style/MyTextInputEditText"
@@ -90,6 +99,7 @@
         android:visibility="gone"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/user_profile_user_password_container">
+
         <com.google.android.material.textfield.TextInputEditText
           android:id="@+id/user_profile_phone"
           style="@style/MyTextInputEditText"
@@ -104,11 +114,13 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/user_profile_phone_container">
+
         <com.google.android.material.textfield.TextInputEditText
           android:id="@+id/user_profile_full_name"
           style="@style/MyTextInputEditText"
           android:text="@={user.name}" />
       </com.google.android.material.textfield.TextInputLayout>
+
       <com.google.android.material.button.MaterialButton
         android:id="@+id/user_profile_button_save"
         style="@style/MyButtonFullWidth"

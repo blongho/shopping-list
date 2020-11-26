@@ -23,6 +23,7 @@ import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterListItems;
 import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListCompletedItemsBinding;
+import com.blongho.shoppinglist.interfaces.ItemClickListener;
 import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.util.AdsUtil;
@@ -38,7 +39,7 @@ import es.dmoral.toasty.Toasty;
 import java.util.List;
 
 public class CompletedItemsFragment extends Fragment implements
-    OnItemMenuClickListener {
+    OnItemMenuClickListener, ItemClickListener {
 
   private static final String TAG = CompletedItemsFragment.class.getSimpleName().toUpperCase();
   private AdapterListItems adapterItems;
@@ -68,6 +69,7 @@ public class CompletedItemsFragment extends Fragment implements
         .setLayoutManager(new LinearLayoutManager(requireContext().getApplicationContext()));
     adapterItems = new AdapterListItems();
     adapterItems.setListener(this);
+    adapterItems.setItemClickListener(this);
     recyclerView.setAdapter(adapterItems);
     recyclerView.setPreserveFocusAfterLayout(true);
 
@@ -134,6 +136,29 @@ public class CompletedItemsFragment extends Fragment implements
     });
   }
 
+  @Override
+  public void onResume() {
+    if (adsUtil != null) {
+      adsUtil.resume();
+    }
+    super.onResume();
+  }
+
+  @Override
+  public void onPause() {
+    if (adsUtil != null) {
+      adsUtil.pause();
+    }
+    super.onPause();
+  }
+
+  @Override
+  public void onDestroy() {
+    if (adsUtil != null) {
+      adsUtil.destroy();
+    }
+    super.onDestroy();
+  }
 
   @Override
   public void onCreateOptionsMenu(@NonNull final Menu menu, @NonNull final MenuInflater inflater) {
@@ -174,6 +199,38 @@ public class CompletedItemsFragment extends Fragment implements
     return onOptionsItemSelected(item);
   }
 
+  private void updateList(final List<Item> items, final int sortType) {
+    switch (sortType) {
+      case 0: // a-z name
+        adapterItems.setItems(
+            Stream.of(items).sorted((a, b) -> a.getName().compareToIgnoreCase(b.getName()))
+                .toList());
+        break;
+      case 1: // name z-a
+        adapterItems.setItems(
+            Stream.of(items).sorted((b, a) -> a.getName().compareToIgnoreCase(b.getName()))
+                .toList());
+        break;
+      case 2: //cost 0-10
+        adapterItems.setItems(Stream.of(items).sorted(
+            (a, b) -> Double.compare(a.getCost(), b.getCost())).toList());
+        break;
+      case 3: // cost 10 - 0
+        adapterItems.setItems(Stream.of(items).sorted(
+            (b, a) -> Double.compare(a.getCost(), b.getCost())).toList());
+        break;
+      case 4: // updated now - epoch
+        adapterItems.setItems(Stream.of(items).sorted(
+            (a, b) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
+        break;
+      case 5: // updated epoch - now
+        adapterItems.setItems(Stream.of(items).sorted(
+            (b, a) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
+        break;
+
+    }
+  }
+
   /**
    * Sort the list based on user preference
    */
@@ -208,7 +265,6 @@ public class CompletedItemsFragment extends Fragment implements
         .show();
   }
 
-
   @Override
   public void OnItemMenuClicked(final Item item, final MenuItem menuItem) {
     if (menuItem.getItemId() == R.id.menu_shop_item_edit) {
@@ -219,58 +275,12 @@ public class CompletedItemsFragment extends Fragment implements
   }
 
   @Override
-  public void onPause() {
-    if (adsUtil != null) {
-      adsUtil.pause();
-    }
-    super.onPause();
+  public void onItemClicked(final Item item) {
+    itemManager.editItem(item);
   }
 
   @Override
-  public void onResume() {
-    if (adsUtil != null) {
-      adsUtil.resume();
-    }
-    super.onResume();
-  }
-
-  @Override
-  public void onDestroy() {
-    if (adsUtil != null) {
-      adsUtil.destroy();
-    }
-    super.onDestroy();
-  }
-
-  private void updateList(final List<Item> items, final int sortType) {
-    switch (sortType) {
-      case 0: // a-z name
-        adapterItems.setItems(
-            Stream.of(items).sorted((a, b) -> a.getName().compareToIgnoreCase(b.getName()))
-                .toList());
-        break;
-      case 1: // name z-a
-        adapterItems.setItems(
-            Stream.of(items).sorted((b, a) -> a.getName().compareToIgnoreCase(b.getName()))
-                .toList());
-        break;
-      case 2: //cost 0-10
-        adapterItems.setItems(Stream.of(items).sorted(
-            (a, b) -> Double.compare(a.getCost(), b.getCost())).toList());
-        break;
-      case 3: // cost 10 - 0
-        adapterItems.setItems(Stream.of(items).sorted(
-            (b, a) -> Double.compare(a.getCost(), b.getCost())).toList());
-        break;
-      case 4: // updated now - epoch
-        adapterItems.setItems(Stream.of(items).sorted(
-            (a, b) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
-        break;
-      case 5: // updated epoch - now
-        adapterItems.setItems(Stream.of(items).sorted(
-            (b, a) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
-        break;
-
-    }
+  public void onCheckBoxClicked(final Item item) {
+    itemManager.markItemUnComplete(item);
   }
 }

@@ -2,11 +2,14 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools">
+
   <data>
+
     <variable
       name="user"
       type="com.blongho.shoppinglist.model.User" />
   </data>
+
   <androidx.coordinatorlayout.widget.CoordinatorLayout
     android:id="@+id/container"
     android:layout_width="match_parent"
@@ -16,9 +19,11 @@
     android:paddingRight="@dimen/fragment_horizontal_margin"
     android:paddingBottom="@dimen/fragment_vertical_margin"
     tools:context=".ui.login.AuthFragment">
+
     <androidx.core.widget.NestedScrollView
       android:layout_width="match_parent"
       android:layout_height="wrap_content">
+
       <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -38,6 +43,7 @@
           android:id="@+id/email_input"
           style="@style/MyTextInputLayout"
           android:hint="@string/prompt_email">
+
           <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/username"
             style="@style/MyTextInputEditText"
@@ -53,6 +59,7 @@
           style="@style/MyTextInputLayout"
           android:hint="@string/prompt_password"
           app:passwordToggleEnabled="true">
+
           <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/password"
             style="@style/MyTextInputEditText"
@@ -62,6 +69,7 @@
             android:selectAllOnFocus="true"
             android:text="@={user.password, default=``}" />
         </com.google.android.material.textfield.TextInputLayout>
+
         <Button
           android:id="@+id/login_with_email"
           style="@style/MyButtonFullWidth"
@@ -79,6 +87,7 @@
            android:text="@string/btn_google_login" />-->
       </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
     <ProgressBar
       android:id="@+id/loading"
       android:layout_width="wrap_content"

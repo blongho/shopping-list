@@ -5,7 +5,7 @@
   <string name="nav_header_desc" translatable="false">Navigation header</string>
   <string name="action_settings">Settings</string>
   <string name="menu_home">Home</string>
-  <string name="nav_header_subtitle" translatable="false">android.studio@android.com</string>
+  <string name="nav_header_subtitle" translatable="false">example@email.com</string>
   <string name="item_name">Name</string>
   <string name="item_cost" translatable="false">100</string>
   <string name="item_note">Item note</string>
@@ -257,4 +257,10 @@
   <string name="pref_title_show_currency">Show cost with currency</string>
   <string name="pref_summary_currencies_shown">Cost will be shown with currency</string>
   <string name="prompt_enable_currency">"You can enable the currency to make a personalized look and feel. "</string>
+  <string name="sign_in">Sign in</string>
+  <string name="sign_up">Sign up</string>
+  <string name="shopping_list_budget">Budget %s</string>
+  <!-- TODO: Remove or change this placeholder text -->
+  <string name="hello_blank_fragment">Hello blank fragment</string>
+  <string name="continue_with_facebook">Continue with Facebook</string>
 </resources>

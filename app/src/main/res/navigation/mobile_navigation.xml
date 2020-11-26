@@ -241,12 +241,20 @@
     android:id="@+id/action_global_authFragment"
     app:destination="@id/navigation_auth" />
   <fragment
-      android:id="@+id/navigation_notification"
-      android:name="com.blongho.shoppinglist.fragment.NotificationFragment"
-      android:label="@string/title_notifications"
-      tools:layout="@layout/fragment_notification_list" >
+    android:id="@+id/navigation_notification"
+    android:name="com.blongho.shoppinglist.fragment.NotificationFragment"
+    android:label="@string/title_notifications"
+    tools:layout="@layout/fragment_notification_list">
     <action
-        android:id="@+id/action_notificationFragment_self"
-        app:destination="@id/navigation_notification" />
-  </fragment><action android:id="@+id/action_global_notification" app:destination="@id/navigation_notification"/>
+      android:id="@+id/action_notificationFragment_self"
+      app:destination="@id/navigation_notification" />
+  </fragment>
+  <action
+    android:id="@+id/action_global_notification"
+    app:destination="@id/navigation_notification" />
+  <fragment
+    android:id="@+id/navigation_remote_auth"
+    android:name="com.blongho.shoppinglist.RemoteAuthFragment"
+    android:label="fragment_remote_auth"
+    tools:layout="@layout/fragment_remote_auth" />
 </navigation>

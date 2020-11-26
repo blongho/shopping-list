@@ -28,6 +28,23 @@ public class SettingsFragment extends PreferenceFragmentCompat {
   };
 
   @Override
+  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
+    super.onActivityCreated(savedInstanceState);
+    requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), callback);
+  }
+
+  @Override
+  public void onPause() {
+    super.onPause();
+
+  }
+
+  @Override
+  public void onCreate(@Nullable final Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+  }
+
+  @Override
   public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
     setPreferencesFromResource(R.xml.root_preferences, rootKey);
 
@@ -37,7 +54,8 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         getPreferenceScreen().findPreference(getString(R.string.pref_key_currency));
 
     if (currencyPreferences != null) {
-      currencyPreferences.setSummary(EntryPoint.PREFERENCE.getString(PreferenceUtil.DISPLAY_CURRENCY, "USD"));
+      currencyPreferences
+          .setSummary(EntryPoint.PREFERENCE.getString(PreferenceUtil.DISPLAY_CURRENCY, "USD"));
       currencyPreferences.setOnPreferenceChangeListener((preference, newValue) -> {
         AppLogger.info(TAG, "onPrefernche anchaged to " + newValue);
         final String choice = newValue.toString();
@@ -112,23 +130,6 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     AppUtils.setLocaleDefault(requireContext());
     Activity activity = requireActivity();
     new Handler(Looper.getMainLooper()).post(activity::recreate);
-  }
-
-  @Override
-  public void onActivityCreated(@Nullable final Bundle savedInstanceState) {
-    super.onActivityCreated(savedInstanceState);
-    requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), callback);
-  }
-
-  @Override
-  public void onCreate(@Nullable final Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
-  }
-
-  @Override
-  public void onPause() {
-    super.onPause();
-
   }
 
 }

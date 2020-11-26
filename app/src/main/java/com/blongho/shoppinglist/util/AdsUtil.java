@@ -117,6 +117,11 @@ public class AdsUtil {
           }
 
           @Override
+          public void onConsentFormError(String errorDescription) {
+            // Consent form error.
+          }
+
+          @Override
           public void onConsentFormOpened() {
             // Consent form was displayed.
           }
@@ -136,11 +141,6 @@ public class AdsUtil {
             AdRequest request = new AdRequest.Builder()
                 .addNetworkExtrasBundle(AdMobAdapter.class, extras)
                 .build();
-          }
-
-          @Override
-          public void onConsentFormError(String errorDescription) {
-            // Consent form error.
           }
         })
         .withPersonalizedAdsOption()

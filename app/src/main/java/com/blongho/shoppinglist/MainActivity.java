@@ -26,6 +26,7 @@ import androidx.navigation.Navigation;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
+import com.blongho.shoppinglist.database.remote.RemoteUserRepository;
 import com.blongho.shoppinglist.databinding.ActivityMainBinding;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
@@ -47,6 +48,7 @@ import es.dmoral.toasty.Toasty;
 public class MainActivity extends AppCompatActivity {
 
   private static final String TAG = "MainActivity";
+  private RemoteUserRepository userRepository;
   private AppBarConfiguration mAppBarConfiguration;
   private DrawerLayout drawer;
   private ActivityMainBinding mainBinding;
@@ -60,6 +62,7 @@ public class MainActivity extends AppCompatActivity {
     super.onCreate(savedInstanceState);
     //etContentView(R.layout.activity_main);
     updateLocal();
+    userRepository = new RemoteUserRepository();
     int openings = EntryPoint.PREFERENCE.getInteger(PreferenceUtil.APP_OPENED, 0);
     if (openings == 0) {
       EntryPoint.PREFERENCE.updateInteger(PreferenceUtil.APP_OPENED, 1);
@@ -88,6 +91,53 @@ public class MainActivity extends AppCompatActivity {
     showInterstitial();
   }
 
+  @Override
+  protected void onDestroy() {
+    super.onDestroy();
+  }
+
+  @Override
+  public boolean onSupportNavigateUp() {
+    NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
+    return NavigationUI.navigateUp(navController, mAppBarConfiguration)
+        || super.onSupportNavigateUp();
+  }
+
+  private void updateLocal() {
+    /*Set<Currency> currencies = Currency.getAvailableCurrencies();
+    List<Currency> currencyList =
+        Stream.of(currencies).distinctBy(Currency::getDisplayName).sortBy(Currency::getCurrencyCode).toList();
+    StringBuilder buffer = new StringBuilder();
+    buffer.append("<string-array name=\"currency_list\">");
+    for (final Currency currency : currencyList) {
+      if (!currency.getDisplayName().contains("(")) {
+        buffer.append(String.format("<item>%s - %s</item>\n", currency.getCurrencyCode(),
+            AppUtils.toTitleCase(currency.getDisplayName())));
+      }
+    }
+    buffer.append(" </string-array>");
+    AppUtils.writeToFile(buffer.toString(), "currencies.xml", this);
+    System.out.println(buffer.toString());*/
+    AppUtils.setLocaleDefault(this);
+    //AppLogger.info(TAG, locale.toLanguageTag());
+  }
+
+  private void prepareNavigation() {
+    // Passing each menu ID as a set of Ids because each
+    // menu should be considered as top level destinations.
+    mAppBarConfiguration = new AppBarConfiguration.Builder(
+        R.id.navigation_shopping_list_gallery, R.id.navigation_settings,
+        R.id.navigation_user_profile, R.id.navigation_shopping_list_history,
+        R.id.navigation_fragment_shopping_list_details,
+        R.id.navigation_about)
+        .setDrawerLayout(drawer)
+        .build();
+    NavigationView navigationView = mainBinding.navView;
+    NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
+    NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
+    NavigationUI.setupWithNavController(navigationView, navController);
+  }
+
   private void applyThemeColors() {
     if (Build.VERSION.SDK_INT >= 21) {
       getWindow()
@@ -99,9 +149,78 @@ public class MainActivity extends AppCompatActivity {
     }
   }
 
+  private void initAds() {
+    MobileAds.initialize(this, initializationStatus -> {
+    });
+    interstitialAd = adsUtil.initInterstitialAd();
+    adsUtil.buildConsentForm();
+
+  }
+
+  private void showInterstitial() {
+    if (interstitialAd == null) {
+      interstitialAd = adsUtil.initInterstitialAd();
+    }
+    adsUtil.loadInterstitialAd();
+    final ProgressDialog progressDialog = LoadingDialog.getDefault(this);
+    progressDialog.show();
+    new CountDownTimer(0, 3000) {
+      @Override
+      public void onTick(final long millisUntilFinished) {
+
+      }
+
+      @Override
+      public void onFinish() {
+        progressDialog.cancel();
+      }
+    }.start();
+
+    interstitialAd.setAdListener(new AdListener() {
+      @Override
+      public void onAdClosed() {
+        super.onAdClosed();
+        if (progressDialog.isShowing()) {
+          progressDialog.cancel();
+        }
+
+      }
+
+      @Override
+      public void onAdFailedToLoad(final int i) {
+        //redirectToProfile();
+      }
+
+      @Override
+      public void onAdLeftApplication() {
+      }
+
+      @Override
+      public void onAdOpened() {
+        super.onAdOpened();
+      }
+
+      @Override
+      public void onAdLoaded() {
+        interstitialAd.show();
+        progressDialog.cancel();
+      }
+
+      @Override
+      public void onAdClicked() {
+      }
+
+      @Override
+      public void onAdImpression() {
+      }
+    });
+
+  }
+
   private void updateUserProfile() {
     userViewModel.getCurrentUser().observe(MainActivity.this, user -> {
       if (user != null) {
+        userRepository.login(user);
         final MaterialTextView emailView = findViewById(R.id.user_email);
         final MaterialTextView displayNameView =
             findViewById(R.id.user_display_name);
@@ -122,30 +241,14 @@ public class MainActivity extends AppCompatActivity {
     });
   }
 
-  private void prepareNavigation() {
-    // Passing each menu ID as a set of Ids because each
-    // menu should be considered as top level destinations.
-    mAppBarConfiguration = new AppBarConfiguration.Builder(
-        R.id.navigation_shopping_list_gallery, R.id.navigation_settings,
-        R.id.navigation_user_profile, R.id.navigation_shopping_list_history,
-        R.id.navigation_fragment_shopping_list_details,
-        R.id.navigation_about)
-        .setDrawerLayout(drawer)
-        .build();
-    NavigationView navigationView = mainBinding.navView;
-    NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
-    NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
-    NavigationUI.setupWithNavController(navigationView, navController);
+  private void redirectToAuth() {
+    FragmentManager fragmentManager = getSupportFragmentManager();
+    Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
+    if (fragment != null) {
+      NavHostFragment.findNavController(fragment)
+          .navigate(R.id.action_global_authFragment);
+    }
   }
-
-
-  @Override
-  public boolean onSupportNavigateUp() {
-    NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
-    return NavigationUI.navigateUp(navController, mAppBarConfiguration)
-        || super.onSupportNavigateUp();
-  }
-
 
   @Override
   public void onBackPressed() {
@@ -221,32 +324,12 @@ public class MainActivity extends AppCompatActivity {
     closeDrawer();
   }
 
-  private void closeDrawer() {
-    if (drawer.isDrawerOpen(GravityCompat.START)) {
-      drawer.closeDrawer(GravityCompat.START);
-    }
-  }
-
-
-  public void editProfile(View view) {
-    goToUserProfile();
-  }
-
-  @Override
-  protected void onResume() {
-    //persistLocale();
-    super.onResume();
-    updateLocal();
-  }
-
-  public void termsOfService(MenuItem item) {
-    if (AppUtils.isNetworkAvailable(getApplicationContext())) {
-      setUpNetwork();
-      //Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT).show();
-    } else {
-      openLink(R.string.app_tos_url);
-    }
-    closeDrawer();
+  private void setUpNetwork() {
+    Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT)
+        .setAction(getString(R.string.enable_network),
+            v -> startActivity(new Intent(android.provider.Settings.ACTION_WIRELESS_SETTINGS))
+        )
+        .show();
   }
 
   private void openLink(@StringRes int url) {
@@ -262,7 +345,13 @@ public class MainActivity extends AppCompatActivity {
     }
   }
 
-  public void editProfile(MenuItem item) {
+  private void closeDrawer() {
+    if (drawer.isDrawerOpen(GravityCompat.START)) {
+      drawer.closeDrawer(GravityCompat.START);
+    }
+  }
+
+  public void editProfile(View view) {
     goToUserProfile();
   }
 
@@ -286,14 +375,6 @@ public class MainActivity extends AppCompatActivity {
       profileSettings();
     }
     closeDrawer();
-  }
-
-  private void setUpNetwork() {
-    Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT)
-        .setAction(getString(R.string.enable_network),
-            v -> startActivity(new Intent(android.provider.Settings.ACTION_WIRELESS_SETTINGS))
-        )
-        .show();
   }
 
   private void profileSettings() {
@@ -358,91 +439,6 @@ public class MainActivity extends AppCompatActivity {
 
   }
 
-  private void showInterstitial() {
-    if (interstitialAd == null) {
-      interstitialAd = adsUtil.initInterstitialAd();
-    }
-    adsUtil.loadInterstitialAd();
-    final ProgressDialog progressDialog = LoadingDialog.getDefault(this);
-    progressDialog.show();
-    new CountDownTimer(0, 3000) {
-      @Override
-      public void onTick(final long millisUntilFinished) {
-
-      }
-
-      @Override
-      public void onFinish() {
-        progressDialog.cancel();
-      }
-    }.start();
-
-    interstitialAd.setAdListener(new AdListener() {
-      @Override
-      public void onAdClosed() {
-        super.onAdClosed();
-        if (progressDialog.isShowing()) {
-          progressDialog.cancel();
-        }
-
-      }
-
-      @Override
-      public void onAdFailedToLoad(final int i) {
-        //redirectToProfile();
-      }
-
-      @Override
-      public void onAdLeftApplication() {
-      }
-
-      @Override
-      public void onAdOpened() {
-        super.onAdOpened();
-      }
-
-      @Override
-      public void onAdLoaded() {
-        interstitialAd.show();
-        progressDialog.cancel();
-      }
-
-      @Override
-      public void onAdClicked() {
-      }
-
-      @Override
-      public void onAdImpression() {
-      }
-    });
-
-  }
-
-  private void initAds() {
-    MobileAds.initialize(this, initializationStatus -> {
-    });
-    interstitialAd = adsUtil.initInterstitialAd();
-    adsUtil.buildConsentForm();
-
-  }
-
-  @Override
-  protected void onDestroy() {
-    super.onDestroy();
-  }
-
-  @Override
-  protected void onPause() {
-    super.onPause();
-    persistLocale();
-  }
-
-  private void persistLocale() {
-    final String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
-    EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_LANGUAGE, lang);
-  }
-
-
   private void redirectToProfile() {
     FragmentManager fragmentManager = getSupportFragmentManager();
     Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
@@ -452,32 +448,36 @@ public class MainActivity extends AppCompatActivity {
     }
   }
 
-  private void redirectToAuth() {
-    FragmentManager fragmentManager = getSupportFragmentManager();
-    Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
-    if (fragment != null) {
-      NavHostFragment.findNavController(fragment)
-          .navigate(R.id.action_global_authFragment);
+  public void termsOfService(MenuItem item) {
+    if (AppUtils.isNetworkAvailable(getApplicationContext())) {
+      setUpNetwork();
+      //Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT).show();
+    } else {
+      openLink(R.string.app_tos_url);
     }
+    closeDrawer();
   }
 
-  private void updateLocal() {
-    /*Set<Currency> currencies = Currency.getAvailableCurrencies();
-    List<Currency> currencyList =
-        Stream.of(currencies).distinctBy(Currency::getDisplayName).sortBy(Currency::getCurrencyCode).toList();
-    StringBuilder buffer = new StringBuilder();
-    buffer.append("<string-array name=\"currency_list\">");
-    for (final Currency currency : currencyList) {
-      if (!currency.getDisplayName().contains("(")) {
-        buffer.append(String.format("<item>%s - %s</item>\n", currency.getCurrencyCode(),
-            AppUtils.toTitleCase(currency.getDisplayName())));
-      }
-    }
-    buffer.append(" </string-array>");
-    AppUtils.writeToFile(buffer.toString(), "currencies.xml", this);
-    System.out.println(buffer.toString());*/
-    AppUtils.setLocaleDefault(this);
-    //AppLogger.info(TAG, locale.toLanguageTag());
+  public void editProfile(MenuItem item) {
+    goToUserProfile();
+  }
+
+  @Override
+  protected void onPause() {
+    super.onPause();
+    persistLocale();
+  }
+
+  @Override
+  protected void onResume() {
+    //persistLocale();
+    super.onResume();
+    updateLocal();
+  }
+
+  private void persistLocale() {
+    final String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
+    EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_LANGUAGE, lang);
   }
 
 

@@ -82,7 +82,8 @@ public class AuthFragment extends Fragment {
       EntryPoint.PREFERENCE.setPassword(password);
       user.setEmail(email);
       userViewModel.insert(user);
-      Navigation.findNavController(binding.getRoot()).navigate(R.id.navigation_shopping_list_gallery);
+      Navigation.findNavController(binding.getRoot())
+          .navigate(R.id.navigation_shopping_list_gallery);
     }
     binding.loading.setVisibility(View.GONE);
   }

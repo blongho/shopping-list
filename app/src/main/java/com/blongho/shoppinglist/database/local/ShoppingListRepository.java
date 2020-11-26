@@ -22,6 +22,44 @@ public class ShoppingListRepository {
     getAll();
   }
 
+  public LiveData<List<ShoppingList>> getAll() {
+    MutableLiveData<List<ShoppingList>> mutableLiveData = new MutableLiveData<>();
+    LiveData<List<ShoppingList>> listLiveData = dao.getAll();
+    List<ShoppingList> shoppingLists = new ArrayList<>();
+    if (listLiveData.getValue() != null) {
+      shoppingLists = listLiveData.getValue();
+      for (final ShoppingList shoppingList : shoppingLists) {
+        getItemsAndCost(shoppingList);
+      }
+    }
+    mutableLiveData.setValue(shoppingLists);
+
+    return mutableLiveData;
+  }
+
+  private void getItemsAndCost(final ShoppingList list) {
+    if (list != null) {
+      final List<Item> items = getItemsInShoppingList(list.getId());
+      list.setItems(items);
+      list.setItemCount(items.size());
+      list.setCost(Stream.of(items)
+          .mapToDouble(Item::getCost).sum());
+      final int completedItems = (int) Stream.of(items).filter(Item::isBought).count();
+      list.setCompletedItems(completedItems);
+    }
+  }
+
+  private List<Item> getItemsInShoppingList(final long id) {
+    List<Item> items = null;
+    try {
+      items = new ItemsInShoppingListAsync(dao).execute(id).get();
+    } catch (ExecutionException | InterruptedException e) {
+      e.printStackTrace();
+      AppLogger.error(TAG, "getItemsInShoppingList: not good");
+    }
+    return items;
+  }
+
   public void insert(final ShoppingList... shoppingLists) {
     new InsertShoppingListAsync(dao).execute(shoppingLists);
   }
@@ -40,21 +78,6 @@ public class ShoppingListRepository {
 
   public LiveData<List<Item>> itemsInCurrentList(final long listId) {
     return dao.itemsInCurrentList(listId);
-  }
-
-  public LiveData<List<ShoppingList>> getAll() {
-    MutableLiveData<List<ShoppingList>> mutableLiveData = new MutableLiveData<>();
-    LiveData<List<ShoppingList>> listLiveData = dao.getAll();
-    List<ShoppingList> shoppingLists = new ArrayList<>();
-    if (listLiveData.getValue() != null) {
-      shoppingLists = listLiveData.getValue();
-      for (final ShoppingList shoppingList : shoppingLists) {
-        getItemsAndCost(shoppingList);
-      }
-    }
-    mutableLiveData.setValue(shoppingLists);
-
-    return mutableLiveData;
   }
 
   public LiveData<Long> count() {
@@ -85,17 +108,6 @@ public class ShoppingListRepository {
     return shoppingList;
   }
 
-  private List<Item> getItemsInShoppingList(final long id) {
-    List<Item> items = null;
-    try {
-      items = new ItemsInShoppingListAsync(dao).execute(id).get();
-    } catch (ExecutionException | InterruptedException e) {
-      e.printStackTrace();
-      AppLogger.error(TAG, "getItemsInShoppingList: not good");
-    }
-    return items;
-  }
-
   public long getShoppingListId(final String listName) {
     long id = 0;
     try {
@@ -106,7 +118,6 @@ public class ShoppingListRepository {
     }
     return id;
   }
-
 
   public List<ShoppingList> getShoppingListsByUserId(final long userId) {
     List<ShoppingList> list = null;
@@ -120,18 +131,6 @@ public class ShoppingListRepository {
       Stream.of(list).forEach(this::getItemsAndCost);
     }
     return list;
-  }
-
-  private void getItemsAndCost(final ShoppingList list) {
-    if (list != null) {
-      final List<Item> items = getItemsInShoppingList(list.getId());
-      list.setItems(items);
-      list.setItemCount(items.size());
-      list.setCost(Stream.of(items)
-          .mapToDouble(Item::getCost).sum());
-      final int completedItems = (int) Stream.of(items).filter(Item::isBought).count();
-      list.setCompletedItems(completedItems);
-    }
   }
 
   // ================================== ASYNC TASKS ==============================

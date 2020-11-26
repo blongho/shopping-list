@@ -9,7 +9,8 @@ import com.blongho.shoppinglist.database.local.ShoppingListRepository;
 import com.blongho.shoppinglist.model.Item;
 
 /**
- * An {@link IntentService} subclass for handling asynchronous task requests in a service on a separate handler thread.
+ * An {@link IntentService} subclass for handling asynchronous task requests in a service on a
+ * separate handler thread.
  * <p>
  */
 public class DatabaseUpdateService extends IntentService {
@@ -30,8 +31,8 @@ public class DatabaseUpdateService extends IntentService {
   }
 
   /**
-   * Starts this service to perform action Foo with the given parameters. If the service is already performing a task
-   * this action will be queued.
+   * Starts this service to perform action Foo with the given parameters. If the service is already
+   * performing a task this action will be queued.
    *
    * @see IntentService
    */

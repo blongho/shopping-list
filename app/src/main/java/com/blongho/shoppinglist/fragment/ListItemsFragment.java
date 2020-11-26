@@ -167,7 +167,6 @@ public class ListItemsFragment extends Fragment implements
     final BottomSheetBehavior<NestedScrollView> bottomSheetBehavior =
         BottomSheetBehavior.from(binding.bottomSheet);
     bottomSheetBehavior.addBottomSheetCallback(BOTTOM_SHEET_CALLBACK);
-
     binding.itemName.requestFocus();
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
@@ -220,80 +219,29 @@ public class ListItemsFragment extends Fragment implements
         });
   }
 
-  private void addItem(final String value, final String itemDescription) {
-    if (value.length() > requireContext().getResources()
-        .getInteger(R.integer.max_item_name_length)) {
-      binding.itemNameTextInput.setError(getString(R.string.error_item_name_long));
-      return;
+  @Override
+  public void onResume() {
+    if (adsUtil != null) {
+      adsUtil.resume();
     }
-    new Handler(Looper.getMainLooper()).post(() -> {
-      if (value.isEmpty()) {
-        binding.itemNameTextInput.setError(getString(R.string.error_item_name_empty));
-
-        //Toasty.warning(requireContext(), getString(R.string.error_item_name_empty)).show();
-        return;
-      }
-
-      final Item it = new Item(value.trim());
-      it.setDescription(itemDescription.trim());
-      final ShoppingList list = binding.getShoppingList();
-      AppLogger.info(TAG, "ProcessItem Current list is " + list);
-      if (!listController.isDuplicateItem(it.getName(), list.getName())) {
-        itemViewModel.insert(it);
-        list.setUpdatedAt(new Date());
-        listViewModel.update(list);
-
-        listViewModel.setCurrentList(list);
-        final Item itemWithId = itemViewModel.getItemByName(it.getName());
-        DatabaseUpdateService
-            .insert(requireActivity().getApplication(),
-                list.getName(),
-                itemWithId.getName());
-        binding.setItem(new Item());
-        binding.itemName.requestFocus();
-       /* Navigation.findNavController(binding.getRoot())
-            .navigate(R.id.action_global_navigation_fragment_shopping_list_details);*/
-
-      } else {
-        binding.itemNameTextInput.setError(getString(R.string.error_item_name_duplicate));
-        //Toasty.warning(requireContext(), getString(R.string.error_item_name_duplicate)).show();
-      }
-    });
+    super.onResume();
   }
 
   @Override
-  public boolean onEditorAction(final TextView v, final int actionId, final KeyEvent event) {
-    if (actionId == EditorInfo.IME_ACTION_DONE
-        || actionId == EditorInfo.IME_ACTION_GO) {
-      final Item item = binding.getItem();
-      addItem(item.getName(), item.getDescription());
-      return true;
+  public void onPause() {
+    if (adsUtil != null) {
+      adsUtil.pause();
     }
-    return false;
+    super.onPause();
   }
 
   @Override
-  public void OnItemMenuClicked(final Item item, final MenuItem menuItem) {
-    int id = menuItem.getItemId();
-    if (id == R.id.menu_shop_item_edit) {
-      itemManager.editItem(item);
-    } else if (id == R.id.menu_shop_item_done) {
-      itemManager.markItemComplete(item);
-    } else if (id == R.id.menu_shop_item_delete) {
-      deleteItem(item);
+  public void onDestroy() {
+    if (adsUtil != null) {
+      adsUtil.destroy();
     }
-
+    super.onDestroy();
   }
-
-  private void deleteItem(final Item item) {
-    itemManager.deleteItem(item);
-    Snackbar.make(binding.getRoot(), item.getName() + " " + getString(R.string.deleted), Snackbar.LENGTH_LONG)
-        .setAction(getString(R.string.undo), v -> {
-          item.setDeleted(false);
-          itemViewModel.update(item);
-        }).show();
-  }
-
 
   @Override
   public void onCreateOptionsMenu(@NonNull final Menu menu, @NonNull final MenuInflater inflater) {
@@ -372,28 +320,45 @@ public class ListItemsFragment extends Fragment implements
         .show();
   }
 
-  @Override
-  public void onPause() {
-    if (adsUtil != null) {
-      adsUtil.pause();
+  private void addItem(final String value, final String itemDescription) {
+    if (value.length() > requireContext().getResources()
+        .getInteger(R.integer.max_item_name_length)) {
+      binding.itemNameTextInput.setError(getString(R.string.error_item_name_long));
+      return;
     }
-    super.onPause();
-  }
+    new Handler(Looper.getMainLooper()).post(() -> {
+      if (value.isEmpty()) {
+        binding.itemNameTextInput.setError(getString(R.string.error_item_name_empty));
 
-  @Override
-  public void onResume() {
-    if (adsUtil != null) {
-      adsUtil.resume();
-    }
-    super.onResume();
-  }
+        //Toasty.warning(requireContext(), getString(R.string.error_item_name_empty)).show();
+        return;
+      }
 
-  @Override
-  public void onDestroy() {
-    if (adsUtil != null) {
-      adsUtil.destroy();
-    }
-    super.onDestroy();
+      final Item it = new Item(value.trim());
+      it.setDescription(itemDescription.trim());
+      final ShoppingList list = binding.getShoppingList();
+      AppLogger.info(TAG, "ProcessItem Current list is " + list);
+      if (!listController.isDuplicateItem(it.getName(), list.getName())) {
+        itemViewModel.insert(it);
+        list.setUpdatedAt(new Date());
+        listViewModel.update(list);
+
+        listViewModel.setCurrentList(list);
+        final Item itemWithId = itemViewModel.getItemByName(it.getName());
+        DatabaseUpdateService
+            .insert(requireActivity().getApplication(),
+                list.getName(),
+                itemWithId.getName());
+        binding.setItem(new Item());
+        binding.itemName.requestFocus();
+       /* Navigation.findNavController(binding.getRoot())
+            .navigate(R.id.action_global_navigation_fragment_shopping_list_details);*/
+
+      } else {
+        binding.itemNameTextInput.setError(getString(R.string.error_item_name_duplicate));
+        //Toasty.warning(requireContext(), getString(R.string.error_item_name_duplicate)).show();
+      }
+    });
   }
 
   private void updateList(final List<Item> items, final int sortType) {
@@ -421,14 +386,48 @@ public class ListItemsFragment extends Fragment implements
         break;
       case 4: // updated now - epoch
         adapterItem.setItems(Stream.of(items).sorted(
-            (a, b) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
+            (b, a) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
         break;
       case 5: // updated epoch - now
         adapterItem.setItems(Stream.of(items).sorted(
-            (b, a) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
+            (a, b) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
         break;
 
     }
+  }
+
+  @Override
+  public boolean onEditorAction(final TextView v, final int actionId, final KeyEvent event) {
+    if (actionId == EditorInfo.IME_ACTION_DONE
+        || actionId == EditorInfo.IME_ACTION_GO) {
+      final Item item = binding.getItem();
+      addItem(item.getName(), item.getDescription());
+      return true;
+    }
+    return false;
+  }
+
+  @Override
+  public void OnItemMenuClicked(final Item item, final MenuItem menuItem) {
+    int id = menuItem.getItemId();
+    if (id == R.id.menu_shop_item_edit) {
+      itemManager.editItem(item);
+    } else if (id == R.id.menu_shop_item_done) {
+      itemManager.markItemComplete(item);
+    } else if (id == R.id.menu_shop_item_delete) {
+      deleteItem(item);
+    }
+
+  }
+
+  private void deleteItem(final Item item) {
+    itemManager.deleteItem(item);
+    Snackbar.make(binding.getRoot(), item.getName() + " " + getString(R.string.deleted),
+        Snackbar.LENGTH_LONG)
+        .setAction(getString(R.string.undo), v -> {
+          item.setDeleted(false);
+          itemViewModel.update(item);
+        }).show();
   }
 
   @Override
@@ -436,15 +435,22 @@ public class ListItemsFragment extends Fragment implements
     itemManager.editItem(item);
   }
 
+  @Override
+  public void onCheckBoxClicked(final Item item) {
+    itemManager.markItemComplete(item);
+  }
+
   private void promptForCurrency() {
     boolean showCurrency =
-        PreferenceManager.getDefaultSharedPreferences(requireContext()).getBoolean(getString(R.string.pref_key_show_currency), false);
+        PreferenceManager.getDefaultSharedPreferences(requireContext())
+            .getBoolean(getString(R.string.pref_key_show_currency), false);
     if (!showCurrency) {
       new MaterialAlertDialogBuilder(requireContext())
           .setTitle(getString(R.string.pref_title_show_currency))
           .setMessage(getString(R.string.prompt_enable_currency))
           .setPositiveButton(android.R.string.ok, (dialog, v) -> {
-            Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_navigation_settings);
+            Navigation.findNavController(binding.getRoot())
+                .navigate(R.id.action_global_navigation_settings);
             dialog.dismiss();
           })
           .setNegativeButton(R.string.cancel, (dialog, v) -> {

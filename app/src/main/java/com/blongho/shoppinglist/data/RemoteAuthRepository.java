@@ -10,8 +10,8 @@ import com.google.firebase.auth.FirebaseUser;
 import es.dmoral.toasty.Toasty;
 
 /**
- * Class that requests authentication and user information from the remote data source and maintains an in-memory cache
- * of login status and user credentials information.
+ * Class that requests authentication and user information from the remote data source and maintains
+ * an in-memory cache of login status and user credentials information.
  */
 public class RemoteAuthRepository {
 
@@ -71,6 +71,20 @@ public class RemoteAuthRepository {
     return userFromFirebaseUser(user[0]);
   }
 
+  private User userFromFirebaseUser(final FirebaseUser fbUser) {
+    if (fbUser == null) {
+      return null;
+    }
+    User user = new User();
+    if (!fbUser.getEmail().isEmpty()) {
+      user.setEmail(fbUser.getEmail());
+    }
+    if (!fbUser.getDisplayName().isEmpty()) {
+      user.setName(fbUser.getDisplayName());
+    }
+    return user;
+  }
+
   public User loginWithEmailAndPassword(final String email, final String password) {
     final FirebaseUser[] user = {null};
     auth.createUserWithEmailAndPassword(email, password)
@@ -87,19 +101,5 @@ public class RemoteAuthRepository {
           }
         });
     return userFromFirebaseUser(user[0]);
-  }
-
-  private User userFromFirebaseUser(final FirebaseUser fbUser) {
-    if (fbUser == null) {
-      return null;
-    }
-    User user = new User();
-    if (!fbUser.getEmail().isEmpty()) {
-      user.setEmail(fbUser.getEmail());
-    }
-    if (!fbUser.getDisplayName().isEmpty()) {
-      user.setName(fbUser.getDisplayName());
-    }
-    return user;
   }
 }

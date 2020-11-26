@@ -10,8 +10,10 @@
     <item>Efter namn (z–a)</item>
     <item>Efter kostnad (0–10)</item>
     <item>Efter kostnad (10–0)</item>
+    <item>Efter tid (senaste först)</item>
   </string-array>
   <string-array name="currency_list">
+    <item>SEK - Svensk Krona</item>
     <item>ADP - Andorransk Peseta</item>
     <item>AED - Förenade Arabemiratens Dirham</item>
     <item>AFN - Afghansk Afghani</item>
@@ -181,7 +183,6 @@
     <item>SBD - Salomondollar</item>
     <item>SCR - Seychellisk Rupie</item>
     <item>SDG - Sudanesiskt Pund</item>
-    <item>SEK - Svensk Krona</item>
     <item>SGD - Singaporiansk Dollar</item>
     <item>SHP - S:t Helena-pund</item>
     <item>SIT - Slovensk Tolar</item>
@@ -220,15 +221,8 @@
     <item>VUV - Vanuatisk Vatu</item>
     <item>WST - Västsamoansk Tala</item>
     <item>XAF - Centralafrikansk Franc</item>
-    <item>XAG - Silver</item>
-    <item>XAU - Guld</item>
-    <item>XBA - Europeisk Kompositenhet</item>
-    <item>XBB - Europeisk Monetär Enhet</item>
     <item>XCD - Östkaribisk Dollar</item>
-    <item>XDR - Imf Särskild Dragningsrätt</item>
-    <item>XEU - Europeisk Valutaenhet</item>
     <item>XFO - Fransk Guldfranc</item>
-    <item>XFU - Internationella Järnvägsunionens Franc</item>
     <item>XOF - Västafrikansk Franc</item>
     <item>XPD - Palladium</item>
     <item>XPF - Cfp-franc</item>

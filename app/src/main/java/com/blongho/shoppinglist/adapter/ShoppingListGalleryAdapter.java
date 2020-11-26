@@ -80,7 +80,7 @@ public class ShoppingListGalleryAdapter extends ListAdapter<ShoppingList, Shoppi
      * A menu item has been selected, pass on the menu id and shopping list
      *
      * @param shoppingList the ShoppingList with this menu item
-     * @param item The menu item selected
+     * @param item         The menu item selected
      */
     void onMenuSelected(final ShoppingList shoppingList, final MenuItem item);
 

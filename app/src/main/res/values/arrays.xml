@@ -5,12 +5,15 @@
     <item>French</item>
     <item>Swedish</item>
   </string-array>
+
   <string-array name="sort_list_choices">
     <item>By name (a–z)</item>
     <item>By name (z–a)</item>
     <item>By cost (0–10)</item>
     <item>By cost (10–0)</item>
+    <item>Last updated(newest first)</item>
   </string-array>
+
   <string-array name="currency_list">
     <item>ADP - Andorran Peseta</item>
     <item>AED - United Arab Emirates Dirham</item>
@@ -224,10 +227,6 @@
     <item>VUV - Vanuatu Vatu</item>
     <item>WST - Samoan Tala</item>
     <item>XAF - Central African Cfa Franc</item>
-    <item>XAG - Silver</item>
-    <item>XAU - Gold</item>
-    <item>XBA - European Composite Unit</item>
-    <item>XBB - European Monetary Unit</item>
     <item>XCD - East Caribbean Dollar</item>
     <item>XDR - Special Drawing Rights</item>
     <item>XEU - European Currency Unit</item>

@@ -20,6 +20,14 @@ public class UserRepository {
     getCurrentUser();
   }
 
+  public LiveData<List<User>> getAll() {
+    return dao.getAll();
+  }
+
+  public LiveData<User> getCurrentUser() {
+    return dao.currentUser();
+  }
+
   public void insert(final User... users) {
     new AddUserAsyncTask(dao).execute(users);
   }
@@ -69,10 +77,6 @@ public class UserRepository {
     return user;
   }
 
-  public LiveData<List<User>> getAll() {
-    return dao.getAll();
-  }
-
   public List<ShoppingList> getShoppingLists(final int id) {
     final long correct = Long.parseLong(id + "");
     List<ShoppingList> shoppingLists = null;
@@ -83,10 +87,6 @@ public class UserRepository {
       AppLogger.error(TAG, "getShoppingLists: not good");
     }
     return shoppingLists;
-  }
-
-  public LiveData<User> getCurrentUser() {
-    return dao.currentUser();
   }
 
   // Async task for the User dao

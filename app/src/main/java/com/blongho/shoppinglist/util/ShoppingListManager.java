@@ -82,7 +82,8 @@ public class ShoppingListManager {
       it.setDescription(item.getDescription());
       itemViewModel.insert(it);
       DatabaseUpdateService
-          .insert(itemViewModel.getApplication(), copy.getName(), itemViewModel.getItemByName(it.getName()).getName());
+          .insert(itemViewModel.getApplication(), copy.getName(),
+              itemViewModel.getItemByName(it.getName()).getName());
     }
     listViewModel.update(copy);
     listViewModel.setCurrentList(copy);

@@ -3,18 +3,24 @@
   xmlns:app="http://schemas.android.com/apk/res-auto"
 
   xmlns:tools="http://schemas.android.com/tools">
+
   <data>
+
     <import type="android.view.View" />
+
     <variable
       name="shoppingList"
       type="com.blongho.shoppinglist.model.ShoppingList" />
+
     <variable
       name="user"
       type="com.blongho.shoppinglist.model.User" />
+
     <variable
       name="item"
       type="com.blongho.shoppinglist.model.Item" />
   </data>
+
   <androidx.coordinatorlayout.widget.CoordinatorLayout
     android:id="@+id/navigation_shopping_list_items"
     android:layout_width="match_parent"
@@ -22,6 +28,7 @@
     android:layout_margin="@dimen/spacing_16dp"
     android:orientation="vertical"
     tools:context=".fragment.ListItemsFragment">
+
     <com.google.android.material.textview.MaterialTextView
       android:id="@+id/recycler_empty_note"
       android:layout_width="match_parent"
@@ -31,15 +38,18 @@
       android:text="@{@string/shopping_list_empty(shoppingList.name)}"
       android:textAppearance="@android:style/TextAppearance.Large"
       android:visibility="@{shoppingList.itemCount == 0? View.VISIBLE: View.GONE}" />
+
     <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent"
       android:orientation="vertical">
+
       <LinearLayout
         android:id="@+id/ads_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical" />
+
       <com.google.android.material.textview.MaterialTextView
         style="@style/MyMaterialTextFull"
         android:layout_marginLeft="@dimen/spacing_8dp"
@@ -48,6 +58,7 @@
         android:text="@{shoppingList.name}"
         android:textAlignment="center"
         android:textAppearance="@android:style/TextAppearance.Large" />
+
       <include
         android:id="@+id/recycler_include"
         layout="@layout/layout_item_recycler_view"
@@ -65,6 +76,7 @@
       android:background="?android:attr/listDivider"
       app:layout_anchor="@+id/recycler_include"
       app:layout_anchorGravity="bottom|center" />
+
     <androidx.core.widget.NestedScrollView
       android:id="@+id/bottom_sheet"
       android:layout_width="match_parent"
@@ -72,6 +84,7 @@
       android:foregroundTint="#9D9C9C"
       app:behavior_peekHeight="@dimen/spacing_72dp"
       app:layout_behavior="@string/bottom_sheet_behavior">
+
       <LinearLayout
         android:id="@+id/input_area"
         android:layout_width="match_parent"
@@ -81,12 +94,13 @@
         <LinearLayout
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
-          android:background="@color/colorSecondaryVariant"
           android:orientation="horizontal">
+
           <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/item_name_text_input"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="0.9"
             android:background="@color/colorBackground"
             android:hint="@{@string/hint_item_name_prompt_param(shoppingList.name)}"
             app:counterEnabled="true"
@@ -94,6 +108,7 @@
             app:counterTextColor="@color/colorGood"
             app:errorEnabled="true"
             app:errorTextColor="@color/errorColor">
+
             <com.google.android.material.textfield.TextInputEditText
               android:id="@+id/item_name"
               android:layout_width="match_parent"
@@ -104,19 +119,33 @@
               android:inputType="textShortMessage"
               android:text="@={item.name}" />
           </com.google.android.material.textfield.TextInputLayout>
-          <androidx.appcompat.widget.AppCompatButton
+
+          <ImageButton
             android:id="@+id/item_add_button"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
             android:layout_weight="0.1"
-            android:background="@color/colorBackground"
-            android:drawableStart="@android:drawable/ic_input_add"
-            android:visibility="gone" />
+            android:background="@drawable/ic_action_name"
+            android:contentDescription="@string/add_list"
+            android:elevation="@dimen/spacing_8dp"
+            android:padding="@dimen/spacing_8dp" />
+
+          <!-- <androidx.appcompat.widget.AppCompatButton
+             android:id="@+id/item_add_button"
+             android:layout_width="0dp"
+             android:layout_height="wrap_content"
+             android:layout_weight="0.1"
+             android:background="@color/colorBackground"
+             android:drawableStart="@android:drawable/ic_input_add"
+             android:visibility="gone" />-->
         </LinearLayout>
+
         <LinearLayout
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
           android:orientation="horizontal">
+
           <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/item_description_text_input"
             android:layout_width="0dp"
@@ -127,6 +156,7 @@
             app:counterTextColor="@color/colorGood"
             app:errorEnabled="true"
             app:errorTextColor="@color/errorColor">
+
             <com.google.android.material.textfield.TextInputEditText
               android:id="@+id/item_description"
               android:layout_width="match_parent"
@@ -136,14 +166,17 @@
               android:inputType="textMultiLine"
               android:text="@={item.description}" />
           </com.google.android.material.textfield.TextInputLayout>
-          <androidx.appcompat.widget.AppCompatButton
+
+          <ImageButton
             android:id="@+id/item_go_button"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
             android:layout_weight="0.1"
-            android:background="@color/colorBackground"
-            android:drawableStart="@drawable/ic_add"
-            android:gravity="center_vertical" />
+            android:background="@drawable/ic_action_name"
+            android:contentDescription="@string/add_list"
+            android:elevation="@dimen/spacing_8dp"
+            android:padding="@dimen/spacing_8dp" />
         </LinearLayout>
       </LinearLayout>
     </androidx.core.widget.NestedScrollView>

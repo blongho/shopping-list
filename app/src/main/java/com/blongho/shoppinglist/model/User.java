@@ -36,15 +36,21 @@ public class User extends BaseObservable implements Serializable {
   @DrawableRes
   private int drawable;
 
+  @Ignore
+  public User(final String username, final String email, final String phoneNumber,
+      final String imageUrl) {
+    this(username, email, "", phoneNumber, "", imageUrl);
+  }
+
   /**
    * A User with all its attributes
    *
-   * @param username The user name of the user
-   * @param email The Email
-   * @param password The password
+   * @param username    The user name of the user
+   * @param email       The Email
+   * @param password    The password
    * @param phoneNumber The phone number
-   * @param name The name
-   * @param imageUrl The Image url - path to the image
+   * @param name        The name
+   * @param imageUrl    The Image url - path to the image
    */
   @Ignore
   public User(final String username, final String email, final String password,
@@ -58,17 +64,11 @@ public class User extends BaseObservable implements Serializable {
     this.imageUrl = imageUrl;
   }
 
-  @Ignore
-  public User(final String username, final String email, final String phoneNumber,
-      final String imageUrl) {
-    this(username, email, "", phoneNumber, "", imageUrl);
-  }
-
   /**
    * Instantiate a user with username, email and password
    *
    * @param username The username
-   * @param email email
+   * @param email    email
    * @param password password
    */
   @Ignore
@@ -142,15 +142,11 @@ public class User extends BaseObservable implements Serializable {
   }
 
   @Override
-  public String toString() {
-    return "User{" + "id=" + id
-        + ", username='" + username + '\''
-        + ", email='" + email + '\''
-        + ", password='" + password + '\''
-        + ", phoneNumber='" + phoneNumber + '\''
-        + ", name='" + name + '\''
-        + ", imageUrl='" + imageUrl + '\''
-        + '}';
+  public int hashCode() {
+    int result = username.hashCode();
+    result = 31 * result + (email != null ? email.hashCode() : 0);
+    result = 31 * result + phoneNumber.hashCode();
+    return result;
   }
 
   @Override
@@ -174,11 +170,15 @@ public class User extends BaseObservable implements Serializable {
   }
 
   @Override
-  public int hashCode() {
-    int result = username.hashCode();
-    result = 31 * result + (email != null ? email.hashCode() : 0);
-    result = 31 * result + phoneNumber.hashCode();
-    return result;
+  public String toString() {
+    return "User{" + "id=" + id
+        + ", username='" + username + '\''
+        + ", email='" + email + '\''
+        + ", password='" + password + '\''
+        + ", phoneNumber='" + phoneNumber + '\''
+        + ", name='" + name + '\''
+        + ", imageUrl='" + imageUrl + '\''
+        + '}';
   }
 
   public int getDrawable() {

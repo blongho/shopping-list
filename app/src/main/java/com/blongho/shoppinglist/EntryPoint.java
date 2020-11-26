@@ -26,6 +26,31 @@ public class EntryPoint extends MultiDexApplication {
     ANALYTICS.logEvent(FirebaseAnalytics.Event.SELECT_CONTENT, bundle);
   }
 
+  /**
+   * Called when the application is starting, before any activity, service, or receiver objects
+   * (excluding content providers) have been created.
+   *
+   * <p>Implementations should be as quick as possible (for example using
+   * lazy initialization of state) since the time spent in this function directly impacts the
+   * performance of starting the first activity, service, or receiver in a process.</p>
+   *
+   * <p>If you override this method, be sure to call {@code super.onCreate()}.</p>
+   *
+   * <p class="note">Be aware that direct boot may also affect callback order on
+   * Android {@link VERSION_CODES#N} and later devices. Until the user unlocks the device, only
+   * direct boot aware components are allowed to run. You should consider that all direct boot
+   * unaware components, including such {@link ContentProvider}, are disabled until user unlock
+   * happens, especially when component callback order matters.</p>
+   */
+  @Override
+  public void onCreate() {
+    super.onCreate();
+    createNotificationChannel();
+    PREFERENCE = PreferenceUtil.getInstance(getApplicationContext());
+    ANALYTICS = FirebaseAnalytics.getInstance(getApplicationContext());
+    AppUtils.setLocaleDefault(this);
+  }
+
   private void createNotificationChannel() {
     if (android.os.Build.VERSION.SDK_INT >= VERSION_CODES.O) {
       NotificationChannel channel = new NotificationChannel(
@@ -46,30 +71,6 @@ public class EntryPoint extends MultiDexApplication {
         manager.createNotificationChannel(channel);
       }
     }
-  }
-
-  /**
-   * Called when the application is starting, before any activity, service, or receiver objects (excluding content
-   * providers) have been created.
-   *
-   * <p>Implementations should be as quick as possible (for example using
-   * lazy initialization of state) since the time spent in this function directly impacts the performance of starting
-   * the first activity, service, or receiver in a process.</p>
-   *
-   * <p>If you override this method, be sure to call {@code super.onCreate()}.</p>
-   *
-   * <p class="note">Be aware that direct boot may also affect callback order on
-   * Android {@link VERSION_CODES#N} and later devices. Until the user unlocks the device, only direct boot aware
-   * components are allowed to run. You should consider that all direct boot unaware components, including such {@link
-   * ContentProvider}, are disabled until user unlock happens, especially when component callback order matters.</p>
-   */
-  @Override
-  public void onCreate() {
-    super.onCreate();
-    createNotificationChannel();
-    PREFERENCE = PreferenceUtil.getInstance(getApplicationContext());
-    ANALYTICS = FirebaseAnalytics.getInstance(getApplicationContext());
-    AppUtils.setLocaleDefault(this);
   }
 
   @Override
