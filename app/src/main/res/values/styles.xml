@@ -102,7 +102,6 @@
     <item name="android:hint">@string/empty</item>
     <item name="backgroundColor">@color/colorSecondary</item>
     <item name="android:clickable">true</item>
-    <item name="backgroundTint">@color/colorSecondary</item>
     <item name="elevation">@dimen/spacing_2dp</item>
     <item name="android:textAlignment">center</item>
     <item name="android:gravity">start</item>
@@ -196,5 +195,17 @@
 
   <style name="AppTheme.TabLayout" parent="Widget.MaterialComponents.TabLayout.Colored">
     <item name="tabIndicatorColor">@color/colorAccent</item>
+  </style>
+
+  <style name="AppTheme.AdAttribution">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_gravity">left</item>
+    <item name="android:textColor">#FFFFFF</item>
+    <item name="android:textSize">12sp</item>
+    <item name="android:text">@string/ad_attribution</item>
+    <item name="android:background">#FFCC66</item>
+    <item name="android:width">15dp</item>
+    <item name="android:height">15dp</item>
   </style>
 </resources>

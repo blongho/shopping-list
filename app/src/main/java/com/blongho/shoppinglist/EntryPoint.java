@@ -7,9 +7,16 @@ import android.content.res.Configuration;
 import android.os.Build.VERSION_CODES;
 import android.os.Bundle;
 import androidx.multidex.MultiDexApplication;
+import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.PreferenceUtil;
+import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.RequestConfiguration;
+import com.google.android.gms.ads.initialization.InitializationStatus;
+import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.firebase.crashlytics.FirebaseCrashlytics;
+import java.util.Collections;
 
 public class EntryPoint extends MultiDexApplication {
 
@@ -49,6 +56,19 @@ public class EntryPoint extends MultiDexApplication {
     PREFERENCE = PreferenceUtil.getInstance(getApplicationContext());
     ANALYTICS = FirebaseAnalytics.getInstance(getApplicationContext());
     AppUtils.setLocaleDefault(this);
+    FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(!BuildConfig.DEBUG);
+    // Initialize the Mobile Ads SDK.
+    MobileAds.initialize(this, new OnInitializationCompleteListener() {
+      @Override
+      public void onInitializationComplete(InitializationStatus initializationStatus) {
+        RequestConfiguration requestConfiguration
+            = new RequestConfiguration.Builder()
+            .setTestDeviceIds(Collections.singletonList("3B78CBCD103FC98DD167AF72940FD36B"))
+            .build();
+        MobileAds.setRequestConfiguration(requestConfiguration);
+        AppLogger.info(TAG, "Initialization completed " + initializationStatus.toString());
+      }
+    });
   }
 
   private void createNotificationChannel() {

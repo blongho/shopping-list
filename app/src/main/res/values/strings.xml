@@ -218,12 +218,17 @@
   <string name="update_user_profile_info">By clicking OK, you will have the possibility to
     change your profile image, email, username or real name. These information are saved in your device only  and it is merely for you to get a real look and feel. We do not take responsibility if you let un authorized users gain access to such information.</string>
   <string name="enable_network">Enable network</string>
-  <!-- END COMMUNICATION -->
   <string name="title_about_app">App information</string>
+  <!-- END COMMUNICATION -->
+
+  <!-- Ads data -->
+  <string name="ad_attribution" translatable="false">Ad</string>
   <string name="admob_app_id" translatable="false">ca-app-pub-3900259424194361~9093251884</string>
   <string name="admob_native_id" translatable="false">ca-app-pub-3900259424194361/3767390123</string>
+  <string name="admob_native_advanced" translatable="false">ca-app-pub-3900259424194361/3108404138</string>
   <string name="admob_banner_id" translatable="false">ca-app-pub-3900259424194361/5321527839</string>
   <string name="admob_interstitial_id" translatable="false">ca-app-pub-3900259424194361/5287181890</string>
+  <!-- End of ads information -->
   <string name="previous_shopping_lists">Previous Lists</string>
   <string name="title_reopen_shopping_list">Re-use</string>
   <string name="confirm_exit">Confirm exit</string>
@@ -264,4 +269,6 @@
   <string name="hello_blank_fragment">Hello blank fragment</string>
   <string name="continue_with_facebook">Continue with Facebook</string>
   <string name="error_item_description_too_long">Item description is too long!</string>
+  <string name="error_list_budget_negative">Budget cannot be a negative number</string>
+  <string name="estimated_budget">Budget</string>
 </resources>

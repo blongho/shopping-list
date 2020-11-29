@@ -1,10 +1,11 @@
-package com.blongho.shoppinglist;
+package com.blongho.shoppinglist.fragment;
 
 import android.os.Bundle;
 import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import com.blongho.shoppinglist.R;
 
 /**
  * A simple {@link Fragment} subclass. Use the {@link RemoteAuthFragment#newInstance} factory method

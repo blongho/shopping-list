@@ -20,39 +20,46 @@
     android:name=".EntryPoint"
     android:allowBackup="true"
     android:fullBackupContent="@xml/backup_rules"
+    android:hardwareAccelerated="true"
     android:icon="@mipmap/ic_launcher"
     android:label="@string/app_name"
     android:requestLegacyExternalStorage="true"
     android:roundIcon="@mipmap/ic_launcher_round"
     android:supportsRtl="true"
     android:theme="@style/AppTheme">
+
+    <!-- meta tag for adbmo-->
     <meta-data
       android:name="com.google.android.gms.ads.APPLICATION_ID"
       android:value="@string/admob_app_id" />
+
+    <!-- [START fcm_default_channel] -->
     <meta-data
       android:name="com.blongho.shoppinglist.default_notification_icon"
       android:resource="@drawable/ic_notification_icon" />
-    <!-- Set color used with incoming appNotification messages. This is used when no color is set for the incoming
-         appNotification message. See README(https://goo.gl/6BKBk7) for more. -->
+    <!--
+ Set color used with incoming appNotification messages. This is used when no color is set for the incoming
+         appNotification message. See README(https://goo.gl/6BKBk7) for more.
+        -->
     <meta-data
       android:name="com.blongho.shoppinglist.default_notification_color"
       android:resource="@color/colorAccent" />
-    <!-- [END fcm_default_icon] -->
-    <!-- [START fcm_default_channel] -->
+
     <meta-data
       android:name="com.blongho.shoppinglist.default_notification_channel_id"
       android:value="@string/default_notification_channel_id" />
+    <!-- [END fcm_default_icon] -->
     <meta-data
       android:name="firebase_performance_logcat_enabled"
-      android:value="true" />
-
-    <!-- Delay app measurement until MobileAds.initialize() is called. -->
+      android:value="true" /> <!-- Delay app measurement until MobileAds.initialize() is called. -->
     <meta-data
       android:name="com.google.android.gms.ads.DELAY_APP_MEASUREMENT_INIT"
       android:value="true" />
+
     <activity
       android:name=".MainActivity"
       android:configChanges="keyboard|keyboardHidden|screenLayout|orientation|screenSize|locale|colorMode"
+      android:hardwareAccelerated="true"
       android:label="@string/app_name"
       android:theme="@style/AppTheme.NoActionBar">
       <intent-filter>
@@ -61,7 +68,7 @@
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
     </activity>
-
+    <!-- Services -->
     <service
       android:name=".service.AppFirebaseMessagingService"
       android:enabled="true"
@@ -70,9 +77,11 @@
         <action android:name="com.google.firebase.MESSAGING_EVENT" />
       </intent-filter>
     </service>
+    <!-- Background update of the database -->
     <service
       android:name=".service.DatabaseUpdateService"
       android:exported="false" />
+
 
   </application>
 

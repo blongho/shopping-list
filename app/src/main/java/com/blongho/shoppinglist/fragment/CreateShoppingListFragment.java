@@ -32,6 +32,7 @@ import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
 import java.util.Date;
+import java.util.Objects;
 
 public class CreateShoppingListFragment extends Fragment implements OnEditorActionListener,
     RemoteDatabaseListener<ShoppingList> {
@@ -184,17 +185,22 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
 
   public void proceedFurther() {
     final String value =
-        binding.editTextDialogInputValue.getText().toString();
+        Objects.requireNonNull(binding.editTextDialogInputValue.getText()).toString();
     if (value.trim().isEmpty()) {
       binding.listNameContainer
           .setError(getString(R.string.error_empty_shopping_list));
+      return;
+    }
+    String budget = Objects.requireNonNull(binding.listBudgetValue.getText()).toString();
+    if (Double.parseDouble(budget.trim()) < 0) {
+      binding.listBudgetContainer.setError(getString(R.string.error_list_budget_negative));
       return;
     }
     AppLogger.info(TAG, "proceedFurther: current user from binder " + binding.getUser().getId());
 
     switch (getAction().toLowerCase()) {
       case "create":
-        createList(value);
+        createList(value, Double.parseDouble(budget.trim()));
         break;
       case "edit":
         performEdit();
@@ -210,10 +216,11 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     this.action = action;
   }
 
-  private void createList(final String value) {
+  private void createList(final String value, final double budget) {
     if (listController.isValid(value)) {
       AppLogger.info(TAG, "Creating a shopping list");
       final ShoppingList list = new ShoppingList(value, binding.getUser().getId());
+      list.setBudget(budget);
       remoteShoppingListRepository.insert(list);
       listViewModel.insert(list);
       EntryPoint.PREFERENCE

@@ -48,5 +48,6 @@
   <dimen name="spacing_72dp">72dp</dimen>
   <dimen name="spacing_62dp">62dp</dimen>
   <dimen name="spacing_1dp">1dp</dimen>
+  <dimen name="spacing_48dp">48dp</dimen>
   <item name="corner_radius" format="float" type="dimen">2.0</item>
 </resources>

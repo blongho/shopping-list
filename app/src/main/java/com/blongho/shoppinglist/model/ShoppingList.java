@@ -48,6 +48,9 @@ public class ShoppingList extends BaseModel {
   private double budget;
 
   @Ignore
+  private double balance;
+
+  @Ignore
   private List<Item> items;
 
   @Ignore
@@ -129,8 +132,7 @@ public class ShoppingList extends BaseModel {
 
   @Bindable
   public int getItemCount() {
-    final int cnt = (int)Stream.of(items).filter(Item::isDeleted).count();
-    return itemCount -  cnt;
+    return itemCount;
   }
 
   public void setItemCount(final int itemCount) {
@@ -148,6 +150,18 @@ public class ShoppingList extends BaseModel {
     notifyPropertyChanged(BR.items);
   }
 
+  @Ignore
+  @Bindable
+  public double getBalance() {
+    return getBudget() - getCost();
+  }
+
+  public void setBalance(final double balance) {
+    this.balance = balance;
+    notifyPropertyChanged(BR.balance);
+  }
+
+  @Ignore
   @Override
   public int hashCode() {
     int result = (int) (id ^ (id >>> 32));

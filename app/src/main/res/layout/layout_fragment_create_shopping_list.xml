@@ -9,6 +9,7 @@
       name="user"
       type="com.blongho.shoppinglist.model.User" />
 
+    <import type="com.blongho.shoppinglist.util.AppUtils"/>
     <variable
       name="fragment"
       type="com.blongho.shoppinglist.fragment.CreateShoppingListFragment" />
@@ -25,7 +26,7 @@
     android:hapticFeedbackEnabled="true"
     tools:context=".fragment.CreateShoppingListFragment">
 
-    <androidx.appcompat.widget.LinearLayoutCompat
+    <LinearLayout
       android:id="@+id/layout_root"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
@@ -45,11 +46,7 @@
         style="@style/MyTextInputLayout"
         android:layout_margin="@dimen/spacing_8dp"
         android:hint="@string/hint_shopping_list_name"
-        app:counterEnabled="true"
-        app:counterMaxLength="@integer/max_item_name_length"
-        app:counterTextColor="@color/colorGood"
-        app:errorTextAppearance="@style/ErrorText"
-        app:errorTextColor="@color/errorColor">
+        app:counterMaxLength="@integer/max_item_name_length">
 
         <com.google.android.material.textfield.TextInputEditText
           android:id="@+id/edit_text_dialog_input_value"
@@ -57,6 +54,21 @@
           android:imeOptions="actionDone|actionGo"
           android:inputType="textAutoComplete"
           android:text="@={shoppingList.name}" />
+      </com.google.android.material.textfield.TextInputLayout>
+
+      <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/list_budget_container"
+        style="@style/MyTextInputLayout"
+        android:layout_margin="@dimen/spacing_8dp"
+        android:hint="@string/estimated_budget"
+        app:counterEnabled="false"
+        app:counterMaxLength="@integer/max_item_name_length">
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/list_budget_value"
+          style="@style/MyTextInputEditText"
+          android:imeOptions="actionDone|actionGo"
+          android:inputType="numberDecimal"
+          android:text="@{String.valueOf(shoppingList.budget)}" />
       </com.google.android.material.textfield.TextInputLayout>
 
       <Button
@@ -67,7 +79,7 @@
         android:layout_gravity="end"
         android:onClick="@{()->fragment.proceedFurther()}"
         android:text="@string/create" />
-    </androidx.appcompat.widget.LinearLayoutCompat>
+    </LinearLayout>
 
     <LinearLayout
       android:id="@+id/ads_container"

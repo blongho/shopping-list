@@ -15,6 +15,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.TextView.OnEditorActionListener;
 import androidx.activity.OnBackPressedCallback;
@@ -26,7 +27,6 @@ import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
-import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.EntryPoint;
@@ -44,9 +44,13 @@ import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.ItemManager;
 import com.blongho.shoppinglist.util.ShoppingListManager;
+import com.blongho.shoppinglist.util.UnifiedAdsUtil;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdSize;
+import com.google.android.gms.ads.NativeExpressAdView;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -59,12 +63,19 @@ public class ListItemsFragment extends Fragment implements
     OnItemMenuClickListener,
     OnEditorActionListener, ItemClickListener {
 
+  private NativeExpressAdView adView;
   private static final String TAG = ListItemsFragment.class.getSimpleName().toUpperCase();
   private ItemViewModel itemViewModel;
   private AdapterListItems adapterItem;
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
   private LayoutFragmentShoppingListItemsBinding binding;
+  private LinearLayout innerAdsContainer;
+  private AdsUtil adsUtil;
+  private ShoppingListController listController;
+  private ItemManager itemManager;
+  private ShoppingListManager listManager;
+  private UnifiedAdsUtil unifiedAdsUtil;
   private final BottomSheetCallback BOTTOM_SHEET_CALLBACK = new BottomSheetCallback() {
     @Override
     public void onStateChanged(@NonNull final View bottomSheet, final int newState) {
@@ -90,10 +101,7 @@ public class ListItemsFragment extends Fragment implements
     public void onSlide(@NonNull final View bottomSheet, final float slideOffset) {
     }
   };
-  private AdsUtil adsUtil;
-  private ShoppingListController listController;
-  private ItemManager itemManager;
-  private ShoppingListManager listManager;
+
   private final TextWatcher inputWatcher = new TextWatcher() {
     @Override
     public void beforeTextChanged(final CharSequence s, final int start, final int count,
@@ -141,7 +149,7 @@ public class ListItemsFragment extends Fragment implements
     if (list != null) {
       listViewModel.getItemsWithShoppingListId(list.getId())
           .observe(getViewLifecycleOwner(), items -> {
-            if (list.getItemCount() == 0) {
+            if (items.isEmpty()) {
               binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
             } else {
               binding.recyclerEmptyNote.setVisibility(View.GONE);
@@ -159,6 +167,7 @@ public class ListItemsFragment extends Fragment implements
 
     binding.setItem(new Item());
     binding.setLifecycleOwner(requireActivity());
+    innerAdsContainer = binding.innerAdsContainer;
     return binding.getRoot();
   }
 
@@ -198,6 +207,8 @@ public class ListItemsFragment extends Fragment implements
         setHasOptionsMenu(true);
         adsUtil = new AdsUtil(binding.adsContainer, requireContext());
         binding.adsContainer.post(() -> adsUtil.loadBanner());
+        unifiedAdsUtil = new UnifiedAdsUtil(innerAdsContainer, binding.nativeAdView);
+        unifiedAdsUtil.requestAd();
       }
     });
 
@@ -239,6 +250,9 @@ public class ListItemsFragment extends Fragment implements
   public void onDestroy() {
     if (adsUtil != null) {
       adsUtil.destroy();
+    }
+    if (unifiedAdsUtil != null) {
+      unifiedAdsUtil.destroy();
     }
     super.onDestroy();
   }
@@ -361,7 +375,33 @@ public class ListItemsFragment extends Fragment implements
     });
   }
 
+  private NativeExpressAdView getAddView() {
+    if (adView != null) {
+      return adView;
+    }
+    adView = new NativeExpressAdView(requireContext());
+
+    adView.setAdUnitId(getString(R.string.admob_native_id));
+    adView.setAdSize(new AdSize(AdSize.FULL_WIDTH, 80));
+
+    LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+    adView.setLayoutParams(layoutParams);
+    AdRequest request = new AdRequest.Builder()
+        .build();
+    adView.loadAd(request);
+
+    return adView;
+  }
+
   private void updateList(final List<Item> items, final int sortType) {
+    if (items.size() == 2) {
+      innerAdsContainer.addView(getAddView());
+      innerAdsContainer.setVisibility(View.VISIBLE);
+    } else {
+      innerAdsContainer.removeAllViews();
+      innerAdsContainer.setVisibility(View.GONE);
+    }
     if (items.size() == 0) {
       binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
     }
@@ -440,7 +480,7 @@ public class ListItemsFragment extends Fragment implements
     itemManager.markItemComplete(item);
   }
 
-  private void promptForCurrency() {
+ /* private void promptForCurrency() {
     boolean showCurrency =
         PreferenceManager.getDefaultSharedPreferences(requireContext())
             .getBoolean(getString(R.string.pref_key_show_currency), false);
@@ -459,5 +499,5 @@ public class ListItemsFragment extends Fragment implements
           .create()
           .show();
     }
-  }
+  }*/
 }

@@ -106,7 +106,5 @@ public class ShoppingListGalleryAdapter extends ListAdapter<ShoppingList, Shoppi
       itemBinding.setVariable(BR.shoppingList, object);
       itemBinding.executePendingBindings();
     }
-
-
   }
 }

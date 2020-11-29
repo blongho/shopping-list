@@ -37,15 +37,20 @@ public class ShoppingListRepository {
     return mutableLiveData;
   }
 
+  /**
+   * Calculate teh cost and item counts here
+   * @param list the shopping list
+   */
   private void getItemsAndCost(final ShoppingList list) {
     if (list != null) {
-      final List<Item> items = getItemsInShoppingList(list.getId());
+      final List<Item> tmp = getItemsInShoppingList(list.getId());
+      final List<Item> items = Stream.of(tmp).filterNot(Item::isDeleted).toList();
       list.setItems(items);
       list.setItemCount(items.size());
-      list.setCost(Stream.of(items)
-          .mapToDouble(Item::getCost).sum());
+      list.setCost(Stream.of(items).mapToDouble(Item::getCost).sum());
       final int completedItems = (int) Stream.of(items).filter(Item::isBought).count();
       list.setCompletedItems(completedItems);
+      list.setBalance(list.getBudget() - list.getCost());
     }
   }
 
