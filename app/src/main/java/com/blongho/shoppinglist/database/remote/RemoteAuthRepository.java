@@ -1,4 +1,4 @@
-package com.blongho.shoppinglist.data;
+package com.blongho.shoppinglist.database.remote;
 
 import android.content.Context;
 import android.widget.ProgressBar;

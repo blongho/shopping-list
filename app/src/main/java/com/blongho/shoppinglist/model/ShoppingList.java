@@ -71,6 +71,21 @@ public class ShoppingList extends BaseModel {
     this.name = (name.isEmpty() ? name : name.trim());
   }
 
+  @Ignore
+  public static ShoppingList clone(final ShoppingList shoppingList){
+    ShoppingList other = new ShoppingList(shoppingList.getName(), shoppingList.getUserId());
+    other.setItems(shoppingList.getItems());
+    other.setBudget(shoppingList.getBudget());
+    other.setBalance(shoppingList.getBalance());
+    other.setCreatedAt(other.getCompletedAt());
+    other.setCompletedAt(shoppingList.getCompletedAt());
+    other.setItemCount(shoppingList.getItemCount());
+    other.setCost(other.getCost());
+    other.setUpdated(shoppingList.isUpdated());
+    other.setDeleted(false);
+    return other;
+  }
+
   public String getName() {
     return name;
   }
