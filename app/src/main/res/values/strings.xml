@@ -271,4 +271,7 @@
   <string name="error_item_description_too_long">Item description is too long!</string>
   <string name="error_list_budget_negative">Budget cannot be a negative number</string>
   <string name="estimated_budget">Budget</string>
+  <string name="error_empty_email">Email cannot be empty</string>
+  <string name="error_empty_password">Password cannot be empty</string>
+  <string name="error_password_short">Password should be at least 8 characters</string>
 </resources>

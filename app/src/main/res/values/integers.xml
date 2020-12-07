@@ -4,4 +4,5 @@
   <integer name="max_user_name">15</integer>
   <integer name="max_item_name_length">30</integer>
   <integer name="max_item_description_length">250</integer>
+  <integer name="min_password_lenght">8</integer>
 </resources>

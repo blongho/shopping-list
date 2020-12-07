@@ -89,6 +89,7 @@ public class MainActivity extends AppCompatActivity {
     loadingDialog.close();
     AppUtils.requestReview(MainActivity.this);
     showInterstitial();
+    updateUserProfile();
   }
 
   @Override
@@ -246,7 +247,9 @@ public class MainActivity extends AppCompatActivity {
     Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
     if (fragment != null) {
       NavHostFragment.findNavController(fragment)
-          .navigate(R.id.action_global_authFragment);
+          .navigate(R.id.action_global_navigation_remote_auth);
+     /* NavHostFragment.findNavController(fragment)
+          .navigate(R.id.action_global_authFragment);*/
     }
   }
 

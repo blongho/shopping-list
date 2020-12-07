@@ -19,25 +19,28 @@ public class RemoteUserRepository extends RemoteBase<User> {
   public void login(final User user) {
     handlerThread.post(() -> {
       final String id = database.push().getKey();
-      firebaseAuth.signInWithEmailAndPassword(user.getEmail(), user.getPassword())
-          .addOnCanceledListener(executor, () -> {
-            listener.onFailure("Adding user was not possible");
-          })
-          .addOnCompleteListener(task -> {
-            if (task.isSuccessful()) {
-              listener.onSuccess("Adding a new user was successful");
-            } else if (task.isCanceled()) {
-              listener.onFailure("Adding user was cancelled");
-            }
-          })
-          .addOnFailureListener(executor, e -> {
-            listener.onFailure(e.getMessage());
-          })
-          .addOnSuccessListener(executor, aVoid -> {
-            listener.onSuccess(aVoid);
-          });
+      if (!user.getEmail().isEmpty() && !user.getPassword().isEmpty()) {
 
+        firebaseAuth.signInWithEmailAndPassword(user.getEmail(), user.getPassword())
+            .addOnCanceledListener(executor, () -> {
+              listener.onFailure("Adding user was not possible");
+            })
+            .addOnCompleteListener(task -> {
+              if (task.isSuccessful()) {
+                listener.onSuccess("Adding a new user was successful");
+              } else if (task.isCanceled()) {
+                listener.onFailure("Adding user was cancelled");
+              }
+            })
+            .addOnFailureListener(executor, e -> {
+              listener.onFailure(e.getMessage());
+            })
+            .addOnSuccessListener(executor, aVoid -> {
+              listener.onSuccess(aVoid);
+            });
+      }
     });
+
   }
 
   /**

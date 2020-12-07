@@ -2,6 +2,7 @@ package com.blongho.shoppinglist.fragment;
 
 import static com.blongho.shoppinglist.util.PreferenceUtil.USER_HAS_MORE_THAN_ONE_LIST;
 
+import android.app.Application;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -14,6 +15,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.lifecycle.ViewModelStoreOwner;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.RecyclerView;
@@ -56,9 +58,11 @@ public class CompetedListFragment extends Fragment implements
   @Override
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
-    itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
-    userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
+    listViewModel = new ViewModelProvider.AndroidViewModelFactory((Application)requireContext()).create(ShoppingListViewModel.class);
+
+    listViewModel = new ViewModelProvider((ViewModelStoreOwner) requireActivity()).get(ShoppingListViewModel.class);
+    itemViewModel = new ViewModelProvider((ViewModelStoreOwner) requireActivity()).get(ItemViewModel.class);
+    userViewModel = new ViewModelProvider((ViewModelStoreOwner) requireActivity()).get(UserViewModel.class);
   }
 
   @Override

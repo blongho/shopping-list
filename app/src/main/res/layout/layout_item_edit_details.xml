@@ -60,16 +60,16 @@
         <com.google.android.material.textfield.TextInputLayout
           android:id="@+id/item_edit_description_text"
           style="@style/MyTextInputLayout"
-          app:counterMaxLength="@integer/max_item_description_length"
-          android:hint="@string/hint_item_description">
+          android:hint="@string/hint_item_description"
+          app:counterMaxLength="@integer/max_item_description_length">
 
           <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/item_edit_description"
             style="@style/MyTextInputEditText"
             android:imeOptions="actionDone"
-            app:counterMaxLength="@integer/max_item_description_length"
             android:inputType="textMultiLine|textAutoComplete"
-            android:text="@={item.description}" />
+            android:text="@={item.description}"
+            app:counterMaxLength="@integer/max_item_description_length" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <LinearLayout
@@ -99,13 +99,13 @@
 
           <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/item_edit_quantity_hint"
-            app:counterEnabled="false"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_8dp"
             android:layout_marginBottom="@dimen/spacing_8dp"
             android:layout_weight="1"
             android:hint="@string/hint_item_quantity"
+            app:counterEnabled="false"
             app:errorEnabled="true"
             app:errorTextColor="@color/colorError">
 
@@ -128,8 +128,8 @@
             android:layout_marginTop="@dimen/spacing_8dp"
             android:layout_marginBottom="@dimen/spacing_8dp"
             android:layout_weight="1"
-            app:counterEnabled="false"
             android:hint="@string/hint_item_unit_cost"
+            app:counterEnabled="false"
             app:errorEnabled="true"
             app:errorTextColor="@color/colorError">
 

@@ -16,16 +16,17 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.widget.LinearLayout;
+import android.widget.SearchView;
+import android.widget.SearchView.OnQueryTextListener;
 import android.widget.TextView;
 import android.widget.TextView.OnEditorActionListener;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.widget.SearchView;
-import androidx.appcompat.widget.SearchView.OnQueryTextListener;
 import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.lifecycle.ViewModelStoreOwner;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
 import com.annimon.stream.Stream;
@@ -127,11 +128,11 @@ public class ListItemsFragment extends Fragment implements
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
+    itemViewModel = new ViewModelProvider( requireActivity()).get(ItemViewModel.class);
     listViewModel = new ViewModelProvider(requireActivity())
         .get(ShoppingListViewModel.class);
 
-    userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
+    userViewModel = new ViewModelProvider((ViewModelStoreOwner) requireActivity()).get(UserViewModel.class);
     listController = new ShoppingListController(listViewModel);
   }
 
@@ -173,6 +174,7 @@ public class ListItemsFragment extends Fragment implements
 
   @Override
   public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
+
     final BottomSheetBehavior<NestedScrollView> bottomSheetBehavior =
         BottomSheetBehavior.from(binding.bottomSheet);
     bottomSheetBehavior.addBottomSheetCallback(BOTTOM_SHEET_CALLBACK);
@@ -211,6 +213,7 @@ public class ListItemsFragment extends Fragment implements
         unifiedAdsUtil.requestAd();
       }
     });
+
 
   }
 
