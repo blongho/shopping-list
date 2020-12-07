@@ -21,25 +21,20 @@ import androidx.navigation.Navigation;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.controller.ShoppingListController;
-import com.blongho.shoppinglist.database.remote.RemoteShoppingListRepository;
 import com.blongho.shoppinglist.databinding.LayoutFragmentCreateShoppingListBinding;
-import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
-import es.dmoral.toasty.Toasty;
 import java.util.Date;
 import java.util.Objects;
 
-public class CreateShoppingListFragment extends Fragment implements OnEditorActionListener,
-    RemoteDatabaseListener<ShoppingList> {
+public class CreateShoppingListFragment extends Fragment implements OnEditorActionListener {
 
   public static final String EDITABLE_LIST = "list_to_edit";
   private static final String TAG = CreateShoppingListFragment.class.getSimpleName().toUpperCase();
-  private RemoteShoppingListRepository remoteShoppingListRepository;
   private LayoutFragmentCreateShoppingListBinding binding;
   private final TextWatcher listNameWatcher = new TextWatcher() {
     @Override
@@ -85,8 +80,6 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
         .get(ShoppingListViewModel.class);
     userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
     listController = new ShoppingListController(listViewModel);
-    remoteShoppingListRepository = new RemoteShoppingListRepository();
-    remoteShoppingListRepository.setListener(this);
   }
 
   @Nullable
@@ -221,7 +214,6 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
       AppLogger.info(TAG, "Creating a shopping list");
       final ShoppingList list = new ShoppingList(value, binding.getUser().getId());
       list.setBudget(budget);
-      remoteShoppingListRepository.insert(list);
       listViewModel.insert(list);
       EntryPoint.PREFERENCE
           .updateString(PreferenceUtil.CURRENT_SHOPPING_LIST,
@@ -268,31 +260,4 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     });
   }
 
-  /**
-   * On success.
-   *
-   * @param shoppingList the t
-   */
-  @Override
-  public void onSuccess(Object shoppingList) {
-    Toasty.success(requireContext(), shoppingList + " added").show();
-  }
-
-  /**
-   * On failure.
-   *
-   * @param error the error
-   */
-  @Override
-  public void onFailure(String error) {
-    Toasty.error(requireContext(), error).show();
-  }
-
-  /**
-   * On completion.
-   */
-  @Override
-  public void onCompletion() {
-    Toasty.success(requireContext(), "Operation completed").show();
-  }
 }

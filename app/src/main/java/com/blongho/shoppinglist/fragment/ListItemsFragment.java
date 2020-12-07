@@ -16,13 +16,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.widget.LinearLayout;
-import android.widget.SearchView;
-import android.widget.SearchView.OnQueryTextListener;
 import android.widget.TextView;
 import android.widget.TextView.OnEditorActionListener;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.SearchView;
 import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
@@ -265,7 +264,7 @@ public class ListItemsFragment extends Fragment implements
     inflater.inflate(R.menu.menu_shopping_list, menu);
     MenuItem search = menu.findItem(R.id.action_search);
     SearchView searchView = (SearchView) search.getActionView();
-    searchView.setOnQueryTextListener(new OnQueryTextListener() {
+    searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
       @Override
       public boolean onQueryTextSubmit(final String query) {
         return false;
@@ -277,6 +276,7 @@ public class ListItemsFragment extends Fragment implements
         return false;
       }
     });
+
   }
 
   @Override
@@ -343,17 +343,19 @@ public class ListItemsFragment extends Fragment implements
       binding.itemNameTextInput.setError(getString(R.string.error_item_name_long));
       return;
     }
+
     new Handler(Looper.getMainLooper()).post(() -> {
       if (value.isEmpty()) {
         binding.itemNameTextInput.setError(getString(R.string.error_item_name_empty));
-
         //Toasty.warning(requireContext(), getString(R.string.error_item_name_empty)).show();
         return;
       }
 
       final Item it = new Item(value.trim());
       it.setDescription(itemDescription.trim());
+
       final ShoppingList list = binding.getShoppingList();
+      it.setShoppingList(list.getName());
       AppLogger.info(TAG, "ProcessItem Current list is " + list);
       if (!listController.isDuplicateItem(it.getName(), list.getName())) {
         itemViewModel.insert(it);
@@ -399,6 +401,7 @@ public class ListItemsFragment extends Fragment implements
 
   private void updateList(final List<Item> items, final int sortType) {
     if (items.size() == 2) {
+      innerAdsContainer.removeAllViews();
       innerAdsContainer.addView(getAddView());
       innerAdsContainer.setVisibility(View.VISIBLE);
     } else {

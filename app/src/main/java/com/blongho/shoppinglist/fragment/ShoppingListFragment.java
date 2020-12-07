@@ -23,7 +23,9 @@ import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter.ShoppingListItemListener;
+import com.blongho.shoppinglist.database.remote.RemoteShoppingListRepository;
 import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListGalleryBinding;
+import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
@@ -39,7 +41,7 @@ import java.util.List;
 
 
 public class ShoppingListFragment extends Fragment implements
-    ShoppingListItemListener {
+    ShoppingListItemListener, RemoteDatabaseListener<ShoppingList> {
 
   private static final String TAG = ShoppingListFragment.class.getSimpleName().toUpperCase();
   private ShoppingListViewModel listViewModel;
@@ -287,5 +289,33 @@ public class ShoppingListFragment extends Fragment implements
     listViewModel.setCurrentList(shoppingList);
     detailsMode(shoppingList);
     AppLogger.info(TAG, "Going for details of " + shoppingList.getName());
+  }
+
+  /**
+   * On success.
+   *
+   * @param shoppingList the t
+   */
+  @Override
+  public void onSuccess(@Nullable final ShoppingList shoppingList) {
+
+  }
+
+  /**
+   * On failure.
+   *
+   * @param error the error
+   */
+  @Override
+  public void onFailure(final String error) {
+
+  }
+
+  /**
+   * On completion.
+   */
+  @Override
+  public void onCompletion() {
+
   }
 }

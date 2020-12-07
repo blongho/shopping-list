@@ -1,24 +1,31 @@
 package com.blongho.shoppinglist.viewmodel;
 
 import android.app.Application;
+import androidx.annotation.Nullable;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import com.blongho.shoppinglist.database.local.ItemRepository;
+import com.blongho.shoppinglist.database.remote.RemoteItemRepository;
+import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.blongho.shoppinglist.model.Item;
+import es.dmoral.toasty.Toasty;
 import java.util.Date;
 import java.util.List;
 
-public class ItemViewModel extends AndroidViewModel {
+public class ItemViewModel extends AndroidViewModel implements RemoteDatabaseListener<Item> {
 
   private static final String TAG = "ItemViewModel";
   private final MutableLiveData<Item> selectedItem = new MutableLiveData<>();
   private final ItemRepository repository;
   private final MutableLiveData<Item> editableItem = new MutableLiveData<>();
   private final LiveData<List<Item>> allItems;
+  private final RemoteItemRepository remoteItemRepository;
 
   public ItemViewModel(Application application) {
     super(application);
+    remoteItemRepository = new RemoteItemRepository(application);
+    remoteItemRepository.setListener(this);
     repository = new ItemRepository(application);
     allItems = repository.getAll();
   }
@@ -38,6 +45,7 @@ public class ItemViewModel extends AndroidViewModel {
       item.setUpdatedAt(new Date());
     }
     repository.update(items);
+    remoteItemRepository.update(items[0]);
   }
 
   public void deleteAll() {
@@ -46,6 +54,7 @@ public class ItemViewModel extends AndroidViewModel {
 
   public void insert(final Item... item) {
     repository.insert(item);
+    remoteItemRepository.insert(item[0]);
 
   }
 
@@ -88,5 +97,33 @@ public class ItemViewModel extends AndroidViewModel {
 
   long getItemId(final String itemName) {
     return repository.getItemId(itemName);
+  }
+
+  /**
+   * On success.
+   *
+   * @param item the t
+   */
+  @Override
+  public void onSuccess(@Nullable final Item item) {
+    Toasty.success(getApplication(), item.getName() + " added successfully").show();
+  }
+
+  /**
+   * On failure.
+   *
+   * @param error the error
+   */
+  @Override
+  public void onFailure(final String error) {
+    Toasty.error(getApplication(), error).show();
+  }
+
+  /**
+   * On completion.
+   */
+  @Override
+  public void onCompletion() {
+    Toasty.info(getApplication(), "Operation Completed").show();
   }
 }

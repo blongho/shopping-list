@@ -16,6 +16,7 @@ import com.google.android.gms.ads.initialization.InitializationStatus;
 import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
+import com.google.firebase.database.FirebaseDatabase;
 import java.util.Collections;
 
 public class EntryPoint extends MultiDexApplication {
@@ -69,6 +70,7 @@ public class EntryPoint extends MultiDexApplication {
         AppLogger.info(TAG, "Initialization completed " + initializationStatus.toString());
       }
     });
+    FirebaseDatabase.getInstance().setPersistenceEnabled(true);
   }
 
   private void createNotificationChannel() {

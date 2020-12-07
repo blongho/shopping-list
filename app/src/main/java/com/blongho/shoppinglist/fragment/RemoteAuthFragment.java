@@ -112,7 +112,7 @@ public class RemoteAuthFragment extends Fragment {
   public void onStart() {
     super.onStart();
     // Check if user is signed in (non-null) and update UI accordingly.
-    FirebaseUser currentUser = RemoteAuthRepository.getInstance().getCurrentUser();
+    FirebaseUser currentUser = RemoteAuthRepository.getInstance().getCurrentFireBaseUser();
     Toasty.info(requireContext(), "OnStart: Current user "  + RemoteAuthRepository.userFromFirebaseUser(currentUser).getEmail()).show();
 
   }

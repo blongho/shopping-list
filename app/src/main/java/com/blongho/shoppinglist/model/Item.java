@@ -33,6 +33,8 @@ public class Item extends BaseModel {
   private String description;
   private double quantity;
   private double unitCost;
+  @Ignore
+  private String shoppingList;
 
   /**
    * Instantiates a new Item.
@@ -300,5 +302,15 @@ public class Item extends BaseModel {
       return false;
     }
     return name.equals(item.name);
+  }
+
+  @Ignore
+  public String getShoppingList() {
+    return shoppingList;
+  }
+
+  @Ignore
+  public void setShoppingList(final String shoppingList) {
+    this.shoppingList = shoppingList;
   }
 }

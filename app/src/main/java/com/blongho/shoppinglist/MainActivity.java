@@ -26,7 +26,6 @@ import androidx.navigation.Navigation;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
-import com.blongho.shoppinglist.database.remote.RemoteUserRepository;
 import com.blongho.shoppinglist.databinding.ActivityMainBinding;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
@@ -48,7 +47,6 @@ import es.dmoral.toasty.Toasty;
 public class MainActivity extends AppCompatActivity {
 
   private static final String TAG = "MainActivity";
-  private RemoteUserRepository userRepository;
   private AppBarConfiguration mAppBarConfiguration;
   private DrawerLayout drawer;
   private ActivityMainBinding mainBinding;
@@ -62,7 +60,6 @@ public class MainActivity extends AppCompatActivity {
     super.onCreate(savedInstanceState);
     //etContentView(R.layout.activity_main);
     updateLocal();
-    userRepository = new RemoteUserRepository();
     int openings = EntryPoint.PREFERENCE.getInteger(PreferenceUtil.APP_OPENED, 0);
     if (openings == 0) {
       EntryPoint.PREFERENCE.updateInteger(PreferenceUtil.APP_OPENED, 1);
@@ -221,7 +218,6 @@ public class MainActivity extends AppCompatActivity {
   private void updateUserProfile() {
     userViewModel.getCurrentUser().observe(MainActivity.this, user -> {
       if (user != null) {
-        userRepository.login(user);
         final MaterialTextView emailView = findViewById(R.id.user_email);
         final MaterialTextView displayNameView =
             findViewById(R.id.user_display_name);

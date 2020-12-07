@@ -7,22 +7,29 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import com.blongho.shoppinglist.database.local.ShoppingListRepository;
+import com.blongho.shoppinglist.database.remote.RemoteShoppingListRepository;
+import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
+import es.dmoral.toasty.Toasty;
 import java.util.Date;
 import java.util.List;
 
-public class ShoppingListViewModel extends AndroidViewModel {
+public class ShoppingListViewModel extends AndroidViewModel implements
+    RemoteDatabaseListener<ShoppingList> {
 
   private static final String TAG = "ShoppingListViewModel";
   private final ShoppingListRepository repository;
   private final MutableLiveData<ShoppingList> currentList = new MutableLiveData<>();
   private final LiveData<List<ShoppingList>> allShoppingLists;
+  private final RemoteShoppingListRepository remoteShoppingListRepository;
 
   public ShoppingListViewModel(@NonNull final Application application) {
     super(application);
     repository = new ShoppingListRepository(application);
     allShoppingLists = repository.getAll();
+    remoteShoppingListRepository = new RemoteShoppingListRepository(
+        application.getApplicationContext());
   }
 
   /**
@@ -32,6 +39,7 @@ public class ShoppingListViewModel extends AndroidViewModel {
    */
   public void insert(final ShoppingList... shoppingLists) {
     repository.insert(shoppingLists);
+    remoteShoppingListRepository.insert(shoppingLists[0]);
   }
 
   public void update(final ShoppingList... shoppingLists) {
@@ -39,11 +47,13 @@ public class ShoppingListViewModel extends AndroidViewModel {
       shoppingList.setUpdated(true);
       shoppingList.setUpdatedAt(new Date());
     }
+    remoteShoppingListRepository.update(shoppingLists[0]);
     repository.update(shoppingLists);
   }
 
   public void delete(final ShoppingList... shoppingLists) {
     repository.delete(shoppingLists);
+
   }
 
   public void deleteAll() {
@@ -116,5 +126,33 @@ public class ShoppingListViewModel extends AndroidViewModel {
 
   public LiveData<List<Item>> getItemsWithShoppingListId(final long listId) {
     return repository.itemsInCurrentList(listId);
+  }
+
+  /**
+   * On success.
+   *
+   * @param shoppingList the t
+   */
+  @Override
+  public void onSuccess(@Nullable final ShoppingList shoppingList) {
+    Toasty.success(getApplication(), shoppingList.getName() + " added!").show();
+  }
+
+  /**
+   * On failure.
+   *
+   * @param error the error
+   */
+  @Override
+  public void onFailure(final String error) {
+    Toasty.error(getApplication(), error).show();
+  }
+
+  /**
+   * On completion.
+   */
+  @Override
+  public void onCompletion() {
+    Toasty.info(getApplication(), "Operation completed").show();
   }
 }

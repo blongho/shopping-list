@@ -5,6 +5,7 @@ import android.view.View;
 import androidx.navigation.Navigation;
 import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.R;
+import com.blongho.shoppinglist.database.remote.RemoteShoppingListRepository;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
@@ -19,6 +20,7 @@ public class ShoppingListManager {
   private final ShoppingListViewModel listViewModel;
   private final View view;
   private ItemViewModel itemViewModel;
+  private RemoteShoppingListRepository remoteShoppingListRepository;
 
   public ShoppingListManager(final ShoppingListViewModel listViewModel, final View view) {
     this.listViewModel = listViewModel;
@@ -28,6 +30,8 @@ public class ShoppingListManager {
   public void setItemViewModel(final ItemViewModel itemViewModel) {
     this.itemViewModel = itemViewModel;
   }
+
+
 
   public void renameList(ShoppingList shoppingList) {
     final Bundle edit_bundle = new Bundle();

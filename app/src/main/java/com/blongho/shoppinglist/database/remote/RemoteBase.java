@@ -1,5 +1,6 @@
 package com.blongho.shoppinglist.database.remote;
 
+import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import androidx.lifecycle.LiveData;
@@ -18,6 +19,7 @@ import java.util.concurrent.Executors;
  */
 public abstract class RemoteBase<T> {
 
+  protected final Context context;
   /**
    * The Database.
    */
@@ -42,8 +44,10 @@ public abstract class RemoteBase<T> {
    *
    * @param database the database
    */
-  protected RemoteBase(final String database) {
+  public RemoteBase(final String database, final Context context) {
+    this.context = context;
     this.database = FirebaseDatabase.getInstance().getReference(database);
+    this.database.keepSynced(true);
     current = new MutableLiveData<>();
     executor = Executors.newCachedThreadPool();
     handlerThread = new Handler(Looper.getMainLooper());
@@ -54,21 +58,21 @@ public abstract class RemoteBase<T> {
    *
    * @param t the t
    */
-  protected abstract void insert(final T t);
+  public abstract void insert(final T t);
 
   /**
    * Update.
    *
    * @param t the t
    */
-  protected abstract void update(final T t);
+  public abstract void update(final T t);
 
   /**
    * Delete.
    *
    * @param t the t
    */
-  protected abstract void delete(final T t);
+  public abstract void delete(final T t);
 
   /**
    * Get t.
@@ -76,7 +80,7 @@ public abstract class RemoteBase<T> {
    * @param id the id
    * @return the t
    */
-  protected abstract T get(final int id);
+  public abstract T get(final int id);
 
   /**
    * Gets current.
@@ -101,7 +105,7 @@ public abstract class RemoteBase<T> {
    *
    * @return the all
    */
-  public MutableLiveData<List<T>> getAll() {
+  public LiveData<List<T>> getAll() {
     List<T> data = getAllData();
     setLiveData(data);
     return liveData;
@@ -112,7 +116,7 @@ public abstract class RemoteBase<T> {
    *
    * @return the all data
    */
-  protected abstract List<T> getAllData();
+  public abstract List<T> getAllData();
 
   /**
    * Sets live data.

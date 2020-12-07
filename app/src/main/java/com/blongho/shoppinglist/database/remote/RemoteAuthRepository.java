@@ -58,7 +58,7 @@ public class RemoteAuthRepository {
     auth.signOut();
   }
 
-  public FirebaseUser getCurrentUser() {
+  public FirebaseUser getCurrentFireBaseUser() {
     return auth.getCurrentUser();
   }
 

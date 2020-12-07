@@ -1,5 +1,7 @@
 package com.blongho.shoppinglist.interfaces;
 
+import androidx.annotation.Nullable;
+
 /**
  * The interface Remote database listener.
  *
@@ -12,7 +14,7 @@ public interface RemoteDatabaseListener<T> {
    *
    * @param t the t
    */
-  void onSuccess(final Object t);
+  void onSuccess(@Nullable final T t);
 
   /**
    * On failure.
