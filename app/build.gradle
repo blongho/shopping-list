@@ -23,6 +23,9 @@ android {
         resConfigs "en", "fr", "sv"
     }
 
+    lintOptions{
+        abortOnError false
+    }
     buildTypes {
         release {
             minifyEnabled true
