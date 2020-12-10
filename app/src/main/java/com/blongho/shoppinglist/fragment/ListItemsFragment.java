@@ -168,7 +168,14 @@ public class ListItemsFragment extends Fragment implements
     binding.setItem(new Item());
     binding.setLifecycleOwner(requireActivity());
     innerAdsContainer = binding.innerAdsContainer;
+    binding.fabAddItem.setOnClickListener(v->openInput());
     return binding.getRoot();
+  }
+
+  private void openInput() {
+    final ShoppingList shoppingList = binding.getShoppingList();
+    InputDialogFragment dialog = InputDialogFragment.newInstance(getString(R.string.hint_item_name_prompt_param,  shoppingList.getName()), binding.getShoppingList().getId());
+    dialog.show(requireActivity().getSupportFragmentManager(), "input_dialog");
   }
 
   @Override

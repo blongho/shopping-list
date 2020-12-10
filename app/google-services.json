@@ -1,0 +1,86 @@
+{
+  "project_info": {
+    "project_number": "152893309823",
+    "firebase_url": "https://shopping-list-a3451.firebaseio.com",
+    "project_id": "shopping-list-a3451",
+    "storage_bucket": "shopping-list-a3451.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:152893309823:android:a3352258d0ded19de5d04a",
+        "android_client_info": {
+          "package_name": "com.blongho.jaribio"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "152893309823-rah6p26cii3f243bre3ik1n7l3egcac1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA5MaUbLFX0QFHi3-CDejhcrCvr8lnpRIM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "152893309823-rah6p26cii3f243bre3ik1n7l3egcac1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:152893309823:android:776f043e0131b38be5d04a",
+        "android_client_info": {
+          "package_name": "com.blongho.shoppinglist"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "152893309823-9b1q3tdfluic7p324a7fjl9ab2r2lmmt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.blongho.shoppinglist",
+            "certificate_hash": "8b10704c1f7740b8b3027a9e2cb975e039e52830"
+          }
+        },
+        {
+          "client_id": "152893309823-a93vnap8cpb8bdns8cl0bh0blhf4f0co.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.blongho.shoppinglist",
+            "certificate_hash": "6fc76130617ab404bc2f73d96f6062481d3635f1"
+          }
+        },
+        {
+          "client_id": "152893309823-rah6p26cii3f243bre3ik1n7l3egcac1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA5MaUbLFX0QFHi3-CDejhcrCvr8lnpRIM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "152893309823-rah6p26cii3f243bre3ik1n7l3egcac1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      },
+      "admob_app_id": "ca-app-pub-3900259424194361~9093251884"
+    }
+  ],
+  "configuration_version": "1"
+}

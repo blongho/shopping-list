@@ -43,7 +43,7 @@
         android:title="@string/title_settings" />-->
       <item
         android:id="@+id/navigation_settings"
-        android:icon="@drawable/ic_language"
+        android:icon="@drawable/ic_settings"
         android:title="@string/action_settings" />
 <!--      android:id="@+id/navigation_user_profile"-->
       <item

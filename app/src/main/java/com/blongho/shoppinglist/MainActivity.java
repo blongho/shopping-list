@@ -42,6 +42,9 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textview.MaterialTextView;
+import com.microsoft.appcenter.AppCenter;
+import com.microsoft.appcenter.analytics.Analytics;
+import com.microsoft.appcenter.crashes.Crashes;
 import de.hdodenhof.circleimageview.CircleImageView;
 import es.dmoral.toasty.Toasty;
 
@@ -55,7 +58,6 @@ public class MainActivity extends AppCompatActivity {
   private UserViewModel userViewModel;
   private InterstitialAd interstitialAd;
   private AdsUtil adsUtil;
-
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
@@ -89,6 +91,8 @@ public class MainActivity extends AppCompatActivity {
     loadingDialog.close();
     AppUtils.requestReview(MainActivity.this);
     showInterstitial();
+    AppCenter.start(getApplication(), "73c423a8-ac1e-4e58-8443-74083a4811b7",
+        Analytics.class, Crashes.class);
   }
 
   @Override

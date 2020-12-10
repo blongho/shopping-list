@@ -7,10 +7,11 @@ import com.blongho.shoppinglist.database.local.ItemRepository;
 import com.blongho.shoppinglist.database.local.ShoppingListItemRepository;
 import com.blongho.shoppinglist.database.local.ShoppingListRepository;
 import com.blongho.shoppinglist.model.Item;
+import com.blongho.shoppinglist.model.ShoppingListItemJointTable;
+import es.dmoral.toasty.Toasty;
 
 /**
- * An {@link IntentService} subclass for handling asynchronous task requests in a service on a
- * separate handler thread.
+ * An {@link IntentService} subclass for handling asynchronous task requests in a service on a separate handler thread.
  * <p>
  */
 public class DatabaseUpdateService extends IntentService {
@@ -31,8 +32,8 @@ public class DatabaseUpdateService extends IntentService {
   }
 
   /**
-   * Starts this service to perform action Foo with the given parameters. If the service is already
-   * performing a task this action will be queued.
+   * Starts this service to perform action Foo with the given parameters. If the service is already performing a task
+   * this action will be queued.
    *
    * @see IntentService
    */
@@ -45,6 +46,7 @@ public class DatabaseUpdateService extends IntentService {
     intent.putExtra(LIST_ID, listName);
     intent.putExtra(ITEM_ID, itemName);
     application.getApplicationContext().startService(intent);
+    Toasty.info(application, listName + " has a new item " + itemName).show();
   }
 
 
@@ -75,7 +77,7 @@ public class DatabaseUpdateService extends IntentService {
     final long listId = shoppingListRepository.getShoppingListId(list);
     final long itemId = itemRepository.getItemId(item);
     jointTable
-        .insert(new com.blongho.shoppinglist.model.ShoppingListItemJointTable(listId, itemId));
+        .insert(new ShoppingListItemJointTable(listId, itemId));
   }
 
 

@@ -95,8 +95,7 @@
       android:id="@+id/inner_ads_container"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:orientation="vertical"
-      >
+      android:orientation="vertical">
 
       <com.google.android.gms.ads.formats.UnifiedNativeAdView
         android:id="@+id/native_ad_view"
@@ -233,7 +232,14 @@
         </LinearLayout>
       </com.google.android.gms.ads.formats.UnifiedNativeAdView>
     </LinearLayout>
-
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+      android:id="@+id/fab_add_item"
+      android:layout_width="wrap_content"
+      android:layout_height="46dp"
+      android:layout_gravity="center_vertical|end"
+      android:layout_margin="@dimen/spacing_16dp"
+      android:imeActionLabel="@string/hint_add_item"
+      android:text="@string/add_list" />
     <View
       android:id="@+id/divider"
       android:layout_width="match_parent"

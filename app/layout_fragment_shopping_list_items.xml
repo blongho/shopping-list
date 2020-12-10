@@ -90,7 +90,6 @@
 
 
     </LinearLayout>
-<<<<<<< HEAD
 
     <LinearLayout
       android:id="@+id/inner_ads_container"
@@ -234,7 +233,6 @@
         </LinearLayout>
       </com.google.android.gms.ads.formats.UnifiedNativeAdView>
     </LinearLayout>
-=======
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fab_add_item"
         android:layout_width="wrap_content"
@@ -243,7 +241,6 @@
         android:layout_margin="@dimen/spacing_16dp"
         android:imeActionLabel="@string/add_list"
         android:text="@string/hint_add_item" />
->>>>>>> feature/input-dialog
 
     <View
       android:id="@+id/divider"
