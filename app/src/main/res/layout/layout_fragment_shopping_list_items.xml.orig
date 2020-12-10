@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+
+  xmlns:tools="http://schemas.android.com/tools">
+
+  <data>
+
+    <import type="android.view.View" />
+
+    <import type="com.blongho.shoppinglist.util.AppUtils" />
+
+    <variable
+      name="shoppingList"
+      type="com.blongho.shoppinglist.model.ShoppingList" />
+
+    <variable
+      name="user"
+      type="com.blongho.shoppinglist.model.User" />
+
+    <variable
+      name="item"
+      type="com.blongho.shoppinglist.model.Item" />
+  </data>
+
+  <androidx.coordinatorlayout.widget.CoordinatorLayout
+    android:id="@+id/navigation_shopping_list_items"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="@dimen/spacing_16dp"
+    android:orientation="vertical"
+    tools:context=".fragment.ListItemsFragment">
+
+    <com.google.android.material.textview.MaterialTextView
+      android:id="@+id/recycler_empty_note"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_gravity="center"
+      android:gravity="center"
+      android:text="@{@string/shopping_list_empty(shoppingList.name)}"
+      android:textAppearance="@android:style/TextAppearance.Large"
+      android:visibility="@{shoppingList.itemCount == 0? View.VISIBLE: View.GONE}" />
+
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:orientation="vertical">
+
+      <LinearLayout
+        android:id="@+id/ads_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/title_background"
+        android:orientation="horizontal">
+
+        <com.google.android.material.textview.MaterialTextView
+          style="@style/MyMaterialTextFull"
+          android:layout_width="0dp"
+          android:layout_marginLeft="@dimen/spacing_8dp"
+          android:layout_marginRight="@dimen/spacing_8dp"
+          android:layout_weight="0.5"
+          android:text="@{shoppingList.name}"
+          android:textAlignment="center"
+          android:textAppearance="@android:style/TextAppearance.Large" />
+
+        <com.google.android.material.textview.MaterialTextView
+          android:id="@+id/list_budget"
+          style="@style/MyMaterialTextFull"
+          android:layout_width="0dp"
+          android:layout_marginLeft="@dimen/spacing_8dp"
+          android:layout_marginRight="@dimen/spacing_8dp"
+          android:layout_weight="0.5"
+          android:text="@{AppUtils.formatCurrency(context, shoppingList.balance)}"
+          android:textAlignment="center"
+          android:textAppearance="@android:style/TextAppearance.Large" />
+      </LinearLayout>
+
+      <include
+        android:id="@+id/recycler_include"
+        layout="@layout/layout_item_recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="@dimen/spacing_72dp"
+        android:paddingBottom="@dimen/spacing_8dp" />
+
+
+    </LinearLayout>
+<<<<<<< HEAD
+
+    <LinearLayout
+      android:id="@+id/inner_ads_container"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      >
+
+      <com.google.android.gms.ads.formats.UnifiedNativeAdView
+        android:id="@+id/native_ad_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_gravity="center"
+          android:background="#FFFFFF"
+          android:minHeight="50dp"
+          android:orientation="vertical">
+
+          <TextView style="@style/AppTheme.AdAttribution" />
+
+          <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingTop="3dp"
+            android:paddingRight="20dp">
+
+            <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="horizontal">
+
+              <ImageView
+                android:id="@+id/ad_app_icon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:adjustViewBounds="true"
+                android:paddingEnd="5dp"
+                android:paddingRight="5dp"
+                android:paddingBottom="5dp" />
+
+              <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                  android:id="@+id/ad_headline"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:textColor="#0000FF"
+                  android:textSize="16sp"
+                  android:textStyle="bold" />
+
+                <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content">
+
+                  <TextView
+                    android:id="@+id/ad_advertiser"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="bottom"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                  <RatingBar
+                    android:id="@+id/ad_stars"
+                    style="?android:attr/ratingBarStyleSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:isIndicator="true"
+                    android:numStars="5"
+                    android:stepSize="0.5" />
+                </LinearLayout>
+
+              </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="vertical">
+
+              <TextView
+                android:id="@+id/ad_body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="20dp"
+                android:layout_marginRight="20dp"
+                android:textSize="12sp" />
+
+              <com.google.android.gms.ads.formats.MediaView
+                android:id="@+id/ad_media"
+                android:layout_width="250dp"
+                android:layout_height="175dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="5dp" />
+
+              <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:orientation="horizontal"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp">
+
+                <TextView
+                  android:id="@+id/ad_price"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:paddingStart="5dp"
+                  android:paddingLeft="5dp"
+                  android:paddingEnd="5dp"
+                  android:paddingRight="5dp"
+                  android:textSize="12sp" />
+
+                <TextView
+                  android:id="@+id/ad_store"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:paddingStart="5dp"
+                  android:paddingLeft="5dp"
+                  android:paddingEnd="5dp"
+                  android:paddingRight="5dp"
+                  android:textSize="12sp" />
+
+                <Button
+                  android:id="@+id/ad_call_to_action"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:gravity="center"
+                  android:textSize="12sp" />
+              </LinearLayout>
+            </LinearLayout>
+          </LinearLayout>
+        </LinearLayout>
+      </com.google.android.gms.ads.formats.UnifiedNativeAdView>
+    </LinearLayout>
+=======
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fab_add_item"
+        android:layout_width="wrap_content"
+        android:layout_height="46dp"
+        android:layout_gravity="end|bottom"
+        android:layout_margin="@dimen/spacing_16dp"
+        android:imeActionLabel="@string/add_list"
+        android:text="@string/hint_add_item" />
+>>>>>>> feature/input-dialog
+
+    <View
+      android:id="@+id/divider"
+      android:layout_width="match_parent"
+      android:layout_height="2dp"
+      android:background="?android:attr/listDivider"
+      app:layout_anchor="@+id/recycler_include"
+      app:layout_anchorGravity="bottom|center" />
+
+    <androidx.core.widget.NestedScrollView
+      android:id="@+id/bottom_sheet"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:foregroundTint="#9D9C9C"
+      app:behavior_peekHeight="@dimen/spacing_72dp"
+      app:layout_behavior="@string/bottom_sheet_behavior">
+
+      <LinearLayout
+        android:id="@+id/input_area"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="horizontal">
+
+          <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/item_name_text_input"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.9"
+            android:background="@color/colorBackground"
+            android:hint="@{@string/hint_item_name_prompt_param(shoppingList.name)}"
+            app:counterEnabled="true"
+            app:counterMaxLength="@integer/max_item_name_length"
+            app:counterTextColor="@color/colorGood"
+            app:errorEnabled="true"
+            app:errorTextColor="@color/errorColor">
+
+            <com.google.android.material.textfield.TextInputEditText
+              android:id="@+id/item_name"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:background="@color/colorBackground"
+              android:drawableEnd="@drawable/ic_unfold"
+              android:imeOptions="actionDone|actionGo"
+              android:inputType="textShortMessage"
+              android:text="@={item.name}" />
+          </com.google.android.material.textfield.TextInputLayout>
+
+          <ImageButton
+            android:id="@+id/item_add_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="0.1"
+            android:background="@drawable/ic_action_name"
+            android:contentDescription="@string/add_list"
+            android:elevation="@dimen/spacing_8dp"
+            android:padding="@dimen/spacing_8dp" />
+
+          <!-- <androidx.appcompat.widget.AppCompatButton
+             android:id="@+id/item_add_button"
+             android:layout_width="0dp"
+             android:layout_height="wrap_content"
+             android:layout_weight="0.1"
+             android:background="@color/colorBackground"
+             android:drawableStart="@android:drawable/ic_input_add"
+             android:visibility="gone" />-->
+        </LinearLayout>
+
+        <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="horizontal">
+
+          <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/item_description_text_input"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.9"
+            android:background="@color/colorBackground"
+            android:hint="@string/hint_item_description"
+            app:counterEnabled="true"
+            app:counterMaxLength="@integer/max_item_description_length"
+            app:counterTextColor="@color/colorGood"
+            app:errorEnabled="true"
+            app:errorTextColor="@color/errorColor">
+
+            <com.google.android.material.textfield.TextInputEditText
+              android:id="@+id/item_description"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:background="@color/colorBackground"
+              android:imeOptions="actionDone"
+              android:inputType="textMultiLine"
+              android:text="@={item.description}" />
+          </com.google.android.material.textfield.TextInputLayout>
+
+          <ImageButton
+            android:id="@+id/item_go_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="0.1"
+            android:background="@drawable/ic_action_name"
+            android:contentDescription="@string/add_list"
+            android:elevation="@dimen/spacing_8dp"
+            android:padding="@dimen/spacing_8dp" />
+        </LinearLayout>
+      </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+  </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>
