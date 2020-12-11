@@ -71,7 +71,7 @@
   <string name="hint_item_unit_cost" translatable="false">@string/item_edit_unit_cost_text</string>
   <string name="item_default_quantity" translatable="false">1</string>
   <string name="item_default_unit_cost" translatable="false">0</string>
-  <string name="hint_add_item">Add an item</string>
+  <string name="hint_add_item">Add item</string>
   <string name="title_app_settings">Preferences</string>
   <string name="pref_title_user_profile">Profile</string>
   <string name="profile_user_email" translatable="false">@string/empty</string>

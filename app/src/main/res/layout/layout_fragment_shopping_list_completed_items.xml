@@ -52,15 +52,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical" />
 
-      <com.google.android.material.textview.MaterialTextView
-        style="@style/MyMaterialTextFull"
-        android:layout_marginLeft="@dimen/spacing_8dp"
-        android:layout_marginRight="@dimen/spacing_8dp"
-        android:background="@drawable/title_background"
-        android:text="@{shoppingList.name}"
-        android:textAlignment="center"
-        android:textAppearance="@android:style/TextAppearance.Large" />
-
       <include
         android:id="@+id/recycler_include"
         layout="@layout/layout_item_recycler_view"
@@ -82,16 +73,14 @@
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/completed_item_cost_text"
         style="@style/MyTextViewHalf"
-        android:text="@string/estimated_cost"
-        android:textAlignment="viewStart"
-        android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+        android:text="@{shoppingList.name}"
+        android:textAlignment="viewStart" />
 
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/completed_item_cost"
         style="@style/MyTextViewHalf"
-        android:text="@string/empty"
-        android:textAlignment="center"
-        android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+        android:text="@={shoppingList.balance +``}"
+        android:textAlignment="center" />
     </LinearLayout>
   </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

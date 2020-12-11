@@ -9,7 +9,8 @@
       name="user"
       type="com.blongho.shoppinglist.model.User" />
 
-    <import type="com.blongho.shoppinglist.util.AppUtils"/>
+    <import type="com.blongho.shoppinglist.util.AppUtils" />
+
     <variable
       name="fragment"
       type="com.blongho.shoppinglist.fragment.CreateShoppingListFragment" />
@@ -63,12 +64,13 @@
         android:hint="@string/estimated_budget"
         app:counterEnabled="false"
         app:counterMaxLength="@integer/max_item_name_length">
+
         <com.google.android.material.textfield.TextInputEditText
           android:id="@+id/list_budget_value"
           style="@style/MyTextInputEditText"
           android:imeOptions="actionDone|actionGo"
           android:inputType="numberDecimal"
-          android:text="@{String.valueOf(shoppingList.budget)}" />
+          android:text="@={shoppingList.budget + ``}" />
       </com.google.android.material.textfield.TextInputLayout>
 
       <Button

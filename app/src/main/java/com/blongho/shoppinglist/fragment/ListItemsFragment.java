@@ -154,6 +154,7 @@ public class ListItemsFragment extends Fragment implements
             } else {
               binding.recyclerEmptyNote.setVisibility(View.GONE);
             }
+
             updateList(Stream.of(items)
                 .filterNot(Item::isDeleted)
                 .filterNot(Item::isBought)
@@ -168,13 +169,16 @@ public class ListItemsFragment extends Fragment implements
     binding.setItem(new Item());
     binding.setLifecycleOwner(requireActivity());
     innerAdsContainer = binding.innerAdsContainer;
-    binding.fabAddItem.setOnClickListener(v->openInput());
+    binding.fabAddItem.setOnClickListener(v -> openInput());
     return binding.getRoot();
   }
 
   private void openInput() {
     final ShoppingList shoppingList = binding.getShoppingList();
-    InputDialogFragment dialog = InputDialogFragment.newInstance(getString(R.string.hint_item_name_prompt_param,  shoppingList.getName()), binding.getShoppingList().getId());
+    listViewModel.setCurrentList(shoppingList);
+    InputDialogFragment dialog = InputDialogFragment
+        .newInstance(getString(R.string.hint_item_name_prompt_param, shoppingList.getName()),
+            binding.getShoppingList().getId());
     dialog.show(requireActivity().getSupportFragmentManager(), "input_dialog");
   }
 
@@ -193,7 +197,18 @@ public class ListItemsFragment extends Fragment implements
         binding.setUser(user);
         AppLogger.info(TAG, "onChanged: Current user is " + user.getId());
         listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
-            shoppingList -> binding.setShoppingList(shoppingList));
+            shoppingList -> {
+              binding.setShoppingList(shoppingList);
+              final double balance = shoppingList.getBalance();
+              String balanceText = "";
+              if (balance > 1) {
+                balanceText = "+" + AppUtils.formatCurrency(requireContext(), balance);
+              } else {
+                balanceText = AppUtils.formatCurrency(requireContext(), balance);
+              }
+              binding.listBalance.setText(balanceText);
+            });
+
         binding.itemName.setOnEditorActionListener(this);
         binding.itemDescription.setOnEditorActionListener(this);
         binding.itemName.addTextChangedListener(inputWatcher);
@@ -402,7 +417,8 @@ public class ListItemsFragment extends Fragment implements
   }
 
   private void updateList(final List<Item> items, final int sortType) {
-    if (items.size() == 2) {
+    if (items.size() % 4 == 0) {
+      innerAdsContainer.removeAllViews();
       innerAdsContainer.addView(getAddView());
       innerAdsContainer.setVisibility(View.VISIBLE);
     } else {
@@ -411,6 +427,8 @@ public class ListItemsFragment extends Fragment implements
     }
     if (items.size() == 0) {
       binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
+    } else {
+      binding.recyclerEmptyNote.setVisibility(View.GONE);
     }
     switch (sortType) {
       case 0: // a-z name
@@ -439,8 +457,8 @@ public class ListItemsFragment extends Fragment implements
         adapterItem.setItems(Stream.of(items).sorted(
             (a, b) -> a.getUpdatedAt().compareTo(b.getCreatedAt())).toList());
         break;
-
     }
+
   }
 
   @Override
@@ -507,4 +525,6 @@ public class ListItemsFragment extends Fragment implements
           .show();
     }
   }*/
+
+
 }

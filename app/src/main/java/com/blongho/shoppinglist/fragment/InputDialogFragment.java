@@ -10,15 +10,23 @@ import android.text.TextWatcher;
 import android.util.DisplayMetrics;
 import android.util.Pair;
 import android.view.Display;
+import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
+import android.widget.TextView;
+import android.widget.TextView.OnEditorActionListener;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.FragmentAddItemDialogBinding;
@@ -32,9 +40,9 @@ import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import es.dmoral.toasty.Toasty;
-import java.util.Date;
+import java.util.Objects;
 
-public class InputDialogFragment extends DialogFragment {
+public class InputDialogFragment extends DialogFragment implements OnEditorActionListener {
 
   FragmentAddItemDialogBinding binding;
   private ShoppingListViewModel listViewModel;
@@ -44,6 +52,7 @@ public class InputDialogFragment extends DialogFragment {
   private ShoppingListManager listManager;
   private UserViewModel userViewModel;
   private static final String TAG = "InputDialogFragment";
+  private ShoppingList list;
 
   public InputDialogFragment() {
   }
@@ -101,30 +110,39 @@ public class InputDialogFragment extends DialogFragment {
       @Nullable final Bundle savedInstanceState) {
     binding = FragmentAddItemDialogBinding.inflate(inflater, container, false);
     binding.itemName.requestFocus();
-    binding.itemName.addTextChangedListener(nameWatcher);
+    //binding.itemName.addTextChangedListener(nameWatcher);
     if (binding.getItem() == null) {
       binding.setItem(new Item());
     }
-    binding.buttonProcess.setOnClickListener(v->addItem());
+    binding.itemQuantity.setOnEditorActionListener(this);
+    binding.itemUnitCost.setOnEditorActionListener(this);
+    binding.itemDescription.setOnEditorActionListener(this);
+    binding.itemName.setOnEditorActionListener(this);
+    binding.buttonProcess.setOnClickListener(v -> addItem());
+    binding.buttonCancel.setOnClickListener(v -> dismiss());
     return binding.getRoot();
   }
 
   @Override
   public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
     super.onViewCreated(view, savedInstanceState);
-    getDialog().getWindow().setSoftInputMode(
+    Objects.requireNonNull(getDialog()).getWindow().setSoftInputMode(
         WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+    final String title = requireArguments().getString("title");
+    list = listViewModel.selectById(requireArguments().getLong("list_id"));
+    listViewModel.setCurrentList(list);
+    binding.dialogTitle.setText(title);
   }
 
   public void onResume() {
     // Store access variables for window and blank point
-    Window window = getDialog().getWindow();
+    Window window = requireDialog().getWindow();
     Point size = new Point();
     // Store dimensions of the screen in `size`
     Display display = window.getWindowManager().getDefaultDisplay();
     display.getSize(size);
     window.setLayout((int) (size.x), WindowManager.LayoutParams.WRAP_CONTENT);
-    // window.setGravity(Gravity.END);
+    window.setGravity(Gravity.CENTER_VERTICAL);
     // Call super onResume after sizing
     super.onResume();
   }
@@ -153,9 +171,12 @@ public class InputDialogFragment extends DialogFragment {
     @Override
     public void afterTextChanged(Editable s) {
       final String input = s.toString();
+      if (!input.isEmpty()) {
+        binding.itemNameParent.setError(null);
+      }
       if (input.isEmpty()) {
         binding.itemNameParent.setError("Item name cannot be empty");
-      } else if (input.length() > 30) {
+      } else if (input.length() > getResources().getInteger(R.integer.max_item_name_length)) {
         binding.itemNameParent.setError("Item name is too long(max=30)");
       }
     }
@@ -200,22 +221,24 @@ public class InputDialogFragment extends DialogFragment {
       it.setDescription(itemDescription.trim());
       final double cost = Double.parseDouble(itemQuantity) * Double.parseDouble(itemCost);
       it.setCost(cost);
-      long id = requireArguments().getLong("shoppingList", 1);
-      final ShoppingList list = listViewModel.selectById(id);
       AppLogger.info(TAG, "ProcessItem Current list is " + list);
       if (!listController.isDuplicateItem(it.getName(), list.getName())) {
         itemViewModel.insert(it);
-        list.setUpdatedAt(new Date());
-        listViewModel.update(list);
 
-        listViewModel.setCurrentList(list);
         final Item itemWithId = itemViewModel.getItemByName(it.getName());
         DatabaseUpdateService
             .insert(requireActivity().getApplication(),
                 list.getName(),
                 itemWithId.getName());
         binding.itemName.requestFocus();
+        listViewModel.update(list);
         binding.setItem(new Item());
+        FragmentManager fragmentManager = requireActivity().getSupportFragmentManager();
+        Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
+        if (fragment != null) {
+          NavHostFragment.findNavController(fragment)
+              .navigate(R.id.action_global_navigation_fragment_shopping_list_details);
+        }
        /* Navigation.findNavController(binding.getRoot())
             .navigate(R.id.action_global_navigation_fragment_shopping_list_details);*/
 
@@ -226,4 +249,29 @@ public class InputDialogFragment extends DialogFragment {
     });
   }
 
+  /**
+   * Called when an action is being performed.
+   *
+   * @param v        The view that was clicked.
+   * @param actionId Identifier of the action.  This will be either the identifier you supplied, or {@link
+   *                 EditorInfo#IME_NULL EditorInfo.IME_NULL} if being called due to the enter key being pressed.
+   * @param event    If triggered by an enter key, this is the event; otherwise, this is null.
+   * @return Return true if you have consumed the action, else false.
+   */
+  @Override
+  public boolean onEditorAction(final TextView v, final int actionId, final KeyEvent event) {
+    if (actionId == EditorInfo.IME_ACTION_DONE
+        || actionId == EditorInfo.IME_ACTION_GO) {
+      addItem();
+      return true;
+    }
+    return false;
+  }
+
+  private void clearInput() {
+    binding.itemName.setText("");
+    binding.itemUnitCost.setText("0.0");
+    binding.itemQuantity.setText("1");
+    binding.itemDescription.setText("");
+  }
 }

@@ -55,22 +55,25 @@ android {
 }
 
 dependencies {
+    def work_version = "2.4.0"
+    def nav_version = "2.3.2"
+    def room_version = "2.2.5"
+    def multidex_version = "2.0.1"
     implementation 'androidx.cardview:cardview:1.0.0'
-    implementation 'com.google.android.play:core:1.8.3'
+    implementation 'com.google.android.play:core:1.9.0'
     implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.2.0'
     implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.2.0'
     implementation 'com.google.firebase:firebase-auth:20.0.1'
     implementation 'androidx.recyclerview:recyclerview:1.1.0'
     implementation 'com.google.firebase:firebase-dynamic-links:19.1.1'
-    def work_version = "2.4.0"
-    def nav_version = "2.3.1"
-    def room_version = "2.2.5"
+    implementation "androidx.multidex:multidex:$multidex_version"
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation 'com.google.android.play:core:1.8.3' // in-app review prompt
+    implementation 'com.google.android.play:core:1.9.0' // in-app review prompt
     implementation 'androidx.appcompat:appcompat:1.2.0'
     implementation 'com.google.android.material:material:1.2.1'
     implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
     implementation 'androidx.vectordrawable:vectordrawable:1.1.0'
+    //noinspection GradleDependency
     implementation "androidx.navigation:navigation-fragment:$nav_version"
     implementation "androidx.navigation:navigation-ui:$nav_version"
     implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
@@ -82,14 +85,13 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
     implementation "androidx.room:room-runtime:$room_version"
     annotationProcessor "androidx.room:room-compiler:$room_version"
-    implementation 'com.android.support:multidex:1.0.3'
     implementation 'com.github.bumptech.glide:glide:4.11.0'
     annotationProcessor 'com.github.bumptech.glide:compiler:4.11.0'
     implementation 'de.hdodenhof:circleimageview:3.1.0' // circular image view
     implementation 'com.github.GrenderG:Toasty:1.4.2' // Toast with steroids
     implementation 'com.annimon:stream:1.2.1' // custom stream api
     implementation 'com.google.firebase:firebase-functions:19.1.0' // firebase cloud functions
-    implementation 'com.google.firebase:firebase-config:20.0.1'  // firebase config
+    implementation 'com.google.firebase:firebase-config:20.0.2'  // firebase config
     implementation 'com.google.firebase:firebase-crashlytics:17.3.0' // crash analytics
     implementation 'com.google.firebase:firebase-analytics:18.0.0' // firebase analytics
     implementation 'com.google.android.gms:play-services-auth:19.0.0' // password-less signin
@@ -101,16 +103,11 @@ dependencies {
     implementation 'com.google.android.gms:play-services-oss-licenses:17.0.0'
     implementation 'com.github.daniel-stoneuk:material-about-library:3.1.2'
     implementation "com.mikepenz:iconics-core:2.9.5@aar"
-    implementation 'com.google.android.gms:play-services-ads:19.5.0' // ads
+    implementation 'com.google.android.gms:play-services-ads:19.6.0' // ads
     implementation 'com.google.android.ads.consent:consent-library:1.0.8'
     // https://mvnrepository.com/artifact/commons-codec/commons-codec
     implementation group: 'commons-codec', name: 'commons-codec', version: '1.10'
     implementation 'com.github.javiersantos:AppUpdater:2.7'
-    dependencies {
-        def appCenterSdkVersion = '4.0.0'
-        implementation "com.microsoft.appcenter:appcenter-analytics:${appCenterSdkVersion}"
-        implementation "com.microsoft.appcenter:appcenter-crashes:${appCenterSdkVersion}"
-    }
 }
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.firebase-perf' // performance plugin

@@ -83,11 +83,11 @@ public class CompletedItemsFragment extends Fragment implements
         .observe(getViewLifecycleOwner(), items -> {
           final int sortType = EntryPoint.PREFERENCE.getInteger(SORT_TYPE, 0);
 
-          final List<Item> inCompletedItems = Stream.of(items)
+          final List<Item> completedItems = Stream.of(items)
               .filter(Item::isBought)
               .filterNot(Item::isDeleted)
               .toList();
-          if (inCompletedItems.isEmpty()) {
+          if (completedItems.isEmpty()) {
             if (binding.getShoppingList() != null) {
               binding.recyclerEmptyNote.setText(getString(R.string.no_completed_items,
                   binding.getShoppingList().getName()));
@@ -99,8 +99,17 @@ public class CompletedItemsFragment extends Fragment implements
             binding.recyclerEmptyNote.setVisibility(View.GONE);
             binding.metaContainer.setVisibility(View.VISIBLE);
 
-            final double completedItemsCost =
-                Stream.of(inCompletedItems).mapToDouble(Item::getCost).sum();
+            final double cost = Stream.of(items).mapToDouble(Item::getCost).sum();
+            String str ="";
+            if(cost > 0){
+              str += "+" + AppUtils.formatCurrency(requireContext(), cost);
+            }else{
+              str+="-" + AppUtils.formatCurrency(requireContext(), cost);
+            }
+            binding.completedItemCost.setText(str);
+            /*final double completedItemsCost =
+                Stream.of(completedItems).mapToDouble(Item::getCost).sum();
+
             if (completedItemsCost == 0) {
               binding.completedItemCost.setText("0");
               binding.metaContainer.setVisibility(View.GONE);
@@ -108,9 +117,9 @@ public class CompletedItemsFragment extends Fragment implements
               binding.completedItemCost
                   .setText(AppUtils.formatCurrency(requireContext(), completedItemsCost));
               binding.metaContainer.setVisibility(View.VISIBLE);
-            }
+            }*/
           }
-          updateList(inCompletedItems, sortType);
+          updateList(completedItems, sortType);
         });
     setHasOptionsMenu(true);
     adsUtil = new AdsUtil(binding.adsContainer, requireContext());

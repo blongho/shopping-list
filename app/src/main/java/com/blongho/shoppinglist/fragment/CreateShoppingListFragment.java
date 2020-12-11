@@ -257,7 +257,6 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
         if (binding.listNameContainer.getError() != null) {
           return;
         }
-        shoppingList.setUpdatedAt(new Date());
         listViewModel.update(shoppingList);
         listViewModel.setCurrentList(shoppingList);
         Navigation.findNavController(binding.getRoot())

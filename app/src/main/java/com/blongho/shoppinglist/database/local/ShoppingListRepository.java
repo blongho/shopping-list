@@ -39,6 +39,7 @@ public class ShoppingListRepository {
 
   /**
    * Calculate teh cost and item counts here
+   *
    * @param list the shopping list
    */
   private void getItemsAndCost(final ShoppingList list) {
@@ -66,10 +67,16 @@ public class ShoppingListRepository {
   }
 
   public void insert(final ShoppingList... shoppingLists) {
+    for (final ShoppingList shoppingList : shoppingLists) {
+      getItemsAndCost(shoppingList);
+    }
     new InsertShoppingListAsync(dao).execute(shoppingLists);
   }
 
   public void update(final ShoppingList... shoppingLists) {
+    for (final ShoppingList shoppingList : shoppingLists) {
+      getItemsAndCost(shoppingList);
+    }
     new UpdateShoppingListAsync(dao).execute(shoppingLists);
   }
 
@@ -158,6 +165,9 @@ public class ShoppingListRepository {
 
     private final ShoppingListDao dao;
 
+    /**
+     * @param dao
+     */
     private UpdateShoppingListAsync(
         final ShoppingListDao dao) {
       this.dao = dao;

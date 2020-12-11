@@ -51,13 +51,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical" />
+<!--
 
       <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/title_background"
         android:orientation="horizontal">
-
+&lt;!&ndash;
         <com.google.android.material.textview.MaterialTextView
           style="@style/MyMaterialTextFull"
           android:layout_width="0dp"
@@ -66,8 +67,8 @@
           android:layout_weight="0.5"
           android:text="@{shoppingList.name}"
           android:textAlignment="center"
-          android:textAppearance="@android:style/TextAppearance.Large" />
-
+          android:textAppearance="@android:style/TextAppearance.Large" />&ndash;&gt;
+&lt;!&ndash;
         <com.google.android.material.textview.MaterialTextView
           android:id="@+id/list_budget"
           style="@style/MyMaterialTextFull"
@@ -77,15 +78,16 @@
           android:layout_weight="0.5"
           android:text="@{AppUtils.formatCurrency(context, shoppingList.balance)}"
           android:textAlignment="center"
-          android:textAppearance="@android:style/TextAppearance.Large" />
+          android:textAppearance="@android:style/TextAppearance.Large" />&ndash;&gt;
       </LinearLayout>
+-->
 
       <include
         android:id="@+id/recycler_include"
         layout="@layout/layout_item_recycler_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="@dimen/spacing_72dp"
+        android:layout_marginBottom="54dp"
         android:paddingBottom="@dimen/spacing_8dp" />
 
 
@@ -232,14 +234,6 @@
         </LinearLayout>
       </com.google.android.gms.ads.formats.UnifiedNativeAdView>
     </LinearLayout>
-    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-      android:id="@+id/fab_add_item"
-      android:layout_width="wrap_content"
-      android:layout_height="46dp"
-      android:layout_gravity="center_vertical|end"
-      android:layout_margin="@dimen/spacing_16dp"
-      android:imeActionLabel="@string/hint_add_item"
-      android:text="@string/add_list" />
     <View
       android:id="@+id/divider"
       android:layout_width="match_parent"
@@ -247,12 +241,23 @@
       android:background="?android:attr/listDivider"
       app:layout_anchor="@+id/recycler_include"
       app:layout_anchorGravity="bottom|center" />
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+      android:id="@+id/fab_add_item"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_gravity="bottom|center"
+      android:layout_marginBottom="@dimen/spacing_40dp"
+      android:imeActionLabel="@string/hint_add_item"
+      android:text="@string/hint_add_item" />
+
+
 
     <androidx.core.widget.NestedScrollView
       android:id="@+id/bottom_sheet"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:foregroundTint="#9D9C9C"
+      android:visibility="gone"
       app:behavior_peekHeight="@dimen/spacing_72dp"
       app:layout_behavior="@string/bottom_sheet_behavior">
 
@@ -354,5 +359,27 @@
       </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
+    <LinearLayout
+      android:id="@+id/meta_container"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_gravity="bottom"
+      android:background="@color/colorSecondaryVariant"
+      android:gravity="bottom"
+      android:orientation="horizontal"
+      android:padding="@dimen/spacing_8dp">
+
+      <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/completed_item_cost_text"
+        style="@style/MyTextViewHalf"
+        android:text="@{shoppingList.name}"
+        android:textAlignment="viewStart" />
+
+      <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/list_balance"
+        style="@style/MyTextViewHalf"
+        android:text="@string/empty"
+        android:textAlignment="center" />
+    </LinearLayout>
   </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>
