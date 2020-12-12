@@ -71,8 +71,10 @@
             android:id="@+id/fieldPassword"
             style="@style/MyTextInputEditText"
             android:ellipsize="end"
+
             android:inputType="textPassword"
-            android:maxLines="1" />
+            android:maxLines="1"
+           />
 
         </com.google.android.material.textfield.TextInputLayout>
 

@@ -16,6 +16,7 @@
     <item name="materialButtonStyle">@style/AppButton</item>
     <item name="textInputStyle">@style/MyTextInputLayout</item>
     <item name="materialCardViewStyle">@style/AppCard</item>
+    <item name="fontFamily">@font/asap</item>
     <!-- Add these -->
     <item name="materialCalendarStyle">@style/Widget.MaterialComponents.MaterialCalendar</item>
     <item name="materialCalendarFullscreenTheme">
@@ -31,6 +32,8 @@
   </style>
 
   <style name="AppButton" parent="Widget.MaterialComponents.Button">
+    <item name="android:fontFamily">@font/asap</item>
+    <item name="android:typeface">sans</item>
     <item name="backgroundTint">?attr/colorSecondary</item>
   </style>
 
@@ -80,6 +83,10 @@
     <item name="counterEnabled">true</item>
     <item name="counterTextColor">@color/colorGood</item>
     <item name="errorTextAppearance">@style/ErrorText</item>
+    <item name="android:fontFamily">@font/asap</item>
+    <item name="android:typeface">sans</item>
+    <item name="autoSizeTextType">uniform</item>
+
     <item name="android:hapticFeedbackEnabled">true</item>
     <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>>
     <item name="boxBackgroundColor">@color/background</item>
@@ -90,7 +97,11 @@
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:hint">@string/empty</item>
+    <item name="autoSizeTextType">uniform</item>
+
     <item name="android:hapticFeedbackEnabled">true</item>
+    <item name="android:fontFamily">@font/asap</item>
+    <item name="android:typeface">sans</item>
     <item name="android:imeOptions">actionNext|actionDone</item>
   </style>
 
@@ -100,6 +111,10 @@
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:hint">@string/empty</item>
+    <item name="android:fontFamily">@font/asap</item>
+    <item name="android:typeface">sans</item>
+    <item name="autoSizeTextType">uniform</item>
+
     <item name="backgroundColor">@color/colorSecondary</item>
     <item name="android:clickable">true</item>
     <item name="elevation">@dimen/spacing_2dp</item>
@@ -114,6 +129,10 @@
     <item name="android:layout_width">0dp</item>
     <item name="backgroundTint">@color/colorSecondary</item>
     <item name="android:layout_weight">0.5</item>
+    <item name="android:fontFamily">@font/asap</item>
+    <item name="android:typeface">sans</item>
+    <item name="autoSizeTextType">uniform</item>
+
     <item name="android:layout_height">wrap_content</item>
     <item name="android:hint">@string/empty</item>
     <item name="backgroundColor">@color/colorSecondary</item>
@@ -127,6 +146,10 @@
   <style name="MyMaterialTextFull" parent="Widget.MaterialComponents.TextView">
     <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>
     <item name="android:layout_width">match_parent</item>
+    <item name="android:fontFamily">@font/asap</item>
+    <item name="android:typeface">sans</item>
+    <item name="autoSizeTextType">uniform</item>
+
     <item name="android:layout_height">wrap_content</item>
     <item name="android:padding">@dimen/spacing_1dp</item>
   </style>
@@ -134,20 +157,32 @@
   <style name="MyTextViewHalf" parent="Widget.MaterialComponents.TextView">
     <item name="android:focusable">true</item>
     <item name="android:layout_width">0dp</item>
+    <item name="android:fontFamily">@font/asap</item>
+    <item name="android:typeface">sans</item>
     <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:padding">@dimen/spacing_2dp</item>
     <item name="android:layout_weight">1</item>
+    <item name="autoSizeTextType">uniform</item>
+
     <item name="android:clickable">true</item>
     <item name="android:hint">@string/empty</item>
   </style>
 
   <style name="SmallText" parent="TextAppearance.AppCompat.Small">
+    <item name="android:fontFamily">@font/asap</item>
+    <item name="autoSizeTextType">uniform</item>
+
+    <item name="android:typeface">sans</item>
     <item name="android:textAppearance">@android:style/TextAppearance.Small</item>
   </style>
 
   <style name="ErrorText" parent="TextAppearance.AppCompat.Small">
     <item name="android:textAppearance">@android:style/TextAppearance.Small</item>
+    <item name="android:fontFamily">@font/asap</item>
+    <item name="android:typeface">serif</item>
+    <item name="fontStyle">italic</item>
+    <item name="autoSizeTextType">uniform</item>
     <item name="android:color">@color/colorError</item>
     <item name="errorTextColor">@color/colorError</item>
   </style>
@@ -155,6 +190,9 @@
   <style name="textViewRight" parent="Widget.MaterialComponents.TextView">
     <item name="android:layout_gravity">end</item>
     <item name="android:textSize">12sp</item>
+    <item name="android:fontFamily">@font/asap</item>
+    <item name="android:typeface">sans</item>
+    <item name="autoSizeTextType">uniform</item>
     <item name="android:paddingRight">@dimen/spacing_8dp</item>
     <item name="android:layout_marginRight">@dimen/spacing_8dp</item>
     <item name="android:layout_width">wrap_content</item>
@@ -165,6 +203,9 @@
     <item name="android:textAppearance">?attr/textAppearanceListItem</item>
     <item name="android:layout_weight">0.5</item>
     <item name="android:layout_width">0dp</item>
+    <item name="android:fontFamily">@font/asap</item>
+    <item name="android:typeface">sans</item>
+    <item name="autoSizeTextType">uniform</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:padding">@dimen/spacing_8dp</item>
   </style>
@@ -176,6 +217,7 @@
     <item name="colorPrimary">@color/colorPrimary</item>
     <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
     <item name="colorAccent">@color/colorAccent</item>
+
     <item name="android:windowBackground">@color/colorBackground</item>
     <!-- Add these -->
     <item name="materialCalendarStyle">@style/Widget.MaterialComponents.MaterialCalendar</item>
@@ -189,11 +231,15 @@
   <style name="AppCard" parent="Widget.MaterialComponents.CardView">
     <item name="background">@color/background</item>
     <item name="cornerSize">2dp</item>
+    <item name="android:fontFamily">@font/asap</item>
+    <item name="android:typeface">sans</item>
     <item name="cardElevation">8dp</item>
     <item name="android:minHeight">@dimen/spacing_16dp</item>
   </style>
 
   <style name="AppTheme.TabLayout" parent="Widget.MaterialComponents.TabLayout.Colored">
+    <item name="android:fontFamily">@font/asap</item>
+    <item name="android:typeface">sans</item>
     <item name="tabIndicatorColor">@color/colorAccent</item>
   </style>
 

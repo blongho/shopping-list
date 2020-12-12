@@ -59,6 +59,7 @@
         android:id="@+id/navigation_privacy_policy"
         android:icon="@drawable/ic_privacy"
         android:onClick="privacyPolicy"
+
         android:title="@string/menu_privacy_policy" />
       <item
         android:id="@+id/terms_of_service"

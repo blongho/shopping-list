@@ -41,33 +41,36 @@
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="0.1"
-          android:checked="@={item.bought}"
-           />
+          android:checked="@={item.bought}" />
 
         <com.google.android.material.textview.MaterialTextView
           android:id="@+id/item_name"
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="0.6"
+          android:autoSizeTextType="uniform"
+          android:autoSizeMinTextSize="10sp"
+          android:autoSizeMaxTextSize="100sp"
+          android:autoSizeStepGranularity="1sp"
           android:ellipsize="end"
+          android:fontFamily="@font/asap"
           android:gravity="start"
-          app:autoSizeTextType="uniform"
           android:maxLines="1"
           android:text="@{item.name, default=@string/item_name}"
           android:textAlignment="textStart"
-          android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+          android:textAppearance="@style/TextAppearance.AppCompat.Large"
+          android:typeface="normal" />
 
         <com.google.android.material.textview.MaterialTextView
           android:id="@+id/item_menu"
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_weight="0.3"
-          android:textSize="12sp"
-          app:autoSizeTextType="uniform"
           android:drawableEnd="@drawable/ic_more_vertical"
           android:text="@{AppUtils.formatCurrency(context,item.cost)}"
           android:textAlignment="viewEnd"
-         />
+          android:textAppearance="@style/SmallText"
+          app:autoSizeTextType="uniform" />
 
       </LinearLayout>
 
@@ -79,10 +82,10 @@
         <com.google.android.material.textview.MaterialTextView
           android:id="@+id/item_description"
           android:layout_width="match_parent"
-          app:autoSizeTextType="uniform"
           android:layout_height="wrap_content"
           android:text="@{item.description, default=@string/item_description}"
-          android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+          android:textAppearance="@style/SmallText"
+          app:autoSizeTextType="uniform" />
       </LinearLayout>
     </LinearLayout>
   </com.google.android.material.card.MaterialCardView>
