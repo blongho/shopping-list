@@ -6,7 +6,7 @@
 
     <import type="android.view.View" />
 
-    <import type="com.blongho.shoppinglist.util.AppUtils" />
+    <import type="com.blongho.shoppinglist.util.Utils" />
 
     <variable
       name="item"
@@ -67,7 +67,7 @@
           android:layout_height="wrap_content"
           android:layout_weight="0.3"
           android:drawableEnd="@drawable/ic_more_vertical"
-          android:text="@{AppUtils.formatCurrency(context,item.cost)}"
+          android:text="@{Utils.formatCurrency(context,item.cost)}"
           android:textAlignment="viewEnd"
           android:textAppearance="@style/SmallText"
           app:autoSizeTextType="uniform" />

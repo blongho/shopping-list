@@ -9,7 +9,7 @@
 
     <import type="android.view.View" />
 
-    <import type="com.blongho.shoppinglist.util.AppUtils" />
+    <import type="com.blongho.shoppinglist.util.Utils" />
   </data>
 
   <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
@@ -60,13 +60,13 @@
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/shopping_list_estimated_cost"
         style="@style/MyMaterialTextFull"
-        android:text="@{@string/shopping_list_estimated_cost(AppUtils.formatCurrency(context, shoppingList.cost)), default=0.0}"
+        android:text="@{@string/shopping_list_estimated_cost(Utils.formatCurrency(context, shoppingList.cost)), default=0.0}"
         android:visibility="@{shoppingList.cost == 0? View.GONE: View.VISIBLE}" />
 
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/shopping_list_last_updated"
         style="@style/MyMaterialTextFull"
-        android:text="@{shoppingList.updatedAt != null? @string/shopping_list_completed_on(AppUtils.dateTimeFormatter(shoppingList.updatedAt)): @string/empty}"
+        android:text="@{shoppingList.updatedAt != null? @string/shopping_list_completed_on(Utils.dateTimeFormatter(shoppingList.updatedAt)): @string/empty}"
         android:visibility="@{shoppingList.completed?View.VISIBLE:View.GONE}" />
     </LinearLayout>
   </com.google.android.material.card.MaterialCardView>

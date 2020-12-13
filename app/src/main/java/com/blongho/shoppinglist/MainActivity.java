@@ -29,10 +29,10 @@ import androidx.navigation.ui.NavigationUI;
 import com.blongho.shoppinglist.databinding.ActivityMainBinding;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.util.AppUtils;
-import com.blongho.shoppinglist.util.AppUtils.LoadImageFromBitmapAsync;
 import com.blongho.shoppinglist.util.LoadingDialog;
 import com.blongho.shoppinglist.util.PreferenceUtil;
+import com.blongho.shoppinglist.util.Utils;
+import com.blongho.shoppinglist.util.Utils.LoadImageFromBitmapAsync;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.gms.ads.AdListener;
 import com.google.android.gms.ads.InterstitialAd;
@@ -84,7 +84,7 @@ public class MainActivity extends AppCompatActivity {
     adsUtil = new AdsUtil(mainBinding.adsContainer, this);
     initAds();
     loadingDialog.close();
-    AppUtils.requestReview(MainActivity.this);
+    Utils.requestReview(MainActivity.this);
     showInterstitial();
     updateUserProfile();
   }
@@ -116,7 +116,7 @@ public class MainActivity extends AppCompatActivity {
     buffer.append(" </string-array>");
     AppUtils.writeToFile(buffer.toString(), "currencies.xml", this);
     System.out.println(buffer.toString());*/
-    AppUtils.setLocaleDefault(this);
+    Utils.setLocaleDefault(this);
     //AppLogger.info(TAG, locale.toLanguageTag());
   }
 
@@ -129,6 +129,7 @@ public class MainActivity extends AppCompatActivity {
         R.id.navigation_fragment_shopping_list_details,
         R.id.navigation_about)
         .setDrawerLayout(drawer)
+        .setOpenableLayout(drawer)
         .build();
     NavigationView navigationView = mainBinding.navView;
     NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
@@ -301,7 +302,7 @@ public class MainActivity extends AppCompatActivity {
     final String appName = getString(R.string.app_name);
     intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.contact_from_shopping_list, appName));
     intent.putExtra(Intent.EXTRA_TEXT,
-        getString(R.string.prompt_leave_device_info, AppUtils.getDeviceInfo()));
+        getString(R.string.prompt_leave_device_info, Utils.getDeviceInfo()));
     try {
       startActivity(intent);
     } catch (Exception exception) {
@@ -312,7 +313,7 @@ public class MainActivity extends AppCompatActivity {
 
   public void privacyPolicy(MenuItem item) {
 
-    if (AppUtils.isNetworkAvailable(getApplicationContext())) {
+    if (Utils.isNetworkAvailable(getApplicationContext())) {
       setUpNetwork();
       // Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT).show();
     } else {
@@ -448,7 +449,7 @@ public class MainActivity extends AppCompatActivity {
   }
 
   public void termsOfService(MenuItem item) {
-    if (AppUtils.isNetworkAvailable(getApplicationContext())) {
+    if (Utils.isNetworkAvailable(getApplicationContext())) {
       setUpNetwork();
       //Snackbar.make(drawer, getString(R.string.error_offline), Snackbar.LENGTH_SHORT).show();
     } else {

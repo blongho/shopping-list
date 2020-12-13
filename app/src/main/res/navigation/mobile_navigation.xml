@@ -10,7 +10,7 @@
     android:id="@+id/navigation_shopping_list_items"
     android:name="com.blongho.shoppinglist.fragment.ListItemsFragment"
     android:label="@string/title_item_list"
-    tools:layout="@layout/layout_fragment_shopping_list_items">
+    tools:layout="@layout/fragment_shopping_list_items">
 
     <action
       android:id="@+id/action_navigation_shopping_list_items_to_navigation_shopping_list_gallery"
@@ -32,7 +32,7 @@
     android:id="@+id/navigation_edit_item"
     android:name="com.blongho.shoppinglist.fragment.EditItemFragment"
     android:label="@string/title_edit_item"
-    tools:layout="@layout/layout_fragment_edit_item">
+    tools:layout="@layout/fragment_edit_item">
     <action
       android:id="@+id/action_navigation_edit_item_to_navigation_shopping_list_items"
       app:destination="@id/navigation_shopping_list_items" />
@@ -44,7 +44,7 @@
     android:id="@+id/navigation_create_shopping_list"
     android:name="com.blongho.shoppinglist.fragment.CreateShoppingListFragment"
     android:label="@string/app_name"
-    tools:layout="@layout/layout_fragment_create_shopping_list">
+    tools:layout="@layout/fragment_create_shopping_list">
 
     <action
       android:id="@+id/action_navigation_create_shopping_list_to_shoppingListGalleryFragment"
@@ -98,7 +98,7 @@
     android:id="@+id/navigation_shopping_list_gallery"
     android:name="com.blongho.shoppinglist.fragment.ShoppingListFragment"
     android:label="@string/title_shopping_lists"
-    tools:layout="@layout/layout_fragment_shopping_list_gallery">
+    tools:layout="@layout/fragment_shopping_list_gallery">
     <action
       android:id="@+id/action_shoppingListGalleryFragment_to_navigation_create_shopping_list"
       app:destination="@id/navigation_create_shopping_list"
@@ -275,4 +275,17 @@
     app:exitAnim="@anim/fragment_open_exit"
     app:popEnterAnim="@anim/fragment_open_enter"
     app:popExitAnim="@anim/fragment_open_exit" />
+  <fragment
+    android:id="@+id/navigation_authentication_root"
+    android:name="com.blongho.shoppinglist.fragment.AuthenticationFragment"
+    android:label="@string/app_name"
+    tools:layout="@layout/fragment_authentication_root" />
+  <fragment
+    android:id="@+id/navigation_sign_up"
+    android:name="com.blongho.shoppinglist.fragment.SignUpFragment"
+    android:label="@string/sign_up" />
+  <fragment
+    android:id="@+id/navigation_sign_in"
+    android:name="com.blongho.shoppinglist.fragment.SignInFragment"
+    android:label="@string/sign_in" />
 </navigation>

@@ -11,7 +11,7 @@ import androidx.room.PrimaryKey;
 import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.BR;
 import com.blongho.shoppinglist.R;
-import com.blongho.shoppinglist.util.AppUtils;
+import com.blongho.shoppinglist.util.Utils;
 import java.util.Date;
 import java.util.List;
 
@@ -248,7 +248,7 @@ public class ShoppingList extends BaseModel {
     builder.append(name);
     builder.append(", ");
     builder.append(resources
-        .getString(R.string.shopping_list_budget, AppUtils.formatCurrency(context, budget)));
+        .getString(R.string.shopping_list_budget, Utils.formatCurrency(context, budget)));
     builder.append(" ");
     if (items.isEmpty()) {
       builder.append(", ").append(resources.getString(R.string.shopping_list_empty, ""))
@@ -263,7 +263,7 @@ public class ShoppingList extends BaseModel {
           .append(", ")
           .append(resources.getString(R.string.estimated_cost))
           .append(" = ")
-          .append(AppUtils.formatCurrency(context, cost))
+          .append(Utils.formatCurrency(context, cost))
           .append("\n\n");
       int idx = 0;
       final List<Item> sorted =

@@ -9,7 +9,7 @@
       name="user"
       type="com.blongho.shoppinglist.model.User" />
 
-    <import type="com.blongho.shoppinglist.util.AppUtils"/>
+    <import type="com.blongho.shoppinglist.util.Utils"/>
     <variable
       name="fragment"
       type="com.blongho.shoppinglist.fragment.CreateShoppingListFragment" />

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools">
+
+  <data>
+
+    <variable
+      name="user"
+      type="com.blongho.shoppinglist.model.User" />
+  </data>
+
+
+  <LinearLayout
+    android:id="@+id/navigation_sign_in"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="@dimen/spacing_16dp"
+    android:orientation="vertical"
+    tools:context=".fragment.SignInFragment">
+
+
+    <ImageView
+      android:id="@+id/icon"
+      android:layout_width="@dimen/spacing_32dp"
+      android:layout_height="@dimen/spacing_32dp"
+      android:layout_gravity="center_horizontal"
+      android:contentDescription="@string/app_name"
+      android:src="@mipmap/ic_launcher_round" />
+
+
+    <com.google.android.material.textfield.TextInputLayout
+      android:id="@+id/email_parent"
+      style="@style/MyTextInputLayout"
+      android:hint="@string/prompt_email">
+
+      <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/email"
+        style="@style/MyTextInputEditText"
+        android:ellipsize="end"
+        android:inputType="textEmailAddress"
+        android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+      android:id="@+id/password_parent"
+      style="@style/MyTextInputLayout"
+      android:hint="@string/prompt_password"
+      app:passwordToggleEnabled="true">
+
+      <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/password"
+        style="@style/MyTextInputEditText"
+        android:ellipsize="end"
+
+        android:inputType="textPassword"
+        android:maxLines="1" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+
+    <Button
+      android:id="@+id/buttonSignIn"
+      style="@style/MyButtonFullWidth"
+      android:text="@string/sign_in" />
+
+    <TextView
+      style="@style/MyMaterialTextFull"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_gravity="center_horizontal"
+      android:layout_marginTop="@dimen/spacing_16dp"
+      android:gravity="center_horizontal"
+      android:text="@string/or"
+      android:textAlignment="center"
+      android:textSize="18sp" />
+
+
+    <com.google.android.gms.common.SignInButton
+      android:id="@+id/google_button"
+      android:layout_width="200dip"
+      android:layout_height="wrap_content"
+      android:layout_gravity="center_horizontal"
+      android:layout_marginTop="30dp"
+
+      android:layout_marginBottom="30dp" />
+
+    <com.facebook.login.widget.LoginButton
+      android:id="@+id/facebook_button"
+      android:layout_width="200dip"
+      android:layout_height="wrap_content"
+      android:layout_gravity="center_horizontal"
+      android:layout_marginBottom="30dp" />
+
+    <ProgressBar
+      android:id="@+id/progressBar"
+      android:layout_width="30dp"
+      android:layout_height="30dp"
+      android:layout_gravity="center|bottom"
+      android:layout_marginBottom="20dp"
+      android:visibility="gone" />
+  </LinearLayout>
+</layout>

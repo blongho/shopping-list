@@ -88,17 +88,16 @@
     <item name="autoSizeTextType">uniform</item>
 
     <item name="android:hapticFeedbackEnabled">true</item>
-    <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>>
+    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault</item>
     <item name="boxBackgroundColor">@color/background</item>
   </style>
 
   <style name="MyTextInputEditText" parent="Widget.MaterialComponents.TextView">
-    <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>
+    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault</item>
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:hint">@string/empty</item>
     <item name="autoSizeTextType">uniform</item>
-
     <item name="android:hapticFeedbackEnabled">true</item>
     <item name="android:fontFamily">@font/asap</item>
     <item name="android:typeface">sans</item>
@@ -106,7 +105,7 @@
   </style>
 
   <style name="MyButtonFullWidth" parent="Widget.MaterialComponents.Button">
-    <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>
+    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault</item>
     <item name="android:padding">@dimen/spacing_8dp</item>
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
@@ -114,17 +113,15 @@
     <item name="android:fontFamily">@font/asap</item>
     <item name="android:typeface">sans</item>
     <item name="autoSizeTextType">uniform</item>
-
     <item name="backgroundColor">@color/colorSecondary</item>
     <item name="android:clickable">true</item>
     <item name="elevation">@dimen/spacing_2dp</item>
     <item name="android:textAlignment">center</item>
     <item name="android:gravity">start</item>
-    <item name="android:layout_margin">@dimen/spacing_16dp</item>
   </style>
 
   <style name="MyButtonHalfWidth" parent="Widget.MaterialComponents.Button">
-    <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>
+    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault</item>
     <item name="android:padding">@dimen/spacing_8dp</item>
     <item name="android:layout_width">0dp</item>
     <item name="backgroundTint">@color/colorSecondary</item>
@@ -144,12 +141,11 @@
   </style>
 
   <style name="MyMaterialTextFull" parent="Widget.MaterialComponents.TextView">
-    <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>
+    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault</item>
     <item name="android:layout_width">match_parent</item>
     <item name="android:fontFamily">@font/asap</item>
     <item name="android:typeface">sans</item>
     <item name="autoSizeTextType">uniform</item>
-
     <item name="android:layout_height">wrap_content</item>
     <item name="android:padding">@dimen/spacing_1dp</item>
   </style>
@@ -159,7 +155,7 @@
     <item name="android:layout_width">0dp</item>
     <item name="android:fontFamily">@font/asap</item>
     <item name="android:typeface">sans</item>
-    <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>
+    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:padding">@dimen/spacing_2dp</item>
     <item name="android:layout_weight">1</item>
@@ -200,7 +196,7 @@
   </style>
 
   <style name="textViewStyle" parent="Widget.MaterialComponents.TextView">
-    <item name="android:textAppearance">?attr/textAppearanceListItem</item>
+    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault</item>
     <item name="android:layout_weight">0.5</item>
     <item name="android:layout_width">0dp</item>
     <item name="android:fontFamily">@font/asap</item>

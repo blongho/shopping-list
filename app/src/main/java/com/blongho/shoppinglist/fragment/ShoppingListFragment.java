@@ -23,14 +23,13 @@ import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter.ShoppingListItemListener;
-import com.blongho.shoppinglist.database.remote.RemoteShoppingListRepository;
-import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListGalleryBinding;
+import com.blongho.shoppinglist.databinding.FragmentShoppingListGalleryBinding;
 import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.ShoppingListManager;
+import com.blongho.shoppinglist.util.Utils;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
@@ -46,7 +45,7 @@ public class ShoppingListFragment extends Fragment implements
   private static final String TAG = ShoppingListFragment.class.getSimpleName().toUpperCase();
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
-  private LayoutFragmentShoppingListGalleryBinding binding;
+  private FragmentShoppingListGalleryBinding binding;
   private ShoppingListManager listManager;
   private AdsUtil adsUtil;
   private ItemViewModel itemViewModel;
@@ -69,7 +68,7 @@ public class ShoppingListFragment extends Fragment implements
   public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState) {
     // Inflate the layout for this fragment
-    binding = LayoutFragmentShoppingListGalleryBinding.inflate(inflater, container, false);
+    binding = FragmentShoppingListGalleryBinding.inflate(inflater, container, false);
     final RecyclerView recyclerView = binding.galleryRecycler;
     recyclerView.setItemAnimator(new DefaultItemAnimator());
     adapter = new ShoppingListGalleryAdapter();
@@ -234,7 +233,7 @@ public class ShoppingListFragment extends Fragment implements
         performDelete(shoppingList);
         break;
       case R.id.menu_shopping_list_share:
-        AppUtils.shareTextToOtherApps(requireContext(), shoppingList.printable(requireContext()),
+        Utils.shareTextToOtherApps(requireContext(), shoppingList.printable(requireContext()),
             requireContext().getString(R.string.title_share_shopping_list_with_friends,
                 shoppingList.getName()));
         break;

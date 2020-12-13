@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-  xmlns:bind="http://schemas.android.com/apk/res-auto"
-  xmlns:tools="http://schemas.android.com/tools">
+  xmlns:bind="http://schemas.android.com/apk/res-auto">
 
   <data>
 
     <variable
-      name="user"
-      type="com.blongho.shoppinglist.model.User" />
+      name="currentList"
+      type="com.blongho.shoppinglist.model.ShoppingList" />
+
+    <variable
+      name="item"
+      type="com.blongho.shoppinglist.model.Item" />
   </data>
 
-  <FrameLayout
-    android:id="@+id/navigation_user_profile"
+  <FrameLayout xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_margin="@dimen/spacing_16dp"
-    tools:context=".fragment.UserProfileFragment">
+    tools:context=".fragment.EditItemFragment">
 
     <LinearLayout
       android:layout_width="match_parent"
@@ -26,14 +27,15 @@
         android:id="@+id/ads_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_margin="@dimen/spacing_16dp"
         android:orientation="vertical" />
 
       <include
-        android:id="@+id/layout_user_profile"
-        layout="@layout/layout_user_profile"
-        bind:user="@{user}" />
+        android:id="@+id/navigation_edit_item"
+        layout="@layout/item_edit_details"
+        bind:currentList="@{currentList}"
+        bind:item="@{item}" />
     </LinearLayout>
-
-
   </FrameLayout>
 </layout>

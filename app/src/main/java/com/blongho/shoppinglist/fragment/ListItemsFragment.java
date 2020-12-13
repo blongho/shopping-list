@@ -33,7 +33,7 @@ import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterListItems;
 import com.blongho.shoppinglist.controller.ShoppingListController;
-import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListItemsBinding;
+import com.blongho.shoppinglist.databinding.FragmentShoppingListItemsBinding;
 import com.blongho.shoppinglist.interfaces.ItemClickListener;
 import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
 import com.blongho.shoppinglist.model.Item;
@@ -41,10 +41,10 @@ import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.ItemManager;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.util.UnifiedAdsUtil;
+import com.blongho.shoppinglist.util.Utils;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
@@ -69,7 +69,7 @@ public class ListItemsFragment extends Fragment implements
   private AdapterListItems adapterItem;
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
-  private LayoutFragmentShoppingListItemsBinding binding;
+  private FragmentShoppingListItemsBinding binding;
   private LinearLayout innerAdsContainer;
   private AdsUtil adsUtil;
   private ShoppingListController listController;
@@ -137,7 +137,7 @@ public class ListItemsFragment extends Fragment implements
 
   public View onCreateView(@NonNull LayoutInflater inflater,
       ViewGroup container, Bundle savedInstanceState) {
-    binding = LayoutFragmentShoppingListItemsBinding.inflate(inflater, container, false);
+    binding = FragmentShoppingListItemsBinding.inflate(inflater, container, false);
     final RecyclerView recyclerView = binding.recyclerInclude.recyclerView;
     adapterItem = new AdapterListItems();
     adapterItem.setListener(this);
@@ -283,7 +283,7 @@ public class ListItemsFragment extends Fragment implements
   public boolean onOptionsItemSelected(@NonNull final MenuItem item) {
     final int id = item.getItemId();
     if (id == R.id.menu_shopping_list_share) {
-      AppUtils.shareTextToOtherApps(requireContext(),
+      Utils.shareTextToOtherApps(requireContext(),
           binding.getShoppingList().printable(requireContext()),
           requireContext().getString(R.string.title_share_shopping_list_with_friends,
               binding.getShoppingList().getName()));

@@ -10,7 +10,7 @@ import androidx.room.Index;
 import androidx.room.PrimaryKey;
 import com.blongho.shoppinglist.BR;
 import com.blongho.shoppinglist.R;
-import com.blongho.shoppinglist.util.AppUtils;
+import com.blongho.shoppinglist.util.Utils;
 
 /**
  * An Item can be in one or more Shopping List An Item has a unique name An Item has properties
@@ -277,7 +277,7 @@ public class Item extends BaseModel {
     return name + (!description.isEmpty() ? " (" + description
         + "), " : " ") + res.getString(R.string.quantity) + "=" + quantity
         + ", " + res.getString(R.string.estimated_cost) + "= "
-        + (cost == 0 ? res.getString(R.string.unknown) : AppUtils.formatCurrency(context, cost))
+        + (cost == 0 ? res.getString(R.string.unknown) : Utils.formatCurrency(context, cost))
         + ".";
   }
 

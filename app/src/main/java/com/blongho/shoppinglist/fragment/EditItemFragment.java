@@ -22,7 +22,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
-import com.blongho.shoppinglist.databinding.LayoutFragmentEditItemBinding;
+import com.blongho.shoppinglist.databinding.FragmentEditItemBinding;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
@@ -33,7 +33,7 @@ public class EditItemFragment extends Fragment implements
 
   public static final String CURRENT_ITEM = "current_item";
   private static final String TAG = Class.class.getSimpleName().toUpperCase();
-  private LayoutFragmentEditItemBinding binding;
+  private FragmentEditItemBinding binding;
   private ItemViewModel itemViewModel;
   private ShoppingListViewModel listViewModel;
   private AdsUtil adsUtil;
@@ -87,7 +87,7 @@ public class EditItemFragment extends Fragment implements
   public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState) {
     // Inflate the layout for this fragment
-    binding = LayoutFragmentEditItemBinding.inflate(inflater, container, false);
+    binding = FragmentEditItemBinding.inflate(inflater, container, false);
     adsUtil = new AdsUtil(binding.adsContainer, requireContext());
     // return root;
     return binding.getRoot();

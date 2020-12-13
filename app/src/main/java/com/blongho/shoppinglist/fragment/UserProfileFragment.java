@@ -28,12 +28,12 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import androidx.navigation.fragment.NavHostFragment;
 import com.blongho.shoppinglist.R;
-import com.blongho.shoppinglist.databinding.LayoutFragmentUserProfileBinding;
+import com.blongho.shoppinglist.databinding.FragmentUserProfileBinding;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.util.AppUtils;
-import com.blongho.shoppinglist.util.AppUtils.LoadImageFromBitmapAsync;
 import com.blongho.shoppinglist.util.LoadingDialog;
+import com.blongho.shoppinglist.util.Utils;
+import com.blongho.shoppinglist.util.Utils.LoadImageFromBitmapAsync;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.bumptech.glide.Glide;
 import es.dmoral.toasty.Toasty;
@@ -61,7 +61,7 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
           .navigate(R.id.action_global_shoppingListGalleryFragment);
     }
   };
-  private LayoutFragmentUserProfileBinding binding;
+  private FragmentUserProfileBinding binding;
   private UserViewModel userViewModel;
   private Uri outputFileUri;
   private ImageView imageView;
@@ -99,7 +99,7 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
           final Bitmap bitmap = BitmapFactory.decodeFile(selectedImageUri.getPath(), options);
           //imageView.setImageBitmap(bitmap);
           Glide.with(requireContext()).load(bitmap).into(imageView);
-          AppUtils.saveBitmap(bitmap);
+          Utils.saveBitmap(bitmap);
         } else {
           selectedImageUri = data == null ? null : data.getData();
           AppLogger.debug(TAG, selectedImageUri.getLastPathSegment());
@@ -113,7 +113,7 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
                 requireContext().getContentResolver().openInputStream(selectedImageUri);
             final Bitmap bitmap = BitmapFactory.decodeStream(input);
             Glide.with(requireContext()).load(bitmap).into(imageView);
-            AppUtils.saveBitmap(bitmap);
+            Utils.saveBitmap(bitmap);
           } catch (FileNotFoundException e) {
             e.printStackTrace();
           }
@@ -145,7 +145,7 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
   public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState) {
     // Inflate the layout for this fragment
-    binding = LayoutFragmentUserProfileBinding.inflate(inflater, container, false);
+    binding = FragmentUserProfileBinding.inflate(inflater, container, false);
     adsUtil = new AdsUtil(binding.adsContainer, requireContext());
     return binding.getRoot();
   }

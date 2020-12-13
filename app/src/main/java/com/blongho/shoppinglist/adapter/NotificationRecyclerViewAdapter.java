@@ -25,7 +25,7 @@ public class NotificationRecyclerViewAdapter extends
   @Override
   public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
     View view = LayoutInflater.from(parent.getContext())
-        .inflate(R.layout.layout_notification, parent, false);
+        .inflate(R.layout.fragment_notification, parent, false);
     return new ViewHolder(view);
   }
 

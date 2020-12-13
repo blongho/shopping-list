@@ -21,7 +21,7 @@ import androidx.navigation.Navigation;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.controller.ShoppingListController;
-import com.blongho.shoppinglist.databinding.LayoutFragmentCreateShoppingListBinding;
+import com.blongho.shoppinglist.databinding.FragmentCreateShoppingListBinding;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
@@ -35,7 +35,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
 
   public static final String EDITABLE_LIST = "list_to_edit";
   private static final String TAG = CreateShoppingListFragment.class.getSimpleName().toUpperCase();
-  private LayoutFragmentCreateShoppingListBinding binding;
+  private FragmentCreateShoppingListBinding binding;
   private final TextWatcher listNameWatcher = new TextWatcher() {
     @Override
     public void beforeTextChanged(final CharSequence s, final int start, final int count,
@@ -87,7 +87,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
   public View onCreateView(@NonNull final LayoutInflater inflater,
       @Nullable final ViewGroup container,
       @Nullable final Bundle savedInstanceState) {
-    binding = LayoutFragmentCreateShoppingListBinding
+    binding = FragmentCreateShoppingListBinding
         .inflate(inflater, container, false);
     binding.setFragment(this);
     binding.setShoppingList(new ShoppingList());

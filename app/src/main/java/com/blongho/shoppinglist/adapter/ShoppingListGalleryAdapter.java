@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.blongho.shoppinglist.BR;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter.ShoppingListViewHolder;
-import com.blongho.shoppinglist.databinding.LayoutShoppingListGalleryItemBinding;
+import com.blongho.shoppinglist.databinding.ShoppingListGalleryItemViewBinding;
 import com.blongho.shoppinglist.model.ShoppingList;
 
 public class ShoppingListGalleryAdapter extends ListAdapter<ShoppingList, ShoppingListViewHolder> {
@@ -41,7 +41,7 @@ public class ShoppingListGalleryAdapter extends ListAdapter<ShoppingList, Shoppi
   @Override
   public ShoppingListViewHolder onCreateViewHolder(@NonNull final ViewGroup parent,
       final int viewType) {
-    LayoutShoppingListGalleryItemBinding itemBinding = LayoutShoppingListGalleryItemBinding
+    ShoppingListGalleryItemViewBinding itemBinding = ShoppingListGalleryItemViewBinding
         .inflate(LayoutInflater.from(parent.getContext()), parent, false);
     return new ShoppingListViewHolder(itemBinding);
   }
@@ -95,9 +95,9 @@ public class ShoppingListGalleryAdapter extends ListAdapter<ShoppingList, Shoppi
 
   static class ShoppingListViewHolder extends RecyclerView.ViewHolder {
 
-    private final LayoutShoppingListGalleryItemBinding itemBinding;
+    private final ShoppingListGalleryItemViewBinding itemBinding;
 
-    ShoppingListViewHolder(@NonNull final LayoutShoppingListGalleryItemBinding itemBinding) {
+    ShoppingListViewHolder(@NonNull final ShoppingListGalleryItemViewBinding itemBinding) {
       super(itemBinding.getRoot());
       this.itemBinding = itemBinding;
     }

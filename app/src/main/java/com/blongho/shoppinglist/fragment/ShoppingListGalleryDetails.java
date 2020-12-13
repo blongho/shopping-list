@@ -130,7 +130,7 @@ public class ShoppingListGalleryDetails extends Fragment {
     }
   }
 
-  public static class ZoomOutPageTransformer implements ViewPager.PageTransformer {
+  public final  static class ZoomOutPageTransformer implements ViewPager.PageTransformer {
 
     private static final float MIN_SCALE = 0.85f;
     private static final float MIN_ALPHA = 0.5f;
@@ -181,7 +181,7 @@ public class ShoppingListGalleryDetails extends Fragment {
   }
 
   @RequiresApi(21)
-  private static class DepthPageTransformer implements ViewPager.PageTransformer {
+public static class DepthPageTransformer implements ViewPager.PageTransformer {
 
     private static final float MIN_SCALE = 0.75f;
 

@@ -17,16 +17,16 @@ import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.databinding.FragmentAuthBinding;
 import com.blongho.shoppinglist.model.User;
-import com.blongho.shoppinglist.util.AppUtils;
+import com.blongho.shoppinglist.util.Utils;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
 
 public class AuthFragment extends Fragment {
 
-  private static final String TAG = AuthFragment.class.getSimpleName().toUpperCase();
-  private FragmentAuthBinding binding;
+  private static final String TAG = AuthFragment.class.getSimpleName();
   private UserViewModel userViewModel;
+  private FragmentAuthBinding binding;
 
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
@@ -64,15 +64,15 @@ public class AuthFragment extends Fragment {
 
   void createUser(final String email, final String password) {
     boolean valid = false;
-    if (!AppUtils.isValidEmail(email)) {
+    if (!Utils.isValidEmail(email)) {
       final String emailError = getString(R.string.invalid_email);
       binding.emailInput.setError(emailError);
     }
-    if (!AppUtils.isValidPassword(password)) {
+    if (!Utils.isValidPassword(password)) {
       final String pwdError = getString(R.string.invalid_password);
       binding.passwordInput.setError(pwdError);
     }
-    if (AppUtils.isValidPassword(password) && AppUtils.isValidEmail(email)) {
+    if (Utils.isValidPassword(password) && Utils.isValidEmail(email)) {
       valid = true;
     }
     if (!valid) {

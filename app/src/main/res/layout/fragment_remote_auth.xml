@@ -56,7 +56,6 @@
             android:id="@+id/fieldEmail"
             style="@style/MyTextInputEditText"
             android:ellipsize="end"
-            android:drawableEnd="@android:drawable/ic_dialog_email"
             android:inputType="textEmailAddress"
             android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -141,7 +140,7 @@
           style="@style/MyButtonFullWidth"
           android:layout_margin="@dimen/zero"
           android:drawableStart="@drawable/common_google_signin_btn_icon_light_normal"
-          android:text="@string/continue_with_facebook" />
+          android:text="@string/sign_in_with_facebook" />
       </LinearLayout>
       <ProgressBar
         android:id="@+id/progressbar"

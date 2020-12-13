@@ -13,8 +13,8 @@ import androidx.preference.SwitchPreference;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.PreferenceUtil;
+import com.blongho.shoppinglist.util.Utils;
 
 public class SettingsFragment extends PreferenceFragmentCompat {
 
@@ -127,7 +127,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
   private void update(final String lang) {
     EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_LANGUAGE, lang);
-    AppUtils.setLocaleDefault(requireContext());
+    Utils.setLocaleDefault(requireContext());
     Activity activity = requireActivity();
     new Handler(Looper.getMainLooper()).post(activity::recreate);
   }

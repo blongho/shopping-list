@@ -24,14 +24,14 @@ import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter.ShoppingListItemListener;
-import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListGalleryBinding;
+import com.blongho.shoppinglist.databinding.FragmentShoppingListGalleryBinding;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.ShoppingListManager;
+import com.blongho.shoppinglist.util.Utils;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
@@ -43,7 +43,7 @@ public class CompetedListFragment extends Fragment implements
 
   private static final String TAG = CompetedListFragment.class.getSimpleName().toUpperCase();
   private ShoppingListViewModel listViewModel;
-  private LayoutFragmentShoppingListGalleryBinding binding;
+  private FragmentShoppingListGalleryBinding binding;
   private AdsUtil adsUtil;
   private ItemViewModel itemViewModel;
   private ShoppingListGalleryAdapter adapter;
@@ -58,18 +58,22 @@ public class CompetedListFragment extends Fragment implements
   @Override
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    listViewModel = new ViewModelProvider.AndroidViewModelFactory((Application)requireContext()).create(ShoppingListViewModel.class);
+    listViewModel = new ViewModelProvider.AndroidViewModelFactory((Application) requireContext())
+        .create(ShoppingListViewModel.class);
 
-    listViewModel = new ViewModelProvider((ViewModelStoreOwner) requireActivity()).get(ShoppingListViewModel.class);
-    itemViewModel = new ViewModelProvider((ViewModelStoreOwner) requireActivity()).get(ItemViewModel.class);
-    userViewModel = new ViewModelProvider((ViewModelStoreOwner) requireActivity()).get(UserViewModel.class);
+    listViewModel = new ViewModelProvider((ViewModelStoreOwner) requireActivity())
+        .get(ShoppingListViewModel.class);
+    itemViewModel = new ViewModelProvider((ViewModelStoreOwner) requireActivity())
+        .get(ItemViewModel.class);
+    userViewModel = new ViewModelProvider((ViewModelStoreOwner) requireActivity())
+        .get(UserViewModel.class);
   }
 
   @Override
   public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState) {
     // Inflate the layout for this fragment
-    binding = LayoutFragmentShoppingListGalleryBinding.inflate(inflater, container, false);
+    binding = FragmentShoppingListGalleryBinding.inflate(inflater, container, false);
     final RecyclerView recyclerView = binding.galleryRecycler;
     recyclerView.setItemAnimator(new DefaultItemAnimator());
     adapter = new ShoppingListGalleryAdapter();
@@ -162,7 +166,7 @@ public class CompetedListFragment extends Fragment implements
     if (id == R.id.menu_shopping_list_reopen) {
       resuse(shoppingList);
     } else if (id == R.id.menu_shopping_list_share) {
-      AppUtils.shareTextToOtherApps(requireContext(), shoppingList.printable(requireContext()),
+      Utils.shareTextToOtherApps(requireContext(), shoppingList.printable(requireContext()),
           requireContext().getString(R.string.title_share_shopping_list_with_friends,
               shoppingList.getName()));
     } else if (id == R.id.menu_shop_item_delete) {

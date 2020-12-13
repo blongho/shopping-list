@@ -6,7 +6,7 @@
 
     <import type="android.view.View" />
 
-    <import type="com.blongho.shoppinglist.util.AppUtils" />
+    <import type="com.blongho.shoppinglist.util.Utils" />
 
     <import type="android.content.Context" />
 
@@ -85,7 +85,7 @@
             android:layout_height="match_parent"
             android:checked="@={item.bought}"
             android:text="@string/complete"
-            android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault" />
         </LinearLayout>
 
         <LinearLayout
@@ -170,7 +170,7 @@
             android:layout_weight="1"
             android:focusable="false"
             android:inputType="numberDecimal"
-            android:text="@{AppUtils.formatCurrency(context, item.cost) , default=0.0}"
+            android:text="@{Utils.formatCurrency(context, item.cost) , default=0.0}"
             android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
         </LinearLayout>
 
@@ -194,7 +194,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@{item.createdAt != null? AppUtils.timeAgo(item.createdAt) : @string/empty}"
+            android:text="@{item.createdAt != null? Utils.timeAgo(item.createdAt) : @string/empty}"
             android:textAppearance="@style/TextAppearance.AppCompat.Small" />
         </LinearLayout>
 
@@ -218,7 +218,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@{item.updatedAt != null? AppUtils.timeAgo(item.updatedAt): @string/empty}"
+            android:text="@{item.updatedAt != null? Utils.timeAgo(item.updatedAt): @string/empty}"
             android:textAppearance="?android:attr/textAppearanceSmall" />
         </LinearLayout>
 

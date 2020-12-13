@@ -6,7 +6,7 @@ import android.content.Intent;
 import android.net.Uri;
 import androidx.core.content.ContextCompat;
 import com.blongho.shoppinglist.R;
-import com.blongho.shoppinglist.util.AppUtils;
+import com.blongho.shoppinglist.util.Utils;
 import com.danielstone.materialaboutlibrary.ConvenienceBuilder;
 import com.danielstone.materialaboutlibrary.MaterialAboutFragment;
 import com.danielstone.materialaboutlibrary.items.MaterialAboutActionItem;
@@ -31,7 +31,7 @@ public class AboutFragment extends MaterialAboutFragment {
   private MaterialAboutList createMaterialAboutList(final Context c) {
     Builder appCardBuilder = new Builder();
     final int beginning = 2020;
-    final int now = Integer.parseInt(AppUtils.currentYear().trim());
+    final int now = Integer.parseInt(Utils.currentYear().trim());
     String year = "";
     if (now > beginning) {
       year += beginning + " - " + now;

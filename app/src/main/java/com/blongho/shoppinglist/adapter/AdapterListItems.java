@@ -17,7 +17,7 @@ import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.BR;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterListItems.ItemHolder;
-import com.blongho.shoppinglist.databinding.LayoutItemViewBinding;
+import com.blongho.shoppinglist.databinding.ItemViewBinding;
 import com.blongho.shoppinglist.interfaces.ItemClickListener;
 import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
 import com.blongho.shoppinglist.model.Item;
@@ -142,7 +142,7 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
   @NonNull
   @Override
   public ItemHolder onCreateViewHolder(@NonNull final ViewGroup parent, final int viewType) {
-    LayoutItemViewBinding binding = LayoutItemViewBinding
+    ItemViewBinding binding = ItemViewBinding
         .inflate(LayoutInflater.from(parent.getContext()), parent, false);
     return new ItemHolder(binding);
   }
@@ -227,9 +227,9 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
   static class ItemHolder extends RecyclerView.ViewHolder {
 
     final Context context;
-    private final LayoutItemViewBinding itemViewBinding;
+    private final ItemViewBinding itemViewBinding;
 
-    ItemHolder(LayoutItemViewBinding binding) {
+    ItemHolder(ItemViewBinding binding) {
       super(binding.getRoot());
       context = binding.getRoot().getContext().getApplicationContext();
       this.itemViewBinding = binding;

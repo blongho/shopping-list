@@ -8,7 +8,7 @@
 
     <import type="android.view.View" />
 
-    <import type="com.blongho.shoppinglist.util.AppUtils" />
+    <import type="com.blongho.shoppinglist.util.Utils" />
 
     <variable
       name="shoppingList"
@@ -75,14 +75,14 @@
           android:layout_marginLeft="@dimen/spacing_8dp"
           android:layout_marginRight="@dimen/spacing_8dp"
           android:layout_weight="0.5"
-          android:text="@{AppUtils.formatCurrency(context, shoppingList.balance)}"
+          android:text="@{Utils.formatCurrency(context, shoppingList.balance)}"
           android:textAlignment="center"
           android:textAppearance="@android:style/TextAppearance.Large" />
       </LinearLayout>
 
       <include
         android:id="@+id/recycler_include"
-        layout="@layout/layout_item_recycler_view"
+        layout="@layout/item_recycler_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginBottom="@dimen/spacing_72dp"

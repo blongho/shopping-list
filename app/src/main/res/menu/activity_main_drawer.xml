@@ -47,7 +47,7 @@
         android:title="@string/action_settings" />
 <!--      android:id="@+id/navigation_user_profile"-->
       <item
-        android:id="@+id/navigation_remote_auth"
+        android:id="@+id/navigation_authentication_root"
         android:icon="@drawable/ic_person"
         android:title="@string/pref_title_user_profile" />
 

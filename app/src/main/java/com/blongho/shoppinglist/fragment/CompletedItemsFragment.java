@@ -22,15 +22,15 @@ import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterListItems;
-import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListCompletedItemsBinding;
+import com.blongho.shoppinglist.databinding.FragmentShoppingListCompletedItemsBinding;
 import com.blongho.shoppinglist.interfaces.ItemClickListener;
 import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.ItemManager;
 import com.blongho.shoppinglist.util.ShoppingListManager;
+import com.blongho.shoppinglist.util.Utils;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
@@ -45,7 +45,7 @@ public class CompletedItemsFragment extends Fragment implements
   private AdapterListItems adapterItems;
   private ShoppingListViewModel listViewModel;
   private UserViewModel userViewModel;
-  private LayoutFragmentShoppingListCompletedItemsBinding binding;
+  private FragmentShoppingListCompletedItemsBinding binding;
   private ItemViewModel itemViewModel;
   private ItemManager itemManager;
   private ShoppingListManager listManager;
@@ -62,7 +62,7 @@ public class CompletedItemsFragment extends Fragment implements
 
   public View onCreateView(@NonNull LayoutInflater inflater,
       ViewGroup container, Bundle savedInstanceState) {
-    binding = LayoutFragmentShoppingListCompletedItemsBinding.inflate(inflater, container, false);
+    binding = FragmentShoppingListCompletedItemsBinding.inflate(inflater, container, false);
     final RecyclerView recyclerView = binding.recyclerInclude.recyclerView;
 
     recyclerView
@@ -106,7 +106,7 @@ public class CompletedItemsFragment extends Fragment implements
               binding.metaContainer.setVisibility(View.GONE);
             } else {
               binding.completedItemCost
-                  .setText(AppUtils.formatCurrency(requireContext(), completedItemsCost));
+                  .setText(Utils.formatCurrency(requireContext(), completedItemsCost));
               binding.metaContainer.setVisibility(View.VISIBLE);
             }
           }
@@ -184,7 +184,7 @@ public class CompletedItemsFragment extends Fragment implements
   public boolean onOptionsItemSelected(@NonNull final MenuItem item) {
     final int id = item.getItemId();
     if (id == R.id.menu_shopping_list_share) {
-      AppUtils.shareTextToOtherApps(requireContext(),
+      Utils.shareTextToOtherApps(requireContext(),
           binding.getShoppingList().printable(requireContext()),
           requireContext().getString(R.string.title_share_shopping_list_with_friends,
               binding.getShoppingList().getName()));

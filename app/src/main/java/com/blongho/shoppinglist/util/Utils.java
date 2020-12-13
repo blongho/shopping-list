@@ -25,11 +25,13 @@ import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
+import com.blongho.shoppinglist.model.User;
 import com.bumptech.glide.Glide;
 import com.google.android.play.core.review.ReviewInfo;
 import com.google.android.play.core.review.ReviewManager;
 import com.google.android.play.core.review.ReviewManagerFactory;
 import com.google.android.play.core.tasks.Task;
+import com.google.firebase.auth.FirebaseUser;
 import es.dmoral.toasty.Toasty;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -45,9 +47,9 @@ import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class AppUtils {
+public class Utils {
 
-  private final static String TAG = AppUtils.class.getSimpleName().toUpperCase();
+  private final static String TAG = Utils.class.getSimpleName().toUpperCase();
 
   /**
    * Validate a password. Conditions for valid password <br>
@@ -82,29 +84,6 @@ public class AppUtils {
     return matcher.matches();
   }
 
-  /* public static String generateKey(final String key, final int length) {
-     final String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
-     StringBuilder salt = new StringBuilder();
-     Random rnd = new Random();
-     while (salt.length() < length) { // length of the random string.
-       int index = (int) (rnd.nextFloat() * chars.length());
-       salt.append(chars.charAt(index));
-     }
-     return key + salt.toString();
-   }
-
-   public static String generateItemId(final String prefix, final String owner) {
-     StringBuilder salt = new StringBuilder();
-     Random rnd = new Random();
-     final String ownerWithoutSpace = owner.replaceAll(" ", "");
-     final int length = 3;
-     while (salt.length() < length) { // length of the random string.
-       int index = (int) (rnd.nextFloat() * ownerWithoutSpace.length());
-       salt.append(ownerWithoutSpace.charAt(index));
-     }
-     return (prefix + salt.toString()).toUpperCase();
-   }
- */
   @SuppressLint("SimpleDateFormat")
   public static String currentDateTime() {
     return new SimpleDateFormat("yyyyMMdd_HHmmss")
@@ -166,33 +145,6 @@ public class AppUtils {
     }
   }
 
-  public static String toTitleCase(String str) {
-
-    if (str == null) {
-      return null;
-    }
-
-    boolean space = true;
-    StringBuilder builder = new StringBuilder(str);
-    final int len = builder.length();
-
-    for (int i = 0; i < len; ++i) {
-      char c = Character.toLowerCase(builder.charAt(i));
-      if (space) {
-        if (!Character.isWhitespace(c)) {
-          // Convert to title case and switch out of whitespace mode.
-          builder.setCharAt(i, Character.toTitleCase(c));
-          space = false;
-        }
-      } else if (Character.isWhitespace(c)) {
-        space = true;
-      } else {
-        builder.setCharAt(i, Character.toLowerCase(c));
-      }
-    }
-
-    return builder.toString();
-  }
 
   /*public static void getLocale(Context context) {
     final String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
@@ -397,7 +349,7 @@ public class AppUtils {
     @Override
     protected Bitmap doInBackground(final ImageView... imageViews) {
       imageView = new WeakReference<>(imageViews[0]);
-      final Bitmap bitmap = AppUtils.getCurrentImage();
+      final Bitmap bitmap = Utils.getCurrentImage();
       publishProgress(bitmap);
       return bitmap;
     }
@@ -445,9 +397,30 @@ public class AppUtils {
     @Override
     protected Void doInBackground(final Bitmap... bitmaps) {
       if (bitmaps.length > 0) {
-        AppUtils.saveBitmap(bitmaps[0]);
+        Utils.saveBitmap(bitmaps[0]);
       }
       return null;
     }
+  }
+
+
+  /**
+   * Extract a user from a firebase user
+   *
+   * @param fbUser a Firebase user
+   * @return com.blongho.shoppinglist.model.User
+   */
+  public static User userFromFirebaseUser(final FirebaseUser fbUser) {
+    if (fbUser == null) {
+      return null;
+    }
+    User user = new User();
+    if (!fbUser.getEmail().isEmpty()) {
+      user.setEmail(fbUser.getEmail());
+    }
+    if (!fbUser.getDisplayName().isEmpty()) {
+      user.setName(fbUser.getDisplayName());
+    }
+    return user;
   }
 }

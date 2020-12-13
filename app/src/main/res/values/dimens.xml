@@ -50,4 +50,6 @@
   <dimen name="spacing_1dp">1dp</dimen>
   <dimen name="spacing_48dp">48dp</dimen>
   <item name="corner_radius" format="float" type="dimen">2.0</item>
+  <dimen name="appbar_padding">16dp</dimen>
+  <dimen name="appbar_padding_top">8dp</dimen>
 </resources>

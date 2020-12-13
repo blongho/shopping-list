@@ -7,7 +7,7 @@
 
     <import type="android.view.View" />
 
-    <import type="com.blongho.shoppinglist.util.AppUtils" />
+    <import type="com.blongho.shoppinglist.util.Utils" />
 
     <variable
       name="shoppingList"
@@ -63,7 +63,7 @@
 
       <include
         android:id="@+id/recycler_include"
-        layout="@layout/layout_item_recycler_view"
+        layout="@layout/item_recycler_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginBottom="54dp" />

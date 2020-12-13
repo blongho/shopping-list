@@ -8,13 +8,16 @@ import android.os.Build.VERSION_CODES;
 import android.os.Bundle;
 import androidx.multidex.MultiDexApplication;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.blongho.shoppinglist.util.AppUtils;
 import com.blongho.shoppinglist.util.PreferenceUtil;
+import com.blongho.shoppinglist.util.Utils;
+import com.facebook.FacebookSdk;
+import com.facebook.appevents.AppEventsLogger;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.gms.ads.RequestConfiguration;
 import com.google.android.gms.ads.initialization.InitializationStatus;
 import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.firebase.crashlytics.BuildConfig;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
 import com.google.firebase.database.FirebaseDatabase;
 import java.util.Collections;
@@ -56,7 +59,7 @@ public class EntryPoint extends MultiDexApplication {
     createNotificationChannel();
     PREFERENCE = PreferenceUtil.getInstance(getApplicationContext());
     ANALYTICS = FirebaseAnalytics.getInstance(getApplicationContext());
-    AppUtils.setLocaleDefault(this);
+    Utils.setLocaleDefault(this);
     FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(!BuildConfig.DEBUG);
     // Initialize the Mobile Ads SDK.
     MobileAds.initialize(this, new OnInitializationCompleteListener() {
@@ -71,6 +74,8 @@ public class EntryPoint extends MultiDexApplication {
       }
     });
     FirebaseDatabase.getInstance().setPersistenceEnabled(true);
+    FacebookSdk.sdkInitialize(getApplicationContext());
+    AppEventsLogger.activateApp(this);
   }
 
   private void createNotificationChannel() {

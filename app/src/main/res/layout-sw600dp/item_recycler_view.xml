@@ -13,7 +13,7 @@
       android:layout_height="wrap_content"
       android:scrollbars="vertical"
       app:layoutManager="androidx.recyclerview.widget.StaggeredGridLayoutManager"
-      tools:listitem="@layout/layout_item_view" />
+      tools:listitem="@layout/item_view" />
 
   </androidx.core.widget.NestedScrollView>
 </layout>
