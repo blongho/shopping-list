@@ -17,25 +17,28 @@ public class RemoteAuthRepository {
 
   private static final String TAG = "RemoteAuthRepository";
   private static volatile RemoteAuthRepository instance;
-  final ProgressBar loading;
-  private final Context ctx;
+  ProgressBar loading;
+  private Context ctx;
   private final FirebaseAuth auth;
   // If user credentials will be cached in local storage, it is recommended it be encrypted
   // @see https://developer.android.com/training/articles/keystore
   private User user = null;
 
   // private constructor : singleton access
-  private RemoteAuthRepository(final Context ctx, final ProgressBar loading) {
-    this.ctx = ctx;
-    this.loading = loading;
+  private RemoteAuthRepository() {
     auth = FirebaseAuth.getInstance();
   }
 
-  public static RemoteAuthRepository getInstance(final Context context, final ProgressBar loading) {
+  public static RemoteAuthRepository getInstance() {
     if (instance == null) {
-      instance = new RemoteAuthRepository(context, loading);
+      instance = new RemoteAuthRepository();
     }
     return instance;
+  }
+
+  public void init(final Context context, final ProgressBar progressBar) {
+    ctx = context;
+    loading = progressBar;
   }
 
   public boolean isLoggedIn() {
@@ -71,7 +74,7 @@ public class RemoteAuthRepository {
     return userFromFirebaseUser(user[0]);
   }
 
-  private User userFromFirebaseUser(final FirebaseUser fbUser) {
+  public static User userFromFirebaseUser(final FirebaseUser fbUser) {
     if (fbUser == null) {
       return null;
     }

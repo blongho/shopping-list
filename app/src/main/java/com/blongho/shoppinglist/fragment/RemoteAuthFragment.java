@@ -89,12 +89,12 @@ public class RemoteAuthFragment extends Fragment {
     // Inflate the layout for this fragment
     binding = FragmentRemoteAuthBinding.inflate(inflater, container, false);
     progressBar = binding.progressbar;
-    RemoteAuthRepository.getInstance().init(requireContext());
     // OnClick listeners to buttons
     binding.buttonSignIn.setOnClickListener(v -> login());
     binding.buttonSignUp.setOnClickListener(v -> signUp());
     binding.googleButton.setOnClickListener(v -> googleSignIn());
     mAuth = FirebaseAuth.getInstance();
+    RemoteAuthRepository.getInstance().init(requireContext(), progressBar);
     return binding.getRoot();
   }
 
@@ -112,7 +112,7 @@ public class RemoteAuthFragment extends Fragment {
   public void onStart() {
     super.onStart();
     // Check if user is signed in (non-null) and update UI accordingly.
-    FirebaseUser currentUser = RemoteAuthRepository.getInstance().getCurrentFireBaseUser();
+    FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
     if (currentUser != null) {
       Toasty.info(requireContext(),
           "OnStart: Current user " + RemoteAuthRepository.userFromFirebaseUser(currentUser)
@@ -145,7 +145,7 @@ public class RemoteAuthFragment extends Fragment {
       }
       if (valid) {
         User user = RemoteAuthRepository.getInstance()
-            .loginWithEmailAndPassword(email, password, progressBar);
+            .loginWithEmailAndPassword(email, password);
       }
 
     } catch (NullPointerException e) {
@@ -178,7 +178,7 @@ public class RemoteAuthFragment extends Fragment {
       }
       if (valid) {
         User user = RemoteAuthRepository.getInstance()
-            .singUpWithEmailAndPassword(email, password, progressBar);
+            .singUpWithEmailAndPassword(email, password);
       }
 
     } catch (NullPointerException e) {
