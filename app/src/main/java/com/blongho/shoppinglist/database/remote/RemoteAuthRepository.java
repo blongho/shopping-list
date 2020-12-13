@@ -1,21 +1,13 @@
 package com.blongho.shoppinglist.database.remote;
 
 import android.content.Context;
-import android.net.Uri;
-import android.util.Log;
-import android.view.View;
 import android.widget.ProgressBar;
-import androidx.annotation.NonNull;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AppLogger;
-import com.google.android.gms.tasks.OnFailureListener;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseAuthEmailException;
-import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseUser;
 import es.dmoral.toasty.Toasty;
-import java.lang.ref.WeakReference;
 
 /**
  * Class that requests authentication and user information from the remote data source and maintains
@@ -24,27 +16,24 @@ import java.lang.ref.WeakReference;
 public class RemoteAuthRepository {
 
   private static final String TAG = "RemoteAuthRepository";
-  private static RemoteAuthRepository instance = null;
-  private WeakReference<Context> context;
-  private FirebaseAuth auth;
+  private static volatile RemoteAuthRepository instance;
+  final ProgressBar loading;
+  private final Context ctx;
+  private final FirebaseAuth auth;
   // If user credentials will be cached in local storage, it is recommended it be encrypted
   // @see https://developer.android.com/training/articles/keystore
   private User user = null;
 
   // private constructor : singleton access
-  private RemoteAuthRepository() {
-  }
-
-  public void init(final Context applicationContext) {
-    if (context == null) {
-      context = new WeakReference<>(applicationContext.getApplicationContext());
-    }
+  private RemoteAuthRepository(final Context ctx, final ProgressBar loading) {
+    this.ctx = ctx;
+    this.loading = loading;
     auth = FirebaseAuth.getInstance();
   }
 
-  public static RemoteAuthRepository getInstance() {
+  public static RemoteAuthRepository getInstance(final Context context, final ProgressBar loading) {
     if (instance == null) {
-      instance = new RemoteAuthRepository();
+      instance = new RemoteAuthRepository(context, loading);
     }
     return instance;
   }
@@ -58,23 +47,16 @@ public class RemoteAuthRepository {
     auth.signOut();
   }
 
-  public FirebaseUser getCurrentFireBaseUser() {
-    return auth.getCurrentUser();
-  }
-
   private void setLoggedInUser(User user) {
     this.user = user;
     // If user credentials will be cached in local storage, it is recommended it be encrypted
     // @see https://developer.android.com/training/articles/keystore
   }
 
-  public User singUpWithEmailAndPassword(final String email, final String password,
-      final ProgressBar loading) {
+  public User singUpWithEmailAndPassword(final String email, final String password) {
     final FirebaseUser[] user = {null};
-    loading.setVisibility(View.VISIBLE);
     auth.createUserWithEmailAndPassword(email, password)
         .addOnCompleteListener(task -> {
-          loading.setVisibility(View.GONE);
           if (task.isSuccessful()) {
             // Sign in success, update UI with the signed-in user's information
             user[0] = auth.getCurrentUser();
@@ -82,72 +64,42 @@ public class RemoteAuthRepository {
           } else {
             // If sign in fails, display a message to the user.
             AppLogger.warn(TAG, "createUserWithEmail:failure" + task.getException().getMessage());
-
+            Toasty.info(ctx, ctx.getString(R.string.error_sign_in_cancelled)).show();
             user[0] = null;
-          }
-        })
-        .addOnFailureListener(e -> {
-          if (e instanceof FirebaseAuthUserCollisionException) {
-            Toasty.info(context.get(), "A user with those credentials already exists")
-                .show();
           }
         });
     return userFromFirebaseUser(user[0]);
   }
 
-  public static User userFromFirebaseUser(final FirebaseUser firebaseUser) {
-    User user = null;
-    if (firebaseUser != null) {
-      // Name, email address, and profile photo Url
-      final String name = firebaseUser.getDisplayName();
-      final String email = firebaseUser.getEmail();
-      final Uri photoUrl = firebaseUser.getPhotoUrl();
-
-      // Check if user's email is verified
-      // boolean emailVerified = firebaseUser.isEmailVerified();
-
-      // The user's ID, unique to the Firebase project. Do NOT use this value to
-      // authenticate with your backend server, if you have one. Use
-      // FirebaseUser.getIdToken() instead.
-      // String uid = firebaseUser.getUid();
-      user = new User(name, email);
-      user.setName(name);
-      if (photoUrl != null) {
-        user.setImageUrl(photoUrl.getPath().toLowerCase());
-      }
+  private User userFromFirebaseUser(final FirebaseUser fbUser) {
+    if (fbUser == null) {
+      return null;
+    }
+    User user = new User();
+    if (!fbUser.getEmail().isEmpty()) {
+      user.setEmail(fbUser.getEmail());
+    }
+    if (!fbUser.getDisplayName().isEmpty()) {
+      user.setName(fbUser.getDisplayName());
     }
     return user;
   }
 
-  public User loginWithEmailAndPassword(final String email, final String password,
-      final ProgressBar loading) {
-    loading.setVisibility(View.VISIBLE);
+  public User loginWithEmailAndPassword(final String email, final String password) {
     final FirebaseUser[] user = {null};
-    auth.signInWithEmailAndPassword(email, password)
+    auth.createUserWithEmailAndPassword(email, password)
         .addOnCompleteListener(task -> {
-          loading.setVisibility(View.GONE);
           if (task.isSuccessful()) {
             // Sign in success, update UI with the signed-in user's information
-            Log.d(TAG, "signInWithEmail:success");
             user[0] = auth.getCurrentUser();
-            Toasty.info(context.get(), "Sign in successful")
-                .show();
+            AppLogger.info(TAG, "createUserWithEmail:success " + user[0].getEmail());
           } else {
             // If sign in fails, display a message to the user.
             AppLogger.warn(TAG, "createUserWithEmail:failure" + task.getException().getMessage());
-            Toasty.info(context.get(), context.get().getString(R.string.error_sign_in_cancelled))
-                .show();
+            Toasty.info(ctx, ctx.getString(R.string.error_sign_in_cancelled)).show();
             user[0] = null;
           }
-
-        }).addOnFailureListener(new OnFailureListener() {
-      @Override
-      public void onFailure(@NonNull final Exception e) {
-        if (e instanceof FirebaseAuthEmailException) {
-
-        }
-      }
-    });
+        });
     return userFromFirebaseUser(user[0]);
   }
 }

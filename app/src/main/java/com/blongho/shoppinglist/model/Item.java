@@ -93,17 +93,18 @@ public class Item extends BaseModel {
    */
   @Ignore
   public static Item clone(final Item item) {
-    Item other = new Item(item.name, item.category, item.isBought, item.cost);
-    if (item.description.isEmpty()) {
-      other.setDescription(item.description);
+    Item other = new Item(item.getName() ,item.getCategory(), item.isBought(), item.getCost());
+    if (item.getDescription().isEmpty()) {
+      other.setDescription(item.getDescription());
     }
-    other.setUnitCost(item.unitCost);
-    other.setQuantity(item.quantity);
+    other.setUnitCost(item.getUnitCost());
+    other.setQuantity(item.getQuantity());
     other.setUpdated(item.isUpdated());
     other.setCreatedAt(item.getCreatedAt());
-    other.setDeleted(item.isDeleted());
+    other.setDeleted(false);
     return other;
   }
+
 
   /**
    * Gets id.

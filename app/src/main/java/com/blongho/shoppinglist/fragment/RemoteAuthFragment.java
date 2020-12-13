@@ -113,7 +113,11 @@ public class RemoteAuthFragment extends Fragment {
     super.onStart();
     // Check if user is signed in (non-null) and update UI accordingly.
     FirebaseUser currentUser = RemoteAuthRepository.getInstance().getCurrentFireBaseUser();
-    Toasty.info(requireContext(), "OnStart: Current user "  + RemoteAuthRepository.userFromFirebaseUser(currentUser).getEmail()).show();
+    if (currentUser != null) {
+      Toasty.info(requireContext(),
+          "OnStart: Current user " + RemoteAuthRepository.userFromFirebaseUser(currentUser)
+              .getEmail()).show();
+    }
 
   }
 
@@ -185,8 +189,8 @@ public class RemoteAuthFragment extends Fragment {
 
   private void logout() {
     RemoteAuthRepository.getInstance().logout();
-   googleSignInClient.signOut().addOnCompleteListener(requireActivity(),
-       task -> updateUI(null));
+    googleSignInClient.signOut().addOnCompleteListener(requireActivity(),
+        task -> updateUI(null));
   }
 
   // [START onactivityresult]
@@ -200,7 +204,7 @@ public class RemoteAuthFragment extends Fragment {
       try {
         // Google Sign In was successful, authenticate with Firebase
         GoogleSignInAccount account = task.getResult(ApiException.class);
-       AppLogger.debug(TAG, "firebaseAuthWithGoogle:" + account.getId());
+        AppLogger.debug(TAG, "firebaseAuthWithGoogle:" + account.getId());
         firebaseAuthWithGoogle(account.getIdToken());
       } catch (ApiException e) {
         // Google Sign In failed, update UI appropriately

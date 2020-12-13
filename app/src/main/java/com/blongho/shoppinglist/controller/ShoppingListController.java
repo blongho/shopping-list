@@ -15,8 +15,7 @@ public class ShoppingListController {
   }
 
   public boolean isValid(final String shoppingListName) {
-    final ShoppingList list = listViewModel.selectByName(shoppingListName);
-    return list == null;
+    return listViewModel.selectByName(shoppingListName) == null;
   }
 
 
