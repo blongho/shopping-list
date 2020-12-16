@@ -7,7 +7,6 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import com.blongho.shoppinglist.database.local.ShoppingListRepository;
-import com.blongho.shoppinglist.database.remote.RemoteShoppingListRepository;
 import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
@@ -22,14 +21,14 @@ public class ShoppingListViewModel extends AndroidViewModel implements
   private final ShoppingListRepository repository;
   private final MutableLiveData<ShoppingList> currentList = new MutableLiveData<>();
   private final LiveData<List<ShoppingList>> allShoppingLists;
-  private final RemoteShoppingListRepository remoteShoppingListRepository;
+  //private final RemoteShoppingListRepository remoteShoppingListRepository;
 
   public ShoppingListViewModel(@NonNull final Application application) {
     super(application);
     repository = new ShoppingListRepository(application);
     allShoppingLists = repository.getAll();
-    remoteShoppingListRepository = new RemoteShoppingListRepository(
-        application.getApplicationContext());
+    /*remoteShoppingListRepository = new RemoteShoppingListRepository(
+        application.getApplicationContext());*/
   }
 
   /**
@@ -39,16 +38,14 @@ public class ShoppingListViewModel extends AndroidViewModel implements
    */
   public void insert(final ShoppingList... shoppingLists) {
     repository.insert(shoppingLists);
-    remoteShoppingListRepository.insert(shoppingLists[0]);
+    //remoteShoppingListRepository.insert(shoppingLists[0]);
   }
 
-  public void update(final ShoppingList... shoppingLists) {
-    for (final ShoppingList shoppingList : shoppingLists) {
-      shoppingList.setUpdated(true);
-      shoppingList.setUpdatedAt(new Date());
-    }
-    remoteShoppingListRepository.update(shoppingLists[0]);
-    repository.update(shoppingLists);
+  public void update(final ShoppingList shoppingList) {
+    shoppingList.setUpdated(true);
+    shoppingList.setUpdatedAt(new Date());
+    // remoteShoppingListRepository.update(shoppingLists[0]);
+    repository.update(shoppingList);
   }
 
   public void delete(final ShoppingList... shoppingLists) {

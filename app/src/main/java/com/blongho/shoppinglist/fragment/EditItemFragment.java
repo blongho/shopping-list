@@ -53,7 +53,13 @@ public class EditItemFragment extends Fragment implements
     @Override
     public void afterTextChanged(final Editable s) {
       final String quantity = binding.navigationEditItem.itemEditQuantity.getText().toString();
+      if (quantity.isEmpty() || quantity == null) {
+        binding.navigationEditItem.itemEditQuantity.setText("1");
+      }
       final String unit_cost = binding.navigationEditItem.itemEditUnitCost.getText().toString();
+      if (unit_cost.isEmpty() || unit_cost == null) {
+        binding.navigationEditItem.itemEditUnitCost.setText("0");
+      }
       double items = 0;
       double unitCost = 0;
       try {
@@ -205,11 +211,12 @@ public class EditItemFragment extends Fragment implements
       }
       if (binding.navigationEditItem.itemEditDescription.getText().length()
           > getResources().getInteger(R.integer.max_item_description_length)) {
-        binding.navigationEditItem.itemEditDescription.setError(getString(R.string.error_item_description_too_long));
+        binding.navigationEditItem.itemEditDescription
+            .setError(getString(R.string.error_item_description_too_long));
         return;
       }
 
-     // binding.getItem().setUpdatedAt(new Date());
+      // binding.getItem().setUpdatedAt(new Date());
       itemViewModel.update(binding.getItem());
       Navigation.findNavController(requireView()).navigateUp();
     });

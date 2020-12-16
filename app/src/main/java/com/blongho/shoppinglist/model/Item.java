@@ -93,7 +93,7 @@ public class Item extends BaseModel {
    */
   @Ignore
   public static Item clone(final Item item) {
-    Item other = new Item(item.getName() ,item.getCategory(), item.isBought(), item.getCost());
+    Item other = new Item(item.getName(), item.getCategory(), item.isBought(), item.getCost());
     if (item.getDescription().isEmpty()) {
       other.setDescription(item.getDescription());
     }

@@ -69,8 +69,8 @@ public class ShoppingListRepository {
     new InsertShoppingListAsync(dao).execute(shoppingLists);
   }
 
-  public void update(final ShoppingList... shoppingLists) {
-    new UpdateShoppingListAsync(dao).execute(shoppingLists);
+  public void update(final ShoppingList  shoppingList) {
+    new UpdateShoppingListAsync(dao).execute(shoppingList);
   }
 
   public void delete(final ShoppingList... shoppingLists) {

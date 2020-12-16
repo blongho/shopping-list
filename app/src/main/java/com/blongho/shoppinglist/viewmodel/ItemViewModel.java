@@ -6,7 +6,6 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import com.blongho.shoppinglist.database.local.ItemRepository;
-import com.blongho.shoppinglist.database.remote.RemoteItemRepository;
 import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.blongho.shoppinglist.model.Item;
 import es.dmoral.toasty.Toasty;
@@ -20,12 +19,12 @@ public class ItemViewModel extends AndroidViewModel implements RemoteDatabaseLis
   private final ItemRepository repository;
   private final MutableLiveData<Item> editableItem = new MutableLiveData<>();
   private final LiveData<List<Item>> allItems;
-  private final RemoteItemRepository remoteItemRepository;
+  //private final RemoteItemRepository remoteItemRepository;
 
   public ItemViewModel(Application application) {
     super(application);
-    remoteItemRepository = new RemoteItemRepository(application);
-    remoteItemRepository.setListener(this);
+   // remoteItemRepository = new RemoteItemRepository(application);
+    //remoteItemRepository.setListener(this);
     repository = new ItemRepository(application);
     allItems = repository.getAll();
   }
@@ -45,7 +44,7 @@ public class ItemViewModel extends AndroidViewModel implements RemoteDatabaseLis
       item.setUpdatedAt(new Date());
     }
     repository.update(items);
-    remoteItemRepository.update(items[0]);
+    //remoteItemRepository.update(items[0]);
   }
 
   public void deleteAll() {
@@ -54,7 +53,7 @@ public class ItemViewModel extends AndroidViewModel implements RemoteDatabaseLis
 
   public void insert(final Item... item) {
     repository.insert(item);
-    remoteItemRepository.insert(item[0]);
+    // remoteItemRepository.insert(item[0]);
 
   }
 

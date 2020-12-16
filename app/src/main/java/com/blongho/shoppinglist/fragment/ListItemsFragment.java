@@ -84,11 +84,9 @@ public class ListItemsFragment extends Fragment implements
         case BottomSheetBehavior.STATE_HALF_EXPANDED:
         case BottomSheetBehavior.STATE_EXPANDED:
           binding.itemAddButton.setVisibility(View.GONE);
-          binding.itemGoButton.setVisibility(View.VISIBLE);
           break;
         case BottomSheetBehavior.STATE_SETTLING:
         case BottomSheetBehavior.STATE_COLLAPSED:
-          binding.itemGoButton.setVisibility(View.GONE);
           binding.itemAddButton.setVisibility(View.VISIBLE);
           break;
         case BottomSheetBehavior.STATE_HIDDEN:
@@ -99,6 +97,49 @@ public class ListItemsFragment extends Fragment implements
 
     @Override
     public void onSlide(@NonNull final View bottomSheet, final float slideOffset) {
+    }
+  };
+
+
+  private final TextWatcher ItemCostWatcher = new TextWatcher() {
+    @Override
+    public void beforeTextChanged(final CharSequence s, final int start, final int count,
+        final int after) {
+
+    }
+
+    @Override
+    public void onTextChanged(final CharSequence s, final int start, final int before,
+        final int count) {
+
+    }
+
+    @Override
+    public void afterTextChanged(final Editable s) {
+      if (binding.itemQuantity.getText().toString() == null) {
+        binding.itemQuantity.setText("1");
+      }
+      final String quantity = binding.itemQuantity.getText().toString();
+      if (quantity.isEmpty() || quantity == null) {
+        binding.itemQuantity.setText("1");
+      }
+      final String unit_cost = binding.itemUnitCost.getText().toString();
+      if (unit_cost.isEmpty() || unit_cost == null) {
+        binding.itemUnitCost.setText("0");
+      }
+      double items = 1;
+      double unitCost = 0;
+      try {
+        items = Double.parseDouble(quantity);
+        unitCost = Double.parseDouble(unit_cost);
+      } catch (NumberFormatException e) {
+        AppLogger.error(TAG, "Bad character for number entered");
+        /*binding.navigationEditItem.itemEditQuantityHint
+            .setError(getString(R.string.error_bad_number_format));*/
+      }
+      binding.getItem().setUnitCost(unitCost);
+      binding.getItem().setQuantity(items);
+      binding.getItem().setCost(unitCost * items);
     }
   };
 
@@ -127,11 +168,12 @@ public class ListItemsFragment extends Fragment implements
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    itemViewModel = new ViewModelProvider( requireActivity()).get(ItemViewModel.class);
+    itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
     listViewModel = new ViewModelProvider(requireActivity())
         .get(ShoppingListViewModel.class);
 
-    userViewModel = new ViewModelProvider((ViewModelStoreOwner) requireActivity()).get(UserViewModel.class);
+    userViewModel = new ViewModelProvider((ViewModelStoreOwner) requireActivity())
+        .get(UserViewModel.class);
     listController = new ShoppingListController(listViewModel);
   }
 
@@ -142,6 +184,14 @@ public class ListItemsFragment extends Fragment implements
     adapterItem = new AdapterListItems();
     adapterItem.setListener(this);
     adapterItem.setItemClickListener(this);
+    binding.itemUnitCost.setOnEditorActionListener(this);
+    binding.itemQuantity.setOnEditorActionListener(this);
+    binding.itemDescription.setOnEditorActionListener(this);
+    binding.itemName.setOnEditorActionListener(this);
+    binding.itemQuantity.addTextChangedListener(ItemCostWatcher);
+    binding.itemUnitCost.addTextChangedListener(ItemCostWatcher);
+    binding.buttonDone.setOnClickListener(v -> addItem());
+    binding.itemName.requestFocus();
     recyclerView.setAdapter(adapterItem);
     //recyclerView.setPreserveFocusAfterLayout(true);
     final ShoppingList list = listViewModel.getCurrentList().getValue();
@@ -177,7 +227,7 @@ public class ListItemsFragment extends Fragment implements
     final BottomSheetBehavior<NestedScrollView> bottomSheetBehavior =
         BottomSheetBehavior.from(binding.bottomSheet);
     bottomSheetBehavior.addBottomSheetCallback(BOTTOM_SHEET_CALLBACK);
-    binding.itemName.requestFocus();
+
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
         Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_authFragment);
@@ -192,15 +242,8 @@ public class ListItemsFragment extends Fragment implements
         binding.itemDescription.setOnEditorActionListener(this);
         binding.itemName.addTextChangedListener(inputWatcher);
 
-        binding.itemAddButton.setOnClickListener(v -> {
-          final Item item = binding.getItem();
-          addItem(item.getName(), item.getDescription());
-        });
+        binding.itemAddButton.setOnClickListener(v -> addItem());
 
-        binding.itemGoButton.setOnClickListener(v -> {
-          final Item item = binding.getItem();
-          addItem(item.getName(), item.getDescription());
-        });
         itemManager = new ItemManager(itemViewModel, binding.getRoot());
         listManager = new ShoppingListManager(listViewModel, binding.getRoot());
         listManager.setItemViewModel(itemViewModel);
@@ -380,6 +423,51 @@ public class ListItemsFragment extends Fragment implements
     });
   }
 
+  private void addItem() {
+    final Item it = binding.getItem();
+    final String value = it.getName();
+    final String itemDescription = it.getDescription();
+    if (value.length() > requireContext().getResources()
+        .getInteger(R.integer.max_item_name_length)) {
+      binding.itemNameTextInput.setError(getString(R.string.error_item_name_long));
+      return;
+    }
+
+    new Handler(Looper.getMainLooper()).post(() -> {
+      if (value.isEmpty()) {
+        binding.itemNameTextInput.setError(getString(R.string.error_item_name_empty));
+        //Toasty.warning(requireContext(), getString(R.string.error_item_name_empty)).show();
+        return;
+      }
+
+      it.setDescription(itemDescription.trim());
+      final ShoppingList list = binding.getShoppingList();
+
+      it.setShoppingList(list.getName());
+      AppLogger.info(TAG, "ProcessItem Current list is " + list);
+      if (!listController.isDuplicateItem(it.getName(), list.getName())) {
+        itemViewModel.insert(it);
+        list.setUpdatedAt(new Date());
+        listViewModel.update(list);
+
+        listViewModel.setCurrentList(list);
+        final Item itemWithId = itemViewModel.getItemByName(it.getName());
+        DatabaseUpdateService
+            .insert(requireActivity().getApplication(),
+                list.getName(),
+                itemWithId.getName());
+        binding.setItem(new Item());
+        binding.itemName.requestFocus();
+       /* Navigation.findNavController(binding.getRoot())
+            .navigate(R.id.action_global_navigation_fragment_shopping_list_details);*/
+
+      } else {
+        binding.itemNameTextInput.setError(getString(R.string.error_item_name_duplicate));
+        //Toasty.warning(requireContext(), getString(R.string.error_item_name_duplicate)).show();
+      }
+    });
+  }
+
   private NativeExpressAdView getAddView() {
     if (adView != null) {
       return adView;
@@ -446,8 +534,7 @@ public class ListItemsFragment extends Fragment implements
   public boolean onEditorAction(final TextView v, final int actionId, final KeyEvent event) {
     if (actionId == EditorInfo.IME_ACTION_DONE
         || actionId == EditorInfo.IME_ACTION_GO) {
-      final Item item = binding.getItem();
-      addItem(item.getName(), item.getDescription());
+      addItem();
       return true;
     }
     return false;

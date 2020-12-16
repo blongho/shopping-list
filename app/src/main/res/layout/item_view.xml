@@ -56,7 +56,7 @@
           android:fontFamily="@font/asap"
           android:gravity="start"
           android:maxLines="1"
-          android:text="@{item.name, default=@string/item_name}"
+          android:text="@={item.name, default=@string/item_name}"
           android:textAlignment="textStart"
           android:textAppearance="@style/TextAppearance.AppCompat.Large"
           android:typeface="normal" />
@@ -83,7 +83,7 @@
           android:id="@+id/item_description"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
-          android:text="@{item.description, default=@string/item_description}"
+          android:text="@={item.description, default=@string/item_description}"
           android:textAppearance="@style/SmallText"
           app:autoSizeTextType="uniform" />
       </LinearLayout>

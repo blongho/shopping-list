@@ -21,6 +21,10 @@
     <variable
       name="item"
       type="com.blongho.shoppinglist.model.Item" />
+
+    <variable
+      name="fragment"
+      type="com.blongho.shoppinglist.fragment.ListItemsFragment" />
   </data>
 
   <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -95,8 +99,7 @@
       android:id="@+id/inner_ads_container"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:orientation="vertical"
-      >
+      android:orientation="vertical">
 
       <com.google.android.gms.ads.formats.UnifiedNativeAdView
         android:id="@+id/native_ad_view"
@@ -253,20 +256,25 @@
       <LinearLayout
         android:id="@+id/input_area"
         android:layout_width="match_parent"
+
         android:layout_height="match_parent"
+        android:background="@color/material_green_50"
         android:orientation="vertical">
 
         <LinearLayout
           android:layout_width="match_parent"
+
           android:layout_height="wrap_content"
+          android:background="@color/material_green_50"
           android:orientation="horizontal">
 
           <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/item_name_text_input"
+
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="0.9"
-            android:background="@color/colorBackground"
+            android:background="@color/material_green_50"
             android:hint="@{@string/hint_item_name_prompt_param(shoppingList.name)}"
             app:counterEnabled="true"
             app:counterMaxLength="@integer/max_item_name_length"
@@ -277,8 +285,9 @@
             <com.google.android.material.textfield.TextInputEditText
               android:id="@+id/item_name"
               android:layout_width="match_parent"
+
               android:layout_height="wrap_content"
-              android:background="@color/colorBackground"
+              android:background="@color/material_green_50"
               android:drawableEnd="@drawable/ic_unfold"
               android:imeOptions="actionDone|actionGo"
               android:inputType="textShortMessage"
@@ -296,55 +305,97 @@
             android:elevation="@dimen/spacing_8dp"
             android:padding="@dimen/spacing_8dp" />
 
-          <!-- <androidx.appcompat.widget.AppCompatButton
-             android:id="@+id/item_add_button"
-             android:layout_width="0dp"
-             android:layout_height="wrap_content"
-             android:layout_weight="0.1"
-             android:background="@color/colorBackground"
-             android:drawableStart="@android:drawable/ic_input_add"
-             android:visibility="gone" />-->
         </LinearLayout>
 
-        <LinearLayout
+
+        <com.google.android.material.textfield.TextInputLayout
+          android:id="@+id/item_description_text_input"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
+          android:hint="@string/hint_item_description"
+          app:counterEnabled="true"
+          app:counterMaxLength="@integer/max_item_description_length"
+          app:counterTextColor="@color/colorGood"
+          app:errorEnabled="true"
+          app:errorTextColor="@color/errorColor">
+
+          <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/item_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/material_green_50"
+
+            android:imeOptions="actionDone"
+            android:inputType="textMultiLine"
+            android:text="@={item.description}" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+          android:id="@+id/item_edit_cost_calculation_block"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:baselineAligned="false"
           android:orientation="horizontal">
 
           <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/item_description_text_input"
+            android:id="@+id/item_quantity_parent"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="0.9"
-            android:background="@color/colorBackground"
-            android:hint="@string/hint_item_description"
-            app:counterEnabled="true"
-            app:counterMaxLength="@integer/max_item_description_length"
-            app:counterTextColor="@color/colorGood"
+            android:layout_marginEnd="@dimen/spacing_8dp"
+            android:layout_weight="1"
+            android:background="@color/material_green_50"
+
+            android:hint="@string/hint_item_quantity"
+            app:counterEnabled="false"
             app:errorEnabled="true"
-            app:errorTextColor="@color/errorColor">
+            app:errorTextColor="@color/colorError">
 
             <com.google.android.material.textfield.TextInputEditText
-              android:id="@+id/item_description"
+              android:id="@+id/item_quantity"
               android:layout_width="match_parent"
               android:layout_height="wrap_content"
-              android:background="@color/colorBackground"
-              android:imeOptions="actionDone"
-              android:inputType="textMultiLine"
-              android:text="@={item.description}" />
+              android:layout_weight="1"
+              android:background="@color/material_green_50"
+              android:gravity="center_horizontal"
+              android:imeOptions="actionGo|actionDone"
+              android:inputType="numberDecimal"
+              android:text="@={item.quantity + ``, default=`1`}"
+              android:textAlignment="center" />
           </com.google.android.material.textfield.TextInputLayout>
 
-          <ImageButton
-            android:id="@+id/item_go_button"
+          <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/item_unit_cost_parent"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:layout_weight="0.1"
-            android:background="@drawable/ic_action_name"
-            android:contentDescription="@string/add_list"
-            android:elevation="@dimen/spacing_8dp"
-            android:padding="@dimen/spacing_8dp" />
+
+            android:layout_marginStart="@dimen/spacing_8dp"
+            android:layout_weight="1"
+            android:background="@color/material_green_50"
+            android:hint="@string/hint_item_unit_cost"
+            app:counterEnabled="false"
+            app:errorEnabled="true"
+            app:errorTextColor="@color/colorError">
+
+            <com.google.android.material.textfield.TextInputEditText
+              android:id="@+id/item_unit_cost"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+
+              android:layout_weight="1"
+              android:background="@color/material_green_50"
+              android:gravity="center_horizontal"
+              android:imeOptions="actionGo|actionDone"
+              android:inputType="number|numberDecimal"
+              android:text="@={item.unitCost + ``, default=@string/item_default_unit_cost}"
+              android:textAlignment="center" />
+          </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
+
+        <Button
+          android:id="@+id/button_done"
+          style="@style/MyButtonFullWidth"
+          android:text="@string/title_add_item" />
+
       </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
