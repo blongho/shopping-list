@@ -117,6 +117,7 @@ public class MainActivity extends AppCompatActivity {
     AppUtils.writeToFile(buffer.toString(), "currencies.xml", this);
     System.out.println(buffer.toString());*/
     Utils.setLocaleDefault(this);
+
     //AppLogger.info(TAG, locale.toLanguageTag());
   }
 

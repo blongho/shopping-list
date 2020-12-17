@@ -1,5 +1,4 @@
 <resources>
-
   <style name="AppTheme" parent="Theme.MaterialComponents.Light.DarkActionBar">
     <item name="colorPrimary">@color/colorPrimary</item>
     <item name="colorPrimaryVariant">@color/colorPrimaryVariant</item>
@@ -16,7 +15,6 @@
     <item name="materialButtonStyle">@style/AppButton</item>
     <item name="textInputStyle">@style/MyTextInputLayout</item>
     <item name="materialCardViewStyle">@style/AppCard</item>
-    <item name="fontFamily">@font/asap</item>
     <!-- Add these -->
     <item name="materialCalendarStyle">@style/Widget.MaterialComponents.MaterialCalendar</item>
     <item name="materialCalendarFullscreenTheme">
@@ -26,14 +24,7 @@
     </item>
   </style>
 
-  <style name="ThemeOverlay.FirebaseIcon" parent="AppTheme">
-    <item name="android:layout_marginTop">@dimen/spacing_12dp</item>
-    <item name="android:layout_marginBottom">@dimen/spacing_24dp</item>
-  </style>
-
   <style name="AppButton" parent="Widget.MaterialComponents.Button">
-    <item name="android:fontFamily">@font/asap</item>
-    <item name="android:typeface">sans</item>
     <item name="backgroundTint">?attr/colorSecondary</item>
   </style>
 
@@ -80,45 +71,37 @@
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="errorEnabled">true</item>
-    <item name="counterEnabled">true</item>
-    <item name="counterTextColor">@color/colorGood</item>
     <item name="errorTextAppearance">@style/ErrorText</item>
-    <item name="android:fontFamily">@font/asap</item>
-    <item name="android:typeface">sans</item>
-    <item name="autoSizeTextType">uniform</item>
-
     <item name="android:hapticFeedbackEnabled">true</item>
-    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault</item>
+    <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>>
     <item name="boxBackgroundColor">@color/background</item>
   </style>
 
   <style name="MyTextInputEditText" parent="Widget.MaterialComponents.TextView">
-    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault</item>
+    <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:hint">@string/empty</item>
-    <item name="autoSizeTextType">uniform</item>
     <item name="android:hapticFeedbackEnabled">true</item>
-    <item name="android:fontFamily">@font/asap</item>
-    <item name="android:typeface">sans</item>
-    <item name="android:imeOptions">actionNext|actionDone</item>
+    <item name="android:imeOptions">actionNext</item>
   </style>
 
   <style name="MyButtonFullWidth" parent="Widget.MaterialComponents.Button">
-    <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault</item>
+    <item name="android:textAppearance">@android:style/TextAppearance.Medium</item>
     <item name="android:padding">@dimen/spacing_8dp</item>
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:hint">@string/empty</item>
-    <item name="android:fontFamily">@font/asap</item>
-    <item name="android:typeface">sans</item>
-    <item name="autoSizeTextType">uniform</item>
     <item name="backgroundColor">@color/colorSecondary</item>
     <item name="android:clickable">true</item>
     <item name="elevation">@dimen/spacing_2dp</item>
     <item name="android:textAlignment">center</item>
     <item name="android:gravity">start</item>
+    <item name="android:layout_margin">@dimen/spacing_16dp</item>
   </style>
+
+
+
 
   <style name="MyButtonHalfWidth" parent="Widget.MaterialComponents.Button">
     <item name="android:textAppearance">@android:style/TextAppearance.DeviceDefault</item>
@@ -250,4 +233,14 @@
     <item name="android:width">15dp</item>
     <item name="android:height">15dp</item>
   </style>
+
+  <style name="FirebaseUI.TextInputLayout" parent="MyTextInputLayout">
+
+  </style>
+
+  <style name="FirebaseUI.Text.Link">
+    <item name="android:textColor">@color/colorSecondary</item>
+  </style>
+
+
 </resources>

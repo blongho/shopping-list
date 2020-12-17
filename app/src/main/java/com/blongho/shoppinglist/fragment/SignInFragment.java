@@ -3,27 +3,24 @@ package com.blongho.shoppinglist.fragment;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.util.Patterns;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
-import androidx.fragment.app.Fragment;
-import com.blongho.shoppinglist.R;
+import androidx.annotation.Nullable;
+import androidx.navigation.Navigation;
 import com.blongho.shoppinglist.databinding.FragmentSigninBinding;
-import com.firebase.ui.auth.AuthUI;
-import com.firebase.ui.auth.AuthUI.IdpConfig;
-import com.google.android.material.snackbar.Snackbar;
-import java.util.Arrays;
-import java.util.List;
+import com.google.firebase.auth.FirebaseUser;
+import es.dmoral.toasty.Toasty;
 
 /**
  * A placeholder fragment containing a simple view.
  */
-public class SignInFragment extends Fragment {
+public class SignInFragment extends AuthBaseFragment implements
+    AuthBaseFragment.UserAuthenticationListener {
 
   private static final int RC_SIGN_IN = 123;
-  private FragmentSigninBinding binding;
+  private FragmentSigninBinding binding;          
 
   @Override
   public void onCreate(Bundle savedInstanceState) {
@@ -36,6 +33,10 @@ public class SignInFragment extends Fragment {
       @NonNull LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState) {
     binding = FragmentSigninBinding.inflate(inflater, container, false);
+    binding.progressBar.setVisibility(View.VISIBLE);
+    createSignInIntent();
+    binding.progressBar.setVisibility(View.INVISIBLE);
+    setAuthListener(this);
    /* final TextView textView = root.findViewById(R.id.section_label);
     pageViewModel.getText().observe(requireActivity(), new Observer<String>() {
       @Override
@@ -43,13 +44,25 @@ public class SignInFragment extends Fragment {
         textView.setText(s);
       }
     });*/
-    binding.buttonSignIn.setOnClickListener(v -> emailPassWordSignIn());
+   /* binding.buttonSignIn.setOnClickListener(v -> emailPassWordSignIn());
     binding.facebookButton.setOnClickListener(v -> signInWithFacebook());
     binding.googleButton.setOnClickListener(v -> signInWithGoogle());
 
-    binding.email.addTextChangedListener(emailTextWatcher);
+    binding.email.addTextChangedListener(emailTextWatcher);*/
     return binding.getRoot();
   }
+
+  @Override
+  public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
+    super.onViewCreated(view, savedInstanceState);
+    Navigation.findNavController(requireView()).navigateUp();
+  }
+
+  @Override
+  public void onStart() {
+    super.onStart();
+  }
+
   final private TextWatcher emailTextWatcher = new TextWatcher() {
     @Override
     public void beforeTextChanged(final CharSequence s, final int start, final int count,
@@ -60,9 +73,9 @@ public class SignInFragment extends Fragment {
     @Override
     public void onTextChanged(final CharSequence s, final int start, final int before,
         final int count) {
-      if(!Patterns.EMAIL_ADDRESS.matcher(s).matches()){
+     /* if(!Patterns.EMAIL_ADDRESS.matcher(s).matches()){
         binding.emailParent.setError(getString(R.string.error_empty_email));
-      }
+      }*/
     }
 
     @Override
@@ -70,7 +83,8 @@ public class SignInFragment extends Fragment {
 
     }
   };
-  private void signInWithGoogle() {
+
+  /*private void signInWithGoogle() {
     // todo implement
     Snackbar.make(binding.getRoot(), "Processing signInWithGoogle()", Snackbar.LENGTH_SHORT)
         .setAction("ok", null).show();
@@ -87,8 +101,14 @@ public class SignInFragment extends Fragment {
     // todo implement
     Snackbar.make(binding.getRoot(), "Processing emailPassWordSignIn", Snackbar.LENGTH_SHORT)
         .setAction("ok", null).show();
+  }*/
+
+  @Override
+  void updateUser(@Nullable final FirebaseUser firebaseUser) {
+
   }
 
+/*
   public void createSignInIntent() {
     // [START auth_fui_create_intent]
     // Choose authentication providers
@@ -123,12 +143,41 @@ public class SignInFragment extends Fragment {
             .createSignInIntentBuilder()
             .setAvailableProviders(providers)
             .setLogo(R.mipmap.ic_launcher_round)      // Set logo drawable
-            .setTheme(R.style.AppTheme)      // Set theme
             .setTosAndPrivacyPolicyUrls(getString(R.string.app_tos_url),
                 getString(R.string.url_privacy_policy))
-
+            .setIsSmartLockEnabled(true, true)
             .build(),
         RC_SIGN_IN);
     // [END auth_fui_theme_logo]
+  }
+*/
+
+  /***
+   * A failure occured
+   * @param error What is the error message
+   */
+  @Override
+  public void onAuthFailure(final String error) {
+    Toasty.error(requireContext(), error).show();
+  }
+
+  /**
+   * An authentication operation succeeded
+   *
+   * @param firebaseUser The current firebase use
+   */
+  @Override
+  public void onAuthSuccess(final FirebaseUser firebaseUser) {
+    Toasty.success(requireContext(), firebaseUser.getDisplayName()).show();
+  }
+
+  /**
+   * An Operation is completed. Use this to update the UI of the operation
+   *
+   * @param what What happened
+   */
+  @Override
+  public void onAuthCompleted(final String what) {
+    Toasty.info(requireContext(), what).show();
   }
 }

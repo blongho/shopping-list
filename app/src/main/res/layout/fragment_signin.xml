@@ -2,6 +2,7 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools">
+<!--
 
   <data>
 
@@ -10,6 +11,7 @@
       type="com.blongho.shoppinglist.model.User" />
   </data>
 
+-->
 
   <LinearLayout
     android:id="@+id/navigation_sign_in"
@@ -20,6 +22,7 @@
     tools:context=".fragment.SignInFragment">
 
 
+<!--
     <ImageView
       android:id="@+id/icon"
       android:layout_width="@dimen/spacing_32dp"
@@ -91,12 +94,13 @@
       android:layout_height="wrap_content"
       android:layout_gravity="center_horizontal"
       android:layout_marginBottom="30dp" />
+-->
 
     <ProgressBar
       android:id="@+id/progressBar"
-      android:layout_width="30dp"
-      android:layout_height="30dp"
-      android:layout_gravity="center|bottom"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_gravity="center_vertical"
       android:layout_marginBottom="20dp"
       android:visibility="gone" />
   </LinearLayout>

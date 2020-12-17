@@ -2,6 +2,7 @@ package com.blongho.shoppinglist.database.remote;
 
 import android.content.Context;
 import android.widget.ProgressBar;
+import androidx.annotation.Nullable;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AppLogger;
@@ -16,7 +17,6 @@ import es.dmoral.toasty.Toasty;
 public class RemoteAuthRepository {
 
   private static final String TAG = "RemoteAuthRepository";
-  private static volatile RemoteAuthRepository instance;
   ProgressBar loading;
   private Context ctx;
   private final FirebaseAuth auth;
@@ -25,18 +25,12 @@ public class RemoteAuthRepository {
   private User user = null;
 
   // private constructor : singleton access
-  private RemoteAuthRepository() {
+  public RemoteAuthRepository() {
     auth = FirebaseAuth.getInstance();
   }
 
-  public static RemoteAuthRepository getInstance() {
-    if (instance == null) {
-      instance = new RemoteAuthRepository();
-    }
-    return instance;
-  }
 
-  public void init(final Context context, final ProgressBar progressBar) {
+  public void init(final Context context, @Nullable final ProgressBar progressBar) {
     ctx = context;
     loading = progressBar;
   }

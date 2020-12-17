@@ -156,7 +156,7 @@ public class Utils {
     resources.updateConfiguration(configuration, null);
   }
 */
-  public static void setLocaleDefault(Context context) {
+  public static void setLocaleDefault(@NonNull final Context context) {
     String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
     if (!(lang.equalsIgnoreCase("en") || lang.equalsIgnoreCase("fr") || lang
         .equalsIgnoreCase("sv"))) {
@@ -174,7 +174,7 @@ public class Utils {
 
   }
 
-  public static void shareTextToOtherApps(@NonNull Context context, final String textToShare,
+  public static void shareTextToOtherApps(@NonNull final Context context, final String textToShare,
       final String title) {
     Intent sendIntent = new Intent();
     sendIntent.setAction(Intent.ACTION_SEND);

@@ -294,5 +294,8 @@
   <string name="hello_blank_fragment">Hello blank fragment</string>
   <string name="password_reset_instructions">Enter the email below where the password reset link will be sent</string>
   <string name="done">Done</string>
+  <string name="signout_completed">You are now signed out</string>
+  <string name="signout_failed">Error signint out. Reason: %s</string>
+  <string name="records_deleted">Your record has been deleted</string>
 
 </resources>

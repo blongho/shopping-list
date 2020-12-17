@@ -34,7 +34,7 @@ import org.jetbrains.annotations.NotNull;
  * A simple {@link Fragment} subclass. Use the {@link RemoteAuthFragment#newInstance} factory method
  * to create an instance of this fragment.
  */
-public class RemoteAuthFragment extends Fragment {
+public class RemoteAuthFragment extends AuthBaseFragment implements AuthBaseFragment.UserAuthenticationListener {
 
   private static final String TAG = "RemoteAuthFragment";
   private FragmentRemoteAuthBinding binding;
@@ -51,6 +51,7 @@ public class RemoteAuthFragment extends Fragment {
   private String mParam1;
   private String mParam2;
 
+  RemoteAuthRepository remoteAuthRepository;
   public RemoteAuthFragment() {
     // Required empty public constructor
   }
@@ -80,6 +81,7 @@ public class RemoteAuthFragment extends Fragment {
       mParam1 = getArguments().getString(ARG_PARAM1);
       mParam2 = getArguments().getString(ARG_PARAM2);
     }
+    remoteAuthRepository = new RemoteAuthRepository();
     AppLogger.info(TAG, "onCreate called");
   }
 
@@ -94,7 +96,8 @@ public class RemoteAuthFragment extends Fragment {
     binding.buttonSignUp.setOnClickListener(v -> signUp());
     binding.googleButton.setOnClickListener(v -> googleSignIn());
     mAuth = FirebaseAuth.getInstance();
-    RemoteAuthRepository.getInstance().init(requireContext(), progressBar);
+    remoteAuthRepository.init(requireContext(), progressBar);
+
     return binding.getRoot();
   }
 
@@ -144,7 +147,7 @@ public class RemoteAuthFragment extends Fragment {
         valid = false;
       }
       if (valid) {
-        User user = RemoteAuthRepository.getInstance()
+        User user = remoteAuthRepository
             .loginWithEmailAndPassword(email, password);
       }
 
@@ -177,7 +180,7 @@ public class RemoteAuthFragment extends Fragment {
         valid = false;
       }
       if (valid) {
-        User user = RemoteAuthRepository.getInstance()
+        User user = remoteAuthRepository
             .singUpWithEmailAndPassword(email, password);
       }
 
@@ -188,9 +191,14 @@ public class RemoteAuthFragment extends Fragment {
   }
 
   private void logout() {
-    RemoteAuthRepository.getInstance().logout();
+    remoteAuthRepository.logout();
     googleSignInClient.signOut().addOnCompleteListener(requireActivity(),
         task -> updateUI(null));
+  }
+
+  @Override
+  void updateUser(@Nullable final FirebaseUser firebaseUser) {
+
   }
 
   // [START onactivityresult]
@@ -258,5 +266,34 @@ public class RemoteAuthFragment extends Fragment {
   private void googleSignIn() {
     Intent signInIntent = googleSignInClient.getSignInIntent();
     startActivityForResult(signInIntent, RC_SIGN_IN);
+  }
+
+  /***
+   * A failure occured
+   * @param error What is the error message
+   */
+  @Override
+  public void onAuthFailure(final String error) {
+
+  }
+
+  /**
+   * An authentication operation succeeded
+   *
+   * @param firebaseUser The current firebase use
+   */
+  @Override
+  public void onAuthSuccess(final FirebaseUser firebaseUser) {
+
+  }
+
+  /**
+   * An Operation is completed. Use this to update the UI of the operation
+   *
+   * @param what What happened
+   */
+  @Override
+  public void onAuthCompleted(final String what) {
+
   }
 }
