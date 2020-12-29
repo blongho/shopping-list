@@ -106,25 +106,17 @@ public abstract class RemoteBase<T> {
    * @return the all
    */
   public LiveData<List<T>> getAll() {
-    List<T> data = getAllData();
-    setLiveData(data);
     return liveData;
   }
 
-  /**
-   * Gets all data.
-   *
-   * @return the all data
-   */
-  public abstract List<T> getAllData();
 
   /**
    * Sets live data.
    *
    * @param data the data
    */
-  public void setLiveData(final List<T> data) {
-    liveData.postValue(data);
+  public void updateLiveData(final List<T> data) {
+    liveData.setValue(data);
   }
 
   /**

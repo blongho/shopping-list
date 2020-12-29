@@ -104,4 +104,8 @@ public class ItemViewModel extends AndroidViewModel {
   public void setDatabaseListener(final RemoteDatabaseListener<Item> listener) {
     remoteItemRepository.setListener(listener);
   }
+
+  public LiveData<List<Item>> getItemsInShoppingList(final String shoppingListName) {
+    return remoteItemRepository.getItemsInList(shoppingListName);
+  }
 }

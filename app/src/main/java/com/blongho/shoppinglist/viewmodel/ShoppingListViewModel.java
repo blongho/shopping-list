@@ -26,9 +26,10 @@ public class ShoppingListViewModel extends AndroidViewModel {
   public ShoppingListViewModel(@NonNull final Application application) {
     super(application);
     repository = new ShoppingListRepository(application);
-    allShoppingLists = repository.getAll();
+    //allShoppingLists = repository.getAll();
     remoteShoppingListRepository = new RemoteShoppingListRepository(
         application.getApplicationContext());
+    allShoppingLists = remoteShoppingListRepository.getAll();
   }
 
   /**
@@ -37,7 +38,7 @@ public class ShoppingListViewModel extends AndroidViewModel {
    * @param shoppingList a {@link ShoppingList}
    */
   public void insert(final ShoppingList shoppingList) {
-    repository.insert(shoppingList);
+    //repository.insert(shoppingList);
     if (!BuildConfig.isFreemium) {
       remoteShoppingListRepository.insert(shoppingList);
     }
@@ -89,6 +90,9 @@ public class ShoppingListViewModel extends AndroidViewModel {
   public void setCurrentList(@Nullable final ShoppingList list) {
     if (list != null) {
       currentList.setValue(list);
+      if (!BuildConfig.isFreemium) {
+        remoteShoppingListRepository.setCurrent(list);
+      }
     }
   }
 
@@ -135,5 +139,9 @@ public class ShoppingListViewModel extends AndroidViewModel {
     if (!BuildConfig.isFreemium) {
       remoteShoppingListRepository.setListener(listener);
     }
+  }
+
+  public LiveData<List<ShoppingList>> getListsByUser(final String username) {
+    return remoteShoppingListRepository.getShoppingListByUser(username);
   }
 }

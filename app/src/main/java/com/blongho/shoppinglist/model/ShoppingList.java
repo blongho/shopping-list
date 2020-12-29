@@ -44,23 +44,29 @@ import org.jetbrains.annotations.NotNull;
 public class ShoppingList extends BaseModel {
 
   @PrimaryKey(autoGenerate = true)
+  @Exclude
   private long id;
   private long userId; // User id
   private String name;
   private Date completedAt;
   private double cost;
+  @Exclude
   private int itemCount;
+  @Exclude
   private int completedItems;
   private double budget;
 
   @Ignore
+  @Exclude
   private double balance;
 
   @Ignore
+  @Exclude
   private List<Item> items = new ArrayList<>();
 
   @Ignore
   public ShoppingList(final String name, final long userId) {
+    super();
     this.name = name;
     this.userId = userId;
 
@@ -85,8 +91,7 @@ public class ShoppingList extends BaseModel {
     final Map<String, Object> map = new HashMap<>();
     map.put("name", name);
     map.put("owner", getOwner());
-    map.put("id", id);
-
+    map.put("id", getFirebaseId());
     map.put("cost", cost);
     map.put("budget", budget);
     map.put("balance", balance);

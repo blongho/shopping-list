@@ -65,6 +65,7 @@ public class ListItemsFragment extends Fragment implements
     OnItemMenuClickListener,
     OnEditorActionListener, ItemClickListener, RemoteDatabaseListener<Item> {
 
+
   private NativeExpressAdView adView;
   private static final String TAG = ListItemsFragment.class.getSimpleName().toUpperCase();
   private ItemViewModel itemViewModel;
@@ -219,7 +220,6 @@ public class ListItemsFragment extends Fragment implements
 
     binding.setItem(new Item());
     binding.setLifecycleOwner(requireActivity());
-    innerAdsContainer = binding.innerAdsContainer;
     itemViewModel.setDatabaseListener(this);
     return binding.getRoot();
   }
@@ -241,6 +241,15 @@ public class ListItemsFragment extends Fragment implements
         AppLogger.info(TAG, "onChanged: Current user is " + user.getId());
         listViewModel.getCurrentList().observe(getViewLifecycleOwner(),
             shoppingList -> binding.setShoppingList(shoppingList));
+        itemViewModel.getItemsInShoppingList(binding.getShoppingList().getName()).observe(
+            getViewLifecycleOwner(), items -> {
+              if(!items.isEmpty() || items != null){
+                binding.getShoppingList().setItems(items);
+                for (final Item item : items) {
+                  AppLogger.info("Item from database", item.toString());
+                }
+              }
+            });
         binding.itemName.setOnEditorActionListener(this);
         binding.itemDescription.setOnEditorActionListener(this);
         binding.itemName.addTextChangedListener(inputWatcher);
@@ -254,8 +263,9 @@ public class ListItemsFragment extends Fragment implements
         setHasOptionsMenu(true);
         adsUtil = new AdsUtil(binding.adsContainer, requireContext());
         binding.adsContainer.post(() -> adsUtil.loadBanner());
-        unifiedAdsUtil = new UnifiedAdsUtil(innerAdsContainer, binding.nativeAdView);
-        unifiedAdsUtil.requestAd();
+        /*innerAdsContainer = binding.getRoot().findViewById(R.id.inner_ads_container);
+        unifiedAdsUtil = new UnifiedAdsUtil(innerAdsContainer, binding.getRoot().findViewById(R.id.native_ad_view));
+        unifiedAdsUtil.requestAd();*/
       }
     });
 
@@ -276,6 +286,8 @@ public class ListItemsFragment extends Fragment implements
                 R.id.action_global_shoppingListGalleryFragment);
           }
         });
+
+
   }
 
   @Override
@@ -455,6 +467,7 @@ public class ListItemsFragment extends Fragment implements
         it.setOwner(list.getName());
       }
       AppLogger.info(TAG, "ProcessItem Current list is " + list);
+
       if (!listController.isDuplicateItem(it.getName(), list.getName())) {
         itemViewModel.insert(it);
         list.setUpdatedAt(new Date());
@@ -498,14 +511,14 @@ public class ListItemsFragment extends Fragment implements
   }
 
   private void updateList(final List<Item> items, final int sortType) {
-    if (items.size() == 2) {
+    /*if (items.size() == 2) {
       innerAdsContainer.removeAllViews();
       innerAdsContainer.addView(getAddView());
       innerAdsContainer.setVisibility(View.VISIBLE);
     } else {
       innerAdsContainer.removeAllViews();
       innerAdsContainer.setVisibility(View.GONE);
-    }
+    }*/
     if (items.size() == 0) {
       binding.recyclerEmptyNote.setVisibility(View.VISIBLE);
     }
@@ -555,8 +568,8 @@ public class ListItemsFragment extends Fragment implements
     int id = menuItem.getItemId();
     if (id == R.id.menu_shop_item_edit) {
       itemManager.editItem(item);
-    } else if (id == R.id.menu_shop_item_done) {
-      itemManager.markItemComplete(item);
+    /*} else if (id == R.id.menu_shop_item_done) {
+      itemManager.markItemComplete(item);*/
     } else if (id == R.id.menu_shop_item_delete) {
       deleteItem(item);
     }

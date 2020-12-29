@@ -217,6 +217,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     if (listController.isValid(value)) {
       AppLogger.info(TAG, "Creating a shopping list");
       final ShoppingList list = new ShoppingList(value, binding.getUser().getId());
+      list.setOwner(binding.getUser().getUsername());
       list.setBudget(budget);
       listViewModel.insert(list);
       EntryPoint.PREFERENCE

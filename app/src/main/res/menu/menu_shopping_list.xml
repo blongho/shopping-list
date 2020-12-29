@@ -27,7 +27,7 @@
     android:id="@+id/menu_shopping_list_edit_name"
     android:icon="@android:drawable/edit_text"
     android:orderInCategory="102"
-    android:title="@string/menu_rename_shopping_list" />
+    android:title="@string/menu_edit_shopping_list" />
   <!--
   <item
     android:id="@+id/menu_shopping_complete_all"

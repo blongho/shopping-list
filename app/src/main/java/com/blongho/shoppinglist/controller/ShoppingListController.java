@@ -4,6 +4,7 @@ import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ShoppingListController {
@@ -31,7 +32,7 @@ public class ShoppingListController {
 
   public boolean isDuplicateItem(final String itemName, final String listName) {
     final ShoppingList list = listViewModel.selectByName(listName);
-    final List<Item> items = list.getItems();
+    final List<Item> items = new ArrayList<>(); //list.getItems();
     return Stream.of(items)
         .anyMatch(item -> item.getName().trim().equalsIgnoreCase(itemName.trim()));
   }

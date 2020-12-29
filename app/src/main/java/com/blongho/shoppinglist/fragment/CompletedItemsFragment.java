@@ -79,7 +79,7 @@ public class CompletedItemsFragment extends Fragment implements
   @Override
   public void onViewCreated(@NonNull final View view, @Nullable final Bundle savedInstanceState) {
     super.onViewCreated(view, savedInstanceState);
-    listViewModel.getItemsWithShoppingListId(listViewModel.getCurrentList().getValue().getId())
+    listViewModel.getItemsWithShoppingListId(1)
         .observe(getViewLifecycleOwner(), items -> {
           final int sortType = EntryPoint.PREFERENCE.getInteger(SORT_TYPE, 0);
 
@@ -269,9 +269,9 @@ public class CompletedItemsFragment extends Fragment implements
   public void OnItemMenuClicked(final Item item, final MenuItem menuItem) {
     if (menuItem.getItemId() == R.id.menu_shop_item_edit) {
       itemManager.editItem(item);
-    } else if (menuItem.getItemId() == R.id.menu_shop_item_not_bought) {
+    } /*else if (menuItem.getItemId() == R.id.menu_shop_item_not_bought) {
       itemManager.markItemUnComplete(item);
-    }
+    }*/
   }
 
   @Override

@@ -30,6 +30,7 @@ abstract class BaseModel extends BaseObservable implements Serializable {
    * By design, an Item and ShoppingList are never deleted. They are just hidden to be re-used as
    * history
    */
+  @Exclude
   private boolean isDeleted;
   /**
    * Whether or not an Item or ShoppingList has been updated. An Item is updated when any of its
@@ -46,6 +47,9 @@ abstract class BaseModel extends BaseObservable implements Serializable {
    */
   @Ignore
   private String owner;
+
+  @Ignore
+  private String firebaseId;
 
   BaseModel() {
     isDeleted = false;
@@ -130,5 +134,13 @@ abstract class BaseModel extends BaseObservable implements Serializable {
    */
   public void setOwner(final String owner) {
     this.owner = owner;
+  }
+
+  public String getFirebaseId() {
+    return firebaseId;
+  }
+
+  public void setFirebaseId(final String firebaseId) {
+    this.firebaseId = firebaseId;
   }
 }

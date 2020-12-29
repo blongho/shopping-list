@@ -163,9 +163,9 @@ public class CompetedListFragment extends Fragment implements
     AppLogger.info(TAG, "onMenuSelected: shopping list is " + shoppingList.getName());
     listViewModel.setCurrentList(shoppingList);
     final int id = item.getItemId();
-    if (id == R.id.menu_shopping_list_reopen) {
+    /*if (id == R.id.menu_shopping_list_reopen) {
       resuse(shoppingList);
-    } else if (id == R.id.menu_shopping_list_share) {
+    } else*/ if (id == R.id.menu_shopping_list_share) {
       Utils.shareTextToOtherApps(requireContext(), shoppingList.printable(requireContext()),
           requireContext().getString(R.string.title_share_shopping_list_with_friends,
               shoppingList.getName()));

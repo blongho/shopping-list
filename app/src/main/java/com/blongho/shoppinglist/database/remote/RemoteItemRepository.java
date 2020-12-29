@@ -1,8 +1,20 @@
 package com.blongho.shoppinglist.database.remote;
 
 import android.content.Context;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.blongho.shoppinglist.model.Item;
+import com.google.firebase.database.ChildEventListener;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.Query;
+import com.google.firebase.database.ValueEventListener;
+import es.dmoral.toasty.Toasty;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -10,6 +22,7 @@ import java.util.List;
  **/
 public class RemoteItemRepository extends RemoteBase<Item> {
 
+  private MutableLiveData<List<Item>> itemsInList = new MutableLiveData<>();
   private RemoteDatabaseListener<Item> listener;
 
   /**
@@ -18,7 +31,7 @@ public class RemoteItemRepository extends RemoteBase<Item> {
    * @param context
    */
   public RemoteItemRepository(final Context context) {
-    super("shoppinglists", context);
+    super("items", context);
   }
 
   /**
@@ -28,8 +41,8 @@ public class RemoteItemRepository extends RemoteBase<Item> {
    */
   @Override
   public void insert(final Item item) {
-    database.child(item.getOwner()).child("items").push()
-        .setValue(item)
+    item.setFirebaseId(database.push().getKey());
+    database.child(item.getFirebaseId()).setValue(item)
         .addOnFailureListener(e -> listener.onFailure(e.getMessage())).addOnCompleteListener(
         task -> {
           if (task != null && listener != null) {
@@ -51,21 +64,91 @@ public class RemoteItemRepository extends RemoteBase<Item> {
    */
   @Override
   public void update(final Item item) {
-    // todo figure out how to add items under a list
-    database.child(item.getOwner()).child("items").push()
-        .setValue(item)
-        .addOnFailureListener(e -> listener.onFailure(e.getMessage())).addOnCompleteListener(
-        task -> {
-          if (listener != null) {
-            if (task.isSuccessful()) {
-              listener.onSuccess(item);
-            } else if (task.isComplete()) {
-              listener.onCompletion();
-            } else if (task.isCanceled()) {
-              listener.onFailure("Error inserting an item to the " + item.getShoppingList());
+    handlerThread.post(() -> {
+      database.child(item.getFirebaseId()).setValue(item)
+          .addOnFailureListener(e -> listener.onFailure(e.getMessage())).addOnCompleteListener(
+          task -> {
+            if (listener != null) {
+              if (task.isSuccessful()) {
+                listener.onSuccess(item);
+              } else if (task.isComplete()) {
+                listener.onCompletion();
+              } else if (task.isCanceled()) {
+                listener.onFailure("Error inserting an item to the " + item.getShoppingList());
+              }
             }
+          });
+    });
+  }
+
+  private void fetchItemsInList(final String shoppingListName) {
+    handlerThread.post(() -> {
+      final List<Item> items = new ArrayList<>();
+      Query query = database.orderByChild("owner").equalTo(shoppingListName);
+      query.addValueEventListener(new ValueEventListener() {
+        @Override
+        public void onDataChange(@NonNull final DataSnapshot snapshot) {
+          if (snapshot.exists() && snapshot.hasChildren()) {
+            for (final DataSnapshot child : snapshot.getChildren()) {
+              final Item item = child.getValue(Item.class);
+              items.add(item);
+            }
+            itemsInList.setValue(Stream.of(items).distinct().toList());
           }
-        });
+
+        }
+
+        @Override
+        public void onCancelled(@NonNull final DatabaseError error) {
+
+        }
+      });
+
+      query.addChildEventListener(new ChildEventListener() {
+        @Override
+        public void onChildAdded(@NonNull final DataSnapshot snapshot,
+            @Nullable final String previousChildName) {
+          if (snapshot.exists()) {
+            final Item item = snapshot.getValue(Item.class);
+            items.add(item);
+            itemsInList.setValue(Stream.of(items).distinct().toList());
+          }
+
+        }
+
+        @Override
+        public void onChildChanged(@NonNull final DataSnapshot snapshot,
+            @Nullable final String previousChildName) {
+          if (snapshot.exists()) {
+            final Item item = snapshot.getValue(Item.class);
+            items.remove(item);
+            items.add(item);
+            itemsInList.setValue(Stream.of(items).distinct().toList());
+          }
+        }
+
+        @Override
+        public void onChildRemoved(@NonNull final DataSnapshot snapshot) {
+          if (snapshot.exists()) {
+            final Item item = snapshot.getValue(Item.class);
+            items.remove(item);
+            itemsInList.setValue(Stream.of(items).distinct().toList());
+            Toasty.info(context, item.getName() + " removed").show();
+          }
+        }
+
+        @Override
+        public void onChildMoved(@NonNull final DataSnapshot snapshot,
+            @Nullable final String previousChildName) {
+
+        }
+
+        @Override
+        public void onCancelled(@NonNull final DatabaseError error) {
+          listener.onFailure(error.getMessage());
+        }
+      });
+    });
   }
 
   /**
@@ -89,13 +172,8 @@ public class RemoteItemRepository extends RemoteBase<Item> {
     return null;
   }
 
-  /**
-   * Gets all data.
-   *
-   * @return the all data
-   */
-  @Override
-  public List<Item> getAllData() {
-    return null;
+  public LiveData<List<Item>> getItemsInList(final String itemsOwner) {
+    fetchItemsInList(itemsOwner);
+    return itemsInList;
   }
 }

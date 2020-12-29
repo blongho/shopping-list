@@ -87,23 +87,25 @@ public class ShoppingListFragment extends Fragment implements
       } else {
         AppLogger.info(TAG, "Current user " + user.getId());
         binding.setUser(user);
-        final List<ShoppingList> shoppingLists = listViewModel
-            .getShoppingListsByUserId(user.getId());
-        final List<ShoppingList> notDeleted =
-            Stream.of(shoppingLists).filterNot(ShoppingList::isDeleted)
-                .sorted((a, b) -> Boolean.compare(a.isCompleted(), b.isCompleted()))
-                .toList();
+        listViewModel.getListsByUser(user.getUsername()).observe(getViewLifecycleOwner(), shoppingLists ->
+        {
+          final List<ShoppingList> notDeleted =
+              Stream.of(shoppingLists).filterNot(ShoppingList::isDeleted)
+                  .sorted((a, b) -> Boolean.compare(a.isCompleted(), b.isCompleted()))
+                  .toList();
 
-        boolean allComplete = Stream.of(notDeleted).allMatch(ShoppingList::isCompleted);
-        if (allComplete) {
-          Snackbar.make(binding.getRoot(), "All list complete", Snackbar.LENGTH_INDEFINITE)
-              .setAction("close",
-                  v -> {
-                    v.setVisibility(View.GONE);
-                  });
-        }
+          boolean allComplete = Stream.of(notDeleted).allMatch(ShoppingList::isCompleted);
+          if (allComplete) {
+            Snackbar.make(binding.getRoot(), "All list complete", Snackbar.LENGTH_INDEFINITE)
+                .setAction("close",
+                    v -> {
+                      v.setVisibility(View.GONE);
+                    });
+          }
 
-        adapter.submitList(notDeleted);
+          adapter.submitList(Stream.of(notDeleted).distinct().toList());
+        });
+
 
         binding.setFragment(this);
         binding.setLifecycleOwner(requireActivity());
@@ -240,9 +242,9 @@ public class ShoppingListFragment extends Fragment implements
       case R.id.menu_shopping_list_details:
         detailsMode(shoppingList);
         break;
-      case R.id.menu_shopping_list_reopen:
+      /*case R.id.menu_shopping_list_reopen:
         reuse(shoppingList);
-        break;
+        break;*/
     }
   }
 

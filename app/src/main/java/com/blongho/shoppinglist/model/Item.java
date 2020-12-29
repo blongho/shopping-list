@@ -11,6 +11,7 @@ import androidx.room.PrimaryKey;
 import com.blongho.shoppinglist.BR;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.util.Utils;
+import com.google.firebase.database.Exclude;
 import java.util.HashMap;
 import java.util.Map;
 import org.jetbrains.annotations.NotNull;
@@ -94,9 +95,10 @@ public class Item extends BaseModel {
    * @return a hashmap of the item
    */
   @Override
+  @Exclude
   public Map<String, Object> toHashMap() {
     final Map<String, Object> map = new HashMap<>();
-    map.put("id", id);
+    map.put("id", getFirebaseId());
     map.put("name", name);
     map.put("description", description);
     map.put("bought", isBought);
