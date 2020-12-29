@@ -1,12 +1,17 @@
 package com.blongho.shoppinglist.model;
 
-import androidx.annotation.DrawableRes;
+import androidx.annotation.IntegerRes;
 import androidx.databinding.BaseObservable;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
+import com.google.firebase.database.Exclude;
+import com.google.firebase.encoders.annotations.Encodable;
 import java.io.Serializable;
+import java.util.HashMap;
+import java.util.Map;
+import org.jetbrains.annotations.NotNull;
 
 /*
  * A user creates a Shopping List.
@@ -33,7 +38,7 @@ public class User extends BaseObservable implements Serializable {
   private String phoneNumber;
   private String name;
   private String imageUrl;
-  @DrawableRes
+  @IntegerRes
   private int drawable;
 
   @Ignore
@@ -169,6 +174,7 @@ public class User extends BaseObservable implements Serializable {
     return phoneNumber.equals(user.phoneNumber);
   }
 
+  @NotNull
   @Override
   public String toString() {
     return "User{" + "id=" + id
@@ -181,12 +187,26 @@ public class User extends BaseObservable implements Serializable {
         + '}';
   }
 
+  @IntegerRes
   public int getDrawable() {
     return drawable;
   }
 
-  public void setDrawable(final int drawable) {
+  public void setDrawable(@IntegerRes final int drawable) {
     this.drawable = drawable;
+  }
+  @Encodable.Ignore
+  @Ignore
+  @Exclude
+  public Map<String, Object> toHashMap() {
+    final Map<String, Object> map = new HashMap<>();
+    map.put("username", username);
+    map.put("id", id);
+    map.put("email", email);
+    map.put("image", imageUrl);
+    map.put("name", name);
+    map.put("phone", phoneNumber);
+    return map;
   }
 
 }

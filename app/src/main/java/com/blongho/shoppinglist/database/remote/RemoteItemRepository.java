@@ -1,12 +1,8 @@
 package com.blongho.shoppinglist.database.remote;
 
 import android.content.Context;
-import androidx.annotation.NonNull;
 import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.blongho.shoppinglist.model.Item;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.Task;
 import java.util.List;
 
 /**
@@ -32,24 +28,20 @@ public class RemoteItemRepository extends RemoteBase<Item> {
    */
   @Override
   public void insert(final Item item) {
-    database.child(item.getShoppingList()).child("items").child(item.getName()).setValue(item)
-        .addOnFailureListener(new OnFailureListener() {
-          @Override
-          public void onFailure(@NonNull final Exception e) {
-            listener.onFailure(e.getMessage());
+    database.child(item.getOwner()).child("items").push()
+        .setValue(item)
+        .addOnFailureListener(e -> listener.onFailure(e.getMessage())).addOnCompleteListener(
+        task -> {
+          if (task != null && listener != null) {
+            if (task.isSuccessful()) {
+              listener.onSuccess(item);
+            } else if (task.isComplete()) {
+              listener.onCompletion();
+            } else if (task.isCanceled()) {
+              listener.onFailure("Error inserting an item to the " + item.getShoppingList());
+            }
           }
-        }).addOnCompleteListener(new OnCompleteListener<Void>() {
-      @Override
-      public void onComplete(@NonNull final Task<Void> task) {
-        if (task.isSuccessful()) {
-          listener.onSuccess(item);
-        } else if (task.isComplete()) {
-          listener.onCompletion();
-        } else if (task.isCanceled()) {
-          listener.onFailure("Error inserting an item to the " + item.getShoppingList());
-        }
-      }
-    });
+        });
   }
 
   /**
@@ -60,24 +52,20 @@ public class RemoteItemRepository extends RemoteBase<Item> {
   @Override
   public void update(final Item item) {
     // todo figure out how to add items under a list
-    database.child(item.getShoppingList()).child(item.getName()).setValue(item)
-        .addOnFailureListener(new OnFailureListener() {
-          @Override
-          public void onFailure(@NonNull final Exception e) {
-            listener.onFailure(e.getMessage());
+    database.child(item.getOwner()).child("items").push()
+        .setValue(item)
+        .addOnFailureListener(e -> listener.onFailure(e.getMessage())).addOnCompleteListener(
+        task -> {
+          if (listener != null) {
+            if (task.isSuccessful()) {
+              listener.onSuccess(item);
+            } else if (task.isComplete()) {
+              listener.onCompletion();
+            } else if (task.isCanceled()) {
+              listener.onFailure("Error inserting an item to the " + item.getShoppingList());
+            }
           }
-        }).addOnCompleteListener(new OnCompleteListener<Void>() {
-      @Override
-      public void onComplete(@NonNull final Task<Void> task) {
-        if (task.isSuccessful()) {
-          listener.onSuccess(item);
-        } else if (task.isComplete()) {
-          listener.onCompletion();
-        } else if (task.isCanceled()) {
-          listener.onFailure("Error inserting an item to the " + item.getShoppingList());
-        }
-      }
-    });
+        });
   }
 
   /**

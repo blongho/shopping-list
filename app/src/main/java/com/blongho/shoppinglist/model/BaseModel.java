@@ -2,8 +2,12 @@ package com.blongho.shoppinglist.model;
 
 import android.content.Context;
 import androidx.databinding.BaseObservable;
+import androidx.room.Ignore;
+import com.google.firebase.database.Exclude;
+import com.google.firebase.encoders.annotations.Encodable;
 import java.io.Serializable;
 import java.util.Date;
+import java.util.Map;
 
 /**
  * @author Bernard Longho
@@ -33,6 +37,15 @@ abstract class BaseModel extends BaseObservable implements Serializable {
    * deleted from it
    */
   private boolean isUpdated;
+
+  /**
+   * Saving the entity to the a remote nosql db will need an identifier for the object that relates
+   * to the other entity.
+   * <p>For a {@link ShoppingList}, the owner will be the user whereas for an {@link Item}, the
+   * owner will be the {@link ShoppingList}</p>
+   */
+  @Ignore
+  private String owner;
 
   BaseModel() {
     isDeleted = false;
@@ -75,6 +88,16 @@ abstract class BaseModel extends BaseObservable implements Serializable {
     isUpdated = updated;
   }
 
+  /**
+   * Get a HashMap representation of this object
+   *
+   * @return a hashmap of the item
+   */
+  @Encodable.Ignore
+  @Ignore
+  @Exclude
+  public abstract Map<String, Object> toHashMap();
+
   @Override
   public String toString() {
     return "MetaData{" + "createdAt=" + createdAt
@@ -90,4 +113,22 @@ abstract class BaseModel extends BaseObservable implements Serializable {
    * @return the print-friendly version of the model
    */
   abstract String printable(Context context);
+
+  /**
+   * Get the owner of this item
+   *
+   * @return to which entity is this item related to?
+   */
+  public String getOwner() {
+    return owner;
+  }
+
+  /**
+   * Set the owner of this item
+   *
+   * @param owner the entity to which this item belongs
+   */
+  public void setOwner(final String owner) {
+    this.owner = owner;
+  }
 }

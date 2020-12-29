@@ -9,8 +9,11 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.navigation.Navigation;
+import com.blongho.shoppinglist.database.remote.RemoteAuthRepository;
 import com.blongho.shoppinglist.databinding.FragmentSigninBinding;
+import com.blongho.shoppinglist.model.User;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.FirebaseDatabase;
 import es.dmoral.toasty.Toasty;
 
 /**
@@ -20,7 +23,7 @@ public class SignInFragment extends AuthBaseFragment implements
     AuthBaseFragment.UserAuthenticationListener {
 
   private static final int RC_SIGN_IN = 123;
-  private FragmentSigninBinding binding;          
+  private FragmentSigninBinding binding;
 
   @Override
   public void onCreate(Bundle savedInstanceState) {
@@ -169,6 +172,9 @@ public class SignInFragment extends AuthBaseFragment implements
   @Override
   public void onAuthSuccess(final FirebaseUser firebaseUser) {
     Toasty.success(requireContext(), firebaseUser.getDisplayName()).show();
+
+    final User user = RemoteAuthRepository.userFromFirebaseUser(firebaseUser);
+    FirebaseDatabase.getInstance().getReference("users").push().setValue(user);
   }
 
   /**

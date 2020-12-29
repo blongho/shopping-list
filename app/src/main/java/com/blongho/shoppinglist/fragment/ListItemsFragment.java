@@ -29,6 +29,7 @@ import androidx.lifecycle.ViewModelStoreOwner;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
 import com.annimon.stream.Stream;
+import com.blongho.shoppinglist.BuildConfig;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterListItems;
@@ -36,6 +37,7 @@ import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.FragmentShoppingListItemsBinding;
 import com.blongho.shoppinglist.interfaces.ItemClickListener;
 import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
+import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
@@ -61,7 +63,7 @@ import java.util.List;
 
 public class ListItemsFragment extends Fragment implements
     OnItemMenuClickListener,
-    OnEditorActionListener, ItemClickListener {
+    OnEditorActionListener, ItemClickListener, RemoteDatabaseListener<Item> {
 
   private NativeExpressAdView adView;
   private static final String TAG = ListItemsFragment.class.getSimpleName().toUpperCase();
@@ -218,6 +220,7 @@ public class ListItemsFragment extends Fragment implements
     binding.setItem(new Item());
     binding.setLifecycleOwner(requireActivity());
     innerAdsContainer = binding.innerAdsContainer;
+    itemViewModel.setDatabaseListener(this);
     return binding.getRoot();
   }
 
@@ -280,7 +283,10 @@ public class ListItemsFragment extends Fragment implements
     if (adsUtil != null) {
       adsUtil.resume();
     }
-    super.onResume();
+    if (listViewModel != null) {
+      itemViewModel.setDatabaseListener(this);
+      super.onResume();
+    }
   }
 
   @Override
@@ -442,8 +448,12 @@ public class ListItemsFragment extends Fragment implements
 
       it.setDescription(itemDescription.trim());
       final ShoppingList list = binding.getShoppingList();
+      list.setOwner(binding.getUser().getUsername());
 
       it.setShoppingList(list.getName());
+      if (!BuildConfig.isFreemium) {
+        it.setOwner(list.getName());
+      }
       AppLogger.info(TAG, "ProcessItem Current list is " + list);
       if (!listController.isDuplicateItem(it.getName(), list.getName())) {
         itemViewModel.insert(it);
@@ -573,6 +583,33 @@ public class ListItemsFragment extends Fragment implements
     itemManager.markItemComplete(item);
   }
 
+  /**
+   * On success.
+   *
+   * @param item the t
+   */
+  @Override
+  public void onSuccess(@Nullable final Item item) {
+    Toasty.success(requireContext(), item.getName() + " added successfully").show();
+  }
+
+  /**
+   * On failure.
+   *
+   * @param error the error
+   */
+  @Override
+  public void onFailure(final String error) {
+    Toasty.error(requireContext(), error).show();
+  }
+
+  /**
+   * On completion.
+   */
+  @Override
+  public void onCompletion() {
+    Toasty.info(requireContext(), "Operation Completed").show();
+  }
  /* private void promptForCurrency() {
     boolean showCurrency =
         PreferenceManager.getDefaultSharedPreferences(requireContext())

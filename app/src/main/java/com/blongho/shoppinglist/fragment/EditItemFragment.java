@@ -23,13 +23,16 @@ import androidx.navigation.Navigation;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.databinding.FragmentEditItemBinding;
+import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
+import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
+import es.dmoral.toasty.Toasty;
 
 public class EditItemFragment extends Fragment implements
-    OnEditorActionListener {
+    OnEditorActionListener, RemoteDatabaseListener<Item> {
 
   public static final String CURRENT_ITEM = "current_item";
   private static final String TAG = Class.class.getSimpleName().toUpperCase();
@@ -96,6 +99,7 @@ public class EditItemFragment extends Fragment implements
     binding = FragmentEditItemBinding.inflate(inflater, container, false);
     adsUtil = new AdsUtil(binding.adsContainer, requireContext());
     // return root;
+    itemViewModel.setDatabaseListener(this);
     return binding.getRoot();
   }
 
@@ -230,5 +234,33 @@ public class EditItemFragment extends Fragment implements
       return true;
     }
     return false;
+  }
+
+  /**
+   * On success.
+   *
+   * @param item the t
+   */
+  @Override
+  public void onSuccess(@Nullable final Item item) {
+    Toasty.success(requireContext(), item.getName() + " added successfully").show();
+  }
+
+  /**
+   * On failure.
+   *
+   * @param error the error
+   */
+  @Override
+  public void onFailure(final String error) {
+    Toasty.error(requireContext(), error).show();
+  }
+
+  /**
+   * On completion.
+   */
+  @Override
+  public void onCompletion() {
+    Toasty.info(requireContext(), "Operation Completed").show();
   }
 }

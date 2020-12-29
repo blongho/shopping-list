@@ -22,16 +22,19 @@ import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.FragmentCreateShoppingListBinding;
+import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import es.dmoral.toasty.Toasty;
 import java.util.Date;
 import java.util.Objects;
 
-public class CreateShoppingListFragment extends Fragment implements OnEditorActionListener {
+public class CreateShoppingListFragment extends Fragment implements OnEditorActionListener,
+    RemoteDatabaseListener<ShoppingList> {
 
   public static final String EDITABLE_LIST = "list_to_edit";
   private static final String TAG = CreateShoppingListFragment.class.getSimpleName().toUpperCase();
@@ -112,6 +115,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     }
     adsUtil = new AdsUtil(binding.adsContainer, requireContext());
     AppLogger.info(TAG, "onCreateView()");
+    listViewModel.setDatabaseListener(this);
     return binding.getRoot();
   }
 
@@ -260,4 +264,31 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     });
   }
 
+  /**
+   * On success.
+   *
+   * @param shoppingList the t
+   */
+  @Override
+  public void onSuccess(@Nullable final ShoppingList shoppingList) {
+    Toasty.info(requireContext(), shoppingList.getName() + " added successfully").show();
+  }
+
+  /**
+   * On failure.
+   *
+   * @param error the error
+   */
+  @Override
+  public void onFailure(final String error) {
+    Toasty.error(requireContext(), "An error occured " + error).show();
+  }
+
+  /**
+   * On completion.
+   */
+  @Override
+  public void onCompletion() {
+    Toasty.info(requireContext(), "Task completed").show();
+  }
 }

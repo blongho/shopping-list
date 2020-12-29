@@ -1,6 +1,7 @@
 package com.blongho.shoppinglist.util;
 
 import android.util.Log;
+import java.util.Arrays;
 
 /**
  * The type App logger.
@@ -15,9 +16,9 @@ public final class AppLogger {
    * @param TAG     the tag
    * @param message the message
    */
-  public static void error(final String TAG, final String message) {
+  public static void error(final String TAG, final String... message) {
     if (debug) {
-      Log.e(TAG, "SHL_BLONGHO-> " + message);
+      Log.e(TAG, "SHL_BLONGHO-> " + Arrays.toString(message));
     }
   }
 
@@ -27,9 +28,9 @@ public final class AppLogger {
    * @param TAG     the tag
    * @param message the message
    */
-  public static void info(final String TAG, final String message) {
+  public static void info(final String TAG, final String... message) {
     if (debug) {
-      Log.i(TAG, "SHL_BLONGHO-> " + message);
+      Log.i(TAG, "SHL_BLONGHO-> " + Arrays.toString(message));
     }
   }
 
@@ -39,9 +40,9 @@ public final class AppLogger {
    * @param TAG     the tag
    * @param message the message
    */
-  public static void debug(final String TAG, final String message) {
+  public static void debug(final String TAG, final String... message) {
     if (debug) {
-      Log.d(TAG, "SHL_BLONGHO-> " + message);
+      Log.d(TAG, "SHL_BLONGHO-> " + Arrays.toString(message));
     }
   }
 
@@ -51,9 +52,9 @@ public final class AppLogger {
    * @param TAG     the tag
    * @param message the message
    */
-  public static void warn(final String TAG, final String message) {
+  public static void warn(final String TAG, final String... message) {
     if (debug) {
-      Log.w(TAG, "SHL_BLONGHO-> " + message);
+      Log.w(TAG, "SHL_BLONGHO-> " + Arrays.toString(message));
     }
   }
 }

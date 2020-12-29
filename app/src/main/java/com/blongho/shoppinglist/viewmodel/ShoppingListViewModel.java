@@ -6,46 +6,51 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import com.blongho.shoppinglist.BuildConfig;
 import com.blongho.shoppinglist.database.local.ShoppingListRepository;
+import com.blongho.shoppinglist.database.remote.RemoteShoppingListRepository;
 import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
-import es.dmoral.toasty.Toasty;
 import java.util.Date;
 import java.util.List;
 
-public class ShoppingListViewModel extends AndroidViewModel implements
-    RemoteDatabaseListener<ShoppingList> {
+public class ShoppingListViewModel extends AndroidViewModel {
 
   private static final String TAG = "ShoppingListViewModel";
   private final ShoppingListRepository repository;
   private final MutableLiveData<ShoppingList> currentList = new MutableLiveData<>();
   private final LiveData<List<ShoppingList>> allShoppingLists;
-  //private final RemoteShoppingListRepository remoteShoppingListRepository;
+  private final RemoteShoppingListRepository remoteShoppingListRepository;
 
   public ShoppingListViewModel(@NonNull final Application application) {
     super(application);
     repository = new ShoppingListRepository(application);
     allShoppingLists = repository.getAll();
-    /*remoteShoppingListRepository = new RemoteShoppingListRepository(
-        application.getApplicationContext());*/
+    remoteShoppingListRepository = new RemoteShoppingListRepository(
+        application.getApplicationContext());
   }
 
   /**
    * Insert a Shopping List or many shopping lists into the database
    *
-   * @param shoppingLists Shopping lists
+   * @param shoppingList a {@link ShoppingList}
    */
-  public void insert(final ShoppingList... shoppingLists) {
-    repository.insert(shoppingLists);
-    //remoteShoppingListRepository.insert(shoppingLists[0]);
+  public void insert(final ShoppingList shoppingList) {
+    repository.insert(shoppingList);
+    if (!BuildConfig.isFreemium) {
+      remoteShoppingListRepository.insert(shoppingList);
+    }
   }
 
   public void update(final ShoppingList shoppingList) {
     shoppingList.setUpdated(true);
     shoppingList.setUpdatedAt(new Date());
-    // remoteShoppingListRepository.update(shoppingLists[0]);
     repository.update(shoppingList);
+    if (!BuildConfig.isFreemium) {
+      remoteShoppingListRepository.update(shoppingList);
+    }
+
   }
 
   public void delete(final ShoppingList... shoppingLists) {
@@ -96,7 +101,8 @@ public class ShoppingListViewModel extends AndroidViewModel implements
     final ShoppingList list = repository.selectByName(listName.toLowerCase());
     if (list == null) {
       throw new IllegalStateException(getApplication().getApplicationContext().toString()
-          + String.format(" there is no shopping list in the database with the name %s", listName));
+          + String
+          .format(" there is no shopping list in the database with the name %s", listName));
     }
     setCurrentList(list);
 
@@ -125,31 +131,9 @@ public class ShoppingListViewModel extends AndroidViewModel implements
     return repository.itemsInCurrentList(listId);
   }
 
-  /**
-   * On success.
-   *
-   * @param shoppingList the t
-   */
-  @Override
-  public void onSuccess(@Nullable final ShoppingList shoppingList) {
-    Toasty.success(getApplication(), shoppingList.getName() + " added!").show();
-  }
-
-  /**
-   * On failure.
-   *
-   * @param error the error
-   */
-  @Override
-  public void onFailure(final String error) {
-    Toasty.error(getApplication(), error).show();
-  }
-
-  /**
-   * On completion.
-   */
-  @Override
-  public void onCompletion() {
-    Toasty.info(getApplication(), "Operation completed").show();
+  public void setDatabaseListener(final RemoteDatabaseListener<ShoppingList> listener) {
+    if (!BuildConfig.isFreemium) {
+      remoteShoppingListRepository.setListener(listener);
+    }
   }
 }

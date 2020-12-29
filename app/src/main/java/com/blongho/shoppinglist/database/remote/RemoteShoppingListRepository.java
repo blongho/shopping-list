@@ -10,7 +10,6 @@ import com.google.firebase.database.ChildEventListener;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.ValueEventListener;
-import es.dmoral.toasty.Toasty;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,11 +33,16 @@ public class RemoteShoppingListRepository extends RemoteBase<ShoppingList> {
     // ...
     @Override
     public void onChildAdded(DataSnapshot dataSnapshot, String previousChildName) {
-      // Log.d(TAG, "onChildAdded:" + dataSnapshot.getKey());
+      AppLogger.debug(TAG, "onChildAdded:" + dataSnapshot.getKey());
 
       // A new shoppinglist has been added, add it to the displayed list
-      ShoppingList shoppinglist = dataSnapshot.getValue(ShoppingList.class);
-
+//      List<ShoppingList> shoppingLists = new ArrayList<>();
+//      for (DataSnapshot valueRes : dataSnapshot.getChildren()) {
+//        AppLogger.info(TAG, valueRes.toString());
+//        ShoppingList l = valueRes.getValue(ShoppingList.class);
+//        AppLogger.debug(TAG, l.getName());
+//        shoppingLists.add(l);
+//      }
       // ...
     }
 
@@ -46,21 +50,22 @@ public class RemoteShoppingListRepository extends RemoteBase<ShoppingList> {
     public void onChildChanged(DataSnapshot dataSnapshot, String previousChildName) {
       //Log.d(TAG, "onChildChanged:" + dataSnapshot.getKey());
 
+      AppLogger.info(TAG,"onChildChanged:" + dataSnapshot.getKey(), "previous child", previousChildName);
       // A shoppinglist has changed, use the key to determine if we are displaying this
       // shoppinglist and if so displayed the changed shoppinglist.
-      ShoppingList shoppinglist = dataSnapshot.getValue(ShoppingList.class);
+     /* ShoppingList shoppinglist = dataSnapshot.getValue(ShoppingList.class);
       String shoppinglistKey = shoppinglist.getName();
-      Toasty.info(context, shoppinglist.getName() + " has changed").show();
+      Toasty.info(context, shoppinglist.getName() + " has changed").show();*/
       // ...
     }
 
     @Override
     public void onChildRemoved(DataSnapshot dataSnapshot) {
-     // Log.d(TAG, "onChildRemoved:" + dataSnapshot.getKey());
+      // Log.d(TAG, "onChildRemoved:" + dataSnapshot.getKey());
 
       // A shoppinglist has changed, use the key to determine if we are displaying this
       // shoppinglist and if so remove it.
-     // String shoppinglistKey = dataSnapshot.getKey();
+      // String shoppinglistKey = dataSnapshot.getKey();
 
       // ...
     }
@@ -90,10 +95,11 @@ public class RemoteShoppingListRepository extends RemoteBase<ShoppingList> {
     final ValueEventListener valueChangeListener = new ValueEventListener() {
       @Override
       public void onDataChange(@NonNull final DataSnapshot snapshot) {
-        for (final DataSnapshot child : snapshot.getChildren()) {
+        AppLogger.info(TAG, "count = " + String.valueOf(snapshot.getChildrenCount()) + " values " + snapshot.getKey());
+        /*for (final DataSnapshot child : snapshot.getChildren()) {
           ShoppingList shoppingList = child.getValue(ShoppingList.class);
           shoppingLists.add(shoppingList);
-        }
+        }*/
       }
 
       @Override
@@ -106,11 +112,12 @@ public class RemoteShoppingListRepository extends RemoteBase<ShoppingList> {
     final ValueEventListener singleValueListener = new ValueEventListener() {
       @Override
       public void onDataChange(@NonNull final DataSnapshot snapshot) {
-        for (final DataSnapshot child : snapshot.getChildren()) {
+        AppLogger.info(TAG, "count = " + String.valueOf(snapshot.getChildrenCount()) + " values " + snapshot.getKey());
+        /*for (final DataSnapshot child : snapshot.getChildren()) {
           ShoppingList shoppingList = child.getValue(ShoppingList.class);
           shoppingLists.add(shoppingList);
           Toasty.info(context, shoppingList.getName() + " added").show();
-        }
+        }*/
       }
 
       @Override
@@ -131,8 +138,11 @@ public class RemoteShoppingListRepository extends RemoteBase<ShoppingList> {
     AppLogger.info(TAG, "Inserting into remote repository " + shoppingList.getName());
     handlerThread.post(() -> {
       AppLogger.info(TAG, "Inside the handler thread");
-      database.child(shoppingList.getName())
-          .addChildEventListener(childEventListener);
+      database.child(shoppingList.getName()).setValue(shoppingList)
+          .addOnCompleteListener(
+              task -> listener.onCompletion()).addOnFailureListener(
+          e -> listener.onFailure(e.getMessage()));
+
     });
 
   }
@@ -144,7 +154,8 @@ public class RemoteShoppingListRepository extends RemoteBase<ShoppingList> {
    */
   @Override
   public void update(ShoppingList shoppingList) {
-    handlerThread.post(() -> database.child(shoppingList.getName()).setValue(shoppingList));
+    handlerThread.post(
+        () -> database.child(shoppingList.getName()).setValue(shoppingList));
   }
 
   /**

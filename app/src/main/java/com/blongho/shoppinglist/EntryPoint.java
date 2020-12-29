@@ -14,8 +14,6 @@ import com.facebook.FacebookSdk;
 import com.facebook.appevents.AppEventsLogger;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.gms.ads.RequestConfiguration;
-import com.google.android.gms.ads.initialization.InitializationStatus;
-import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.crashlytics.BuildConfig;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
@@ -62,16 +60,13 @@ public class EntryPoint extends MultiDexApplication {
     Utils.setLocaleDefault(this);
     FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(!BuildConfig.DEBUG);
     // Initialize the Mobile Ads SDK.
-    MobileAds.initialize(this, new OnInitializationCompleteListener() {
-      @Override
-      public void onInitializationComplete(InitializationStatus initializationStatus) {
-        RequestConfiguration requestConfiguration
-            = new RequestConfiguration.Builder()
-            .setTestDeviceIds(Collections.singletonList("3B78CBCD103FC98DD167AF72940FD36B"))
-            .build();
-        MobileAds.setRequestConfiguration(requestConfiguration);
-        AppLogger.info(TAG, "Initialization completed " + initializationStatus.toString());
-      }
+    MobileAds.initialize(this, initializationStatus -> {
+      RequestConfiguration requestConfiguration
+          = new RequestConfiguration.Builder()
+          .setTestDeviceIds(Collections.singletonList("3B78CBCD103FC98DD167AF72940FD36B"))
+          .build();
+      MobileAds.setRequestConfiguration(requestConfiguration);
+      AppLogger.info(TAG, "Initialization completed " + initializationStatus.toString());
     });
     FirebaseDatabase.getInstance().setPersistenceEnabled(true);
     FacebookSdk.sdkInitialize(getApplicationContext());

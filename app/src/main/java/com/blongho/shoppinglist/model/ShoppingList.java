@@ -12,8 +12,14 @@ import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.BR;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.util.Utils;
+import com.google.firebase.database.Exclude;
+import com.google.firebase.encoders.annotations.Encodable;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * A shopping list is made by a user, it has a name and contains items Deleting a user, deletes all
@@ -51,7 +57,7 @@ public class ShoppingList extends BaseModel {
   private double balance;
 
   @Ignore
-  private List<Item> items;
+  private List<Item> items = new ArrayList<>();
 
   @Ignore
   public ShoppingList(final String name, final long userId) {
@@ -66,13 +72,41 @@ public class ShoppingList extends BaseModel {
     cost = 0.0;
   }
 
+  /**
+   * Get a HashMap representation of this object
+   *
+   * @return a hashmap of the item
+   */
+  @Encodable.Ignore
+  @Ignore
+  @Override
+
+  public Map<String, Object> toHashMap() {
+    final Map<String, Object> map = new HashMap<>();
+    map.put("name", name);
+    map.put("owner", getOwner());
+    map.put("id", id);
+
+    map.put("cost", cost);
+    map.put("budget", budget);
+    map.put("balance", balance);
+    map.put("created", getCreatedAt());
+    map.put("updated", getCreatedAt());
+    map.put("completed", getCompletedAt());
+    map.put("iscomplete", isCompleted());
+    final Map<String, Object> itemsMap = new HashMap<>();
+    Stream.of(getItems()).forEach(item -> itemsMap.put(item.getName(), item.toHashMap()));
+    map.put("items", itemsMap);
+    return map;
+  }
+
   @Ignore
   public ShoppingList(final String name) {
     this.name = (name.isEmpty() ? name : name.trim());
   }
 
   @Ignore
-  public static ShoppingList clone(final ShoppingList shoppingList){
+  public static ShoppingList clone(final ShoppingList shoppingList) {
     ShoppingList other = new ShoppingList(shoppingList.getName(), shoppingList.getUserId());
     other.setItems(shoppingList.getItems());
     other.setBudget(shoppingList.getBudget());
@@ -215,6 +249,7 @@ public class ShoppingList extends BaseModel {
     notifyPropertyChanged(BR.budget);
   }
 
+  @NotNull
   @Override
   public String toString() {
     final StringBuffer sb = new StringBuffer("ShoppingList{");
@@ -280,6 +315,4 @@ public class ShoppingList extends BaseModel {
     builder.append("");
     return builder.toString();
   }
-
-
 }

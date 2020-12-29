@@ -1,30 +1,29 @@
 package com.blongho.shoppinglist.viewmodel;
 
 import android.app.Application;
-import androidx.annotation.Nullable;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import com.blongho.shoppinglist.BuildConfig;
 import com.blongho.shoppinglist.database.local.ItemRepository;
+import com.blongho.shoppinglist.database.remote.RemoteItemRepository;
 import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.blongho.shoppinglist.model.Item;
-import es.dmoral.toasty.Toasty;
 import java.util.Date;
 import java.util.List;
 
-public class ItemViewModel extends AndroidViewModel implements RemoteDatabaseListener<Item> {
+public class ItemViewModel extends AndroidViewModel {
 
   private static final String TAG = "ItemViewModel";
   private final MutableLiveData<Item> selectedItem = new MutableLiveData<>();
   private final ItemRepository repository;
   private final MutableLiveData<Item> editableItem = new MutableLiveData<>();
   private final LiveData<List<Item>> allItems;
-  //private final RemoteItemRepository remoteItemRepository;
+  private final RemoteItemRepository remoteItemRepository;
 
   public ItemViewModel(Application application) {
     super(application);
-   // remoteItemRepository = new RemoteItemRepository(application);
-    //remoteItemRepository.setListener(this);
+    remoteItemRepository = new RemoteItemRepository(application);
     repository = new ItemRepository(application);
     allItems = repository.getAll();
   }
@@ -39,21 +38,24 @@ public class ItemViewModel extends AndroidViewModel implements RemoteDatabaseLis
     repository.delete(item);
   }
 
-  public void update(final Item... items) {
-    for (final Item item : items) {
-      item.setUpdatedAt(new Date());
+  public void update(final Item item) {
+
+    item.setUpdatedAt(new Date());
+    repository.update(item);
+    if (!BuildConfig.isFreemium) {
+      remoteItemRepository.update(item);
     }
-    repository.update(items);
-    //remoteItemRepository.update(items[0]);
   }
 
   public void deleteAll() {
     repository.deleteAllItems();
   }
 
-  public void insert(final Item... item) {
+  public void insert(final Item item) {
     repository.insert(item);
-    // remoteItemRepository.insert(item[0]);
+    if (!BuildConfig.isFreemium) {
+      remoteItemRepository.insert(item);
+    }
 
   }
 
@@ -98,31 +100,8 @@ public class ItemViewModel extends AndroidViewModel implements RemoteDatabaseLis
     return repository.getItemId(itemName);
   }
 
-  /**
-   * On success.
-   *
-   * @param item the t
-   */
-  @Override
-  public void onSuccess(@Nullable final Item item) {
-    Toasty.success(getApplication(), item.getName() + " added successfully").show();
-  }
 
-  /**
-   * On failure.
-   *
-   * @param error the error
-   */
-  @Override
-  public void onFailure(final String error) {
-    Toasty.error(getApplication(), error).show();
-  }
-
-  /**
-   * On completion.
-   */
-  @Override
-  public void onCompletion() {
-    Toasty.info(getApplication(), "Operation Completed").show();
+  public void setDatabaseListener(final RemoteDatabaseListener<Item> listener) {
+    remoteItemRepository.setListener(listener);
   }
 }

@@ -11,6 +11,9 @@ import androidx.room.PrimaryKey;
 import com.blongho.shoppinglist.BR;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.util.Utils;
+import java.util.HashMap;
+import java.util.Map;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * An Item can be in one or more Shopping List An Item has a unique name An Item has properties
@@ -84,6 +87,28 @@ public class Item extends BaseModel {
   public Item() {
     this("", "", 0.0);
   }
+
+  /**
+   * Get a HashMap representation of this object
+   *
+   * @return a hashmap of the item
+   */
+  @Override
+  public Map<String, Object> toHashMap() {
+    final Map<String, Object> map = new HashMap<>();
+    map.put("id", id);
+    map.put("name", name);
+    map.put("description", description);
+    map.put("bought", isBought);
+    map.put("owner", getOwner());
+    map.put("quantity", quantity);
+    map.put("unitcost", unitCost);
+    map.put("cost", cost);
+    map.put("created", getCreatedAt());
+    map.put("updated", getUpdatedAt());
+    return map;
+  }
+
 
   /**
    * Clone item.
@@ -252,6 +277,7 @@ public class Item extends BaseModel {
     this.unitCost = unitCost;
   }
 
+  @NotNull
   @Override
   public String toString() {
     return "Item{" + "id=" + id

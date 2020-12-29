@@ -21,6 +21,7 @@ android {
         }
         vectorDrawables.useSupportLibrary = true
         resConfigs "en", "fr", "sv"
+
     }
 
     buildTypes {
@@ -48,6 +49,18 @@ android {
     bundle {
         language {
             enableSplit = false
+        }
+    }
+
+    flavorDimensions "access"
+    productFlavors {
+        freemium {
+            dimension "access"
+            buildConfigField("boolean", "isFreemium", "true")
+        }
+       premium {
+           dimension "access"
+           buildConfigField("boolean", "isFreemium", "false")
         }
     }
 }
@@ -78,6 +91,7 @@ dependencies {
     testImplementation 'junit:junit:4.13.1'
     androidTestImplementation 'androidx.test.ext:junit:1.1.2'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
+    //noinspection GradleDependency
     implementation "androidx.room:room-runtime:$room_version"
     annotationProcessor "androidx.room:room-compiler:$room_version"
     implementation 'com.android.support:multidex:1.0.3'
@@ -86,14 +100,14 @@ dependencies {
     implementation 'de.hdodenhof:circleimageview:3.1.0' // circular image view
     implementation 'com.github.GrenderG:Toasty:1.4.2' // Toast with steroids
     implementation 'com.annimon:stream:1.2.1' // custom stream api
-    implementation 'com.google.firebase:firebase-functions:19.1.0' // firebase cloud functions
+    implementation 'com.google.firebase:firebase-functions:19.2.0' // firebase cloud functions
     implementation 'com.google.firebase:firebase-config:20.0.2'  // firebase config
     implementation 'com.google.firebase:firebase-crashlytics:17.3.0' // crash analytics
     implementation 'com.google.firebase:firebase-analytics:18.0.0' // firebase analytics
     implementation 'com.google.android.gms:play-services-auth:19.0.0' // password-less signin
-    implementation 'com.google.firebase:firebase-database:19.5.1' // real-time db
-    implementation 'com.google.firebase:firebase-messaging:21.0.0' // cloud messaging
-    implementation 'com.google.firebase:firebase-perf:19.0.10'// Performance Monitoring library
+    implementation 'com.google.firebase:firebase-database:19.6.0' // real-time db
+    implementation 'com.google.firebase:firebase-messaging:21.0.1' // cloud messaging
+    implementation 'com.google.firebase:firebase-perf:19.0.11'// Performance Monitoring library
     implementation 'pub.devrel:easypermissions:3.0.0' // get dangerous permission
     implementation "androidx.work:work-runtime:$work_version"
     implementation 'com.google.android.gms:play-services-oss-licenses:17.0.0'
