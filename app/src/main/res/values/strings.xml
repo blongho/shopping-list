@@ -302,5 +302,7 @@
   <string name="password_updated">Password Updated</string>
   <string name="error_unexpected">An unexpected error occured while executing this action</string>
   <string name="unrevokable_action_warning">"This action can not be un-down. Any saved data will be erased. "</string>
+  <string name="added">added</string>
+  <string name="info_updated">updated</string>
 
 </resources>

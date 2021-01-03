@@ -34,10 +34,10 @@ import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.AdapterListItems;
 import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.FragmentShoppingListItemsBinding;
+import com.blongho.shoppinglist.interfaces.AuthListener;
 import com.blongho.shoppinglist.interfaces.ItemClickListener;
 import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
 import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
-import com.blongho.shoppinglist.interfaces.AuthListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
@@ -79,6 +79,22 @@ public class ListItemsFragment extends Fragment implements
   private ShoppingListController listController;
   private ItemManager itemManager;
   private ShoppingListManager listManager;
+  private final RemoteDatabaseListener<ShoppingList> remoteDatabaseListenerDbListener = new RemoteDatabaseListener<ShoppingList>() {
+    @Override
+    public void onSuccess(@Nullable final String message) {
+      Toasty.success(requireContext(), message).show();
+    }
+
+    @Override
+    public void onFailure(final String error) {
+      Toasty.error(requireContext(), error).show();
+    }
+
+    @Override
+    public void onCompletion(final String actionCompleted) {
+      Toasty.success(requireContext(), actionCompleted).show();
+    }
+  };
   private final BottomSheetCallback BOTTOM_SHEET_CALLBACK = new BottomSheetCallback() {
     @Override
     public void onStateChanged(@NonNull final View bottomSheet, final int newState) {
@@ -265,6 +281,7 @@ public class ListItemsFragment extends Fragment implements
         setHasOptionsMenu(true);
         adsUtil = new AdsUtil(binding.adsContainer, requireContext());
         binding.adsContainer.post(() -> adsUtil.loadBanner());
+        listViewModel.setDatabaseListener(remoteDatabaseListenerDbListener);
         /*innerAdsContainer = binding.getRoot().findViewById(R.id.inner_ads_container);
         unifiedAdsUtil = new UnifiedAdsUtil(innerAdsContainer, binding.getRoot().findViewById(R.id.native_ad_view));
         unifiedAdsUtil.requestAd();*/
@@ -598,14 +615,15 @@ public class ListItemsFragment extends Fragment implements
     itemManager.markItemComplete(item);
   }
 
+
   /**
    * On success.
    *
-   * @param item the t
+   * @param message the success message
    */
   @Override
-  public void onSuccess(@Nullable final Item item) {
-    Toasty.success(requireContext(), item.getName() + " added successfully").show();
+  public void onSuccess(@Nullable final String message) {
+    Toasty.success(requireContext(), message).show();
   }
 
   /**
@@ -620,10 +638,12 @@ public class ListItemsFragment extends Fragment implements
 
   /**
    * On completion.
+   *
+   * @param actionCompleted the action completed
    */
   @Override
-  public void onCompletion() {
-    Toasty.info(requireContext(), "Operation Completed").show();
+  public void onCompletion(final String actionCompleted) {
+    Toasty.info(requireContext(), actionCompleted).show();
   }
 
   /***

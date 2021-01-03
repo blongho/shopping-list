@@ -54,9 +54,11 @@ public class ShoppingListViewModel extends AndroidViewModel {
 
   }
 
-  public void delete(final ShoppingList... shoppingLists) {
-    repository.delete(shoppingLists);
-
+  public void delete(final ShoppingList shoppingList) {
+    repository.delete(shoppingList);
+    if (!BuildConfig.isFreemium) {
+      remoteShoppingListRepository.delete(shoppingList);
+    }
   }
 
   public void deleteAll() {

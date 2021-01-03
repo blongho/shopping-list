@@ -2,15 +2,13 @@ package com.blongho.shoppinglist.database.remote;
 
 import android.content.Context;
 import android.os.Handler;
-import android.os.Looper;
+import android.os.HandlerThread;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import java.util.List;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Executors;
 
 /**
  * The type Remote base.
@@ -27,7 +25,6 @@ public abstract class RemoteBase<T> {
   /**
    * The Executor.
    */
-  protected final Executor executor;
   /**
    * The Handler thread.
    */
@@ -49,28 +46,29 @@ public abstract class RemoteBase<T> {
     this.database = FirebaseDatabase.getInstance().getReference(database);
     this.database.keepSynced(true);
     current = new MutableLiveData<>();
-    executor = Executors.newCachedThreadPool();
-    handlerThread = new Handler(Looper.getMainLooper());
+    final HandlerThread thread = new HandlerThread(getClass().getName());
+    thread.start();
+    handlerThread = new Handler(thread.getLooper());
   }
 
   /**
    * Insert.
    *
-   * @param t the t
+   * @param t the {@link T}
    */
   public abstract void insert(final T t);
 
   /**
    * Update.
    *
-   * @param t the t
+   * @param t the {@link T}
    */
   public abstract void update(final T t);
 
   /**
    * Delete.
    *
-   * @param t the t
+   * @param t the {@link T}
    */
   public abstract void delete(final T t);
 
@@ -78,7 +76,7 @@ public abstract class RemoteBase<T> {
    * Get t.
    *
    * @param id the id
-   * @return the t
+   * @return the {@link T}
    */
   public abstract T get(final int id);
 

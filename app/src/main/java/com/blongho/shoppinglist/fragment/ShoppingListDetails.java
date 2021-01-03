@@ -12,19 +12,27 @@ import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 import androidx.viewpager.widget.ViewPager;
 import com.blongho.shoppinglist.R;
+import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
+import com.blongho.shoppinglist.model.ShoppingList;
+import com.blongho.shoppinglist.viewmodel.RemoteUserViewModel;
 import com.google.android.material.tabs.TabLayout;
+import es.dmoral.toasty.Toasty;
 import java.util.ArrayList;
 import java.util.List;
+import org.jetbrains.annotations.NotNull;
 
 
 /**
  * A simple {@link Fragment} subclass.
  */
-public class ShoppingListDetails extends Fragment {
+public class ShoppingListDetails extends Fragment implements RemoteDatabaseListener<ShoppingList> {
 
   private static final String TAG = ShoppingListDetails.class.getSimpleName().toUpperCase();
+  private RemoteUserViewModel userViewModel;
 
   public ShoppingListDetails() {
     // Required empty public constructor
@@ -33,6 +41,7 @@ public class ShoppingListDetails extends Fragment {
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
+    userViewModel = new ViewModelProvider(requireActivity()).get(RemoteUserViewModel.class);
   }
 
   @Override
@@ -45,6 +54,11 @@ public class ShoppingListDetails extends Fragment {
   @Override
   public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
     super.onViewCreated(view, savedInstanceState);
+    userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
+      if (user == null) {
+        Navigation.findNavController(view).navigate(R.id.action_global_navigation_auth);
+      }
+    });
     // find views by id
     ViewPager viewPager = view.findViewById(R.id.viewpager);
     TabLayout tabLayout = view.findViewById(R.id.tablayout);
@@ -74,6 +88,21 @@ public class ShoppingListDetails extends Fragment {
         .setLabel(getString(R.string.title_shopping_list_details, title));*/
   }
 
+  @Override
+  public void onSuccess(@Nullable final String message) {
+    Toasty.success(requireContext(), message).show();
+  }
+
+  @Override
+  public void onFailure(final String error) {
+    Toasty.error(requireContext(), error).show();
+  }
+
+  @Override
+  public void onCompletion(final String actionCompleted) {
+    Toasty.success(requireContext(), actionCompleted).show();
+  }
+
 
   public static class ViewPagerAdapter extends FragmentPagerAdapter {
 
@@ -84,6 +113,7 @@ public class ShoppingListDetails extends Fragment {
       super(manager);
     }
 
+    @NotNull
     @Override
     public Fragment getItem(int position) {
       return mFragmentList.get(position);

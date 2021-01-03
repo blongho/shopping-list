@@ -82,30 +82,31 @@ public class ShoppingListFragment extends Fragment implements
     super.onViewCreated(view, savedInstanceState);
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
-        Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_navigation_auth);
+        Navigation.findNavController(binding.getRoot())
+            .navigate(R.id.action_global_navigation_auth);
         AppLogger.error(TAG, "onChanged: Current user is null");
       } else {
         AppLogger.info(TAG, "Current user " + user.getId());
         binding.setUser(user);
-        listViewModel.getListsByUser(user.getUsername()).observe(getViewLifecycleOwner(), shoppingLists ->
-        {
-          final List<ShoppingList> notDeleted =
-              Stream.of(shoppingLists).filterNot(ShoppingList::isDeleted)
-                  .sorted((a, b) -> Boolean.compare(a.isCompleted(), b.isCompleted()))
-                  .toList();
+        listViewModel.getListsByUser(user.getUsername())
+            .observe(getViewLifecycleOwner(), shoppingLists ->
+            {
+              final List<ShoppingList> notDeleted =
+                  Stream.of(shoppingLists).filterNot(ShoppingList::isDeleted)
+                      .sorted((a, b) -> Boolean.compare(a.isCompleted(), b.isCompleted()))
+                      .toList();
 
-          boolean allComplete = Stream.of(notDeleted).allMatch(ShoppingList::isCompleted);
-          if (allComplete) {
-            Snackbar.make(binding.getRoot(), "All list complete", Snackbar.LENGTH_INDEFINITE)
-                .setAction("close",
-                    v -> {
-                      v.setVisibility(View.GONE);
-                    });
-          }
+              boolean allComplete = Stream.of(notDeleted).allMatch(ShoppingList::isCompleted);
+              if (allComplete) {
+                Snackbar.make(binding.getRoot(), "All list complete", Snackbar.LENGTH_INDEFINITE)
+                    .setAction("close",
+                        v -> {
+                          v.setVisibility(View.GONE);
+                        });
+              }
 
-          adapter.submitList(Stream.of(notDeleted).distinct().toList());
-        });
-
+              adapter.submitList(Stream.of(notDeleted).distinct().toList());
+            });
 
         binding.setFragment(this);
         binding.setLifecycleOwner(requireActivity());
@@ -295,11 +296,11 @@ public class ShoppingListFragment extends Fragment implements
   /**
    * On success.
    *
-   * @param shoppingList the t
+   * @param message the success message
    */
   @Override
-  public void onSuccess(@Nullable final ShoppingList shoppingList) {
-
+  public void onSuccess(@Nullable final String message) {
+    Toasty.success(requireContext(), message).show();
   }
 
   /**
@@ -309,14 +310,14 @@ public class ShoppingListFragment extends Fragment implements
    */
   @Override
   public void onFailure(final String error) {
-
+    Toasty.error(requireContext(), error).show();
   }
 
   /**
    * On completion.
    */
   @Override
-  public void onCompletion() {
-
+  public void onCompletion(final String feedback) {
+    Toasty.info(requireContext(), feedback).show();
   }
 }

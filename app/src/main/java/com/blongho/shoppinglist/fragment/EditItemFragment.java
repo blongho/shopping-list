@@ -25,6 +25,7 @@ import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.databinding.FragmentEditItemBinding;
 import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.blongho.shoppinglist.model.Item;
+import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
@@ -40,6 +41,22 @@ public class EditItemFragment extends Fragment implements
   private ItemViewModel itemViewModel;
   private ShoppingListViewModel listViewModel;
   private AdsUtil adsUtil;
+  private final RemoteDatabaseListener<ShoppingList> remoteDatabaseListenerDbListener = new RemoteDatabaseListener<ShoppingList>() {
+    @Override
+    public void onSuccess(@Nullable final String message) {
+      Toasty.success(requireContext(), message).show();
+    }
+
+    @Override
+    public void onFailure(final String error) {
+      Toasty.error(requireContext(), error).show();
+    }
+
+    @Override
+    public void onCompletion(final String actionCompleted) {
+      Toasty.success(requireContext(), actionCompleted).show();
+    }
+  };
   private final TextWatcher costWatcher = new TextWatcher() {
     @Override
     public void beforeTextChanged(final CharSequence s, final int start, final int count,
@@ -123,6 +140,7 @@ public class EditItemFragment extends Fragment implements
 
     itemNameWatcher();
     binding.adsContainer.post(() -> adsUtil.loadBanner());
+    listViewModel.setDatabaseListener(remoteDatabaseListenerDbListener);
   }
 
   private void itemNameWatcher() {
@@ -236,14 +254,15 @@ public class EditItemFragment extends Fragment implements
     return false;
   }
 
+
   /**
    * On success.
    *
-   * @param item the t
+   * @param message the success message
    */
   @Override
-  public void onSuccess(@Nullable final Item item) {
-    Toasty.success(requireContext(), item.getName() + " added successfully").show();
+  public void onSuccess(@Nullable final String message) {
+    Toasty.success(requireContext(), message).show();
   }
 
   /**
@@ -260,7 +279,7 @@ public class EditItemFragment extends Fragment implements
    * On completion.
    */
   @Override
-  public void onCompletion() {
-    Toasty.info(requireContext(), "Operation Completed").show();
+  public void onCompletion(final String actionCompleted) {
+    Toasty.info(requireContext(), actionCompleted).show();
   }
 }

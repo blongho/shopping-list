@@ -12,9 +12,9 @@ public interface RemoteDatabaseListener<T> {
   /**
    * On success.
    *
-   * @param t the t
+   * @param message the success message
    */
-  void onSuccess(@Nullable final T t);
+  void onSuccess(@Nullable final String message);
 
   /**
    * On failure.
@@ -24,7 +24,9 @@ public interface RemoteDatabaseListener<T> {
   void onFailure(final String error);
 
   /**
-   * On completion.
+   * The operation completed
+   *
+   * @param actionCompleted the feedback message for the action
    */
-  void onCompletion();
+  void onCompletion(final String actionCompleted);
 }

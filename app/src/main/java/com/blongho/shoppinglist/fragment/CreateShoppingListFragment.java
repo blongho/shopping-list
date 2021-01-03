@@ -271,14 +271,15 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     });
   }
 
+
   /**
    * On success.
    *
-   * @param shoppingList the t
+   * @param message the success message
    */
   @Override
-  public void onSuccess(@Nullable final ShoppingList shoppingList) {
-    Toasty.info(requireContext(), shoppingList.getName() + " added successfully").show();
+  public void onSuccess(@Nullable final String message) {
+    Toasty.info(requireContext(), message).show();
   }
 
   /**
@@ -295,8 +296,8 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
    * On completion.
    */
   @Override
-  public void onCompletion() {
-    Toasty.info(requireContext(), "Task completed").show();
+  public void onCompletion(final String action) {
+    Toasty.info(requireContext(), action).show();
   }
 
   /***

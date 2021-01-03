@@ -26,6 +26,7 @@ import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter.ShoppingListItemListener;
 import com.blongho.shoppinglist.databinding.FragmentShoppingListGalleryBinding;
 import com.blongho.shoppinglist.interfaces.AuthListener;
+import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.model.User;
@@ -37,8 +38,8 @@ import com.blongho.shoppinglist.util.Utils;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.RemoteUserViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
-import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.auth.FirebaseUser;
+import es.dmoral.toasty.Toasty;
 import java.util.Date;
 import java.util.List;
 
@@ -53,6 +54,39 @@ public class CompetedListFragment extends Fragment implements
   private ShoppingListGalleryAdapter adapter;
   private RemoteUserViewModel userViewModel;
   private ShoppingListManager listManager;
+  private final RemoteDatabaseListener<Item> itemRemoteDatabaseListener = new RemoteDatabaseListener<Item>() {
+    @Override
+    public void onSuccess(@Nullable final String message) {
+      Toasty.success(requireContext(), message).show();
+    }
+
+    @Override
+    public void onFailure(final String error) {
+      Toasty.error(requireContext(), error).show();
+    }
+
+    @Override
+    public void onCompletion(final String actionCompleted) {
+      Toasty.info(requireContext(), actionCompleted).show();
+    }
+  };
+
+  private final RemoteDatabaseListener<ShoppingList> shoppingListRemoteDatabaseListener = new RemoteDatabaseListener<ShoppingList>() {
+    @Override
+    public void onSuccess(@Nullable final String message) {
+      Toasty.success(requireContext(), message).show();
+    }
+
+    @Override
+    public void onFailure(final String error) {
+      Toasty.error(requireContext(), error).show();
+    }
+
+    @Override
+    public void onCompletion(final String actionCompleted) {
+      Toasty.info(requireContext(), actionCompleted).show();
+    }
+  };
 
   public CompetedListFragment() {
     // Required empty public constructor
@@ -86,6 +120,9 @@ public class CompetedListFragment extends Fragment implements
     binding.fabAddList.setVisibility(View.GONE);
     binding.buttonCreateList.setVisibility(View.GONE);
     userViewModel.setAuthListener(this);
+    itemViewModel.setDatabaseListener(itemRemoteDatabaseListener);
+    listViewModel.setDatabaseListener(shoppingListRemoteDatabaseListener);
+
     return binding.getRoot();
   }
 
@@ -136,7 +173,6 @@ public class CompetedListFragment extends Fragment implements
                 .navigate(R.id.action_global_shoppingListGalleryFragment);
           }
         });
-
   }
 
   @Override
@@ -247,6 +283,6 @@ public class CompetedListFragment extends Fragment implements
    */
   @Override
   public void onAuthCompleted(final String what) {
-    Utils.makeSnackBar(binding.getRoot(), what, Snackbar.LENGTH_LONG);
+    Toasty.info(requireContext(), what).show();
   }
 }

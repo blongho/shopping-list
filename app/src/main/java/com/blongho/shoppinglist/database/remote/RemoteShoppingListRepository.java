@@ -7,9 +7,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import com.blongho.shoppinglist.EntryPoint;
+import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.Constants;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.ChildEventListener;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -144,7 +148,9 @@ public class RemoteShoppingListRepository extends RemoteBase<ShoppingList> {
 
       @Override
       public void onCancelled(@NonNull final DatabaseError error) {
-        listener.onFailure(error.getMessage());
+        if (listener != null) {
+          listener.onFailure(error.getMessage());
+        }
         AppLogger.error(TAG, error.getMessage());
       }
     };
@@ -179,13 +185,23 @@ public class RemoteShoppingListRepository extends RemoteBase<ShoppingList> {
   @Override
   public void insert(ShoppingList shoppingList) {
     AppLogger.info(TAG, "Inserting into remote repository " + shoppingList.getName());
-    handlerThread.post(() -> {
+    EntryPoint.AppExecutor.submit(() -> {
       shoppingList.setFirebaseId(database.push().getKey());
       AppLogger.info(TAG, "Inside the handler thread");
-      database.child(shoppingList.getName()).setValue(shoppingList)
-          .addOnCompleteListener(
-              task -> listener.onCompletion()).addOnFailureListener(
-          e -> listener.onFailure(e.getMessage()));
+      FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+      if (user != null) {
+        database.child(user.getUid()).child(shoppingList.getName()).setValue(shoppingList)
+            .addOnCompleteListener(
+                task -> listener
+                    .onCompletion(
+                        shoppingList.getName() + context.getString(R.string.info_inserted)))
+            .addOnFailureListener(
+                e -> listener.onFailure(e.getMessage()));
+      } else {
+        handlerThread
+            .post(
+                () -> Toasty.warning(context, "This operation requires authenticated user").show());
+      }
 
     });
 
@@ -194,14 +210,33 @@ public class RemoteShoppingListRepository extends RemoteBase<ShoppingList> {
   /**
    * Update.
    *
-   * @param shoppingList the t
+   * @param shoppingList the {@link ShoppingList}
    */
   @Override
-  public void update(ShoppingList shoppingList) {
-    handlerThread.post(
-        () -> database.child(shoppingList.getName())
-            .setValue(shoppingList));
+  public void update(final ShoppingList shoppingList) {
+    EntryPoint.AppExecutor.submit(
+        () -> {
+          FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+          if (user != null) {
+            database.child(user.getUid()).child(shoppingList.getName())
+                .updateChildren(shoppingList.toHashMap()).addOnCompleteListener(
+                task -> handlerThread
+                    .post(() -> listener.onCompletion(
+                        shoppingList.getName() + context.getString(R.string.info_updated))))
+                .addOnFailureListener(
+                    e -> handlerThread.post(() -> listener.onFailure(e.getMessage())))
+                .addOnSuccessListener(aVoid -> handlerThread
+                    .post(() -> listener.onSuccess(shoppingList.getName() + context.getString(
+                        R.string.info_updated))));
+          } else {
+            handlerThread
+                .post(() -> Toasty.warning(context, "This operation requires authenticated user")
+                    .show());
+          }
+        });
+
   }
+
 
   /**
    * Delete.
@@ -211,24 +246,30 @@ public class RemoteShoppingListRepository extends RemoteBase<ShoppingList> {
   @Override
   public void delete(ShoppingList shoppingList) {
     // todo implement delete of all items in this list. Do this in the item viewmodel
-    handlerThread.post(() -> {
-      database.child(shoppingList.getName()).removeValue((error, ref) -> {
-        switch (error.getCode()) {
-          case DatabaseError.NETWORK_ERROR:
-            listener.onFailure("Network error");
-            break;
-          case DatabaseError.UNKNOWN_ERROR:
-            listener.onFailure("Unknown error");
-            break;
-          case DatabaseError.WRITE_CANCELED:
-            listener.onFailure("You cannot write from this repository");
-            break;
-          default:
-            listener.onFailure(error.getMessage());
-            break;
+    EntryPoint.AppExecutor.submit(() -> {
+      FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+      if (user != null) {
+        database.child(user.getUid()).child(shoppingList.getName()).removeValue((error, ref) -> {
+          switch (error.getCode()) {
+            case DatabaseError.NETWORK_ERROR:
+              listener.onFailure("Network error");
+              break;
+            case DatabaseError.UNKNOWN_ERROR:
+              listener.onFailure("Unknown error");
+              break;
+            case DatabaseError.WRITE_CANCELED:
+              listener.onFailure("You cannot write from this repository");
+              break;
+            default:
+              listener.onFailure(error.getMessage());
+              break;
 
-        }
-      });
+          }
+        });
+      }else {
+        handlerThread
+            .post(() -> Toasty.warning(context, "This operation requires authenticated user").show());
+      }
     });
   }
 
@@ -250,10 +291,10 @@ public class RemoteShoppingListRepository extends RemoteBase<ShoppingList> {
     updateLiveData(shoppingLists);
   }
 
-  private void shoppingListsByUser(final String username) {
+  private void shoppingListsByUser(final String uid) {
     handlerThread.post(() -> {
       final List<ShoppingList> shoppingLists = new ArrayList<>();
-      Query query = database.orderByChild("owner").equalTo(username);
+      Query query = database.orderByChild("firebaseId").equalTo(uid);
       query.addValueEventListener(new ValueEventListener() {
         @Override
         public void onDataChange(@NonNull final DataSnapshot snapshot) {
@@ -312,7 +353,9 @@ public class RemoteShoppingListRepository extends RemoteBase<ShoppingList> {
 
         @Override
         public void onCancelled(@NonNull final DatabaseError error) {
-          listener.onFailure(error.getMessage());
+          if (listener != null) {
+            listener.onFailure(error.getMessage());
+          }
         }
       });
     });
