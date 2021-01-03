@@ -1,5 +1,7 @@
 package com.blongho.shoppinglist.util;
 
+import static com.blongho.shoppinglist.util.Constants.ERROR_PATH;
+
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
@@ -11,32 +13,40 @@ import android.graphics.BitmapFactory;
 import android.graphics.BitmapFactory.Options;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
-import android.os.AsyncTask;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Build.VERSION;
 import android.os.Build.VERSION_CODES;
+import android.os.Handler;
 import android.os.LocaleList;
+import android.os.Looper;
 import android.util.Base64;
 import android.util.Log;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.model.User;
 import com.bumptech.glide.Glide;
+import com.google.android.material.snackbar.BaseTransientBottomBar.Duration;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.android.play.core.review.ReviewInfo;
 import com.google.android.play.core.review.ReviewManager;
 import com.google.android.play.core.review.ReviewManagerFactory;
 import com.google.android.play.core.tasks.Task;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.UserInfo;
+import com.google.firebase.database.FirebaseDatabase;
 import es.dmoral.toasty.Toasty;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
-import java.lang.ref.WeakReference;
 import java.text.DateFormat;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
@@ -174,14 +184,26 @@ public class Utils {
 
   }
 
+  /**
+   * Share content
+   *
+   * @param context     the application context
+   * @param textToShare the text to share
+   * @param title       the title of the intent
+   */
   public static void shareTextToOtherApps(@NonNull final Context context, final String textToShare,
       final String title) {
     Intent sendIntent = new Intent();
     sendIntent.setAction(Intent.ACTION_SEND);
     sendIntent.putExtra(Intent.EXTRA_TEXT, textToShare);
     sendIntent.setType("text/plain");
-
-    context.startActivity(Intent.createChooser(sendIntent, title));
+    try {
+      context.startActivity(Intent.createChooser(sendIntent, title));
+    } catch (Exception e) {
+      AppLogger.error(TAG, "Utils.shareTextToOtherApps failed");
+      FirebaseDatabase.getInstance().getReference(ERROR_PATH).push()
+          .setValue("Utils.shareTextToOtherApps failed with exception");
+    }
   }
 
   /**
@@ -195,6 +217,19 @@ public class Utils {
         = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
     NetworkInfo activeNetworkInfo = connectivityManager.getActiveNetworkInfo();
     return activeNetworkInfo == null || !activeNetworkInfo.isConnected();
+  }
+
+
+  /**
+   * Log an error
+   * <p>This error message will be sent to the server</p>
+   *
+   * @param error The error message to log
+   */
+  public static void logError(final Context context, final String error) {
+    if (isNetworkAvailable(context)) {
+      FirebaseDatabase.getInstance().getReference(ERROR_PATH).push().setValue(error);
+    }
   }
 
 
@@ -264,11 +299,13 @@ public class Utils {
    * @param bitmap A bitmap object
    */
   public static void saveBitmap(final Bitmap bitmap) {
-    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-    bitmap.compress(Bitmap.CompressFormat.PNG, 100, byteArrayOutputStream);
-    byte[] byteArray = byteArrayOutputStream.toByteArray();
-    String encoded = Base64.encodeToString(byteArray, Base64.DEFAULT);
-    EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_IMAGE, encoded);
+    EntryPoint.AppExecutor.submit(()->{
+      ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+      bitmap.compress(Bitmap.CompressFormat.PNG, 100, byteArrayOutputStream);
+      byte[] byteArray = byteArrayOutputStream.toByteArray();
+      String encoded = Base64.encodeToString(byteArray, Base64.DEFAULT);
+      EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_USER_IMAGE, encoded);
+    });
   }
 
   /*
@@ -336,33 +373,25 @@ public class Utils {
     return null;
   }
 
+
   /**
-   * Load the user profile image asynchronously
+   * Load image asynchronously
+   * @param imageView the image view to receive the image
    */
-  public static class LoadImageFromBitmapAsync extends AsyncTask<ImageView, Bitmap, Bitmap> {
-
-    private WeakReference<ImageView> imageView; // Use WeakReference to prevent context leak
-
-    public LoadImageFromBitmapAsync() {
-    }
-
-    @Override
-    protected Bitmap doInBackground(final ImageView... imageViews) {
-      imageView = new WeakReference<>(imageViews[0]);
+  public static void LoadImageFromBitmapAsync(final ImageView imageView) {
+    EntryPoint.AppExecutor.submit(() -> {
       final Bitmap bitmap = Utils.getCurrentImage();
-      publishProgress(bitmap);
-      return bitmap;
-    }
-
-    @Override
-    protected void onPostExecute(final Bitmap bitmap) {
       if (bitmap != null) {
-        Glide.with(imageView.get().getContext())
-            .load(bitmap)
-            .into(imageView.get());
+        new Handler(Looper.getMainLooper()).post(() -> {
+          Glide.with(imageView)
+              .load(bitmap)
+              .into(imageView);
+        });
       }
-    }
+    });
+
   }
+
 
   public static class EncodeImage extends Worker {
 
@@ -390,17 +419,7 @@ public class Utils {
       saveBitmap(bitmap);
       return Result.success();
     }
-  }
 
-  public static class PersistImageAsync extends AsyncTask<Bitmap, Void, Void> {
-
-    @Override
-    protected Void doInBackground(final Bitmap... bitmaps) {
-      if (bitmaps.length > 0) {
-        Utils.saveBitmap(bitmaps[0]);
-      }
-      return null;
-    }
   }
 
 
@@ -411,6 +430,7 @@ public class Utils {
    * @return com.blongho.shoppinglist.model.User
    */
   public static User userFromFirebaseUser(final FirebaseUser fbUser) {
+
     if (fbUser == null) {
       return null;
     }
@@ -422,5 +442,84 @@ public class Utils {
       user.setName(fbUser.getDisplayName());
     }
     return user;
+  }
+
+  public static User getUserFromFirebaseUser(final FirebaseUser user) {
+    User appUser = null;
+    String name = "";
+    String email = "";
+    String photoUrl = "";
+    ;
+    String uid = "";
+    String provider = "";
+    String phone = "";
+    boolean isVerifiedEmail = false;
+    if (user != null) {
+
+      for (UserInfo profile : user.getProviderData()) {
+        // Id of the provider (ex: google.com)
+        String providerId = profile.getProviderId();
+
+        // UID specific to the provider
+        uid = profile.getUid();
+
+        // Name, email address, and profile photo Url
+        name = profile.getDisplayName();
+        email = profile.getEmail();
+        final Uri uri = profile.getPhotoUrl();
+        if (uri != null) {
+          photoUrl = uri.getPath();
+        }
+        phone = profile.getPhoneNumber();
+        isVerifiedEmail = profile.isEmailVerified();
+      }
+    }
+    appUser = new User("", email, phone, photoUrl);
+    appUser.setName(name);
+    appUser.setUid(uid);
+    appUser.setPhoneNumber(phone);
+    return appUser;
+  }
+
+
+  /**
+   * Make a snakebar with {@link Duration} set to {@link Snackbar#LENGTH_SHORT}
+   *
+   * @param view     a view in the context
+   * @param message  the message to display
+   * @param listener an action listener if any
+   * @param action   the action string
+   */
+  public static void makeSnackBar(final View view, final String message,
+      @Nullable View.OnClickListener listener, @StringRes int action) {
+    if (listener == null) {
+      Snackbar.make(view, message, Snackbar.LENGTH_SHORT).show();
+    } else {
+      Snackbar.make(view, message, Snackbar.LENGTH_LONG).setAction(action, listener)
+          .show();
+    }
+  }
+
+  /**
+   * Make a snakebar with {@link Duration} set to {@link Snackbar#LENGTH_SHORT}
+   *
+   * @param view    a view in the context
+   * @param message the message to display
+   */
+  public static void makeSnackBar(final View view, final String message) {
+
+    Snackbar.make(view, message, Snackbar.LENGTH_SHORT).show();
+  }
+
+  /**
+   * Make a snackbar with duration
+   *
+   * @param view     a view in the context
+   * @param message  the message to display
+   * @param duration the duration of the snackbar @see {@link Duration} for details
+   */
+  public static void makeSnackBar(final View view, final String message,
+      @Duration int duration) {
+    Snackbar.make(view, message, duration).show();
   }
 }

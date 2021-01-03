@@ -31,8 +31,8 @@ import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.util.Utils;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
+import com.blongho.shoppinglist.viewmodel.RemoteUserViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
-import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 import es.dmoral.toasty.Toasty;
@@ -44,7 +44,7 @@ public class ShoppingListFragment extends Fragment implements
 
   private static final String TAG = ShoppingListFragment.class.getSimpleName().toUpperCase();
   private ShoppingListViewModel listViewModel;
-  private UserViewModel userViewModel;
+  private RemoteUserViewModel userViewModel;
   private FragmentShoppingListGalleryBinding binding;
   private ShoppingListManager listManager;
   private AdsUtil adsUtil;
@@ -59,7 +59,7 @@ public class ShoppingListFragment extends Fragment implements
   @Override
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
+    userViewModel = new ViewModelProvider(requireActivity()).get(RemoteUserViewModel.class);
     listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
     itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
   }
@@ -82,7 +82,7 @@ public class ShoppingListFragment extends Fragment implements
     super.onViewCreated(view, savedInstanceState);
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
-        Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_authFragment);
+        Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_navigation_auth);
         AppLogger.error(TAG, "onChanged: Current user is null");
       } else {
         AppLogger.info(TAG, "Current user " + user.getId());

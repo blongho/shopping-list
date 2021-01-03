@@ -14,12 +14,12 @@
 -->
 
   <LinearLayout
-    android:id="@+id/navigation_sign_in"
+    android:id="@+id/navigation_auth"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_margin="@dimen/spacing_16dp"
     android:orientation="vertical"
-    tools:context=".fragment.SignInFragment">
+    tools:context=".fragment.AuthFragment">
 
 
 <!--

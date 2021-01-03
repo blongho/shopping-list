@@ -39,7 +39,11 @@ public class User extends BaseObservable implements Serializable {
   private String name;
   private String imageUrl;
   @IntegerRes
+  @Exclude
   private int drawable;
+
+  @Ignore
+  private String uid;
 
   @Ignore
   public User(final String username, final String email, final String phoneNumber,
@@ -67,6 +71,7 @@ public class User extends BaseObservable implements Serializable {
     this.phoneNumber = phoneNumber;
     this.name = name;
     this.imageUrl = imageUrl;
+    uid = "";
   }
 
   /**
@@ -146,6 +151,14 @@ public class User extends BaseObservable implements Serializable {
     this.imageUrl = imageUrl;
   }
 
+  public String getUid() {
+    return uid;
+  }
+
+  public void setUid(final String uid) {
+    this.uid = uid;
+  }
+
   @Override
   public int hashCode() {
     int result = username.hashCode();
@@ -177,14 +190,16 @@ public class User extends BaseObservable implements Serializable {
   @NotNull
   @Override
   public String toString() {
-    return "User{" + "id=" + id
-        + ", username='" + username + '\''
-        + ", email='" + email + '\''
-        + ", password='" + password + '\''
-        + ", phoneNumber='" + phoneNumber + '\''
-        + ", name='" + name + '\''
-        + ", imageUrl='" + imageUrl + '\''
-        + '}';
+    return "User{" +
+        "id=" + id +
+        ", username='" + username + '\'' +
+        ", email='" + email + '\'' +
+        ", phoneNumber='" + phoneNumber + '\'' +
+        ", name='" + name + '\'' +
+        ", imageUrl='" + imageUrl + '\'' +
+        ", drawable=" + drawable +
+        ", uid='" + uid + '\'' +
+        '}';
   }
 
   @IntegerRes
@@ -195,6 +210,7 @@ public class User extends BaseObservable implements Serializable {
   public void setDrawable(@IntegerRes final int drawable) {
     this.drawable = drawable;
   }
+
   @Encodable.Ignore
   @Ignore
   @Exclude

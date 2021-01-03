@@ -19,8 +19,8 @@ import androidx.viewpager.widget.ViewPager;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AppLogger;
+import com.blongho.shoppinglist.viewmodel.RemoteUserViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
-import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.tabs.TabLayout;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +33,7 @@ public class ShoppingListGalleryDetails extends Fragment {
 
   private static final String TAG = ShoppingListGalleryDetails.class.getSimpleName().toUpperCase();
   private ShoppingListViewModel listViewModel;
-  private UserViewModel userViewModel;
+  private RemoteUserViewModel userViewModel;
 
   public ShoppingListGalleryDetails() {
     // Required empty public constructor
@@ -43,7 +43,7 @@ public class ShoppingListGalleryDetails extends Fragment {
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     listViewModel = new ViewModelProvider(requireActivity()).get(ShoppingListViewModel.class);
-    userViewModel = new ViewModelProvider(getActivity()).get(UserViewModel.class);
+    userViewModel = new ViewModelProvider(getActivity()).get(RemoteUserViewModel.class);
   }
 
   @Override
@@ -85,7 +85,7 @@ public class ShoppingListGalleryDetails extends Fragment {
           viewPager.setPageTransformer(true, new ZoomOutPageTransformer());
         }
       } else {
-        Navigation.findNavController(requireView()).navigate(R.id.action_global_authFragment);
+        Navigation.findNavController(requireView()).navigate(R.id.action_global_navigation_auth);
         AppLogger.error(TAG, "Current user is " + user.getId());
       }
     });

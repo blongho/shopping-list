@@ -25,21 +25,25 @@ import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter;
 import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter.ShoppingListItemListener;
 import com.blongho.shoppinglist.databinding.FragmentShoppingListGalleryBinding;
+import com.blongho.shoppinglist.interfaces.AuthListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
+import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.util.Utils;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
+import com.blongho.shoppinglist.viewmodel.RemoteUserViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
-import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.google.android.material.snackbar.Snackbar;
+import com.google.firebase.auth.FirebaseUser;
 import java.util.Date;
 import java.util.List;
 
 public class CompetedListFragment extends Fragment implements
-    ShoppingListItemListener {
+    ShoppingListItemListener, AuthListener {
 
   private static final String TAG = CompetedListFragment.class.getSimpleName().toUpperCase();
   private ShoppingListViewModel listViewModel;
@@ -47,7 +51,7 @@ public class CompetedListFragment extends Fragment implements
   private AdsUtil adsUtil;
   private ItemViewModel itemViewModel;
   private ShoppingListGalleryAdapter adapter;
-  private UserViewModel userViewModel;
+  private RemoteUserViewModel userViewModel;
   private ShoppingListManager listManager;
 
   public CompetedListFragment() {
@@ -66,7 +70,7 @@ public class CompetedListFragment extends Fragment implements
     itemViewModel = new ViewModelProvider((ViewModelStoreOwner) requireActivity())
         .get(ItemViewModel.class);
     userViewModel = new ViewModelProvider((ViewModelStoreOwner) requireActivity())
-        .get(UserViewModel.class);
+        .get(RemoteUserViewModel.class);
   }
 
   @Override
@@ -81,7 +85,7 @@ public class CompetedListFragment extends Fragment implements
     adapter.setListener(this);
     binding.fabAddList.setVisibility(View.GONE);
     binding.buttonCreateList.setVisibility(View.GONE);
-
+    userViewModel.setAuthListener(this);
     return binding.getRoot();
   }
 
@@ -92,7 +96,8 @@ public class CompetedListFragment extends Fragment implements
     listManager.setItemViewModel(itemViewModel);
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
-        Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_authFragment);
+        Navigation.findNavController(binding.getRoot())
+            .navigate(R.id.action_global_navigation_auth);
         AppLogger.error(TAG, "onChanged: Current user is null");
       } else {
         AppLogger.info(TAG, "Current user " + user.getId());
@@ -165,7 +170,8 @@ public class CompetedListFragment extends Fragment implements
     final int id = item.getItemId();
     /*if (id == R.id.menu_shopping_list_reopen) {
       resuse(shoppingList);
-    } else*/ if (id == R.id.menu_shopping_list_share) {
+    } else*/
+    if (id == R.id.menu_shopping_list_share) {
       Utils.shareTextToOtherApps(requireContext(), shoppingList.printable(requireContext()),
           requireContext().getString(R.string.title_share_shopping_list_with_friends,
               shoppingList.getName()));
@@ -211,5 +217,36 @@ public class CompetedListFragment extends Fragment implements
               list.getName(),
               itemWithId.getName());
     });
+  }
+
+  /***
+   * A failure occured
+   * @param error What is the error message
+   */
+  @Override
+  public void onAuthFailure(final String error) {
+    Utils.makeSnackBar(binding.getRoot(), error);
+  }
+
+  /**
+   * An authentication operation succeeded
+   *
+   * @param firebaseUser The current firebase use
+   */
+  @Override
+  public void onAuthSuccess(final FirebaseUser firebaseUser) {
+    final User user = Utils.getUserFromFirebaseUser(firebaseUser);
+    userViewModel.setCurrentUser(user);
+    EntryPoint.AppExecutor.submit(() -> userViewModel.insert(user));
+  }
+
+  /**
+   * An Operation is completed. Use this to update the UI of the operation
+   *
+   * @param what What happened
+   */
+  @Override
+  public void onAuthCompleted(final String what) {
+    Utils.makeSnackBar(binding.getRoot(), what, Snackbar.LENGTH_LONG);
   }
 }

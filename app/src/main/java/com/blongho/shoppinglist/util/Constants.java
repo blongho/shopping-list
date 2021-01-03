@@ -10,4 +10,5 @@ public class Constants {
   final public static String NODE_USERS = "users";
 
 
+  public static final String ERROR_PATH = "errors";
 }

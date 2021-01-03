@@ -27,13 +27,13 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import com.blongho.shoppinglist.databinding.ActivityMainBinding;
+import com.blongho.shoppinglist.interfaces.AuthListener;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.LoadingDialog;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.util.Utils;
-import com.blongho.shoppinglist.util.Utils.LoadImageFromBitmapAsync;
-import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.blongho.shoppinglist.viewmodel.RemoteUserViewModel;
 import com.google.android.gms.ads.AdListener;
 import com.google.android.gms.ads.InterstitialAd;
 import com.google.android.gms.ads.MobileAds;
@@ -41,16 +41,18 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textview.MaterialTextView;
+import com.google.firebase.auth.FirebaseUser;
 import de.hdodenhof.circleimageview.CircleImageView;
 import es.dmoral.toasty.Toasty;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements AuthListener {
 
   private static final String TAG = "MainActivity";
   private AppBarConfiguration mAppBarConfiguration;
   private DrawerLayout drawer;
   private ActivityMainBinding mainBinding;
-  private UserViewModel userViewModel;
+  private RemoteUserViewModel userViewModel;
+  //private UserViewModel userViewModel;
   private InterstitialAd interstitialAd;
   private AdsUtil adsUtil;
 
@@ -58,8 +60,7 @@ public class MainActivity extends AppCompatActivity {
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    //etContentView(R.layout.activity_main);
-    updateLocal();
+    persistLocale();
     int openings = EntryPoint.PREFERENCE.getInteger(PreferenceUtil.APP_OPENED, 0);
     if (openings == 0) {
       EntryPoint.PREFERENCE.updateInteger(PreferenceUtil.APP_OPENED, 1);
@@ -77,8 +78,8 @@ public class MainActivity extends AppCompatActivity {
     drawer = mainBinding.drawerLayout;
     prepareNavigation();
 
-    userViewModel = new ViewModelProvider(MainActivity.this).get(UserViewModel.class);
-
+    userViewModel = new ViewModelProvider(MainActivity.this).get(RemoteUserViewModel.class);
+    userViewModel.setAuthListener(this);
     applyThemeColors();
 
     adsUtil = new AdsUtil(mainBinding.adsContainer, this);
@@ -101,25 +102,6 @@ public class MainActivity extends AppCompatActivity {
         || super.onSupportNavigateUp();
   }
 
-  private void updateLocal() {
-    /*Set<Currency> currencies = Currency.getAvailableCurrencies();
-    List<Currency> currencyList =
-        Stream.of(currencies).distinctBy(Currency::getDisplayName).sortBy(Currency::getCurrencyCode).toList();
-    StringBuilder buffer = new StringBuilder();
-    buffer.append("<string-array name=\"currency_list\">");
-    for (final Currency currency : currencyList) {
-      if (!currency.getDisplayName().contains("(")) {
-        buffer.append(String.format("<item>%s - %s</item>\n", currency.getCurrencyCode(),
-            AppUtils.toTitleCase(currency.getDisplayName())));
-      }
-    }
-    buffer.append(" </string-array>");
-    AppUtils.writeToFile(buffer.toString(), "currencies.xml", this);
-    System.out.println(buffer.toString());*/
-    Utils.setLocaleDefault(this);
-
-    //AppLogger.info(TAG, locale.toLanguageTag());
-  }
 
   private void prepareNavigation() {
     // Passing each menu ID as a set of Ids because each
@@ -220,6 +202,7 @@ public class MainActivity extends AppCompatActivity {
   private void updateUserProfile() {
     userViewModel.getCurrentUser().observe(MainActivity.this, user -> {
       if (user != null) {
+        AppLogger.info(TAG, "Current user is ", user.toString());
         final MaterialTextView emailView = findViewById(R.id.user_email);
         final MaterialTextView displayNameView =
             findViewById(R.id.user_display_name);
@@ -232,7 +215,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         if (userImage != null) {
-          new LoadImageFromBitmapAsync().execute(userImage);
+          Utils.LoadImageFromBitmapAsync(userImage);
         }
       } else { // what happens when user is null?
         redirectToAuth();
@@ -245,7 +228,7 @@ public class MainActivity extends AppCompatActivity {
     Fragment fragment = fragmentManager.getPrimaryNavigationFragment();
     if (fragment != null) {
       NavHostFragment.findNavController(fragment)
-          .navigate(R.id.action_global_navigation_remote_auth);
+          .navigate(R.id.action_global_navigation_auth);
      /* NavHostFragment.findNavController(fragment)
           .navigate(R.id.action_global_authFragment);*/
     }
@@ -261,21 +244,11 @@ public class MainActivity extends AppCompatActivity {
   }
 
   public void shareApp(MenuItem item) {
-    try {
-      Intent shareIntent = new Intent(Intent.ACTION_SEND);
-      shareIntent.setType("text/plain");
-      shareIntent.putExtra(Intent.EXTRA_SUBJECT,
-          getResources().getString(R.string.app_name));
-      String shareMessage = getResources().getString(R.string.info_share_app);
-      shareMessage += " https://play.google.com/store/apps/details?id="
-          + getApplication().getPackageName() + "\n\n";
-      shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
-      startActivity(Intent.createChooser(shareIntent,
-          getString(R.string.menu_share_app_extended,
-              getString(R.string.app_name))));
-    } catch (Exception e) {
-      AppLogger.error(TAG, e.getMessage());
-    }
+    String shareMessage = getResources().getString(R.string.info_share_app);
+    shareMessage += " https://play.google.com/store/apps/details?id="
+        + getApplication().getPackageName() + "\n\n";
+    Utils.shareTextToOtherApps(this, shareMessage, getString(R.string.menu_share_app_extended,
+        getString(R.string.app_name)));
   }
 
   @RequiresApi(api = VERSION_CODES.LOLLIPOP)
@@ -293,6 +266,7 @@ public class MainActivity extends AppCompatActivity {
           Uri.parse(
               "https://play.google.com/store/apps/details?id=" + getApplication()
                   .getPackageName())));
+      Utils.logError(this, "An error occured when trying to rate app at MainActivity::rateApp");
     }
   }
 
@@ -309,6 +283,7 @@ public class MainActivity extends AppCompatActivity {
     } catch (Exception exception) {
       Toasty.error(getApplicationContext(), getString(R.string.error_sending_email)).show();
       AppLogger.error(TAG, getString(R.string.error_sending_email));
+      Utils.logError(this, getString(R.string.error_sending_email));
     }
   }
 
@@ -347,8 +322,10 @@ public class MainActivity extends AppCompatActivity {
   }
 
   private void closeDrawer() {
-    if (drawer.isDrawerOpen(GravityCompat.START)) {
-      drawer.closeDrawer(GravityCompat.START);
+    if (drawer != null) {
+      if (drawer.isDrawerOpen(GravityCompat.START)) {
+        drawer.closeDrawer(GravityCompat.START);
+      }
     }
   }
 
@@ -364,7 +341,7 @@ public class MainActivity extends AppCompatActivity {
       new MaterialAlertDialogBuilder(this)
           .setTitle(getString(R.string.confirm_edit_profile))
           .setMessage(getString(R.string.update_user_profile_info))
-          .setNegativeButton(android.R.string.no, (d, w) -> d.dismiss())
+          .setNegativeButton(android.R.string.cancel, (d, w) -> d.dismiss())
           .setPositiveButton(android.R.string.ok, (v, w) -> {
             profileSettings();
             EntryPoint.PREFERENCE.updateBoolean(PreferenceUtil.USER_CHANGED_PROFILE, true);
@@ -471,16 +448,44 @@ public class MainActivity extends AppCompatActivity {
 
   @Override
   protected void onResume() {
-    //persistLocale();
     super.onResume();
-    updateLocal();
+    persistLocale();
+    updateUserProfile();
   }
 
   private void persistLocale() {
     final String lang = EntryPoint.PREFERENCE.getString(PreferenceUtil.CURRENT_LANGUAGE, "en");
     EntryPoint.PREFERENCE.updateString(PreferenceUtil.CURRENT_LANGUAGE, lang);
+    Utils.setLocaleDefault(this);
   }
 
+  /***
+   * A failure occured
+   * @param error What is the error message
+   */
+  @Override
+  public void onAuthFailure(final String error) {
+    Snackbar.make(mainBinding.getRoot(), error, Snackbar.LENGTH_SHORT).show();
+  }
 
+  /**
+   * An authentication operation succeeded
+   *
+   * @param firebaseUser The current firebase use
+   */
+  @Override
+  public void onAuthSuccess(final FirebaseUser firebaseUser) {
+    userViewModel.setCurrentUser(Utils.getUserFromFirebaseUser(firebaseUser));
+  }
+
+  /**
+   * An Operation is completed. Use this to update the UI of the operation
+   *
+   * @param what What happened
+   */
+  @Override
+  public void onAuthCompleted(final String what) {
+    Snackbar.make(mainBinding.getRoot(), what, Snackbar.LENGTH_SHORT).show();
+  }
 }
 

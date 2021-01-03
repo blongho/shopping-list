@@ -298,5 +298,9 @@
   <string name="signout_failed">Error signint out. Reason: %s</string>
   <string name="records_deleted">Your record has been deleted</string>
   <string name="menu_edit_shopping_list">Edit</string>
+  <string name="email_updated">Email updated</string>
+  <string name="password_updated">Password Updated</string>
+  <string name="error_unexpected">An unexpected error occured while executing this action</string>
+  <string name="unrevokable_action_warning">"This action can not be un-down. Any saved data will be erased. "</string>
 
 </resources>

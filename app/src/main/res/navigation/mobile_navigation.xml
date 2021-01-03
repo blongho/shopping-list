@@ -22,9 +22,6 @@
     <action
       android:id="@+id/action_navigation_shopping_list_items_to_navigation_edit_item"
       app:destination="@id/navigation_edit_item" />
-    <action
-      android:id="@+id/action_navigation_shopping_list_items_to_authFragment"
-      app:destination="@id/navigation_auth" />
   </fragment>
 
 
@@ -77,9 +74,6 @@
     <action
       android:id="@+id/action_navigation_create_shopping_list_to_shoppingListCompletedItemsFragment"
       app:destination="@id/navigation_shopping_list_completed_items" />
-    <action
-      android:id="@+id/action_navigation_create_shopping_list_to_authFragment"
-      app:destination="@id/navigation_auth" />
 
   </fragment>
   <fragment
@@ -219,27 +213,7 @@
   <action
     android:id="@+id/action_global_navigation_shoppinglist_gallery_details"
     app:destination="@id/navigation_shoppinglist_gallery_details" />
-  <fragment
-    android:id="@+id/navigation_auth"
-    android:name="com.blongho.shoppinglist.fragment.AuthFragment"
-    android:label="@string/action_sign_in"
-    tools:layout="@layout/fragment_auth">
-    <action
-      android:id="@+id/action_authFragment_to_mainActivity"
-      app:destination="@id/mainActivity" />
-    <action
-      android:id="@+id/action_authFragment_to_navigation_shopping_list_items"
-      app:destination="@id/navigation_shopping_list_items" />
-    <action
-      android:id="@+id/action_authFragment_to_navigation_create_shopping_list"
-      app:destination="@id/navigation_create_shopping_list" />
-    <action
-      android:id="@+id/action_authFragment_self"
-      app:destination="@id/navigation_auth" />
-  </fragment>
-  <action
-    android:id="@+id/action_global_authFragment"
-    app:destination="@id/navigation_auth" />
+
   <fragment
     android:id="@+id/navigation_notification"
     android:name="com.blongho.shoppinglist.fragment.NotificationFragment"
@@ -247,45 +221,29 @@
     tools:layout="@layout/fragment_notification_list">
     <action
       android:id="@+id/action_notificationFragment_self"
-      app:destination="@id/navigation_notification" />
-  </fragment>
-  <action
-    android:id="@+id/action_global_notification"
-    app:destination="@id/navigation_notification" />
-  <fragment
-    android:id="@+id/navigation_remote_auth"
-    android:name="com.blongho.shoppinglist.fragment.RemoteAuthFragment"
-    android:label="@string/app_name"
-    tools:layout="@layout/fragment_remote_auth" >
-    <action
-      android:id="@+id/action_navigation_remote_auth_self"
-      app:destination="@id/navigation_remote_auth" />
-    <action
-      android:id="@+id/action_navigation_remote_auth_to_navigation_shopping_list_items"
-      app:destination="@id/navigation_shopping_list_items"
+      app:destination="@id/navigation_notification"
       app:enterAnim="@anim/fragment_open_enter"
       app:exitAnim="@anim/fragment_open_exit"
       app:popEnterAnim="@anim/fragment_fade_enter"
       app:popExitAnim="@anim/fragment_fade_exit" />
   </fragment>
   <action
-    android:id="@+id/action_global_navigation_remote_auth"
-    app:destination="@id/navigation_remote_auth"
+    android:id="@+id/action_global_notification"
+    app:destination="@id/navigation_notification"
     app:enterAnim="@anim/fragment_open_enter"
     app:exitAnim="@anim/fragment_open_exit"
-    app:popEnterAnim="@anim/fragment_open_enter"
-    app:popExitAnim="@anim/fragment_open_exit" />
+    app:popEnterAnim="@anim/fragment_fade_enter"
+    app:popExitAnim="@anim/fragment_fade_exit" />
+
   <fragment
-    android:id="@+id/navigation_authentication_root"
-    android:name="com.blongho.shoppinglist.fragment.AuthenticationFragment"
-    android:label="@string/app_name"
-    tools:layout="@layout/fragment_authentication_root" />
-  <fragment
-    android:id="@+id/navigation_sign_up"
-    android:name="com.blongho.shoppinglist.fragment.SignUpFragment"
-    android:label="@string/sign_up" />
-  <fragment
-    android:id="@+id/navigation_sign_in"
-    android:name="com.blongho.shoppinglist.fragment.SignInFragment"
+    android:id="@+id/navigation_auth"
+    android:name="com.blongho.shoppinglist.fragment.AuthFragment"
     android:label="@string/sign_in" />
+  <action
+    android:id="@+id/action_global_navigation_auth"
+    app:destination="@id/navigation_auth"
+    app:enterAnim="@anim/fragment_open_enter"
+    app:exitAnim="@anim/fragment_open_exit"
+    app:popEnterAnim="@anim/fragment_fade_enter"
+    app:popExitAnim="@anim/fragment_fade_exit" />
 </navigation>

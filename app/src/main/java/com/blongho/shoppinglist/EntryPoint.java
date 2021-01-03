@@ -19,6 +19,8 @@ import com.google.firebase.crashlytics.BuildConfig;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
 import com.google.firebase.database.FirebaseDatabase;
 import java.util.Collections;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class EntryPoint extends MultiDexApplication {
 
@@ -26,6 +28,7 @@ public class EntryPoint extends MultiDexApplication {
   private static final String TAG = "App";
   public static PreferenceUtil PREFERENCE;
   private static FirebaseAnalytics ANALYTICS;
+  public static final ExecutorService AppExecutor = Executors.newCachedThreadPool();
 
   public static void logEvent(final String id, final String itemName, final String contentType) {
     Bundle bundle = new Bundle();

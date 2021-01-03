@@ -29,13 +29,15 @@ import androidx.navigation.Navigation;
 import androidx.navigation.fragment.NavHostFragment;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.databinding.FragmentUserProfileBinding;
+import com.blongho.shoppinglist.interfaces.AuthListener;
+import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.LoadingDialog;
 import com.blongho.shoppinglist.util.Utils;
-import com.blongho.shoppinglist.util.Utils.LoadImageFromBitmapAsync;
-import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.blongho.shoppinglist.viewmodel.RemoteUserViewModel;
 import com.bumptech.glide.Glide;
+import com.google.firebase.auth.FirebaseUser;
 import es.dmoral.toasty.Toasty;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -49,7 +51,8 @@ import pub.devrel.easypermissions.EasyPermissions;
 /**
  * A simple {@link Fragment} subclass.
  */
-public class UserProfileFragment extends Fragment implements EasyPermissions.PermissionCallbacks {
+public class UserProfileFragment extends Fragment implements EasyPermissions.PermissionCallbacks,
+    AuthListener {
 
   private static final String TAG = UserProfileFragment.class.getSimpleName().toUpperCase();
   private static final int CAMERA_CAPTURE_IMAGE_REQUEST_CODE = 100;
@@ -62,7 +65,7 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
     }
   };
   private FragmentUserProfileBinding binding;
-  private UserViewModel userViewModel;
+  private RemoteUserViewModel userViewModel;
   private Uri outputFileUri;
   private ImageView imageView;
   private AdsUtil adsUtil;
@@ -137,7 +140,7 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
   @Override
   public void onCreate(@Nullable final Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
+    userViewModel = new ViewModelProvider(requireActivity()).get(RemoteUserViewModel.class);
     AppLogger.info(TAG, "onCreate: ");
   }
 
@@ -155,26 +158,31 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
     super.onActivityCreated(savedInstanceState);
     LoadingDialog dialog = LoadingDialog.getDefault(requireContext());
     AppLogger.info(TAG, "onActivityCreated: ");
+    userViewModel.setAuthListener(this);
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user != null) {
         dialog.close();
         AppLogger.info(TAG, "onChanged: Current user " + user.getId());
         binding.setUser(user);
         userViewModel.setCurrentUser(user);
+      } else {
+        Navigation.findNavController(binding.getRoot())
+            .navigate(R.id.action_global_navigation_auth);
       }
     });
 
     binding.setLifecycleOwner(requireActivity());
 
     binding.layoutUserProfile.userProfileButtonSave.setOnClickListener(v -> {
+          userViewModel.setCurrentUser(binding.getUser());
           userViewModel.update(binding.getUser());
           Navigation.findNavController(v).navigateUp();
-          userViewModel.setCurrentUser(binding.getUser());
+
         }
     );
     imageView = binding.layoutUserProfile.userProfileImage;
 
-    new LoadImageFromBitmapAsync().execute(imageView);
+    Utils.LoadImageFromBitmapAsync(imageView);
 
     imageView.setOnClickListener(v -> getPicture());
 
@@ -271,5 +279,38 @@ public class UserProfileFragment extends Fragment implements EasyPermissions.Per
   @Override
   public void onPermissionsDenied(final int requestCode, @NonNull final List<String> perms) {
 
+  }
+
+  /***
+   * A failure occured
+   * @param error What is the error message
+   */
+  @Override
+  public void onAuthFailure(final String error) {
+    Utils.makeSnackBar(binding.getRoot(), error);
+
+  }
+
+  /**
+   * An authentication operation succeeded
+   *
+   * @param firebaseUser The current firebase use
+   */
+  @Override
+  public void onAuthSuccess(final FirebaseUser firebaseUser) {
+    final User user = Utils.getUserFromFirebaseUser(firebaseUser);
+    userViewModel.setCurrentUser(user);
+    binding.setUser(user);
+    userViewModel.update(user);
+  }
+
+  /**
+   * An Operation is completed. Use this to update the UI of the operation
+   *
+   * @param what What happened
+   */
+  @Override
+  public void onAuthCompleted(final String what) {
+    Utils.makeSnackBar(binding.getRoot(), what);
   }
 }

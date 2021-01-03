@@ -25,7 +25,6 @@ import androidx.appcompat.widget.SearchView;
 import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.lifecycle.ViewModelStoreOwner;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
 import com.annimon.stream.Stream;
@@ -38,6 +37,7 @@ import com.blongho.shoppinglist.databinding.FragmentShoppingListItemsBinding;
 import com.blongho.shoppinglist.interfaces.ItemClickListener;
 import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
 import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
+import com.blongho.shoppinglist.interfaces.AuthListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.service.DatabaseUpdateService;
@@ -45,11 +45,10 @@ import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.ItemManager;
 import com.blongho.shoppinglist.util.ShoppingListManager;
-import com.blongho.shoppinglist.util.UnifiedAdsUtil;
 import com.blongho.shoppinglist.util.Utils;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
+import com.blongho.shoppinglist.viewmodel.RemoteUserViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
-import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.NativeExpressAdView;
@@ -57,13 +56,15 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.firebase.auth.FirebaseUser;
 import es.dmoral.toasty.Toasty;
 import java.util.Date;
 import java.util.List;
 
 public class ListItemsFragment extends Fragment implements
     OnItemMenuClickListener,
-    OnEditorActionListener, ItemClickListener, RemoteDatabaseListener<Item> {
+    OnEditorActionListener, ItemClickListener, RemoteDatabaseListener<Item>,
+    AuthListener {
 
 
   private NativeExpressAdView adView;
@@ -71,14 +72,13 @@ public class ListItemsFragment extends Fragment implements
   private ItemViewModel itemViewModel;
   private AdapterListItems adapterItem;
   private ShoppingListViewModel listViewModel;
-  private UserViewModel userViewModel;
+  private RemoteUserViewModel userViewModel;
+  //private UserViewModel userViewModel;
   private FragmentShoppingListItemsBinding binding;
-  private LinearLayout innerAdsContainer;
   private AdsUtil adsUtil;
   private ShoppingListController listController;
   private ItemManager itemManager;
   private ShoppingListManager listManager;
-  private UnifiedAdsUtil unifiedAdsUtil;
   private final BottomSheetCallback BOTTOM_SHEET_CALLBACK = new BottomSheetCallback() {
     @Override
     public void onStateChanged(@NonNull final View bottomSheet, final int newState) {
@@ -175,8 +175,7 @@ public class ListItemsFragment extends Fragment implements
     listViewModel = new ViewModelProvider(requireActivity())
         .get(ShoppingListViewModel.class);
 
-    userViewModel = new ViewModelProvider((ViewModelStoreOwner) requireActivity())
-        .get(UserViewModel.class);
+    userViewModel = new ViewModelProvider(requireActivity()).get(RemoteUserViewModel.class);
     listController = new ShoppingListController(listViewModel);
   }
 
@@ -221,6 +220,8 @@ public class ListItemsFragment extends Fragment implements
     binding.setItem(new Item());
     binding.setLifecycleOwner(requireActivity());
     itemViewModel.setDatabaseListener(this);
+    userViewModel.setAuthListener(this);
+
     return binding.getRoot();
   }
 
@@ -233,7 +234,8 @@ public class ListItemsFragment extends Fragment implements
 
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
-        Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_authFragment);
+        Navigation.findNavController(binding.getRoot())
+            .navigate(R.id.action_global_navigation_auth);
         AppLogger.error(TAG, "onChanged: Current user is null");
         //Toasty.info(requireContext(), "Exiting because of authentication").show();
       } else {
@@ -243,7 +245,7 @@ public class ListItemsFragment extends Fragment implements
             shoppingList -> binding.setShoppingList(shoppingList));
         itemViewModel.getItemsInShoppingList(binding.getShoppingList().getName()).observe(
             getViewLifecycleOwner(), items -> {
-              if(!items.isEmpty() || items != null){
+              if (!items.isEmpty() || items != null) {
                 binding.getShoppingList().setItems(items);
                 for (final Item item : items) {
                   AppLogger.info("Item from database", item.toString());
@@ -314,9 +316,9 @@ public class ListItemsFragment extends Fragment implements
     if (adsUtil != null) {
       adsUtil.destroy();
     }
-    if (unifiedAdsUtil != null) {
+   /* if (unifiedAdsUtil != null) {
       unifiedAdsUtil.destroy();
-    }
+    }*/
     super.onDestroy();
   }
 
@@ -623,24 +625,35 @@ public class ListItemsFragment extends Fragment implements
   public void onCompletion() {
     Toasty.info(requireContext(), "Operation Completed").show();
   }
- /* private void promptForCurrency() {
-    boolean showCurrency =
-        PreferenceManager.getDefaultSharedPreferences(requireContext())
-            .getBoolean(getString(R.string.pref_key_show_currency), false);
-    if (!showCurrency) {
-      new MaterialAlertDialogBuilder(requireContext())
-          .setTitle(getString(R.string.pref_title_show_currency))
-          .setMessage(getString(R.string.prompt_enable_currency))
-          .setPositiveButton(android.R.string.ok, (dialog, v) -> {
-            Navigation.findNavController(binding.getRoot())
-                .navigate(R.id.action_global_navigation_settings);
-            dialog.dismiss();
-          })
-          .setNegativeButton(R.string.cancel, (dialog, v) -> {
-            dialog.dismiss();
-          })
-          .create()
-          .show();
-    }
-  }*/
+
+  /***
+   * A failure occured
+   * @param error What is the error message
+   */
+  @Override
+  public void onAuthFailure(final String error) {
+    Toasty.error(requireContext(), error).show();
+  }
+
+  /**
+   * An authentication operation succeeded
+   *
+   * @param firebaseUser The current firebase use
+   */
+  @Override
+  public void onAuthSuccess(final FirebaseUser firebaseUser) {
+    userViewModel.setCurrentUser(Utils.getUserFromFirebaseUser(firebaseUser));
+  }
+
+  /**
+   * An Operation is completed. Use this to update the UI of the operation
+   *
+   * @param what What happened
+   */
+  @Override
+  public void onAuthCompleted(final String what) {
+    Toasty.info(requireContext(), what).show();
+    Utils.makeSnackBar(binding.getRoot(), what);
+  }
+
 }

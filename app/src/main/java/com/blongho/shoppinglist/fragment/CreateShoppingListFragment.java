@@ -23,18 +23,22 @@ import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.controller.ShoppingListController;
 import com.blongho.shoppinglist.databinding.FragmentCreateShoppingListBinding;
 import com.blongho.shoppinglist.interfaces.RemoteDatabaseListener;
+import com.blongho.shoppinglist.interfaces.AuthListener;
 import com.blongho.shoppinglist.model.ShoppingList;
+import com.blongho.shoppinglist.model.User;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.PreferenceUtil;
+import com.blongho.shoppinglist.util.Utils;
+import com.blongho.shoppinglist.viewmodel.RemoteUserViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
-import com.blongho.shoppinglist.viewmodel.UserViewModel;
+import com.google.firebase.auth.FirebaseUser;
 import es.dmoral.toasty.Toasty;
 import java.util.Date;
 import java.util.Objects;
 
 public class CreateShoppingListFragment extends Fragment implements OnEditorActionListener,
-    RemoteDatabaseListener<ShoppingList> {
+    RemoteDatabaseListener<ShoppingList> , AuthListener {
 
   public static final String EDITABLE_LIST = "list_to_edit";
   private static final String TAG = CreateShoppingListFragment.class.getSimpleName().toUpperCase();
@@ -69,7 +73,8 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     }
   };
   private ShoppingListViewModel listViewModel;
-  private UserViewModel userViewModel;
+  private RemoteUserViewModel userViewModel;
+  //private UserViewModel userViewModel;
   private ShoppingListController listController;
   private String action;
   private AdsUtil adsUtil;
@@ -81,7 +86,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     setRetainInstance(true);
     listViewModel = new ViewModelProvider(requireActivity())
         .get(ShoppingListViewModel.class);
-    userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
+    userViewModel = new ViewModelProvider(requireActivity()).get(RemoteUserViewModel.class);
     listController = new ShoppingListController(listViewModel);
   }
 
@@ -124,7 +129,8 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     super.onViewCreated(view, savedInstanceState);
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
-        Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_authFragment);
+        Navigation.findNavController(binding.getRoot())
+            .navigate(R.id.action_global_navigation_auth);
         AppLogger.error(TAG, "onChanged: Current user is null");
       } else {
         AppLogger.info(TAG, "Current user " + user.getId());
@@ -291,5 +297,35 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
   @Override
   public void onCompletion() {
     Toasty.info(requireContext(), "Task completed").show();
+  }
+
+  /***
+   * A failure occured
+   * @param error What is the error message
+   */
+  @Override
+  public void onAuthFailure(final String error) {
+
+  }
+
+  /**
+   * An authentication operation succeeded
+   *
+   * @param firebaseUser The current firebase use
+   */
+  @Override
+  public void onAuthSuccess(final FirebaseUser firebaseUser) {
+    final User user = Utils.userFromFirebaseUser(firebaseUser);
+    Toasty.info(requireContext(), "Current user is " + user.toString()).show();
+  }
+
+  /**
+   * An Operation is completed. Use this to update the UI of the operation
+   *
+   * @param what What happened
+   */
+  @Override
+  public void onAuthCompleted(final String what) {
+
   }
 }

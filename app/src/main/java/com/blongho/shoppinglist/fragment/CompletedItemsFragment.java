@@ -25,6 +25,7 @@ import com.blongho.shoppinglist.adapter.AdapterListItems;
 import com.blongho.shoppinglist.databinding.FragmentShoppingListCompletedItemsBinding;
 import com.blongho.shoppinglist.interfaces.ItemClickListener;
 import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
+import com.blongho.shoppinglist.interfaces.AuthListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
@@ -32,19 +33,21 @@ import com.blongho.shoppinglist.util.ItemManager;
 import com.blongho.shoppinglist.util.ShoppingListManager;
 import com.blongho.shoppinglist.util.Utils;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
+import com.blongho.shoppinglist.viewmodel.RemoteUserViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
-import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
+import com.google.firebase.auth.FirebaseUser;
 import es.dmoral.toasty.Toasty;
 import java.util.List;
 
 public class CompletedItemsFragment extends Fragment implements
-    OnItemMenuClickListener, ItemClickListener {
+    OnItemMenuClickListener, ItemClickListener, AuthListener {
 
   private static final String TAG = CompletedItemsFragment.class.getSimpleName().toUpperCase();
   private AdapterListItems adapterItems;
   private ShoppingListViewModel listViewModel;
-  private UserViewModel userViewModel;
+  private RemoteUserViewModel userViewModel;
   private FragmentShoppingListCompletedItemsBinding binding;
   private ItemViewModel itemViewModel;
   private ItemManager itemManager;
@@ -57,7 +60,7 @@ public class CompletedItemsFragment extends Fragment implements
     listViewModel = new ViewModelProvider(requireActivity())
         .get(ShoppingListViewModel.class);
     itemViewModel = new ViewModelProvider(requireActivity()).get(ItemViewModel.class);
-    userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
+    userViewModel = new ViewModelProvider(requireActivity()).get(RemoteUserViewModel.class);
   }
 
   public View onCreateView(@NonNull LayoutInflater inflater,
@@ -121,7 +124,7 @@ public class CompletedItemsFragment extends Fragment implements
     super.onActivityCreated(savedInstanceState);
     userViewModel.getCurrentUser().observe(getViewLifecycleOwner(), user -> {
       if (user == null) {
-        Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_authFragment);
+        Navigation.findNavController(binding.getRoot()).navigate(R.id.action_global_navigation_auth);
         AppLogger.error(TAG, "onChanged: Current user is null");
       } else {
         AppLogger.info(TAG, "Current user " + user.getId());
@@ -282,5 +285,35 @@ public class CompletedItemsFragment extends Fragment implements
   @Override
   public void onCheckBoxClicked(final Item item) {
     itemManager.markItemUnComplete(item);
+  }
+
+  /***
+   * A failure occured
+   * @param error What is the error message
+   */
+  @Override
+  public void onAuthFailure(final String error) {
+    Snackbar.make(binding.getRoot(), error, Snackbar.LENGTH_SHORT).show();
+  }
+
+  /**
+   * An authentication operation succeeded
+   *
+   * @param firebaseUser The current firebase use
+   */
+  @Override
+  public void onAuthSuccess(final FirebaseUser firebaseUser) {
+    userViewModel.setCurrentUser(Utils.getUserFromFirebaseUser(firebaseUser));
+
+  }
+
+  /**
+   * An Operation is completed. Use this to update the UI of the operation
+   *
+   * @param what What happened
+   */
+  @Override
+  public void onAuthCompleted(final String what) {
+    Snackbar.make(binding.getRoot(), what, Snackbar.LENGTH_SHORT).show();
   }
 }

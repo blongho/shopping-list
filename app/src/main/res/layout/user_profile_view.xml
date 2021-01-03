@@ -73,7 +73,7 @@
           android:id="@+id/user_profile_username"
           style="@style/MyTextInputEditText"
           android:inputType="textAutoComplete|textAutoCorrect"
-          android:text="@={user.username, default=@string/default_username}" />
+          android:text="@={user.username}" />
       </com.google.android.material.textfield.TextInputLayout>
 
       <com.google.android.material.textfield.TextInputLayout
@@ -89,14 +89,13 @@
           android:id="@+id/user_profile_email"
           style="@style/MyTextInputEditText"
           android:inputType="textEmailAddress"
-          android:text="@={user.email, default=@string/default_email}" />
+          android:text="@={user.email}" />
       </com.google.android.material.textfield.TextInputLayout>
 
       <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/user_profile_phone_container"
         style="@style/MyTextInputLayout"
         android:hint="@string/hint_user_profile_phone"
-        android:visibility="gone"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/user_profile_user_password_container">
 
