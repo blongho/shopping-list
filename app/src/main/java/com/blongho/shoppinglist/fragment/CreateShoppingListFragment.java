@@ -103,6 +103,7 @@ public class CreateShoppingListFragment extends Fragment implements OnEditorActi
     AppLogger.info(TAG, "onCreateView: action here is = " + action);
     binding.editTextDialogInputValue.setOnEditorActionListener(this);
     setAction(action);
+
     if (action.equalsIgnoreCase("edit")) {
       final String shoppingList = CreateShoppingListFragmentArgs.fromBundle(requireArguments())
           .getList();
