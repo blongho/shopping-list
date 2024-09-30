@@ -6,6 +6,7 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
+
 import java.io.Serializable;
 
 /*
@@ -16,177 +17,177 @@ import java.io.Serializable;
  * - phone number
  */
 @Entity(
-    tableName = "users",
-    indices = {
-        @Index(value = "id", unique = true),
-        @Index(value = "username", unique = true),
-        @Index(value = "email", unique = true),
-        @Index(value = "phoneNumber", unique = true)
-    })
+        tableName = "users",
+        indices = {
+                @Index(value = "id", unique = true),
+                @Index(value = "username", unique = true),
+                @Index(value = "email", unique = true),
+                @Index(value = "phoneNumber", unique = true)
+        })
 public class User extends BaseObservable implements Serializable {
 
-  @PrimaryKey(autoGenerate = true)
-  private long id;
-  private String username;
-  private String email;
-  private String password;
-  private String phoneNumber;
-  private String name;
-  private String imageUrl;
-  @DrawableRes
-  private int drawable;
+    @PrimaryKey(autoGenerate = true)
+    private long id;
+    private String username;
+    private String email;
+    private String password;
+    private String phoneNumber;
+    private String name;
+    private String imageUrl;
+    @DrawableRes
+    private int drawable;
 
-  /**
-   * A User with all its attributes
-   *
-   * @param username The user name of the user
-   * @param email The Email
-   * @param password The password
-   * @param phoneNumber The phone number
-   * @param name The name
-   * @param imageUrl The Image url - path to the image
-   */
-  @Ignore
-  public User(final String username, final String email, final String password,
-      final String phoneNumber,
-      final String name, final String imageUrl) {
-    this.username = username;
-    this.email = email;
-    this.password = password;
-    this.phoneNumber = phoneNumber;
-    this.name = name;
-    this.imageUrl = imageUrl;
-  }
-
-  @Ignore
-  public User(final String username, final String email, final String phoneNumber,
-      final String imageUrl) {
-    this(username, email, "", phoneNumber, "", imageUrl);
-  }
-
-  /**
-   * Instantiate a user with username, email and password
-   *
-   * @param username The username
-   * @param email email
-   * @param password password
-   */
-  @Ignore
-  public User(final String username, final String email, final String password) {
-    this(username, email, password, "", "anonymous", "");
-  }
-
-  @Ignore
-  public User(final String username, final String email) {
-    this(username, email, "", "", "anonymous", "");
-  }
-
-  public User() {
-    this("username", "email@example.com", "", "", "anonymous", "");
-  }
-
-  public long getId() {
-    return id;
-  }
-
-  public void setId(final long id) {
-    this.id = id;
-  }
-
-  public String getUsername() {
-    return username;
-  }
-
-  public void setUsername(final String username) {
-    this.username = username;
-  }
-
-  public String getEmail() {
-    return email;
-  }
-
-  public void setEmail(final String email) {
-    this.email = email;
-  }
-
-  public String getName() {
-    return name;
-  }
-
-  public void setName(final String name) {
-    this.name = name;
-  }
-
-  public String getPhoneNumber() {
-    return phoneNumber;
-  }
-
-  public void setPhoneNumber(final String phoneNumber) {
-    this.phoneNumber = phoneNumber;
-  }
-
-  public String getPassword() {
-    return password;
-  }
-
-  public void setPassword(final String password) {
-    this.password = password;
-  }
-
-  public String getImageUrl() {
-    return imageUrl;
-  }
-
-  public void setImageUrl(final String imageUrl) {
-    this.imageUrl = imageUrl;
-  }
-
-  @Override
-  public String toString() {
-    return "User{" + "id=" + id
-        + ", username='" + username + '\''
-        + ", email='" + email + '\''
-        + ", password='" + password + '\''
-        + ", phoneNumber='" + phoneNumber + '\''
-        + ", name='" + name + '\''
-        + ", imageUrl='" + imageUrl + '\''
-        + '}';
-  }
-
-  @Override
-  public boolean equals(final Object o) {
-    if (this == o) {
-      return true;
-    }
-    if (o == null || getClass() != o.getClass()) {
-      return false;
+    /**
+     * A User with all its attributes
+     *
+     * @param username    The user name of the user
+     * @param email       The Email
+     * @param password    The password
+     * @param phoneNumber The phone number
+     * @param name        The name
+     * @param imageUrl    The Image url - path to the image
+     */
+    @Ignore
+    public User(final String username, final String email, final String password,
+                final String phoneNumber,
+                final String name, final String imageUrl) {
+        this.username = username;
+        this.email = email;
+        this.password = password;
+        this.phoneNumber = phoneNumber;
+        this.name = name;
+        this.imageUrl = imageUrl;
     }
 
-    final User user = (User) o;
-
-    if (!username.equals(user.username)) {
-      return false;
+    @Ignore
+    public User(final String username, final String email, final String phoneNumber,
+                final String imageUrl) {
+        this(username, email, "", phoneNumber, "", imageUrl);
     }
-    if (email != null ? !email.equals(user.email) : user.email != null) {
-      return false;
+
+    /**
+     * Instantiate a user with username, email and password
+     *
+     * @param username The username
+     * @param email    email
+     * @param password password
+     */
+    @Ignore
+    public User(final String username, final String email, final String password) {
+        this(username, email, password, "", "anonymous", "");
     }
-    return phoneNumber.equals(user.phoneNumber);
-  }
 
-  @Override
-  public int hashCode() {
-    int result = username.hashCode();
-    result = 31 * result + (email != null ? email.hashCode() : 0);
-    result = 31 * result + phoneNumber.hashCode();
-    return result;
-  }
+    @Ignore
+    public User(final String username, final String email) {
+        this(username, email, "", "", "anonymous", "");
+    }
 
-  public int getDrawable() {
-    return drawable;
-  }
+    public User() {
+        this("username", "email@example.com", "", "", "anonymous", "");
+    }
 
-  public void setDrawable(final int drawable) {
-    this.drawable = drawable;
-  }
+    public long getId() {
+        return id;
+    }
+
+    public void setId(final long id) {
+        this.id = id;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(final String username) {
+        this.username = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(final String email) {
+        this.email = email;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(final String name) {
+        this.name = name;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(final String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(final String password) {
+        this.password = password;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(final String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
+    @Override
+    public String toString() {
+        return "User{" + "id=" + id
+                + ", username='" + username + '\''
+                + ", email='" + email + '\''
+                + ", password='" + password + '\''
+                + ", phoneNumber='" + phoneNumber + '\''
+                + ", name='" + name + '\''
+                + ", imageUrl='" + imageUrl + '\''
+                + '}';
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+
+        final User user = (User) o;
+
+        if (!username.equals(user.username)) {
+            return false;
+        }
+        if (email != null ? !email.equals(user.email) : user.email != null) {
+            return false;
+        }
+        return phoneNumber.equals(user.phoneNumber);
+    }
+
+    @Override
+    public int hashCode() {
+        int result = username.hashCode();
+        result = 31 * result + (email != null ? email.hashCode() : 0);
+        result = 31 * result + phoneNumber.hashCode();
+        return result;
+    }
+
+    public int getDrawable() {
+        return drawable;
+    }
+
+    public void setDrawable(final int drawable) {
+        this.drawable = drawable;
+    }
 
 }

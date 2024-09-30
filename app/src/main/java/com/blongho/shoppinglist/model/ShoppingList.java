@@ -2,16 +2,19 @@ package com.blongho.shoppinglist.model;
 
 import android.content.Context;
 import android.content.res.Resources;
+
 import androidx.databinding.Bindable;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
+
 import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.BR;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.util.AppUtils;
+
 import java.util.Date;
 import java.util.List;
 
@@ -19,221 +22,221 @@ import java.util.List;
  * A shopping list is made by a user, it has a name and contains items Deleting a user, deletes all the shopping lists
  */
 @Entity(tableName = "shopping_list",
-    foreignKeys = {
-        @ForeignKey(
-            entity = User.class,
-            parentColumns = "id",
-            childColumns = "userId",
-            onDelete = ForeignKey.CASCADE,
-            onUpdate = ForeignKey.CASCADE
-        ),
-    },
-    indices = {
-        @Index(value = {"id"}, unique = true),
-        @Index(value = {"userId"}),
-        @Index(value = {"name"}, unique = true)
-    }
+        foreignKeys = {
+                @ForeignKey(
+                        entity = User.class,
+                        parentColumns = "id",
+                        childColumns = "userId",
+                        onDelete = ForeignKey.CASCADE,
+                        onUpdate = ForeignKey.CASCADE
+                ),
+        },
+        indices = {
+                @Index(value = {"id"}, unique = true),
+                @Index(value = {"userId"}),
+                @Index(value = {"name"}, unique = true)
+        }
 )
 public class ShoppingList extends BaseModel {
 
-  @PrimaryKey(autoGenerate = true)
-  private long id;
-  private long userId; // User id
-  private String name;
-  private Date completedAt;
-  private double cost;
-  private int itemCount;
-  private int completedItems;
+    @PrimaryKey(autoGenerate = true)
+    private long id;
+    private long userId; // User id
+    private String name;
+    private Date completedAt;
+    private double cost;
+    private int itemCount;
+    private int completedItems;
 
-  @Ignore
-  private List<Item> items;
+    @Ignore
+    private List<Item> items;
 
-  @Ignore
-  public ShoppingList(final String name, final long userId) {
-    this.name = name;
-    this.userId = userId;
+    @Ignore
+    public ShoppingList(final String name, final long userId) {
+        this.name = name;
+        this.userId = userId;
 
-  }
-
-  @Ignore
-  public ShoppingList(final String name) {
-    this.name = (name.isEmpty() ? name : name.trim());
-  }
-
-  public ShoppingList() {
-    this("");
-    itemCount = 0;
-    cost = 0.0;
-  }
-
-  public String getName() {
-    return name;
-  }
-
-  public void setName(final String name) {
-    this.name = (name.isEmpty() ? name : name.trim());
-  }
-
-  public long getId() {
-    return id;
-  }
-
-  public void setId(final long id) {
-    this.id = id;
-  }
-
-  public long getUserId() {
-    return userId;
-  }
-
-  public void setUserId(final long uid) {
-    this.userId = uid;
-  }
-
-  public boolean isCompleted() {
-    if (completedItems == 0) {
-      return false;
-    }
-    return Stream.of(items).allMatch(Item::isBought);
-  }
-
-  public Date getCompletedAt() {
-    return completedAt;
-  }
-
-  public void setCompletedAt(final Date completedAt) {
-    this.completedAt = completedAt;
-  }
-
-  @Bindable
-  public double getCost() {
-    return cost;
-  }
-
-  public void setCost(final double cost) {
-    this.cost = cost;
-    notifyPropertyChanged(BR.cost);
-  }
-
-  @Bindable
-  public int getCompletedItems() {
-    return completedItems;
-  }
-
-  public void setCompletedItems(final int completedItems) {
-    this.completedItems = completedItems;
-    notifyPropertyChanged(BR.completedItems);
-  }
-
-  @Bindable
-  public int getItemCount() {
-    return itemCount;
-  }
-
-  public void setItemCount(final int itemCount) {
-    this.itemCount = itemCount;
-    notifyPropertyChanged(BR.itemCount);
-  }
-
-  @Bindable
-  public List<Item> getItems() {
-    return items;
-  }
-
-  public void setItems(final List<Item> items) {
-    this.items = items;
-    notifyPropertyChanged(BR.items);
-  }
-
-  @Override
-  public boolean equals(final Object o) {
-    if (this == o) {
-      return true;
-    }
-    if (o == null || getClass() != o.getClass()) {
-      return false;
     }
 
-    final ShoppingList that = (ShoppingList) o;
-
-    if (id != that.id) {
-      return false;
+    @Ignore
+    public ShoppingList(final String name) {
+        this.name = (name.isEmpty() ? name : name.trim());
     }
-    if (userId != that.userId) {
-      return false;
+
+    public ShoppingList() {
+        this("");
+        itemCount = 0;
+        cost = 0.0;
     }
-    return name.equals(that.name);
-  }
 
-  @Override
-  public int hashCode() {
-    int result = (int) (id ^ (id >>> 32));
-    result = 31 * result + (int) (userId ^ (userId >>> 32));
-    result = 31 * result + name.hashCode();
-    return result;
-  }
-
-  @Override
-  public String toString() {
-    final StringBuffer sb = new StringBuffer("ShoppingList{");
-    sb.append("id=").append(id);
-    sb.append(", userId=").append(userId);
-    sb.append(", name='").append(name).append('\'');
-    sb.append(", completedAt=").append(completedAt);
-    sb.append(", cost=").append(cost);
-    sb.append(", itemCount=").append(itemCount);
-    sb.append(", items=[").append(items);
-    if (items != null) {
-      for (final Item item : items) {
-        sb.append(item);
-      }
+    public String getName() {
+        return name;
     }
-    sb.append(']');
-    sb.append(super.toString());
-    return sb.toString();
-  }
 
-  /**
-   * Implement the printable version of the model
-   *
-   * @return the print-friendly version of the model
-   */
-  @Ignore
-  @Override
-  public String printable(Context context) {
-    final Resources resources = context.getResources();
-    StringBuilder builder = new StringBuilder();
-    builder.append(name);
-    builder.append(" ");
+    public void setName(final String name) {
+        this.name = (name.isEmpty() ? name : name.trim());
+    }
 
-    if (items.isEmpty()) {
-      builder.append(", ").append(resources.getString(R.string.shopping_list_empty, ""))
-          .append(".");
-    } else {
-      builder.append(", ")
-          .append(resources.getString(R.string.has))
-          .append(" ")
-          .append(itemCount)
-          .append(" ")
-          .append(resources.getString(R.string.items))
-          .append(", ")
-          .append(resources.getString(R.string.estimated_cost))
-          .append(" = ")
-          .append(AppUtils.formatCurrency(context, cost))
-          .append("\n\n");
-      int idx = 0;
-      final List<Item> sorted =
-          Stream.of(items).sorted((a, b) -> a.getName().compareToIgnoreCase(b.getName())).toList();
-      for (final Item item : sorted) {
-        if (item != null) {
-          builder.append(++idx).append(". ");
-          builder.append(item.printable(context));
-          builder.append("\n");
+    public long getId() {
+        return id;
+    }
+
+    public void setId(final long id) {
+        this.id = id;
+    }
+
+    public long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(final long uid) {
+        this.userId = uid;
+    }
+
+    public boolean isCompleted() {
+        if (completedItems == 0) {
+            return false;
         }
-        builder.append("\n");
-      }
+        return Stream.of(items).allMatch(Item::isBought);
     }
-    builder.append("");
-    return builder.toString();
-  }
+
+    public Date getCompletedAt() {
+        return completedAt;
+    }
+
+    public void setCompletedAt(final Date completedAt) {
+        this.completedAt = completedAt;
+    }
+
+    @Bindable
+    public double getCost() {
+        return cost;
+    }
+
+    public void setCost(final double cost) {
+        this.cost = cost;
+        notifyPropertyChanged(BR.cost);
+    }
+
+    @Bindable
+    public int getCompletedItems() {
+        return completedItems;
+    }
+
+    public void setCompletedItems(final int completedItems) {
+        this.completedItems = completedItems;
+        notifyPropertyChanged(BR.completedItems);
+    }
+
+    @Bindable
+    public int getItemCount() {
+        return itemCount;
+    }
+
+    public void setItemCount(final int itemCount) {
+        this.itemCount = itemCount;
+        notifyPropertyChanged(BR.itemCount);
+    }
+
+    @Bindable
+    public List<Item> getItems() {
+        return items;
+    }
+
+    public void setItems(final List<Item> items) {
+        this.items = items;
+        notifyPropertyChanged(BR.items);
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+
+        final ShoppingList that = (ShoppingList) o;
+
+        if (id != that.id) {
+            return false;
+        }
+        if (userId != that.userId) {
+            return false;
+        }
+        return name.equals(that.name);
+    }
+
+    @Override
+    public int hashCode() {
+        int result = (int) (id ^ (id >>> 32));
+        result = 31 * result + (int) (userId ^ (userId >>> 32));
+        result = 31 * result + name.hashCode();
+        return result;
+    }
+
+    @Override
+    public String toString() {
+        final StringBuffer sb = new StringBuffer("ShoppingList{");
+        sb.append("id=").append(id);
+        sb.append(", userId=").append(userId);
+        sb.append(", name='").append(name).append('\'');
+        sb.append(", completedAt=").append(completedAt);
+        sb.append(", cost=").append(cost);
+        sb.append(", itemCount=").append(itemCount);
+        sb.append(", items=[").append(items);
+        if (items != null) {
+            for (final Item item : items) {
+                sb.append(item);
+            }
+        }
+        sb.append(']');
+        sb.append(super.toString());
+        return sb.toString();
+    }
+
+    /**
+     * Implement the printable version of the model
+     *
+     * @return the print-friendly version of the model
+     */
+    @Ignore
+    @Override
+    public String printable(Context context) {
+        final Resources resources = context.getResources();
+        StringBuilder builder = new StringBuilder();
+        builder.append(name);
+        builder.append(" ");
+
+        if (items.isEmpty()) {
+            builder.append(", ").append(resources.getString(R.string.shopping_list_empty, ""))
+                    .append(".");
+        } else {
+            builder.append(", ")
+                    .append(resources.getString(R.string.has))
+                    .append(" ")
+                    .append(itemCount)
+                    .append(" ")
+                    .append(resources.getString(R.string.items))
+                    .append(", ")
+                    .append(resources.getString(R.string.estimated_cost))
+                    .append(" = ")
+                    .append(AppUtils.formatCurrency(context, cost))
+                    .append("\n\n");
+            int idx = 0;
+            final List<Item> sorted =
+                    Stream.of(items).sorted((a, b) -> a.getName().compareToIgnoreCase(b.getName())).toList();
+            for (final Item item : sorted) {
+                if (item != null) {
+                    builder.append(++idx).append(". ");
+                    builder.append(item.printable(context));
+                    builder.append("\n");
+                }
+                builder.append("\n");
+            }
+        }
+        builder.append("");
+        return builder.toString();
+    }
 }
