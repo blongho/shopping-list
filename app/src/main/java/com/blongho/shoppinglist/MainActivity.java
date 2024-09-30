@@ -26,6 +26,7 @@ import androidx.navigation.Navigation;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
+
 import com.blongho.shoppinglist.databinding.ActivityMainBinding;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
@@ -35,8 +36,8 @@ import com.blongho.shoppinglist.util.LoadingDialog;
 import com.blongho.shoppinglist.util.PreferenceUtil;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.gms.ads.AdListener;
-import com.google.android.gms.ads.InterstitialAd;
 import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
@@ -89,14 +90,12 @@ public class MainActivity extends AppCompatActivity {
   }
 
   private void applyThemeColors() {
-    if (Build.VERSION.SDK_INT >= 21) {
       getWindow()
-          .setNavigationBarColor(ContextCompat.getColor(this, R.color.colorPrimary)); // Navigation
+              .setNavigationBarColor(ContextCompat.getColor(this, R.color.colorPrimary)); // Navigation
       // bar the soft bottom of some phones like nexus and some Samsung note series
       getWindow()
           .setStatusBarColor(ContextCompat.getColor(this, R.color.colorPrimary)); //status bar or
       // the time bar at the top
-    }
   }
 
   private void updateUserProfile() {
@@ -316,6 +315,7 @@ public class MainActivity extends AppCompatActivity {
       }
     }.start();
 
+    /*
     interstitialAd.setAdListener(new AdListener() {
       @Override
       public void onAdClosed() {
@@ -355,7 +355,7 @@ public class MainActivity extends AppCompatActivity {
       public void onAdImpression() {
       }
     });
-
+*/
   }
 
   private void initAds() {

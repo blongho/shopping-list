@@ -1,12 +1,16 @@
 package com.blongho.shoppinglist.util;
 
+
 import android.app.Activity;
 import android.content.Context;
 import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.view.Display;
 import android.widget.LinearLayout;
-import com.blongho.shoppinglist.R;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
 import com.google.ads.consent.ConsentForm;
 import com.google.ads.consent.ConsentFormListener;
 import com.google.ads.consent.ConsentStatus;
@@ -14,9 +18,14 @@ import com.google.ads.mediation.admob.AdMobAdapter;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.InterstitialAd;
+import com.google.android.gms.ads.FullScreenContentCallback;
+import com.google.android.gms.ads.OnPaidEventListener;
+import com.google.android.gms.ads.ResponseInfo;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.blongho.shoppinglist.*;
 import java.net.MalformedURLException;
 import java.net.URL;
+
 
 public class AdsUtil {
 
@@ -31,16 +40,60 @@ public class AdsUtil {
   }
 
   public InterstitialAd initInterstitialAd() {
-    interstitialAd = new InterstitialAd(appContext);
-    interstitialAd.setAdUnitId(appContext.getString(R.string.admob_interstitial_id));
+    interstitialAd = new InterstitialAd() {
+      @Nullable
+      @Override
+      public FullScreenContentCallback getFullScreenContentCallback() {
+        return null;
+      }
+
+      @Nullable
+      @Override
+      public OnPaidEventListener getOnPaidEventListener() {
+        return null;
+      }
+
+      @NonNull
+      @Override
+      public ResponseInfo getResponseInfo() {
+        return null;
+      }
+
+      @NonNull
+      @Override
+      public String getAdUnitId() {
+        return "";
+      }
+
+      @Override
+      public void setFullScreenContentCallback(@Nullable FullScreenContentCallback fullScreenContentCallback) {
+
+      }
+
+      @Override
+      public void setImmersiveMode(boolean b) {
+
+      }
+
+      @Override
+      public void setOnPaidEventListener(@Nullable OnPaidEventListener onPaidEventListener) {
+
+      }
+
+      @Override
+      public void show(@NonNull Activity activity) {
+
+      }
+    };
+    //interstitialAd.setAdUnitId(appContext.getString(R.admob_interstitial_id));
     return interstitialAd;
   }
 
   public void loadInterstitialAd() {
-    if (!interstitialAd.isLoading() && !interstitialAd.isLoaded()) {
+    /*if (!interstitialAd.isLoading() && !interstitialAd.isLoaded()) {
       AdRequest adRequest = new AdRequest.Builder().build();
       interstitialAd.loadAd(adRequest);
-    }
+    }*/
   }
 
   public void pause() {

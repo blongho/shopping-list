@@ -26,10 +26,11 @@ import androidx.work.WorkerParameters;
 import com.blongho.shoppinglist.EntryPoint;
 import com.blongho.shoppinglist.R;
 import com.bumptech.glide.Glide;
+import com.google.android.gms.tasks.Task;
 import com.google.android.play.core.review.ReviewInfo;
 import com.google.android.play.core.review.ReviewManager;
 import com.google.android.play.core.review.ReviewManagerFactory;
-import com.google.android.play.core.tasks.Task;
+
 import es.dmoral.toasty.Toasty;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

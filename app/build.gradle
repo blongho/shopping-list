@@ -3,13 +3,16 @@ apply plugin: 'com.google.gms.google-services'
 apply plugin: 'checkstyle'
 
 android {
-    compileSdkVersion 30
-    buildToolsVersion "30.0.2"
+
+    if (project.android.hasProperty("namespace")) {
+        namespace("com.blongho.shoppinglist")
+    }
+    compileSdk 35
 
     defaultConfig {
         applicationId "com.blongho.shoppinglist"
-        minSdkVersion 21
-        targetSdkVersion 30
+        minSdkVersion 24
+        targetSdkVersion 35
         versionCode 13
         versionName "1.3.0"
         multiDexEnabled true
@@ -20,7 +23,7 @@ android {
             }
         }
         vectorDrawables.useSupportLibrary = true
-        resConfigs "en", "fr", "sv"
+        resourceConfigurations += ['en', 'fr', 'sv']
     }
 
     buildTypes {
@@ -53,28 +56,26 @@ android {
 
 dependencies {
     implementation 'androidx.cardview:cardview:1.0.0'
-    implementation 'com.google.android.play:core:1.8.3'
-    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.2.0'
-    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.2.0'
-    implementation 'com.google.firebase:firebase-auth:20.0.1'
-    def work_version = "2.4.0"
-    def nav_version = "2.3.1"
-    def room_version = "2.2.5"
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.8.6'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.6'
+    implementation 'com.google.firebase:firebase-auth:23.0.0'
+    def work_version = "2.9.1"
+    def nav_version = "2.8.1"
+    def room_version = "2.6.1"
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation 'com.google.android.play:core:1.8.3' // in-app review prompt
-    implementation 'androidx.appcompat:appcompat:1.2.0'
-    implementation 'com.google.android.material:material:1.2.1'
-    implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
-    implementation 'androidx.vectordrawable:vectordrawable:1.1.0'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.vectordrawable:vectordrawable:1.2.0'
     implementation "androidx.navigation:navigation-fragment:$nav_version"
     implementation "androidx.navigation:navigation-ui:$nav_version"
     implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
-    implementation 'androidx.annotation:annotation:1.1.0'
-    implementation 'androidx.preference:preference:1.1.1'
+    implementation 'androidx.annotation:annotation:1.8.2'
+    implementation 'androidx.preference:preference:1.2.1'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
-    testImplementation 'junit:junit:4.13'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.2'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
     implementation "androidx.room:room-runtime:$room_version"
     annotationProcessor "androidx.room:room-compiler:$room_version"
     implementation 'com.android.support:multidex:1.0.3'
@@ -83,24 +84,25 @@ dependencies {
     implementation 'de.hdodenhof:circleimageview:3.1.0' // circular image view
     implementation 'com.github.GrenderG:Toasty:1.4.2' // Toast with steroids
     implementation 'com.annimon:stream:1.2.1' // custom stream api
-    implementation 'com.google.firebase:firebase-functions:19.1.0' // firebase cloud functions
-    implementation 'com.google.firebase:firebase-config:20.0.1'  // firebase config
-    implementation 'com.google.firebase:firebase-crashlytics:17.3.0' // crash analytics
-    implementation 'com.google.firebase:firebase-analytics:18.0.0' // firebase analytics
-    implementation 'com.google.android.gms:play-services-auth:19.0.0' // password-less signin
-    implementation 'com.google.firebase:firebase-database:19.5.1' // real-time db
-    implementation 'com.google.firebase:firebase-messaging:21.0.0' // cloud messaging
-    implementation 'com.google.firebase:firebase-perf:19.0.10'// Performance Monitoring library
+    implementation 'com.google.firebase:firebase-functions:21.0.0' // firebase cloud functions
+    implementation 'com.google.firebase:firebase-config:22.0.0'  // firebase config
+    implementation 'com.google.firebase:firebase-crashlytics:19.1.0' // crash analytics
+    implementation 'com.google.firebase:firebase-analytics:22.1.0' // firebase analytics
+    implementation 'com.google.android.gms:play-services-auth:21.2.0' // password-less signin
+    implementation 'com.google.firebase:firebase-database:21.0.0' // real-time db
+    implementation 'com.google.firebase:firebase-messaging:24.0.1' // cloud messaging
+    implementation 'com.google.firebase:firebase-perf:21.0.1'// Performance Monitoring library
     implementation 'pub.devrel:easypermissions:3.0.0' // get dangerous permission
     implementation "androidx.work:work-runtime:$work_version"
-    implementation 'com.google.android.gms:play-services-oss-licenses:17.0.0'
+    implementation 'com.google.android.gms:play-services-oss-licenses:17.1.0'
     implementation 'com.github.daniel-stoneuk:material-about-library:3.1.2'
     implementation "com.mikepenz:iconics-core:2.9.5@aar"
-    implementation 'com.google.android.gms:play-services-ads:19.5.0' // ads
+    implementation 'com.google.android.gms:play-services-ads:23.3.0' // ads
     implementation 'com.google.android.ads.consent:consent-library:1.0.8'
     // https://mvnrepository.com/artifact/commons-codec/commons-codec
-    implementation group: 'commons-codec', name: 'commons-codec', version: '1.10'
+    implementation group: 'commons-codec', name: 'commons-codec', version: '1.15'
     implementation 'com.github.javiersantos:AppUpdater:2.7'
+    implementation 'com.google.android.play:review:2.0.1' // in-app review
 }
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.firebase-perf' // performance plugin

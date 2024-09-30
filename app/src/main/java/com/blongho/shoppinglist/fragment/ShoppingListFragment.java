@@ -36,7 +36,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 import es.dmoral.toasty.Toasty;
 import java.util.List;
-
+import com.blongho.shoppinglist.R;
 
 public class ShoppingListFragment extends Fragment implements
     ShoppingListItemListener {
@@ -188,8 +188,8 @@ public class ShoppingListFragment extends Fragment implements
   public void onMenuSelected(@NonNull final ShoppingList shoppingList, final MenuItem item) {
     AppLogger.info(TAG, "onMenuSelected: shopping list is " + shoppingList);
     listViewModel.setCurrentList(shoppingList);
-    switch (item.getItemId()) {
-      case R.id.menu_shopping_list_edit_name:
+    /*switch (item.getItemId()) {
+      case  R.id.menu_shopping_list_edit_name:
         listManager.renameList(shoppingList);
         break;
       case R.id.menu_shopping_list_delete:
@@ -206,7 +206,7 @@ public class ShoppingListFragment extends Fragment implements
       case R.id.menu_shopping_list_reopen:
         reuse(shoppingList);
         break;
-    }
+    }*/
   }
 
   private void performDelete(final ShoppingList shoppingList) {
