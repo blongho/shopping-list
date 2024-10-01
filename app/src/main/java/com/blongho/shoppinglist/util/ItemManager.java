@@ -20,7 +20,6 @@ public class ItemManager {
     }
 
     public void deleteItem(Item item) {
-        item.setDeleted(true);
         itemViewModel.update(item);
     }
 

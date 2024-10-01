@@ -90,12 +90,8 @@ public class ShoppingListFragment extends Fragment implements
                 binding.setUser(user);
                 final List<ShoppingList> shoppingLists = listViewModel
                         .getShoppingListsByUserId(user.getId());
-                final List<ShoppingList> notDeleted =
-                        Stream.of(shoppingLists).filterNot(ShoppingList::isDeleted)
-                                .sorted((a, b) -> Boolean.compare(a.isCompleted(), b.isCompleted()))
-                                .toList();
 
-                boolean allComplete = Stream.of(notDeleted).allMatch(ShoppingList::isCompleted);
+                boolean allComplete = Stream.of(shoppingLists).allMatch(ShoppingList::isCompleted);
                 if (allComplete) {
                     Snackbar.make(binding.getRoot(), "All list complete", Snackbar.LENGTH_INDEFINITE).setAction("close",
                             v -> {
@@ -103,7 +99,7 @@ public class ShoppingListFragment extends Fragment implements
                             });
                 }
 
-                adapter.submitList(notDeleted);
+                adapter.submitList(shoppingLists);
 
                 binding.setFragment(this);
                 binding.setLifecycleOwner(requireActivity());
@@ -217,7 +213,6 @@ public class ShoppingListFragment extends Fragment implements
                 .navigate(R.id.action_global_shoppingListGalleryFragment);
         Snackbar.make(binding.getRoot(), shoppingList.getName() + getString(R.string.delete), Snackbar.LENGTH_LONG)
                 .setAction(getString(R.string.undo), v -> {
-                    shoppingList.setDeleted(false);
                     listViewModel.update(shoppingList);
                     NavHostFragment.findNavController(requireParentFragment())
                             .navigate(R.id.action_global_shoppingListGalleryFragment);

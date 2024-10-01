@@ -4,11 +4,6 @@ import android.content.Context;
 import android.content.res.Resources;
 
 import androidx.databinding.Bindable;
-import androidx.room.Entity;
-import androidx.room.ForeignKey;
-import androidx.room.Ignore;
-import androidx.room.Index;
-import androidx.room.PrimaryKey;
 
 import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.BR;
@@ -21,44 +16,25 @@ import java.util.List;
 /**
  * A shopping list is made by a user, it has a name and contains items Deleting a user, deletes all the shopping lists
  */
-@Entity(tableName = "shopping_list",
-        foreignKeys = {
-                @ForeignKey(
-                        entity = User.class,
-                        parentColumns = "id",
-                        childColumns = "userId",
-                        onDelete = ForeignKey.CASCADE,
-                        onUpdate = ForeignKey.CASCADE
-                ),
-        },
-        indices = {
-                @Index(value = {"id"}, unique = true),
-                @Index(value = {"userId"}),
-                @Index(value = {"name"}, unique = true)
-        }
-)
 public class ShoppingList extends BaseModel {
 
-    @PrimaryKey(autoGenerate = true)
     private long id;
     private long userId; // User id
     private String name;
+    private String description;
     private Date completedAt;
     private double cost;
     private int itemCount;
     private int completedItems;
 
-    @Ignore
     private List<Item> items;
 
-    @Ignore
     public ShoppingList(final String name, final long userId) {
         this.name = name;
         this.userId = userId;
 
     }
 
-    @Ignore
     public ShoppingList(final String name) {
         this.name = (name.isEmpty() ? name : name.trim());
     }
@@ -201,7 +177,6 @@ public class ShoppingList extends BaseModel {
      *
      * @return the print-friendly version of the model
      */
-    @Ignore
     @Override
     public String printable(Context context) {
         final Resources resources = context.getResources();

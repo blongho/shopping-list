@@ -72,3 +72,6 @@
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }
+
+-keep class okhttp3.** { *; }
+-keep class retrofit2.** { *; }

@@ -3,12 +3,8 @@ package com.blongho.shoppinglist.model;
 import android.content.Context;
 import android.content.res.Resources;
 
+import androidx.annotation.NonNull;
 import androidx.databinding.Bindable;
-import androidx.room.ColumnInfo;
-import androidx.room.Entity;
-import androidx.room.Ignore;
-import androidx.room.Index;
-import androidx.room.PrimaryKey;
 
 import com.blongho.shoppinglist.BR;
 import com.blongho.shoppinglist.R;
@@ -18,54 +14,43 @@ import com.blongho.shoppinglist.util.AppUtils;
  * An Item can be in one or more Shopping List An Item has a unique name An Item has properties common to other models.
  * These commonalities are encapsulated in BaseModel
  */
-@Entity(tableName = "items",
-        indices = {
-                @Index(value = "id", unique = true),
-                @Index(value = "name", unique = true)
-        })
+
 public class Item extends BaseModel {
 
-    @PrimaryKey(autoGenerate = true)
     private long id;
     private String name;
-    private String category;
-    @ColumnInfo(name = "bought")
     private boolean isBought;
     private double cost;
     private String description;
     private double quantity;
     private double unitCost;
+    private boolean updated;
 
     /**
      * Instantiates a new Item.
      *
      * @param name     the name
-     * @param category the category
      * @param isBought the is bought
-     * @param cost     the cost
      */
-    @Ignore
-    public Item(final String name, final String category, final boolean isBought, final double cost) {
+    public Item(final String name, final boolean isBought, final double unitCost) {
         super();
         this.name = name;
-        this.category = category;
         this.isBought = isBought;
-        this.cost = cost;
         quantity = 1.0;
         description = "";
+        this.unitCost = unitCost;
+        this.cost = quantity * unitCost;
     }
 
 
     /**
      * Instantiates a new Item.
      *
-     * @param name     the name
-     * @param category the category
-     * @param cost     the cost
+     * @param name the name
+     * @param cost the cost
      */
-    @Ignore
-    public Item(final String name, final String category, final double cost) {
-        this(name, category, false, cost);
+    public Item(final String name, final double cost) {
+        this(name, false, cost);
     }
 
     /**
@@ -73,16 +58,15 @@ public class Item extends BaseModel {
      *
      * @param name the name
      */
-    @Ignore
     public Item(final String name) {
-        this(name, "undefined", 0);
+        this(name, false, 0.0);
     }
 
     /**
      * Instantiates a new Item.
      */
     public Item() {
-        this("", "", 0.0);
+        this("", false, 0.0);
     }
 
     /**
@@ -91,18 +75,24 @@ public class Item extends BaseModel {
      * @param item the item
      * @return the item
      */
-    @Ignore
     public static Item clone(final Item item) {
-        Item other = new Item(item.name, item.category, item.isBought, item.cost);
+        Item other = new Item(item.name, item.isBought, item.cost);
         if (item.description.isEmpty()) {
             other.setDescription(item.description);
         }
         other.setUnitCost(item.unitCost);
         other.setQuantity(item.quantity);
-        other.setUpdated(item.isUpdated());
         other.setCreatedAt(item.getCreatedAt());
-        other.setDeleted(item.isDeleted());
         return other;
+    }
+
+    public void setUpdated(){
+        updated = true;
+    }
+
+    @Bindable
+    public boolean isUpdated() {
+        return updated;
     }
 
     /**
@@ -139,24 +129,6 @@ public class Item extends BaseModel {
      */
     public void setName(final String name) {
         this.name = (name.isEmpty() ? name : name.trim());
-    }
-
-    /**
-     * Gets category.
-     *
-     * @return the category
-     */
-    public String getCategory() {
-        return category;
-    }
-
-    /**
-     * Sets category.
-     *
-     * @param category the category
-     */
-    public void setCategory(final String category) {
-        this.category = (category.isEmpty() ? category : category.trim());
     }
 
     /**
@@ -251,11 +223,11 @@ public class Item extends BaseModel {
         this.unitCost = unitCost;
     }
 
+    @NonNull
     @Override
     public String toString() {
         return "Item{" + "id=" + id
                 + ", name='" + name + '\''
-                + ", category='" + category + '\''
                 + ", isBought=" + isBought
                 + ", cost=" + cost
                 + ", description='" + description + '\''
@@ -283,7 +255,7 @@ public class Item extends BaseModel {
 
     @Override
     public int hashCode() {
-        int result = (int) (id ^ (id >>> 32));
+        int result = Long.hashCode(id);
         result = 31 * result + name.hashCode();
         return result;
     }
@@ -293,7 +265,6 @@ public class Item extends BaseModel {
      *
      * @return the print-friendly version of the model
      */
-    @Ignore
     @Override
     public String printable(Context context) {
         final Resources res = context.getResources();

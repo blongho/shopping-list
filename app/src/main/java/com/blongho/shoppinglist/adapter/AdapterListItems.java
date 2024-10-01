@@ -33,7 +33,7 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
 
     private static final String TAG = "AdapterListItems";
     private static final ItemCallback<Item> DIFF_CALLBACK = new ItemCallback<Item>() {
-        /*
+        /**
          * Called to check whether two objects represent the same item.
          * <p>
          * For example, if your items have unique ids, this method should check their id equality.
@@ -45,7 +45,6 @@ public class AdapterListItems extends ListAdapter<Item, ItemHolder> implements F
          * @param oldItem The item in the old list.
          * @param newItem The item in the new list.
          * @return True if the two items represent the same object or false if they are different.
-         * @see Callback#areItemsTheSame(int, int)
          */
         @Override
         public boolean areItemsTheSame(@NonNull final Item oldItem, @NonNull final Item newItem) {

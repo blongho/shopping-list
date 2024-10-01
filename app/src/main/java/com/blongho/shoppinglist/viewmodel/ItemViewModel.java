@@ -6,10 +6,9 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
-import com.blongho.shoppinglist.database.local.ItemRepository;
+import com.blongho.shoppinglist.database.ItemRepository;
 import com.blongho.shoppinglist.model.Item;
 
-import java.util.Date;
 import java.util.List;
 
 public class ItemViewModel extends AndroidViewModel {
@@ -35,32 +34,28 @@ public class ItemViewModel extends AndroidViewModel {
         repository.delete(item);
     }
 
-    public void update(final Item... items) {
-        for (final Item item : items) {
-            item.setUpdatedAt(new Date());
-            item.setUpdated(true);
-        }
+    public void update(final Item items) {
         repository.update(items);
     }
 
     public void deleteAll() {
-        repository.deleteAllNotes();
+        repository.deleteAll();
     }
 
-    public void insert(final Item... item) {
+    public void insert(final Item item) {
         repository.insert(item);
 
     }
 
     public Item getItemById(final int itemId) {
-        return repository.selectById(itemId);
+        return repository.findById(itemId);
     }
 
     public Item getItemByName(final String name) {
-        return repository.selectByName(name);
+        return repository.findByName(name);
     }
 
-    public long count() {
+    public LiveData<Long> count() {
         return repository.count();
     }
 
@@ -81,15 +76,4 @@ public class ItemViewModel extends AndroidViewModel {
         this.editableItem.setValue(item);
     }
 
-    public List<Item> getItemsFromCategory(final String category) {
-        return repository.selectByCategory(category);
-    }
-
-    public List<String> getItemNamesInCategory(final String category) {
-        return repository.selectItemNamesInCategory(category);
-    }
-
-    long getItemId(final String itemName) {
-        return repository.getItemId(itemName);
-    }
 }

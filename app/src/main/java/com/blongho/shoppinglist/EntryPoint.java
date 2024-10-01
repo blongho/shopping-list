@@ -78,6 +78,4 @@ public class EntryPoint extends MultiDexApplication {
     public void onConfigurationChanged(@androidx.annotation.NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
     }
-
-
 }

@@ -9,7 +9,6 @@ import com.annimon.stream.Stream;
 import com.blongho.shoppinglist.R;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
-import com.blongho.shoppinglist.service.DatabaseUpdateService;
 import com.blongho.shoppinglist.viewmodel.ItemViewModel;
 import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.google.android.material.snackbar.Snackbar;
@@ -47,7 +46,6 @@ public class ShoppingListManager {
         List<Item> items = shoppingList.getItems();
         Stream.of(items).forEach(
                 item -> {
-                    item.setDeleted(true);
                     itemViewModel.update(item);
                 }
         );
@@ -64,11 +62,9 @@ public class ShoppingListManager {
     }
 
     public void deleteList(final ShoppingList shoppingList) {
-        shoppingList.setDeleted(true);
         listViewModel.update(shoppingList);
         Snackbar.make(view, shoppingList.getName() + " deleted", Snackbar.LENGTH_LONG)
                 .setAction(view.getContext().getString(R.string.undo), v -> {
-                    shoppingList.setDeleted(false);
                     listViewModel.update(shoppingList);
                 });
         AppLogger.info(TAG, shoppingList.getName() + " deleted ");
@@ -81,11 +77,9 @@ public class ShoppingListManager {
         listViewModel.insert(copy);
         final List<Item> items = shoppingList.getItems();
         for (final Item item : items) {
-            Item it = new Item(item.getName(), item.getCategory(), false, item.getCost());
+            Item it = new Item(item.getName(), false, item.getCost());
             it.setDescription(item.getDescription());
             itemViewModel.insert(it);
-            DatabaseUpdateService
-                    .insert(itemViewModel.getApplication(), copy.getName(), itemViewModel.getItemByName(it.getName()).getName());
         }
         listViewModel.update(copy);
         listViewModel.setCurrentList(copy);

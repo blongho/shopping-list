@@ -105,7 +105,7 @@ public class AppFirebaseMessagingService extends FirebaseMessagingService {
             Intent intent = new Intent(this, MainActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
             PendingIntent pendingIntent = PendingIntent.getActivity(this, 0 /* Request code */, intent,
-                    PendingIntent.FLAG_ONE_SHOT);
+                    PendingIntent.FLAG_ONE_SHOT | PendingIntent.FLAG_IMMUTABLE);
 
             Uri defaultSoundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
             NotificationCompat.Builder notificationBuilder =
@@ -122,7 +122,7 @@ public class AppFirebaseMessagingService extends FirebaseMessagingService {
 
             try {
                 String picture_url = remoteMessage.getData().get("picture_url");
-                if (picture_url != null && !"".equals(picture_url)) {
+                if (picture_url != null && !picture_url.isEmpty()) {
                     URL url = new URL(picture_url);
                     Bitmap bigPicture = BitmapFactory.decodeStream(url.openConnection().getInputStream());
                     notificationBuilder.setStyle(

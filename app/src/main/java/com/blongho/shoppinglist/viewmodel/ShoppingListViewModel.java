@@ -8,11 +8,10 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
-import com.blongho.shoppinglist.database.local.ShoppingListRepository;
+import com.blongho.shoppinglist.database.ShoppingListRepository;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
 
-import java.util.Date;
 import java.util.List;
 
 public class ShoppingListViewModel extends AndroidViewModel {
@@ -33,19 +32,15 @@ public class ShoppingListViewModel extends AndroidViewModel {
      *
      * @param shoppingLists Shopping lists
      */
-    public void insert(final ShoppingList... shoppingLists) {
+    public void insert(final ShoppingList shoppingLists) {
         repository.insert(shoppingLists);
     }
 
-    public void update(final ShoppingList... shoppingLists) {
-        for (final ShoppingList shoppingList : shoppingLists) {
-            shoppingList.setUpdated(true);
-            shoppingList.setUpdatedAt(new Date());
-        }
+    public void update(final ShoppingList shoppingLists) {
         repository.update(shoppingLists);
     }
 
-    public void delete(final ShoppingList... shoppingLists) {
+    public void delete(final ShoppingList shoppingLists) {
         repository.delete(shoppingLists);
     }
 
@@ -61,15 +56,15 @@ public class ShoppingListViewModel extends AndroidViewModel {
         return repository.count();
     }
 
-    public ShoppingList selectById(final long id) {
-        return repository.selectById(id);
+    public ShoppingList selectById(final int id) {
+        return repository.findById(id);
     }
 
     public ShoppingList selectByName(final String name) {
-        return repository.selectByName(name);
+        return repository.findByName(name);
     }
 
-    public LiveData<List<Item>> getItemsInShoppingList(final long listId) {
+    public LiveData<List<Item>> getItemsInShoppingList(final int listId) {
         return repository.itemsInCurrentList(listId);
     }
 
@@ -89,7 +84,7 @@ public class ShoppingListViewModel extends AndroidViewModel {
                     " cannot set current list from an empty string");
         }
 
-        final ShoppingList list = repository.selectByName(listName.toLowerCase());
+        final ShoppingList list = repository.findByName(listName.toLowerCase());
         if (list == null) {
             throw new IllegalStateException(getApplication().getApplicationContext().toString()
                     + String.format(" there is no shopping list in the database with the name %s", listName));
@@ -108,16 +103,7 @@ public class ShoppingListViewModel extends AndroidViewModel {
         return repository.getShoppingListsByUserId(userId);
     }
 
-    public LiveData<List<Item>> getItemsWithShoppingListId(final long listId) {
-        return repository.itemsInCurrentList(listId);
-    }
-
-    public LiveData<List<Item>> getItemsWithShoppingListName(final String listName) {
-        if (listName == null || listName.isEmpty()) {
-            throw new IllegalArgumentException(getApplication().getApplicationContext().toString() +
-                    " cannot set current list from an empty string");
-        }
-        final long id = repository.getShoppingListId(listName);
-        return getItemsWithShoppingListId(id);
+    public LiveData<List<Item>> getItemsWithShoppingListId(final long listId){
+        return null;
     }
 }

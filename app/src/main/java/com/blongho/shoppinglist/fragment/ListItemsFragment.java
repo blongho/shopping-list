@@ -40,7 +40,6 @@ import com.blongho.shoppinglist.interfaces.ItemClickListener;
 import com.blongho.shoppinglist.interfaces.OnItemMenuClickListener;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
-import com.blongho.shoppinglist.service.DatabaseUpdateService;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
@@ -151,7 +150,6 @@ public class ListItemsFragment extends Fragment implements
                             binding.recyclerEmptyNote.setVisibility(View.GONE);
                         }
                         updateList(Stream.of(items)
-                                .filterNot(Item::isDeleted)
                                 .filterNot(Item::isBought)
                                 .toList(), sortType);
             /*if (items.size() > 0) {
@@ -248,11 +246,6 @@ public class ListItemsFragment extends Fragment implements
                 listViewModel.update(list);
 
                 listViewModel.setCurrentList(list);
-                final Item itemWithId = itemViewModel.getItemByName(it.getName());
-                DatabaseUpdateService
-                        .insert(requireActivity().getApplication(),
-                                list.getName(),
-                                itemWithId.getName());
                 binding.setItem(new Item());
                 binding.itemName.requestFocus();
        /* Navigation.findNavController(binding.getRoot())
@@ -293,7 +286,6 @@ public class ListItemsFragment extends Fragment implements
         itemManager.deleteItem(item);
         Snackbar.make(binding.getRoot(), item.getName() + " " + getString(R.string.deleted), Snackbar.LENGTH_LONG)
                 .setAction(getString(R.string.undo), v -> {
-                    item.setDeleted(false);
                     itemViewModel.update(item);
                 }).show();
     }

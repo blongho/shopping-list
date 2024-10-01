@@ -25,7 +25,7 @@ public class ShoppingListController {
         return listViewModel.selectByName(list.getName()) == null;
     }
 
-    public boolean isDuplicateItem(final String itemName, final long listId) {
+    public boolean isDuplicateItem(final String itemName, final int listId) {
         final ShoppingList list = listViewModel.selectById(listId);
         final List<Item> items = list.getItems();
         return Stream.of(items).anyMatch(item -> item.getName().equalsIgnoreCase(itemName));

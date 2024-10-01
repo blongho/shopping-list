@@ -37,6 +37,7 @@ import com.blongho.shoppinglist.viewmodel.ShoppingListViewModel;
 import com.blongho.shoppinglist.viewmodel.UserViewModel;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import java.util.Comparator;
 import java.util.List;
 
 import es.dmoral.toasty.Toasty;
@@ -87,7 +88,6 @@ public class CompletedItemsFragment extends Fragment implements
 
                     final List<Item> inCompletedItems = Stream.of(items)
                             .filter(Item::isBought)
-                            .filterNot(Item::isDeleted)
                             .toList();
                     if (inCompletedItems.isEmpty()) {
                         if (binding.getShoppingList() != null) {
@@ -260,7 +260,7 @@ public class CompletedItemsFragment extends Fragment implements
                 break;
             case 2: //cost 0-10
                 adapterItems.setItems(Stream.of(items).sorted(
-                        (a, b) -> Double.compare(a.getCost(), b.getCost())).toList());
+                        Comparator.comparingDouble(Item::getCost)).toList());
                 break;
             case 3: // cost 10 - 0
                 adapterItems.setItems(Stream.of(items).sorted(

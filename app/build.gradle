@@ -59,6 +59,7 @@ dependencies {
     implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.8.6'
     implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.6'
     implementation 'com.google.firebase:firebase-auth:23.0.0'
+    implementation 'com.google.android.datatransport:transport-api:3.2.0'
     def work_version = "2.9.1"
     def nav_version = "2.8.1"
     def room_version = "2.6.1"
@@ -76,8 +77,8 @@ dependencies {
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
-    implementation "androidx.room:room-runtime:$room_version"
-    annotationProcessor "androidx.room:room-compiler:$room_version"
+    //implementation "androidx.room:room-runtime:$room_version"
+   // annotationProcessor "androidx.room:room-compiler:$room_version"
     implementation 'com.android.support:multidex:1.0.3'
     implementation 'com.github.bumptech.glide:glide:4.11.0'
     annotationProcessor 'com.github.bumptech.glide:compiler:4.11.0'
@@ -103,6 +104,16 @@ dependencies {
     implementation group: 'commons-codec', name: 'commons-codec', version: '1.15'
     implementation 'com.github.javiersantos:AppUpdater:2.7'
     implementation 'com.google.android.play:review:2.0.1' // in-app review
+
+    // remote database
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.9.1'
+
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+
+    implementation 'com.google.code.gson:gson:2.10.1'
+
 }
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.firebase-perf' // performance plugin

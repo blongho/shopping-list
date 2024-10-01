@@ -6,7 +6,7 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 
-import com.blongho.shoppinglist.database.local.UserRepository;
+import com.blongho.shoppinglist.database.UserRepository;
 import com.blongho.shoppinglist.model.ShoppingList;
 import com.blongho.shoppinglist.model.User;
 
@@ -23,28 +23,20 @@ public class UserViewModel extends AndroidViewModel {
         allUsers = repository.getAll();
     }
 
-    public void insert(User... users) {
+    public void insert(User users) {
         repository.insert(users);
     }
 
-    public void update(User... users) {
+    public void update(User users) {
         repository.update(users);
     }
 
-    public void delete(User... users) {
+    public void delete(User users) {
         repository.delete(users);
     }
 
     public User selectUserById(int id) {
-        return repository.selectById(id);
-    }
-
-    public void deleteAll() {
-        repository.deleteAll();
-    }
-
-    public User selectUserByUserNameOrEmail(final String emailOrUsername) {
-        return repository.getItemsWithAttribute(emailOrUsername);
+        return repository.findById(id);
     }
 
     public LiveData<List<User>> getAllUsers() {

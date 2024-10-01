@@ -1,11 +1,8 @@
 package com.blongho.shoppinglist.model;
 
 import androidx.annotation.DrawableRes;
+import androidx.annotation.NonNull;
 import androidx.databinding.BaseObservable;
-import androidx.room.Entity;
-import androidx.room.Ignore;
-import androidx.room.Index;
-import androidx.room.PrimaryKey;
 
 import java.io.Serializable;
 
@@ -16,17 +13,8 @@ import java.io.Serializable;
  * - email
  * - phone number
  */
-@Entity(
-        tableName = "users",
-        indices = {
-                @Index(value = "id", unique = true),
-                @Index(value = "username", unique = true),
-                @Index(value = "email", unique = true),
-                @Index(value = "phoneNumber", unique = true)
-        })
-public class User extends BaseObservable implements Serializable {
 
-    @PrimaryKey(autoGenerate = true)
+public class User extends BaseObservable implements Serializable {
     private long id;
     private String username;
     private String email;
@@ -47,7 +35,6 @@ public class User extends BaseObservable implements Serializable {
      * @param name        The name
      * @param imageUrl    The Image url - path to the image
      */
-    @Ignore
     public User(final String username, final String email, final String password,
                 final String phoneNumber,
                 final String name, final String imageUrl) {
@@ -59,7 +46,6 @@ public class User extends BaseObservable implements Serializable {
         this.imageUrl = imageUrl;
     }
 
-    @Ignore
     public User(final String username, final String email, final String phoneNumber,
                 final String imageUrl) {
         this(username, email, "", phoneNumber, "", imageUrl);
@@ -72,15 +58,14 @@ public class User extends BaseObservable implements Serializable {
      * @param email    email
      * @param password password
      */
-    @Ignore
     public User(final String username, final String email, final String password) {
         this(username, email, password, "", "anonymous", "");
     }
 
-    @Ignore
     public User(final String username, final String email) {
         this(username, email, "", "", "anonymous", "");
     }
+
 
     public User() {
         this("username", "email@example.com", "", "", "anonymous", "");
@@ -142,6 +127,7 @@ public class User extends BaseObservable implements Serializable {
         this.imageUrl = imageUrl;
     }
 
+    @NonNull
     @Override
     public String toString() {
         return "User{" + "id=" + id

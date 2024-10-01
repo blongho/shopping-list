@@ -27,7 +27,6 @@ import com.blongho.shoppinglist.adapter.ShoppingListGalleryAdapter.ShoppingListI
 import com.blongho.shoppinglist.databinding.LayoutFragmentShoppingListGalleryBinding;
 import com.blongho.shoppinglist.model.Item;
 import com.blongho.shoppinglist.model.ShoppingList;
-import com.blongho.shoppinglist.service.DatabaseUpdateService;
 import com.blongho.shoppinglist.util.AdsUtil;
 import com.blongho.shoppinglist.util.AppLogger;
 import com.blongho.shoppinglist.util.AppUtils;
@@ -94,7 +93,6 @@ public class CompetedListFragment extends Fragment implements
                 final List<ShoppingList> shoppingLists = listViewModel.getShoppingListsByUserId(user.getId());
                 final List<ShoppingList> completed =
                         Stream.of(shoppingLists)
-                                .filterNot(ShoppingList::isDeleted)
                                 .filter(ShoppingList::isCompleted)
                                 .toList();
                 if (completed.isEmpty()) {
@@ -176,11 +174,6 @@ public class CompetedListFragment extends Fragment implements
             listViewModel.update(list);
 
             listViewModel.setCurrentList(list);
-            final Item itemWithId = itemViewModel.getItemByName(item.getName());
-            DatabaseUpdateService
-                    .insert(requireActivity().getApplication(),
-                            list.getName(),
-                            itemWithId.getName());
         });
     }
 
